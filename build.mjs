@@ -13,7 +13,7 @@ for (const f of ["data.js", "texts.js", "gita.js", "veda.js", "gods.js", "librar
 if (fs.existsSync(path.join(SRC, "videos.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "videos.js"), "utf8"), ctx, { filename: "videos.js" });
 const VID = W.VIDEOS || {};
 const { GODS, TAGS, TYPES, MANTRAS, TEXTS, VIDHI, WEEK, GITA_TEXT, VEDA_TEXTS, GOD_PROFILES, GITA_META, GITA_FAMOUS, BOOKS, FESTIVALS, MONTHLY, BHAJANS, TAG_KW } = W;
-const VERSION = "v4-" + new Date().toISOString().slice(0, 10);
+const VERSION = "v4-" + new Date().toISOString().slice(0, 16).replace(/[-:]/g, "");
 
 /* ---------------- data model ---------------- */
 const ALL = [...TEXTS, ...VEDA_TEXTS, ...BHAJANS];
@@ -159,8 +159,32 @@ const ICON = {
 };
 // a small lotus, drawn in gold between sections
 const LOTUS = `<svg viewBox="0 0 48 26" width="44" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M24 3c3.6 4.2 3.6 11.4 0 17.5c-3.6-6.1-3.6-13.3 0-17.5z"/><path d="M24 20.5c-1.2-5.4-5.6-9.4-11-10.2c.6 5.6 5 9.6 11 10.2z"/><path d="M24 20.5c1.2-5.4 5.6-9.4 11-10.2c-.6 5.6-5 9.6-11 10.2z"/><path d="M24 20.5c-4.4-2.6-10-3.4-15.5-1.6c4 3.2 10 3.6 15.5 1.6z"/><path d="M24 20.5c4.4-2.6 10-3.4 15.5-1.6c-4 3.2-10 3.6-15.5 1.6z"/><path d="M15 23.5h18" stroke-linecap="round"/></g></svg>`;
+// a marigold-and-mango-leaf toran (bandhanwar) for the top of the home sanctum, drawn as one repeating unit
+const TORAN = (() => {
+  const y = (x) => { const t = x / 132; return 6 * (1 - t) ** 2 + 80 * t * (1 - t) + 6 * t * t; };
+  const flower = (x, i) => { const c = i % 2 ? ["#f2b51f", "#f7cf55", "#c98a0e"] : ["#e8801a", "#f4a43a", "#b9520c"], cy = y(x) + 1;
+    return `<circle cx="${x}" cy="${cy.toFixed(1)}" r="6.6" fill="${c[0]}"/><circle cx="${x}" cy="${cy.toFixed(1)}" r="4.6" fill="none" stroke="${c[1]}" stroke-width="2.6" stroke-dasharray="1.6 1.2"/><circle cx="${x}" cy="${cy.toFixed(1)}" r="2.1" fill="${c[2]}"/>`; };
+  const leaf = (x, k) => { const y0 = y(x) + 2, g = k % 2 ? "#4c7a2c" : "#3a6424";
+    return `<path d="M${x} ${y0.toFixed(1)}c4.2 6 4.4 15.5 0 23.5c-4.4-8-4.2-17.5 0-23.5z" fill="${g}"/><path d="M${x} ${(y0 + 2).toFixed(1)}v19" stroke="#2c4d1a" stroke-width=".7"/>`; };
+  const unit = [0, 22, 44, 66, 88, 110, 132].map(flower).join("");
+  const leaves = [11, 33, 55, 77, 99, 121].map(leaf).join("");
+  return `<svg class="toran" width="100%" height="58" aria-hidden="true" focusable="false"><defs><pattern id="toranp" width="132" height="58" patternUnits="userSpaceOnUse" x="50%">
+<path d="M0 6Q66 40 132 6" fill="none" stroke="#d8ae5a" stroke-width="1.2"/>${leaves}${unit}</pattern></defs>
+<rect y="0" width="100%" height="2.4" fill="#d8ae5a" opacity=".8"/><rect width="100%" height="58" fill="url(#toranp)"/></svg>`;
+})();
+// a lit diya (oil lamp); the flame moves very slightly, and not at all with reduced motion
+const DIYA = `<svg class="diya" viewBox="0 0 120 92" width="104" height="80" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="dglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".55" stop-color="#ffb347" stop-opacity=".18"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+<linearGradient id="dflame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9531a"/><stop offset=".45" stop-color="#f6a623"/><stop offset="1" stop-color="#fff4c4"/></linearGradient>
+<linearGradient id="dbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ad4c"/><stop offset=".6" stop-color="#b3762a"/><stop offset="1" stop-color="#7d4c15"/></linearGradient></defs>
+<circle cx="60" cy="34" r="34" fill="url(#dglow)"/>
+<g class="flame"><path d="M60 9C67 21 69 31 60 46C51 31 53 21 60 9Z" fill="url(#dflame)"/><path d="M60 26C62.5 31 62.5 36 60 43C57.5 36 57.5 31 60 26Z" fill="#fff8de" opacity=".9"/></g>
+<path d="M60 45v6" stroke="#4a2c0c" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M12 50C34 55 86 55 108 50C102 72 82 84 60 84C38 84 18 72 12 50Z" fill="url(#dbody)"/>
+<path d="M12 50C34 56 86 56 108 50" fill="none" stroke="#f6d88c" stroke-width="1.6"/>
+<path d="M30 66c9 4 51 4 60 0" fill="none" stroke="#f0c46a" stroke-width="1" opacity=".55"/></svg>`;
 const orn = `<div class="orn" aria-hidden="true">${LOTUS}</div>`;
-const csec = (en, hi, id) => `<div class="csec"${id ? ` id="${id}"` : ""}>${orn}<h2 class="sec-title c">${L(en, hi)}</h2></div>`;
+const csec = (en, hi, sa) => `<div class="csec">${orn}${sa ? `<p class="sa-kick" lang="sa">॥ ${sa} ॥</p>` : ""}<h2 class="sec-title c">${L(en, hi)}</h2></div>`;
 const groupLinks = (g, withDesc = true) => g.items.map(([h, o, d]) => `<a href="${h}"><b>${Lo(o)}</b>${withDesc && d ? `<small>${Lo(d)}</small>` : ""}</a>`).join("");
 const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div class="menu-in">
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
@@ -361,25 +385,26 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
   ].map(([t, d], i) => `<li><span class="step-n">${Ln(i + 1)}</span><div><b>${Lo(t)}</b><p>${Lo(d)}</p></div></li>`).join("");
   const groupCards = GROUPS.filter((g) => g.id !== "help").map((g) => `<section class="hgroup"><h3>${Lo(g.t)}</h3><div class="hlinks">${groupLinks(g)}</div></section>`).join("");
   page({ path: "/", bodyClass: "home", body: `
-<section class="hero-home"><div class="wrap hero-in">
-  <div class="hero-text">
-    <p class="hero-kicker">${L("Namaste", "नमस्ते")}</p>
+<section class="hero-home sanctum">${TORAN}
+  <div class="hero-mandala" aria-hidden="true">${mandala("#e9be6a", "#f6d68c", 11, "mandala")}</div>
+  <div class="wrap hero-in">
+    <p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p>
     <h1>${L("Hindu prayers, mantras and scriptures", "हिन्दू प्रार्थनाएँ, मन्त्र और ग्रन्थ")}</h1>
     <p class="hero-sub">${L("Sanskrit and Hindi texts with their meaning, from trusted editions. Free to read, with no ads and no sign-up needed.", "संस्कृत और हिन्दी पाठ, अर्थ सहित, प्रामाणिक संस्करणों से। सबके लिए निःशुल्क, बिना विज्ञापन, बिना साइन-अप।")}</p>
     <form class="search big" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
     <p class="popular"><span>${L("Often read:", "अधिक पढ़े जाने वाले:")}</span>${popular}</p>
   </div>
-  <div class="hero-art" aria-hidden="true">${mandala("#a8400f", "#c58a2e", 11, "mandala")}<span lang="hi">ॐ</span></div>
-</div></section>
+  <div class="hero-diya">${DIYA}</div>
+</section>
 <div class="wrap">
   <section id="recent" class="recent" hidden><h2 class="sec-title">${L("Continue reading", "पढ़ना जारी रखें")}</h2><div class="recent-list"></div></section>
   <nav class="doors" aria-label="Start here">${doors}</nav>
   <section id="today" class="today" aria-label="Today"></section>
   <section class="votd" id="votd" aria-label="Verse of the day"></section>
-  <section class="howto">${csec("New here? How to use the site", "पहली बार? साइट ऐसे उपयोग करें")}<ol class="steps3">${steps}</ol></section>
-  ${csec("Pray to a deity", "देवता के अनुसार")}
+  <section class="howto">${csec("New here? How to use the site", "पहली बार? साइट ऐसे उपयोग करें", "मार्गदर्शनम्")}<ol class="steps3">${steps}</ol></section>
+  ${csec("Pray to a deity", "देवता के अनुसार", "देवदर्शनम्")}
   <div class="gtiles">${tiles}</div>
-  ${csec("Everything on the site", "साइट पर सब कुछ")}
+  ${csec("Everything on the site", "साइट पर सब कुछ", "अनुक्रमणिका")}
   <div class="hgroups">${groupCards}</div>
   <div class="two">
     <section><h2 class="sec-title">${L("Upcoming festivals", "आनेवाले पर्व")}</h2><div id="fest-next" class="fest-next"></div><a class="linkbtn" href="/festivals/">${L("All festivals", "सभी पर्व")} →</a></section>
@@ -674,7 +699,7 @@ page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व
 <p>${L("Recitations are YouTube videos by their creators, chosen automatically from popular recordings and checked to be available. The player loads from youtube-nocookie.com only after you press play; until then no request is made to YouTube or Google.", "गायन यूट्यूब पर उनके निर्माताओं के वीडियो हैं, जो लोकप्रिय रिकॉर्डिंग में से स्वतः चुने गए और उपलब्धता के लिए जाँचे गए। प्लेयर youtube-nocookie.com से तभी लोड होता है जब आप प्ले दबाते हैं; उससे पहले यूट्यूब या गूगल को कोई अनुरोध नहीं जाता।")}</p>
 <h2>${L("Where the texts come from", "पाठ कहाँ से आए")}</h2>
 <ul>
-<li>${L("<b>Sanskrit texts</b>, the Bhagavad Gita (all 700 verses), Upanishads, Vedic suktas, Vishnu Sahasranama and most stotras, were taken from <a href=\"https://sa.wikisource.org\">Sanskrit Wikisource</a>, whose texts are in the public domain, many transcribed from old printed editions (the 1910 Vani Vilas Press edition of Shankaracharya’s stotras, a 1953 Brihat Stotra Ratnakar). OCR and typing errors were corrected against the standard versions.", "<b>संस्कृत पाठ</b>, भगवद्गीता (सभी ७०० श्लोक), उपनिषद्, वैदिक सूक्त, विष्णु सहस्रनाम और अधिकांश स्तोत्र, <a href=\"https://sa.wikisource.org\">संस्कृत विकिस्रोत</a> से लिए गए हैं, जिसके पाठ सार्वजनिक हैं और कई पुराने मुद्रित संस्करणों (शंकराचार्य स्तोत्रों का १९१० का वाणी विलास प्रेस संस्करण, १९५३ का बृहत्स्तोत्ररत्नाकर) से लिखे गए हैं। OCR और टंकण की त्रुटियाँ मानक पाठ से मिलाकर सुधारी गई हैं।")}</li>
+<li>${L("<b>Sanskrit texts</b>, the Bhagavad Gita (all 700 verses), Upanishads, Vedic suktas, Vishnu Sahasranama and most stotras, were taken from <a href=\"https://sa.wikisource.org\">Sanskrit Wikisource</a>, whose texts are in the public domain, many transcribed from old printed editions (the 1910 Vani Vilas Press edition of Shankaracharya’s stotras, a 1953 Brihat Stotra Ratnakar). OCR and typing errors were corrected against the standard versions.", "<b>संस्कृत पाठ</b>, भगवद्गीता (सभी ७०० श्लोक), उपनिषद्, वैदिक सूक्त, विष्णु सहस्रनाम और अधिकांश स्तोत्र, <a href=\"https://sa.wikisource.org\">संस्कृत विकिस्रोत</a> से लिए गए हैं, जिसके पाठ सार्वजनिक हैं और कई पुराने मुद्रित संस्करणों (शंकराचार्य स्तोत्रों का १९१० का वाणी विलास प्रेस संस्करण, १९५३ का बृहत्स्तोत्ररत्नाकर) से लिखे गए हैं। स्कैन से पढ़े पाठ (ओसीआर) और टंकण की त्रुटियाँ मानक पाठ से मिलाकर सुधारी गई हैं।")}</li>
 <li>${L("<b>Hindi chalisas, aartis and bhajans</b> follow the popular versions sung today. They live in oral tradition, so wording differs between regions and families.", "<b>हिन्दी चालीसा, आरती और भजन</b> आज गाए जानेवाले प्रचलित पाठ के अनुसार हैं। ये मौखिक परम्परा में जीवित हैं, इसलिए क्षेत्र और परिवार के अनुसार शब्दों में भेद मिलता है।")}</li>
 <li>${L("<b>Stories</b> on the deity pages are short retellings, each with the book where the full account is found. <b>Meanings</b> and introductions are our own plain-language summaries.", "<b>देवताओं के पृष्ठों की कथाएँ</b> संक्षिप्त पुनर्कथन हैं, और हर कथा के साथ वह ग्रन्थ दिया है जहाँ पूरा वर्णन मिलता है। <b>अर्थ</b> और परिचय हमारे अपने सरल सार हैं।")}</li>
 </ul>

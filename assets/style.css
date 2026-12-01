@@ -789,3 +789,157 @@ body { background:
 /* dark: lift deity colours so dark ones (Kali, Shani) stay visible */
 :root[data-theme="dark"] .gtile .glyph { color: color-mix(in srgb, var(--god) 50%, #f3e6d4); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--god) 22%, var(--card)), color-mix(in srgb, var(--god) 34%, var(--card))); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gtile .glyph { color: color-mix(in srgb, var(--god) 50%, #f3e6d4); background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--god) 22%, var(--card)), color-mix(in srgb, var(--god) 34%, var(--card))); } }
+
+/* =====================================================================
+   Sacred layer (1 Dec 2026): temple sanctum bands, toran, diya,
+   shrine niches, pothi-manuscript verses, temple-night footer.
+   ===================================================================== */
+:root {
+  --temple: #4a140f; --temple2: #2f0c09; --temple-ink: #fbeedb; --temple-muted: #e3c9a8; --temple-gold: #e6b961;
+  --kumkum: #a3271b; --saffron: #d9771f; --leaf: #fbf1dc; --rule: #b8432c;
+  --bg: #fbf4e7; --bg2: #f4e8d2; --card: #fffaf0; --line: #e7d5b6; --line2: #f0e4cc; --sa: #7a1f10; --gold: #a97c2c;
+}
+:root[data-theme="dark"] { --leaf: #22180f; --rule: #a5452f; --bg: #120c08; --bg2: #1a120c; --card: #1e150f; --line: #3a2a1c; --line2: #2a1e14; --sa: #f2bd8a; --gold: #d4a64a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --leaf: #22180f; --rule: #a5452f; --bg: #120c08; --bg2: #1a120c; --card: #1e150f; --line: #3a2a1c; --line2: #2a1e14; --sa: #f2bd8a; --gold: #d4a64a; } }
+html, body { overflow-x: clip; }
+
+/* header: cream, with a kumkum-and-gold double rule like a manuscript border */
+.top { border-bottom: 0; box-shadow: 0 1px 0 var(--temple-gold), 0 3px 0 var(--kumkum); }
+.om { border-radius: 50%; background: radial-gradient(circle at 50% 38%, #8e2a17, var(--temple) 70%); color: #ffe3a8; box-shadow: 0 0 0 1.5px var(--temple-gold), 0 0 0 3.5px color-mix(in srgb, var(--temple-gold) 25%, transparent); }
+.om.small { box-shadow: 0 0 0 1px var(--temple-gold); }
+.mainnav a[aria-current="page"] { background: transparent; color: var(--kumkum); box-shadow: inset 0 -2px 0 var(--saffron); border-radius: 0; }
+:root[data-theme="dark"] .mainnav a[aria-current="page"] { color: #f0a25a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mainnav a[aria-current="page"] { color: #f0a25a; } }
+
+/* the sanctum: deep maroon with a faint brocade of gold dots and lamp-light from below */
+.sanctum, .crumbs:has(+ .page-head)::before, .crumbs:has(+ .read-head)::before, .page-head::before, .read-head::before {
+  background-color: var(--temple);
+  background-image: radial-gradient(color-mix(in srgb, var(--temple-gold) 16%, transparent) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+/* scalloped canopy edge (chandova) under every sanctum */
+.sanctum::after, .page-head::after, .read-head::after {
+  content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); bottom: -12px; height: 13px; pointer-events: none;
+  background: radial-gradient(circle at 50% 0, var(--temple) 9.4px, transparent 10px) 50% 0 / 20px 13px repeat-x;
+  filter: drop-shadow(0 1.5px 0 color-mix(in srgb, var(--temple-gold) 70%, transparent));
+}
+
+/* home sanctum */
+.hero-home.sanctum { position: relative; overflow: visible; border: 0; color: var(--temple-ink); text-align: center; padding-bottom: 6px;
+  background-image: radial-gradient(60% 70% at 50% 108%, rgba(255, 178, 80, .32), transparent 70%), radial-gradient(color-mix(in srgb, var(--temple-gold) 16%, transparent) 1px, transparent 1.6px);
+  background-size: auto, 22px 22px; }
+.sanctum .toran { display: block; position: relative; z-index: 2; }
+.hero-mandala { position: absolute; left: 50%; top: 50%; width: min(640px, 120vw); transform: translate(-50%, -48%); opacity: .2; pointer-events: none; }
+.hero-mandala .mandala { width: 100%; height: auto; }
+.sanctum .hero-in { position: relative; z-index: 1; display: block; max-width: 820px; padding-top: 18px; padding-bottom: 64px; }
+.invocation { margin: 0 0 14px; font: 600 1.15rem/1.4 var(--dev); color: var(--temple-gold); letter-spacing: .02em; }
+.sanctum h1 { color: #fff4e2; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; margin: 0 auto 16px; max-width: 16ch; text-shadow: 0 2px 18px rgba(0, 0, 0, .25); }
+[data-lang="hi"] .sanctum h1 { line-height: 1.35; font-size: clamp(2rem, 5vw, 3.2rem); }
+.sanctum .hero-sub { color: var(--temple-muted); margin: 0 auto 26px; }
+.sanctum .search.big { margin: 0 auto; background: #fffaf0; border-color: var(--temple-gold); box-shadow: 0 0 0 5px rgba(230, 185, 97, .14), 0 12px 30px -12px rgba(0, 0, 0, .5); color: #7a6650; }
+.sanctum .search input { color: #2b1a12; }
+.sanctum .search input::placeholder { color: #8a7560; }
+.sanctum .popular { justify-content: center; }
+.sanctum .popular span { color: var(--temple-muted); width: 100%; }
+.sanctum .popular a { color: #fff1dc; text-decoration-color: color-mix(in srgb, var(--temple-gold) 60%, transparent); }
+.sanctum .popular a:hover { color: var(--temple-gold); }
+.hero-diya { position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); z-index: 3; line-height: 0; }
+.diya { display: block; filter: drop-shadow(0 6px 10px rgba(60, 20, 0, .35)); }
+.diya .flame { transform-origin: 60px 46px; animation: flame 3.2s ease-in-out infinite alternate; }
+@keyframes flame { 0% { transform: scale(1, 1) rotate(-1.5deg); } 50% { transform: scale(.97, 1.04) rotate(1deg); } 100% { transform: scale(1.02, .97) rotate(-.5deg); } }
+@media (prefers-reduced-motion: reduce) { .diya .flame { animation: none; } }
+.home .wrap > .recent { margin-top: 64px; }
+.home .doors { margin-top: 70px; }
+@media (max-width: 760px) { .hero-diya .diya { width: 84px; height: 65px; } .hero-diya { bottom: -24px; } .sanctum .hero-in { padding-bottom: 52px; } }
+
+/* inner pages: the title sits in a sanctum band that runs edge to edge */
+.crumbs:has(+ .page-head), .crumbs:has(+ .read-head) { position: relative; color: var(--temple-muted); padding-top: 22px; }
+.crumbs:has(+ .page-head)::before, .crumbs:has(+ .read-head)::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1; }
+.crumbs:has(+ .page-head) a, .crumbs:has(+ .read-head) a { color: var(--temple-muted); }
+.crumbs:has(+ .page-head) a:hover, .crumbs:has(+ .read-head) a:hover { color: var(--temple-gold); }
+.crumbs:has(+ .page-head) + .page-head, .crumbs:has(+ .read-head) + .read-head { position: relative; color: var(--temple-ink); margin-bottom: 34px; padding-bottom: 30px; }
+.crumbs:has(+ .page-head) + .page-head::before, .crumbs:has(+ .read-head) + .read-head::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); z-index: -1;
+  background-image: radial-gradient(50% 120% at 50% 120%, rgba(255, 178, 80, .22), transparent 70%), radial-gradient(color-mix(in srgb, var(--temple-gold) 16%, transparent) 1px, transparent 1.6px);
+  background-size: auto, 22px 22px; }
+.page-head:not(.crumbs + .page-head)::before, .page-head:not(.crumbs + .page-head)::after, .read-head:not(.crumbs + .read-head)::before, .read-head:not(.crumbs + .read-head)::after { display: none; }
+.crumbs + .page-head h1, .crumbs + .read-head h1 { color: #fff4e2; }
+.crumbs + .page-head p, .crumbs + .read-head p, .crumbs + .read-head .meta, .crumbs + .read-head .poet { color: var(--temple-muted); }
+.crumbs + .page-head a, .crumbs + .read-head a { color: var(--temple-gold); }
+.crumbs + .page-head h1::before, .crumbs + .read-head h1::before { content: "॥ ॐ ॥"; display: block; font: 600 1rem/1 var(--dev); color: var(--temple-gold); margin-bottom: 10px; letter-spacing: .2em; }
+.crumbs + .read-head h1::before { content: "॥ ॐ ॥"; }
+.crumbs + .page-head { text-align: center; }
+.crumbs + .page-head p { margin-left: auto; margin-right: auto; }
+.crumbs:has(+ .page-head) { text-align: center; }
+
+/* deity pages: the sanctum takes the deity's own colour */
+.god-hero { position: relative; color: var(--temple-ink); border-bottom: 0; margin-bottom: 30px;
+  background: radial-gradient(70% 100% at 78% 50%, color-mix(in srgb, var(--god) 55%, var(--temple)), color-mix(in srgb, var(--god) 22%, var(--temple2)) 75%); }
+.god-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 13px; background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--god) 22%, var(--temple2)) 9.4px, transparent 10px) 50% 0 / 20px 13px repeat-x; filter: drop-shadow(0 1.5px 0 color-mix(in srgb, var(--temple-gold) 70%, transparent)); }
+.god-hero h1 { color: #fff4e2; }
+.god-hero .tagline { color: var(--temple-gold); }
+.god-hero .lead { color: var(--temple-muted); }
+.god-hero .crumbs, .god-hero .crumbs a { color: var(--temple-muted); }
+.god-art { opacity: 1; }
+.god-art .glyph { color: #fff1d6; text-shadow: 0 0 26px color-mix(in srgb, var(--temple-gold) 70%, transparent); }
+.god-hero .playall { background: #fff4e2; color: var(--temple); border-color: #fff4e2; }
+
+/* section titles carry a Sanskrit name */
+.sa-kick { margin: 6px 0 0; font: 600 .95rem/1.4 var(--dev); color: var(--kumkum); letter-spacing: .03em; }
+:root[data-theme="dark"] .sa-kick { color: #e9a067; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sa-kick { color: #e9a067; } }
+.sec-title.c { margin-top: 2px; }
+
+/* deities in shrine niches: an arched alcove with lamplight at the base */
+.gtile { border-radius: 80px 80px 12px 12px / 64px 64px 12px 12px; padding: 22px 8px 14px; border-color: color-mix(in srgb, var(--gold) 35%, var(--line));
+  background: radial-gradient(90% 60% at 50% 100%, color-mix(in srgb, #ffb347 16%, transparent), transparent 70%), var(--card); position: relative; }
+.gtile::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 7px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 55%, transparent), transparent); }
+.gtile .glyph { width: 64px; height: 64px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold) 45%, transparent), 0 0 0 5px color-mix(in srgb, var(--gold) 10%, transparent), 0 8px 18px -8px color-mix(in srgb, var(--god) 60%, transparent); }
+
+/* start-here doors: a gold-ringed seal for each */
+.door-g { border-radius: 50%; background: radial-gradient(circle at 50% 38%, #8e2a17, var(--temple) 72%); color: #ffe3a8; box-shadow: 0 0 0 1.5px var(--temple-gold); font-size: .95rem; }
+.door { border-color: color-mix(in srgb, var(--gold) 28%, var(--line)); }
+.step-n { border-color: var(--kumkum); color: var(--kumkum); }
+:root[data-theme="dark"] .step-n { border-color: #e9a067; color: #e9a067; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .step-n { border-color: #e9a067; color: #e9a067; } }
+.today-main { border-left: 3px solid var(--god); }
+
+/* verses on a pothi leaf: parchment, with the double red margin rules of old Sanskrit manuscripts */
+.reader .verses { position: relative; background: var(--leaf); border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); border-radius: 6px; padding: 18px 54px;
+  box-shadow: 0 1px 0 var(--card), 0 16px 40px -24px rgba(90, 50, 10, .35); }
+.reader .verses::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 18px; right: 18px; border-left: 4px double var(--rule); border-right: 4px double var(--rule); opacity: .55; pointer-events: none; }
+.reader .verses::after { content: ""; position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); background: var(--leaf); border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); }
+@media (max-width: 560px) { .reader .verses { padding: 12px 22px; margin: 0 -6px; } .reader .verses::before { left: 7px; right: 7px; top: 10px; bottom: 10px; } }
+.reader .verse.cur, .reader .verse:target { background-color: color-mix(in srgb, #ffb347 14%, transparent); }
+.reader .vx { color: var(--sa); }
+
+/* footer: temple at night, with the closing prayer in gold */
+.foot { position: relative; background: var(--temple2); color: var(--temple-muted); border-top: 0; margin-top: 90px;
+  background-image: radial-gradient(60% 80% at 50% 0%, rgba(255, 178, 80, .14), transparent 70%), radial-gradient(color-mix(in srgb, var(--temple-gold) 12%, transparent) 1px, transparent 1.6px); background-size: auto, 22px 22px; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 13px; background: radial-gradient(circle at 50% 100%, var(--temple2) 9.4px, transparent 10px) 50% 0 / 20px 13px repeat-x; }
+.foot .orn { color: var(--temple-gold); }
+.shanti .sa { color: var(--temple-gold); }
+.shanti .rom, .shanti-m { color: var(--temple-muted); }
+.foot-groups h2 { color: var(--temple-gold); }
+.foot-groups a, .foot-base, .foot-base a { color: var(--temple-muted); }
+.foot-groups a:hover { color: #fff1dc; }
+.foot-brand { color: #fff1dc; }
+.foot-base { border-top-color: rgba(230, 185, 97, .25); }
+
+/* cards and panels pick up the gold */
+.today, .votd, .hgroup, .card, .story, .facts, .kform, .ksum-key, .ksum-card { border-color: color-mix(in srgb, var(--gold) 26%, var(--line)); }
+.votd .kicker, .hgroup h3 { color: var(--kumkum); }
+:root[data-theme="dark"] .votd .kicker, :root[data-theme="dark"] .hgroup h3 { color: #e9a067; }
+.menu-groups h2 { color: var(--kumkum); }
+:root[data-theme="dark"] .menu-groups h2 { color: #e9a067; }
+
+@media print {
+  .sanctum, .page-head::before, .read-head::before, .crumbs::before, .god-hero, .foot { background: none !important; color: #000 !important; }
+  .page-head::after, .read-head::after, .god-hero::after, .sanctum::after, .toran, .hero-diya, .hero-mandala { display: none !important; }
+  .crumbs + .page-head h1, .crumbs + .read-head h1, .god-hero h1 { color: #000 !important; }
+  .reader .verses { box-shadow: none; }
+}
+
+.vx, .sa { text-wrap: balance; }
+@media (max-width: 560px) { .reader .vx { font-size: calc(1.17rem * var(--rscale)); line-height: 1.95; } .reader .verse { padding: 18px 2px; } }
+/* keep the large mandala inside the screen */
+.hero-home.sanctum { overflow-x: clip; }

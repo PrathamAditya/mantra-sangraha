@@ -17,9 +17,14 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    `L(en, hi)` in build.mjs or `Lh(en, hi)` in the browser. User-typed data (names, places) is the only exception.
 2. **No AI "slop" in design or copy.** No emoji, gimmick animations, flowery or marketing copy, em-dash-heavy prose. Plain,
    short, accurate wording. Flat, quiet design.
-3. **It should feel devotional, calm and soothing** (owner's request, 1 Dec 2026): sandalwood/ivory palette, temple-gold
-   hairlines and lotus ornaments, a soft lamp-glow at the top of pages, centred scripture-style verses, hovers that change
-   colour only (no movement). Keep that tone in anything new.
+3. **It must feel religious, calm and soothing** (owner, 1 Dec 2026, asked twice). The design language is built from Hindu
+   sacred art, not generic web UI: maroon-and-gold *sanctum* bands at the top of pages (brocade dots, lamp-light from
+   below, a scalloped canopy edge), a marigold-and-mango-leaf *toran* and a lit *diya* on the home page, the invocation
+   ॥ श्री गणेशाय नमः ॥ above the home title and ॥ ॐ ॥ above page titles, Sanskrit section names between dandas,
+   deities in arched *shrine niches*, verses on a *pothi* manuscript leaf with double red margin rules, a temple-night
+   footer closing with the Shanti mantra. Palette: sandalwood/ivory paper, kumkum red, saffron, temple gold (tokens on
+   :root, `--temple*`). Motion is limited to the diya flame (off with reduced motion); hovers change colour only.
+   The full-width bands are pseudo-elements sized `calc(50% - 50vw)`; html/body use `overflow-x: clip`.
 4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
    New pages go into a group so they appear in the menu, footer and home page automatically.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
