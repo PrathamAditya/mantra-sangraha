@@ -399,6 +399,7 @@
     return `<iframe src="https://www.youtube-nocookie.com/embed/${first}?autoplay=1&rel=0&playsinline=1${rest.length ? "&playlist=" + rest.join(",") : ""}" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   };
   const ytd = $("#ytdlg");
+  const ytLabel = (el) => (lang() === "hi" && el.dataset.ytLabelHi) || el.dataset.ytLabel;
   function openYt(ids, label) {
     if (!ytd) return;
     $("[data-yt-title]", ytd).textContent = label || "";
@@ -414,13 +415,13 @@
     const play = e.target.closest("[data-yt-play]");
     if (play) { play.closest("[data-yt-slot]").innerHTML = ytFrame([play.dataset.ytPlay]); return; }
     const one = e.target.closest('[data-act="listen"]');
-    if (one) { openYt([one.dataset.yt], one.dataset.ytLabel); return; }
+    if (one) { openYt([one.dataset.yt], ytLabel(one)); return; }
     const list = e.target.closest("[data-yt-list]");
-    if (list) openYt(list.dataset.ytList.split(","), list.dataset.ytLabel);
+    if (list) openYt(list.dataset.ytList.split(","), ytLabel(list));
   });
   if (pageData && pageData.weekLists) {
     const w = pageData.weekLists[new Date().getDay()];
-    if (w && w.vids.length) $("#listen-today").innerHTML = `<div class="today-play" style="--god:${w.color}"><div><p class="kicker">${Lh("Today’s playlist", "आज की प्लेलिस्ट")}</p><h2>${Lh(`${w.en}, ${w.gEn}`, `${w.hi}, ${w.gHi}`)}</h2></div><button type="button" class="playall" data-yt-list="${w.vids.join(",")}" data-yt-label="${esc(w.gEn)}">${Lh("Play", "चलाएँ")} <small>${Lh(`${w.vids.length} videos`, `${devNum(w.vids.length)} वीडियो`)}</small></button></div>`;
+    if (w && w.vids.length) $("#listen-today").innerHTML = `<div class="today-play" style="--god:${w.color}"><div><p class="kicker">${Lh("Today’s playlist", "आज की प्लेलिस्ट")}</p><h2>${Lh(`${w.en}, ${w.gEn}`, `${w.hi}, ${w.gHi}`)}</h2></div><button type="button" class="playall" data-yt-list="${w.vids.join(",")}" data-yt-label="${esc(w.gEn)}" data-yt-label-hi="${esc(w.gHi)}">${Lh("Play", "चलाएँ")} <small>${Lh(`${w.vids.length} videos`, `${devNum(w.vids.length)} वीडियो`)}</small></button></div>`;
   }
 
   /* ---------- account: header link and syncing progress ---------- */

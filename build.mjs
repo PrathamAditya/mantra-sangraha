@@ -210,7 +210,8 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(desc || "Mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies.")}">
-<meta name="theme-color" content="#c2410c">
+${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
+`}<meta name="theme-color" content="#c2410c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?${VERSION}">
@@ -256,6 +257,7 @@ ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).
   PAGES.push(p);
 }
 const PAGES = [];
+const SITE = "https://mantra.amoebax.in";   // canonical address; the workers.dev copy points search engines here
 const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${L("Home", "मुख्य")}</a>${items.map(([h, o]) => ` <span aria-hidden="true">›</span> ${h ? `<a href="${h}">${Lo(o)}</a>` : `<span>${Lo(o)}</span>`}`).join("")}</nav>`;
 /* YouTube: nothing loads from YouTube until the visitor presses play (privacy). */
 const ytSearch = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
@@ -264,13 +266,13 @@ function ytBlock(id, q) {
   const v = VID[id];
   if (!v) return `<p class="yt-links solo"><a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Search for a recording on YouTube", "यूट्यूब पर रिकॉर्डिंग खोजें")}</a></p>`;
   return `<section class="yt" aria-label="Listen">
-  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}" aria-label="Play video"><span class="yt-btn">▶</span><span class="yt-info"><b>${esc(v.t)}</b><small>${esc(v.c)}${v.d ? " · " + esc(v.d) : ""}</small></span></button></div>
+  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}" aria-label="Play video"><span class="yt-btn">▶</span><span class="yt-info"><b>${esc(v.t)}</b><small><span class="l-en">${esc(v.c)}${v.d ? " · " : ""}</span>${v.d ? L(esc(v.d), devNum(v.d)) : ""}</small></span></button></div>
   <p class="yt-links"><a href="${ytWatch(v.v)}" target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a> · <a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Other recordings", "अन्य रिकॉर्डिंग")}</a></p>
 </section>`;
 }
 const YT_DIALOG = `<dialog id="ytdlg" class="ytdlg"><div class="ytd-in"><button type="button" class="x close" data-yt-close aria-label="Close">×</button><b data-yt-title></b><div class="yt-frame" data-yt-dslot></div><p class="yt-links"><a data-yt-open target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a></p></div></dialog>`;
 const playAllBtn = (ids, label) => { const vs = ids.map((id) => VID[id]).filter(Boolean).map((v) => v.v).slice(0, 50);
-  return vs.length ? `<button type="button" class="playall" data-yt-list="${vs.join(",")}" data-yt-label="${esc(label.en)}">${Lo(label)} <small>${L(`${vs.length} videos`, `${devNum(vs.length)} वीडियो`)}</small></button>` : ""; };
+  return vs.length ? `<button type="button" class="playall" data-yt-list="${vs.join(",")}" data-yt-label="${esc(label.en)}" data-yt-label-hi="${esc(label.hi)}">${Lo(label)} <small>${L(`${vs.length} videos`, `${devNum(vs.length)} वीडियो`)}</small></button>` : ""; };
 const godChip = (id) => `<a class="god-tag" href="${url.god(id)}" style="--god:${GOD_PROFILES[id].color}">${Lo(GODS[id])}</a>`;
 
 const GPLAYER = `<div id="gplayer" class="gplayer" hidden role="region" aria-label="Audio player">
@@ -299,7 +301,7 @@ function mantraCard(m) {
   <div class="actions">
     <button type="button" class="act" data-act="copy">${L("Copy", "कॉपी")}</button>
     <button type="button" class="act" data-act="fav" data-fav="${m.id}">${L("Save", "सहेजें")}</button>
-    ${VID[m.id] ? `<button type="button" class="act" data-act="listen" data-yt="${VID[m.id].v}" data-yt-label="${esc(m.t.en)}">${L("Listen", "सुनें")}</button>` : ""}
+    ${VID[m.id] ? `<button type="button" class="act" data-act="listen" data-yt="${VID[m.id].v}" data-yt-label="${esc(m.t.en)}" data-yt-label-hi="${esc(m.t.hi)}">${L("Listen", "सुनें")}</button>` : ""}
     <button type="button" class="act" data-act="japa">${L("Japa", "जप")}</button>
     <button type="button" class="act" data-act="share">${L("Share", "साझा")}</button>
   </div>
@@ -645,7 +647,7 @@ page({ path: "/japa/", title: { en: "Japa Mala", hi: "जप माला" }, ac
 {
   const vowels = "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ".split(" ");
   const vargas = [["क ख ग घ ङ", { en: "Throat (velar)", hi: "कण्ठ्य" }], ["च छ ज झ ञ", { en: "Palate (palatal)", hi: "तालव्य" }], ["ट ठ ड ढ ण", { en: "Roof of mouth (retroflex)", hi: "मूर्धन्य" }], ["त थ द ध न", { en: "Teeth (dental)", hi: "दन्त्य" }], ["प फ ब भ म", { en: "Lips (labial)", hi: "ओष्ठ्य" }], ["य र ल व", { en: "Semi-vowels", hi: "अन्तःस्थ" }], ["श ष स ह", { en: "Sibilants & h", hi: "ऊष्म" }]];
-  const cell = (c) => `<span class="lc"><b lang="sa">${c}</b><small>${esc(translit(c, "sa"))}</small></span>`;
+  const cell = (c) => `<span class="lc"><b lang="sa">${c}</b><small class="l-en">${esc(translit(c, "sa"))}</small></span>`;
   page({ path: "/learn/", title: { en: "Reading Devanagari Aloud", hi: "देवनागरी पढ़ना" }, body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }]])}
 <header class="page-head"><h1>${L("Reading Devanagari aloud", "देवनागरी उच्चारण")}</h1><p>${L("Sanskrit is written exactly as it is spoken. Learn these few dozen sounds and you can read any shloka on this site.", "संस्कृत जैसे बोली जाती है वैसे ही लिखी जाती है। ये कुछ दर्जन ध्वनियाँ सीख लें, तो इस साइट का कोई भी श्लोक पढ़ सकेंगे।")}</p></header>
@@ -675,7 +677,7 @@ ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</sp
   const track = (id) => { const v = VID[id]; if (!v) return ""; const t = TEXT[id] || MANTRA[id] || null;
     const title = t ? t.t : id.startsWith("gita-") ? { en: `Gita chapter ${id.slice(5)}`, hi: `गीता अध्याय ${devNum(id.slice(5))}` } : { en: id, hi: id };
     const kind = t ? KINDS[TEXT[id] ? TEXT[id].kind : "mantra"] : { en: "Gita", hi: "गीता" };
-    return `<li><button type="button" class="track" data-act="listen" data-yt="${v.v}" data-yt-label="${esc(title.en)}"><span class="yt-btn sm">▶</span><span><b>${Lo(title)}</b><small>${Lo(kind)} · ${esc(v.c)}${v.d ? " · " + esc(v.d) : ""}</small></span></button></li>`; };
+    return `<li><button type="button" class="track" data-act="listen" data-yt="${v.v}" data-yt-label="${esc(title.en)}" data-yt-label-hi="${esc(title.hi)}"><span class="yt-btn sm">▶</span><span><b>${Lo(title)}</b><small>${Lo(kind)}<span class="l-en"> · ${esc(v.c)}</span>${v.d ? " · " + L(esc(v.d), devNum(v.d)) : ""}</small></span></button></li>`; };
   const groups = ids.map((g) => { const p = GOD_PROFILES[g];
     const list = [...TEXT_KINDS.flatMap((k) => ALL.filter((t) => t.god === g && t.kind === k).map((t) => t.id)), ...MANTRAS.filter((m) => m.god === g).map((m) => m.id)].filter((id) => VID[id]);
     if (!list.length) return "";
@@ -741,6 +743,8 @@ if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive:
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
 fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX));
+fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /api/\nDisallow: /stats\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((x) => !x.startsWith("/404") && !x.startsWith("/account")).map((x) => `<url><loc>${SITE}${x}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(ASSETS, "sw.js"), "utf8").replace("__VERSION__", VERSION));
 console.log(`built ${PAGES.length} pages, ${INDEX.length} index entries, version ${VERSION}`);
 
