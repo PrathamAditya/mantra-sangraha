@@ -14,6 +14,9 @@ if (fs.existsSync(path.join(SRC, "videos.js"))) vm.runInContext(fs.readFileSync(
 // optional: Hindi meaning of every Gita verse (src/gita-hi.js) and the spoken Gita (audio/gita/<chapter>.mp3 + .json)
 if (fs.existsSync(path.join(SRC, "gita-hi.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "gita-hi.js"), "utf8"), ctx, { filename: "gita-hi.js" });
 const GITA_HI = W.GITA_HI || null, GITA_HI_SRC = W.GITA_HI_SRC || null;
+// optional: public-domain paintings of each deity (src/god-images.js, files in assets/gods/, made by tools/god_images.py)
+if (fs.existsSync(path.join(SRC, "god-images.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "god-images.js"), "utf8"), ctx, { filename: "god-images.js" });
+const GOD_IMG = W.GOD_IMG || {};
 const AUDIO = path.join(ROOT, "audio");
 const ANY_AUDIO_FN = () => GITA_TEXT.some((ch) => hasAudio(ch.n));
 const hasAudio = (ch) => fs.existsSync(path.join(AUDIO, "gita", `${ch}.mp3`)) && fs.existsSync(path.join(AUDIO, "gita", `${ch}.json`));
@@ -257,6 +260,9 @@ ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).
   PAGES.push(p);
 }
 const PAGES = [];
+const gpic = (id, sizes = "(max-width: 560px) 30vw, 130px") => GOD_IMG[id] ? `<span class="gimg"><img src="/assets/gods/${id}-s.webp" srcset="/assets/gods/${id}-s.webp 240w, /assets/gods/${id}-m.webp 480w" sizes="${sizes}" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
+  : `<span class="gimg gseal"><span lang="hi">${GOD_PROFILES[id].glyph}</span></span>`;
+const gcredit = (g) => L(`<i>${esc(g.t.en)}</i>. ${esc(g.by.en)}, ${esc(g.date.en)}. ${esc(g.lic.en)}. <a href="${g.url}" rel="noopener">Wikimedia Commons</a>`, `<i>${esc(g.t.hi)}</i>। ${esc(g.by.hi)}, ${esc(g.date.hi)}। ${esc(g.lic.hi)}। <a href="${g.url}" rel="noopener">विकिमीडिया कॉमन्स</a>`);
 const SITE = "https://mantra.amoebax.in";   // canonical address; the workers.dev copy points search engines here
 const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${L("Home", "मुख्य")}</a>${items.map(([h, o]) => ` <span aria-hidden="true">›</span> ${h ? `<a href="${h}">${Lo(o)}</a>` : `<span>${Lo(o)}</span>`}`).join("")}</nav>`;
 /* YouTube: nothing loads from YouTube until the visitor presses play (privacy). */
@@ -382,7 +388,7 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 {
   const godOrder = Object.keys(GOD_PROFILES);
   const tiles = godOrder.map((id) => { const p = GOD_PROFILES[id];
-    return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}"><span class="glyph" lang="hi">${p.glyph}</span><b>${Lo(GODS[id])}</b></a>`; }).join("");
+    return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}">${gpic(id)}<b>${Lo(GODS[id])}</b></a>`; }).join("");
   const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color,
     items: [...w.texts, ...w.mantras].map((id) => ({ u: itemUrl(id), en: itemTitle(id).en, hi: itemTitle(id).hi, kEn: KINDS[itemKind(id)].en, kHi: KINDS[itemKind(id)].hi })) }));
   const day = VIDHI.day.map((s) => { const sa = s.sa || (s.link && MANTRA[s.link.id] ? MANTRA[s.link.id].sa : "");
@@ -524,7 +530,7 @@ for (const t of ALL) {
 <header class="page-head"><h1>${L("Gods & Goddesses", "देवी-देवता")}</h1><p>${L("Iconography, festivals, offerings and stories for each deity, with the source of each story.", "हर देवता का स्वरूप, पर्व, भोग और कथाएँ, हर कथा के स्रोत सहित।")}</p></header>
 <div class="gtiles big">${ids.map((id) => { const p = GOD_PROFILES[id];
   const n = MANTRAS.filter((m) => m.god === id).length + ALL.filter((t) => t.god === id).length;
-  return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}"><span class="glyph" lang="hi">${p.glyph}</span><b>${Lo(GODS[id])}</b><small>${Lo(GODS[id].tag)} · ${L(`${n} texts`, `${devNum(n)} पाठ`)}</small></a>`; }).join("")}</div></div>` });
+  return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}">${gpic(id, "(max-width: 560px) 45vw, 210px")}<b>${Lo(GODS[id])}</b><small>${Lo(GODS[id].tag)} · ${L(`${n} texts`, `${devNum(n)} पाठ`)}</small></a>`; }).join("")}</div></div>` });
   for (const id of ids) {
     const p = GOD_PROFILES[id], gm = MANTRAS.filter((m) => m.god === id), gt = ALL.filter((t) => t.god === id);
     const fests = FESTIVALS.filter((f) => f.god === id || (f.read || []).some((r) => (TEXT[r] || MANTRA[r] || {}).god === id));
@@ -535,7 +541,8 @@ for (const t of ALL) {
   <div>${crumbs([["/gods/", { en: "Gods", hi: "देवता" }], [null, GODS[id]]])}
   <h1>${Lo(GODS[id])}</h1><p class="tagline">${Lo(GODS[id].tag)}</p><p class="lead">${Lo(p.about)}</p>
   ${playAllBtn([...TEXT_KINDS.flatMap((k) => gt.filter((t) => t.kind === k).map((t) => t.id)), ...gm.map((m) => m.id)], { en: `Play all for ${GODS[id].en}`, hi: `${GODS[id].hi}, सब चलाएँ` })}</div>
-  <div class="god-art">${mandala(p.color, p.color2, seedOf(id), "mandala")}<span class="glyph" lang="hi">${p.glyph}</span></div>
+  ${GOD_IMG[id] ? `<figure class="god-pic"><span class="gimg"><img src="/assets/gods/${id}.webp" width="720" height="900" alt="${esc(GOD_IMG[id].alt)}" decoding="async"></span><figcaption>${gcredit(GOD_IMG[id])}</figcaption></figure>`
+    : `<div class="god-art">${mandala(p.color, p.color2, seedOf(id), "mandala")}<span class="glyph" lang="hi">${p.glyph}</span></div>`}
 </div></section>
 <div class="wrap">
   <section class="facts">
@@ -724,6 +731,7 @@ page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व
 <ul>
 <li>${L("<b>Sanskrit texts</b>, the Bhagavad Gita (all 700 verses), Upanishads, Vedic suktas, Vishnu Sahasranama and most stotras, were taken from <a href=\"https://sa.wikisource.org\">Sanskrit Wikisource</a>, whose texts are in the public domain, many transcribed from old printed editions (the 1910 Vani Vilas Press edition of Shankaracharya’s stotras, a 1953 Brihat Stotra Ratnakar). OCR and typing errors were corrected against the standard versions.", "<b>संस्कृत पाठ</b>, भगवद्गीता (सभी ७०० श्लोक), उपनिषद्, वैदिक सूक्त, विष्णु सहस्रनाम और अधिकांश स्तोत्र, <a href=\"https://sa.wikisource.org\">संस्कृत विकिस्रोत</a> से लिए गए हैं, जिसके पाठ सार्वजनिक हैं और कई पुराने मुद्रित संस्करणों (शंकराचार्य स्तोत्रों का १९१० का वाणी विलास प्रेस संस्करण, १९५३ का बृहत्स्तोत्ररत्नाकर) से लिखे गए हैं। स्कैन से पढ़े पाठ (ओसीआर) और टंकण की त्रुटियाँ मानक पाठ से मिलाकर सुधारी गई हैं।")}</li>
 <li>${L("<b>Hindi meaning of the Gita</b>: Lokmanya Bal Gangadhar Tilak’s <i>Gita Rahasya</i>, in Madhavrao Sapre’s Hindi translation (first Hindi edition 1917; text of the 7th printing, 1933, from the <a href=\"https://archive.org/details/tilak-gita-rahasya-hindi_202010\">hindikosh digital edition</a>). Both died in the 1920s, so it is in the public domain. Tilak’s own glosses are kept in round brackets; his commentary is left out. One slip in the digital edition (18.73) was corrected from the 1917 edition.", "<b>गीता का हिन्दी अर्थ</b>: लोकमान्य बाल गंगाधर तिलक का <i>गीतारहस्य</i>, माधवराव सप्रे का हिन्दी अनुवाद (प्रथम हिन्दी संस्करण १९१७; पाठ सप्तम मुद्रण, १९३३, <a href=\"https://archive.org/details/tilak-gita-rahasya-hindi_202010\">हिन्दीकोश डिजिटल संस्करण</a> से)। दोनों का देहान्त १९२० के दशक में हुआ, इसलिए यह सार्वजनिक है। तिलक की अपनी व्याख्या कोष्ठकों में रखी गई है; विस्तृत टीका छोड़ दी गई है। डिजिटल संस्करण की एक भूल (१८.७३) १९१७ के संस्करण से सुधारी गई।")}</li>
+${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from Wikimedia Commons, every one in the public domain or released as CC0. Most are by Raja Ravi Varma (died 1906) and the prints of his press; the others are 19th-century Kalighat, South Indian and Nepali paintings held by museums that released them freely. Each deity page names the painting and links to its file.", "<b>देवताओं के चित्र</b>: विकिमीडिया कॉमन्स से, सभी सार्वजनिक (पब्लिक डोमेन) या CC0। अधिकांश राजा रवि वर्मा (देहान्त १९०६) और उनके प्रेस के छापे हैं; बाकी उन्नीसवीं सदी के कालीघाट, दक्षिण भारतीय और नेपाली चित्र हैं जिन्हें संग्रहालयों ने मुक्त किया है। हर देवता के पृष्ठ पर चित्र का विवरण और उसकी फ़ाइल की कड़ी दी गई है।")}</li>` : ""}
 <li>${L("<b>Hindi chalisas, aartis and bhajans</b> follow the popular versions sung today. They live in oral tradition, so wording differs between regions and families.", "<b>हिन्दी चालीसा, आरती और भजन</b> आज गाए जानेवाले प्रचलित पाठ के अनुसार हैं। ये मौखिक परम्परा में जीवित हैं, इसलिए क्षेत्र और परिवार के अनुसार शब्दों में भेद मिलता है।")}</li>
 <li>${L("<b>Stories</b> on the deity pages are short retellings, each with the book where the full account is found. <b>Meanings</b> and introductions are our own plain-language summaries.", "<b>देवताओं के पृष्ठों की कथाएँ</b> संक्षिप्त पुनर्कथन हैं, और हर कथा के साथ वह ग्रन्थ दिया है जहाँ पूरा वर्णन मिलता है। <b>अर्थ</b> और परिचय हमारे अपने सरल सार हैं।")}</li>
 </ul>
@@ -739,6 +747,7 @@ fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"))
 for (const f of ["kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
 fs.cpSync(path.join(ASSETS, "fonts"), path.join(OUT, "assets", "fonts"), { recursive: true });
+if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"), path.join(OUT, "assets", "gods"), { recursive: true });
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));

@@ -106,6 +106,15 @@ check for any engine change.
   the screen locked. Static assets do not answer Range requests, so `/audio/*` is served by the Worker with 206 support
   (needed for seeking and for Safari). Wikimedia Commons has CC BY-SA human recitations of chapters 1–3 (not used yet).
 
+## Deity paintings (1 Dec 2026)
+Tiles and deity pages show a painting of each deity in an arched niche (`.gimg`; Om & Shanti keeps a ॐ seal).
+All from Wikimedia Commons, public domain or CC0: mostly Raja Ravi Varma and his press, plus a c. 1830 Narasimha (British
+Museum), c. 1825 Brahma (V&A), a 16th-c. Nepali Surya mandala with the grahas (Walters, CC0) and a Kalighat Ganga
+(Cleveland, CC0). `tools/god_images.py` holds file names, credits (shown under each picture) and crops, and writes
+`assets/gods/*.webp` + `src/god-images.js`. Commons rate-limits downloads hard: fetch slowly with a descriptive
+User-Agent. Check every new picture by eye (Shani Deva.jpg has a mouse pointer in it; the crop leaves it out) and
+prefer calm, single-deity scenes.
+
 ## Accounts and data
 Email + password (PBKDF2-SHA256 100k), recovery code instead of reset email, `__Host-ms` HttpOnly session cookie,
 Origin check on writes, rate limits on auth. Routes: /api/me, signup, login, reset, logout, password, recovery, name,
