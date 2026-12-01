@@ -1,0 +1,477 @@
+/* Mantra Sangraha, progressive enhancement for the static pages. */
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
+  };
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog"];
+  let syncSoon = () => {};
+  const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
+  const T = (en, hi) => (lang() === "hi" ? hi : en);
+  const devNum = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+  const N = (n) => (lang() === "hi" ? devNum(n) : String(n));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const nl = (s) => esc(s).replace(/\n/g, "<br>");
+  const Lh = (en, hi) => `<span class="l-en">${en}</span><span class="l-hi" lang="hi">${hi}</span>`;
+  const pageData = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return null; } })();
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+  /* ---------- toast ---------- */
+  let tt;
+  function toast(msg) {
+    const el = $("#toast"); if (!el) return;
+    el.innerHTML = msg; el.classList.add("on");
+    clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2000);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+      ta.remove(); return ok;
+    }
+  }
+  async function share(title, text, url) {
+    if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { return; } }
+    if (await copyText((text ? text + "\n" : "") + url)) toast(T("Link copied", "लिंक कॉपी हुआ"));
+  }
+
+  /* ---------- language, theme, roman ---------- */
+  function placeholders() {
+    $$("[data-ph-en]").forEach((i) => { i.placeholder = lang() === "hi" ? i.dataset.phHi : i.dataset.phEn; });
+    $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
+  }
+  function setLang(l) {
+    root.setAttribute("data-lang", l); root.lang = l; store.set("lang", l);
+    $$("[data-setlang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
+    placeholders(); document.dispatchEvent(new Event("langchange"));
+  }
+  $$("[data-setlang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setlang)));
+  setLang(lang());
+  $$("#theme, [data-theme-btn]").forEach((b) => b.addEventListener("click", () => {
+    const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); store.set("theme", next);
+  }));
+  // the menu panel with every section
+  const menu = $("#menu");
+  if (menu && menu.showModal) {
+    $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { menu.showModal(); document.body.classList.add("menu-open"); }));
+    menu.addEventListener("close", () => document.body.classList.remove("menu-open"));
+    menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest("[data-menu-close]")) menu.close(); else if (e.target.closest("a[href^='#']")) menu.close(); });
+    $$("a", menu).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
+  } else $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { location.href = "/prayers/"; }));
+  $$("[data-roman]").forEach((c) => {
+    c.checked = !root.classList.contains("noroman");
+    c.addEventListener("change", () => {
+      root.classList.toggle("noroman", !c.checked); store.set("roman", c.checked ? "1" : "0");
+      $$("[data-roman]").forEach((o) => { o.checked = c.checked; });
+    });
+  });
+
+  /* ---------- favourites & paath counts ---------- */
+  const favs = new Set(store.json("favs", []));
+  const paath = store.json("paath", {});
+  function paintFav(b) {
+    const on = favs.has(b.dataset.fav);
+    b.setAttribute("aria-pressed", String(on));
+    b.innerHTML = on ? Lh("Saved", "सहेजा गया") : Lh("Save", "सहेजें");
+  }
+  $$("[data-fav]").forEach(paintFav);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fav]"); if (!b) return;
+    e.preventDefault();
+    const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id);
+    store.put("favs", [...favs]); $$(`[data-fav="${id}"]`).forEach(paintFav);
+    toast(favs.has(id) ? T("Saved", "सहेजा गया") : T("Removed", "हटाया गया"));
+  });
+  function paintCounts() {
+    $$("[data-count]").forEach((el) => { const n = paath[el.dataset.count]; el.innerHTML = n ? ` · ${Lh(`read ${n}×`, `${devNum(n)} बार पढ़ा`)}` : ""; });
+  }
+  paintCounts();
+
+  /* ---------- search normalisation (shared) ---------- */
+  function norm(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[‌‍]/g, "").replace(/ँ/g, "ं")
+      .replace(/[।॥,.;:!?'"“”‘’()\[\]\-–—|\/]/g, " ")
+      .replace(/x/g, "ks").replace(/w/g, "v").replace(/([a-z])\1+/g, "$1").replace(/h/g, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  const noA = (s) => s.replace(/a/g, "");
+
+  /* ---------- listing filters ---------- */
+  const list = $("[data-list]");
+  if (list) {
+    const cards = [...list.children];
+    cards.forEach((c) => { c._n = norm(c.dataset.s || c.textContent); c._na = noA(c._n); });
+    const state = { q: "", god: "all", tag: "all" };
+    const input = $("[data-filter]");
+    function apply() {
+      const toks = norm(state.q).split(" ").filter(Boolean);
+      let shown = 0;
+      cards.forEach((c) => {
+        let ok = (state.god === "all" || c.dataset.god === state.god) && (state.tag === "all" || (c.dataset.tags || "").split(" ").includes(state.tag));
+        if (ok) for (const t of toks) if (!c._n.includes(t) && !(t.length > 3 && c._na.includes(noA(t)))) { ok = false; break; }
+        c.hidden = !ok; if (ok) shown++;
+      });
+      const cs = $("[data-count-shown]"); if (cs) cs.innerHTML = Lh(`${shown} shown`, `${devNum(shown)} दिखाए गए`);
+      const em = $("[data-empty]"); if (em) em.hidden = shown > 0;
+    }
+    input && input.addEventListener("input", () => { state.q = input.value; apply(); });
+    $$("[data-fgod]").forEach((b) => b.addEventListener("click", () => { state.god = b.dataset.fgod; $$("[data-fgod]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); apply(); }));
+    $$("[data-ftag]").forEach((b) => b.addEventListener("click", () => { state.tag = b.dataset.ftag; $$("[data-ftag]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); apply(); }));
+    apply();
+  }
+  // deep link to a mantra card
+  if (location.hash.length > 1) {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.classList.contains("card")) setTimeout(() => { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); }, 60);
+  }
+
+  /* ---------- mantra card actions ---------- */
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const card = b.closest(".mcard"); if (!card) return;
+    const id = card.dataset.id;
+    if (b.dataset.act === "copy") {
+      const txt = [card.querySelector("h3 .l-" + lang()).textContent, "", card.querySelector(".sa").innerText, "", card.querySelector(".meaning .l-" + lang()).textContent].join("\n");
+      toast((await copyText(txt + "\n\nMantra Sangraha")) ? T("Copied", "कॉपी हुआ") : "…");
+    } else if (b.dataset.act === "share") {
+      share(card.querySelector("h3 .l-" + lang()).textContent, card.querySelector(".sa").innerText, location.origin + "/mantra/#" + id);
+    } else if (b.dataset.act === "japa") openJapa(id);
+  });
+
+  /* ---------- japa mala ---------- */
+  function buildMala(svg) {
+    const cx = 130, cy = 130, r = 116; let h = `<circle cx="${cx}" cy="${cy}" r="${r}" class="thread"/>`;
+    for (let i = 0; i < 108; i++) { const a = -Math.PI / 2 + ((i + 1) / 109) * Math.PI * 2; h += `<circle class="bead" cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="4.4"/>`; }
+    svg.innerHTML = h + `<circle class="sumeru" cx="${cx}" cy="${cy - r}" r="8"/>`;
+  }
+  $$(".mala-svg").forEach(buildMala);
+  const japa = { id: null, n: 0, scope: null };
+  function logJapa(delta) { const log = store.json("japalog", {}); log[today()] = Math.max(0, (log[today()] || 0) + delta); store.put("japalog", log); }
+  function japaRender() {
+    const sc = japa.scope; if (!sc) return;
+    const inRound = japa.n % 108, filled = japa.n > 0 && inRound === 0 ? 108 : inRound;
+    $("[data-japa-n]", sc).textContent = N(filled);
+    $("[data-japa-rounds]", sc).innerHTML = Lh(`Completed malas: ${Math.floor(japa.n / 108)}`, `पूर्ण माला: ${devNum(Math.floor(japa.n / 108))}`);
+    $$(".bead", sc).forEach((b, i) => { b.classList.toggle("on", i < filled); b.classList.toggle("cur", i === filled - 1); });
+    renderBars();
+  }
+  function bindJapa(sc) {
+    japa.scope = sc;
+    $("[data-japa-tap]", sc).onclick = () => { japa.n++; logJapa(1); if (navigator.vibrate) navigator.vibrate(japa.n % 108 === 0 ? [80, 60, 80] : 8); japaRender(); saveJapa(); };
+    $("[data-japa-undo]", sc).onclick = () => { if (japa.n > 0) { japa.n--; logJapa(-1); } japaRender(); saveJapa(); };
+    $("[data-japa-reset]", sc).onclick = () => { japa.n = 0; japaRender(); saveJapa(); };
+  }
+  function saveJapa() { if (japa.id) { const c = store.json("japacount", {}); c[japa.id] = japa.n; store.put("japacount", c); } }
+  function openJapa(id) {
+    const dlg = $("#japa"); if (!dlg || !pageData || !pageData.mantras) return;
+    const m = pageData.mantras[id]; japa.id = id; japa.n = store.json("japacount", {})[id] || 0;
+    $("#japa-title").textContent = T(m.en, m.hi); $("#japa-sa").innerHTML = nl(m.sa.split("\n")[0]);
+    bindJapa(dlg); japaRender(); dlg.showModal();
+  }
+  $("#japa") && $("#japa").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+  function renderBars() {
+    const bars = $("[data-japa-bars]"); if (!bars) return;
+    const log = store.json("japalog", {}), days = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); days.push([d, log[k] || 0]); }
+    const max = Math.max(108, ...days.map((x) => x[1]));
+    const wd = lang() === "hi" ? ["र", "सो", "मं", "बु", "गु", "शु", "श"] : ["S", "M", "T", "W", "T", "F", "S"];
+    bars.innerHTML = days.map(([d, n]) => `<div class="barc"><div class="bar-v" style="height:${Math.max(3, (n / max) * 100)}%"></div><small>${wd[d.getDay()]}</small><span>${N(n)}</span></div>`).join("");
+    const total = days.reduce((a, x) => a + x[1], 0);
+    $("[data-japa-total]").innerHTML = Lh(`${total} repetitions this week · ${Math.floor(total / 108)} malas`, `इस सप्ताह ${devNum(total)} जप · ${devNum(Math.floor(total / 108))} माला`);
+  }
+  const jsel = $("[data-japa-select]");
+  if (jsel) {
+    const page = $("main");
+    jsel.value = store.get("japaMantra", jsel.value);
+    const pick = () => {
+      const id = jsel.value, m = pageData.mantras[id]; store.set("japaMantra", id);
+      japa.id = id; japa.n = store.json("japacount", {})[id] || 0;
+      $("[data-japa-text]").innerHTML = nl(m.sa); bindJapa(page); japaRender();
+    };
+    jsel.addEventListener("change", pick); pick();
+  }
+
+  /* ---------- reader ---------- */
+  const rw = $(".read-wrap");
+  if (rw) {
+    const id = rw.dataset.text;
+    let scale = parseFloat(store.get("rscale", "1")) || 1;
+    root.style.setProperty("--rscale", scale);
+    // recent
+    const rec = store.json("recent", []).filter((r) => r.u !== location.pathname);
+    rec.unshift({ u: location.pathname, en: rw.dataset.titleEn, hi: rw.dataset.titleHi }); store.put("recent", rec.slice(0, 8));
+    // progress
+    const bar = $(".rprogress i");
+    const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.width = (h > 0 ? Math.min(100, (scrollY / h) * 100) : 100) + "%"; };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    // wake lock
+    let lock = null;
+    const wake = async () => { try { if ("wakeLock" in navigator && !lock && document.visibilityState === "visible") { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) {} };
+    wake(); document.addEventListener("visibilitychange", wake);
+    // auto-scroll
+    const SPEEDS = [0, 18, 32, 50]; let auto = 0, raf = 0, last = 0, carry = 0;
+    const autoBtn = $('[data-r="auto"]');
+    function setAuto(l) {
+      auto = l; autoBtn.innerHTML = l ? Lh(`Scroll ${l}×`, `स्क्रॉल ${devNum(l)}×`) : Lh("Scroll", "स्क्रॉल"); autoBtn.classList.toggle("on", !!l);
+      cancelAnimationFrame(raf);
+      if (!l) return;
+      last = performance.now(); carry = 0;
+      const step = (now) => {
+        carry += (SPEEDS[auto] * scale * (now - last)) / 1000; last = now;
+        if (carry >= 1) { const px = Math.floor(carry); scrollBy(0, px); carry -= px; }
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) { setAuto(0); return; }
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    }
+    ["touchstart", "wheel"].forEach((ev) => addEventListener(ev, () => { if (auto) setAuto(0); }, { passive: true }));
+    // verse marking + resume
+    const verses = $$(".verse", rw);
+    const posKey = "pos:" + id;
+    verses.forEach((v, i) => v.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      verses.forEach((x) => x.classList.remove("cur")); v.classList.add("cur"); store.set(posKey, String(i));
+    }));
+    const saved = +store.get(posKey, "-1");
+    if (saved > 2 && verses[saved] && !location.hash) {
+      const b = document.createElement("button"); b.type = "button"; b.className = "resume";
+      b.innerHTML = Lh(`Continue from verse ${saved + 1}`, `पद ${devNum(saved + 1)} से आगे पढ़ें`);
+      b.onclick = () => { verses[saved].classList.add("cur"); verses[saved].scrollIntoView({ block: "center", behavior: "smooth" }); b.remove(); };
+      $("#rtools").after(b);
+    }
+    // tools
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-r]"); if (!b) return;
+      const act = b.dataset.r;
+      if (act === "bigger" || act === "smaller") {
+        scale = Math.min(1.9, Math.max(0.8, +(scale + (act === "bigger" ? 0.1 : -0.1)).toFixed(2)));
+        root.style.setProperty("--rscale", scale); store.set("rscale", scale);
+      } else if (act === "auto") setAuto((auto + 1) % SPEEDS.length);
+      else if (act === "copy") {
+        const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
+        const txt = title + "\n\n" + $$(".vx", rw).map((x) => x.innerText).join("\n\n") + "\n\nMantra Sangraha";
+        toast((await copyText(txt)) ? T("Copied", "कॉपी हुआ") : "…");
+      } else if (act === "share") share(rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")], "", location.origin + location.pathname);
+      else if (act === "done") {
+        paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
+        const goal = +(store.json("goals", {})[id] || 0);
+        toast(goal && paath[id] === goal ? T("Goal reached", "संकल्प पूरा हुआ") : T("Marked as read", "पाठ दर्ज हुआ"));
+        if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
+      }
+    });
+    const goalSel = $("[data-r-goal]");
+    function paintEnd() {
+      const n = paath[id] || 0, goal = +(store.json("goals", {})[id] || 0);
+      $("[data-r-count]").innerHTML = n === 0 ? Lh("Not read yet", "अभी नहीं पढ़ा") : Lh(`Read ${n} time${n > 1 ? "s" : ""}`, `${devNum(n)} बार पढ़ा`);
+      const ring = $("[data-r-ring]"), C = 2 * Math.PI * 18;
+      ring.style.strokeDasharray = C; ring.style.strokeDashoffset = C * (1 - (goal ? Math.min(1, n / goal) : 0));
+      ring.closest("svg").style.visibility = goal ? "visible" : "hidden";
+      $("[data-r-goaltext]").innerHTML = goal ? (n >= goal ? Lh("Goal reached", "संकल्प पूरा हुआ") : Lh(`${n} of ${goal}`, `${devNum(goal)} में से ${devNum(n)}`)) : "";
+      goalSel.value = String(goal);
+    }
+    goalSel.addEventListener("change", () => { const g = store.json("goals", {}); g[id] = +goalSel.value; store.put("goals", g); paintEnd(); });
+    paintEnd();
+  }
+
+  /* ---------- home ---------- */
+  if (pageData && pageData.week) {
+    const d = new Date(), h = d.getHours();
+    const daySlot = () => { let cur = pageData.day[0]; for (const s of pageData.day) if (h >= s.from) cur = s; return h < 3 ? pageData.day[pageData.day.length - 1] : cur; };
+    const renderHome = () => {
+      const w = pageData.week[d.getDay()], s = daySlot();
+      $("#today").innerHTML = `<div class="today-main" style="--god:${w.color}">
+        <h2>${Lh(`Today is ${w.en}, ${w.gEn}’s day`, `आज ${w.hi} है, ${w.gHi} का दिन`)}</h2>
+        <p class="lbl2">${Lh("For today", "आज के लिए")}</p>
+        <div class="pills">${w.items.map((x) => `<a class="pill" href="${x.u}"><small>${Lh(x.kEn, x.kHi)}</small>${Lh(esc(x.en), esc(x.hi))}</a>`).join("")}</div>
+        <a class="linkbtn" href="/gods/${w.god}/">${Lh(`About ${w.gEn}`, `${w.gHi} के बारे में`)}</a></div>
+        <div class="today-now"><p class="lbl2"><span class="dot"></span>${Lh("Now", "अभी")} · ${Lh(esc(s.en), esc(s.hi))}</p>
+        <p class="sa small" lang="sa">${nl(s.sa)}</p><p class="rom">${nl(s.rom)}</p>
+        <a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas for the whole day", "दिन भर के श्लोक")}</a></div>`;
+      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / 864e5), v = pageData.votd[doy % pageData.votd.length];
+      $("#votd").innerHTML = `<p class="kicker">${Lh("Verse of the day", "आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`Chapter ${v.c}, verse ${v.n}`, `अध्याय ${devNum(v.c)}, श्लोक ${devNum(v.n)}`)}</a></p>
+        <p class="sa" lang="sa">${nl(v.sa)}</p><p class="rom">${nl(v.rom)}</p><p class="vmeaning">${Lh(esc(v.en), esc(v.hi))}</p>`;
+      const m = d.getMonth() + 1, nm = (m % 12) + 1;
+      const next = pageData.fest.filter((f) => f.m.includes(m) || f.m.includes(nm)).sort((a, b) => ((a.m[0] - m + 12) % 12) - ((b.m[0] - m + 12) % 12)).slice(0, 5);
+      $("#fest-next").innerHTML = next.map((f) => `<a class="fest-row" href="/festivals/#${f.id}" style="--god:${f.color}"><b>${Lh(esc(f.en), esc(f.hi))}</b><span>${Lh(esc(f.wEn), esc(f.wHi))}</span></a>`).join("");
+      const rec = store.json("recent", []);
+      if (rec.length) { $("#recent").hidden = false; $(".recent-list").innerHTML = rec.map((r) => `<a class="pill" href="${r.u}">${Lh(esc(r.en), esc(r.hi))}</a>`).join(""); }
+    };
+    renderHome();
+  }
+
+  /* ---------- search page ---------- */
+  const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"] };
+  let indexP = null;
+  const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()).then((rows) => { rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); }); return rows; }));
+  const sform = $("[data-search-form]");
+  if (sform) {
+    const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]");
+    input.value = new URLSearchParams(location.search).get("q") || "";
+    sform.addEventListener("submit", (e) => e.preventDefault());
+    let timer;
+    const run = async () => {
+      const q = input.value.trim();
+      try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
+      if (!q) { out.innerHTML = ""; status.innerHTML = ""; return; }
+      status.innerHTML = Lh("Searching…", "खोज रहे हैं…");
+      const rows = await loadIndex(), toks = norm(q).split(" ").filter(Boolean), res = [];
+      for (const r of rows) {
+        if (!r._x) r._x = norm(r.x);
+        let sc = 0, ok = true;
+        for (const t of toks) {
+          if (r._t.includes(t)) sc += 6; else if (r._x.includes(t)) sc += 1;
+          else if (t.length > 3 && /[a-z]/.test(t) && r._ta.includes(noA(t))) sc += 3;
+          else { ok = false; break; }
+        }
+        if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
+      }
+      res.sort((a, b) => b[0] - a[0]);
+      status.innerHTML = Lh(`${res.length} results`, `${devNum(res.length)} परिणाम`);
+      out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
+        || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")}</p>`;
+    };
+    input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+    run();
+  }
+
+  /* ---------- saved page ---------- */
+  const savedEl = $("[data-saved]");
+  if (savedEl) {
+    loadIndex().then((rows) => {
+      const byU = Object.fromEntries(rows.map((r) => [r.u, r]));
+      const find = (id) => byU["/read/" + id + "/"] || byU["/mantra/#" + id] || (id.startsWith("gita-") ? byU["/gita/" + id.slice(5) + "/"] : null);
+      const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
+      savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
+      const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+      $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+    });
+  }
+
+  /* ---------- puja vidhi ---------- */
+  const steps = $$("[data-step]");
+  if (steps.length) {
+    const key = "vidhi:" + today();
+    const paint = () => {
+      const done = new Set(store.json(key, []));
+      steps.forEach((c) => { c.checked = done.has(+c.dataset.step); c.closest(".step").classList.toggle("done", c.checked); });
+      $(".v-prog i").style.width = Math.round((done.size / steps.length) * 100) + "%";
+      $("[data-steps-done]").innerHTML = Lh(`${done.size} of ${steps.length} steps`, `${devNum(steps.length)} में से ${devNum(done.size)} चरण`);
+    };
+    steps.forEach((c) => c.addEventListener("change", () => { const done = new Set(store.json(key, [])); c.checked ? done.add(+c.dataset.step) : done.delete(+c.dataset.step); store.put(key, [...done]); paint(); }));
+    $("[data-vidhi-reset]").addEventListener("click", () => { store.put(key, []); paint(); });
+    paint();
+  }
+  const slots = $$("[data-slot]");
+  if (slots.length) {
+    const h = new Date().getHours(); let cur = slots[0];
+    slots.forEach((s) => { if (h >= +s.dataset.from) cur = s; });
+    if (h < 3) cur = slots[slots.length - 1];
+    cur.classList.add("now"); cur.querySelector(".nowtag").hidden = false;
+  }
+
+  /* ---------- festivals: what's coming ---------- */
+  const fests = $$("[data-months]");
+  if (fests.length) {
+    const m = new Date().getMonth() + 1, nm = (m % 12) + 1;
+    fests.forEach((f) => { const ms = f.dataset.months.split(" ").map(Number); if (ms.includes(m) || ms.includes(nm)) { f.classList.add("is-soon"); f.querySelector(".soon").hidden = false; } });
+    $$("[data-month]").forEach((s) => { if (+s.dataset.month === m) s.classList.add("this-month"); });
+  }
+
+  /* ---------- YouTube (click-to-load, privacy-enhanced) ---------- */
+  const ytFrame = (ids) => {
+    const [first, ...rest] = ids;
+    return `<iframe src="https://www.youtube-nocookie.com/embed/${first}?autoplay=1&rel=0&playsinline=1${rest.length ? "&playlist=" + rest.join(",") : ""}" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  };
+  const ytd = $("#ytdlg");
+  function openYt(ids, label) {
+    if (!ytd) return;
+    $("[data-yt-title]", ytd).textContent = label || "";
+    $("[data-yt-dslot]", ytd).innerHTML = ytFrame(ids);
+    $("[data-yt-open]", ytd).href = ids.length > 1 ? "https://www.youtube.com/watch_videos?video_ids=" + ids.join(",") : "https://www.youtube.com/watch?v=" + ids[0];
+    ytd.showModal();
+  }
+  if (ytd) {
+    ytd.addEventListener("close", () => { $("[data-yt-dslot]", ytd).innerHTML = ""; });
+    ytd.addEventListener("click", (e) => { if (e.target === ytd || e.target.closest("[data-yt-close]")) ytd.close(); });
+  }
+  document.addEventListener("click", (e) => {
+    const play = e.target.closest("[data-yt-play]");
+    if (play) { play.closest("[data-yt-slot]").innerHTML = ytFrame([play.dataset.ytPlay]); return; }
+    const one = e.target.closest('[data-act="listen"]');
+    if (one) { openYt([one.dataset.yt], one.dataset.ytLabel); return; }
+    const list = e.target.closest("[data-yt-list]");
+    if (list) openYt(list.dataset.ytList.split(","), list.dataset.ytLabel);
+  });
+  if (pageData && pageData.weekLists) {
+    const w = pageData.weekLists[new Date().getDay()];
+    if (w && w.vids.length) $("#listen-today").innerHTML = `<div class="today-play" style="--god:${w.color}"><div><p class="kicker">${Lh("Today’s playlist", "आज की प्लेलिस्ट")}</p><h2>${Lh(`${w.en}, ${w.gEn}`, `${w.hi}, ${w.gHi}`)}</h2></div><button type="button" class="playall" data-yt-list="${w.vids.join(",")}" data-yt-label="${esc(w.gEn)}">${Lh("Play", "चलाएँ")} <small>${Lh(`${w.vids.length} videos`, `${devNum(w.vids.length)} वीडियो`)}</small></button></div>`;
+  }
+
+  /* ---------- account: header link and syncing progress ---------- */
+  // The server is asked about the account only on devices where someone has signed in (the "acct" flag),
+  // so anonymous visitors make no API calls at all.
+  async function api(path, opts = {}) {
+    const r = await fetch(path, { method: opts.method || "GET", credentials: "same-origin", headers: opts.body ? { "content-type": "application/json" } : {}, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    let data = {}; try { data = await r.json(); } catch (e) {}
+    if (!r.ok) { const er = new Error(data.error || "http " + r.status); er.code = data.error || "http"; er.status = r.status; throw er; }
+    return data;
+  }
+  const acct = { user: store.json("acct", null), listeners: [] };
+  function setUser(u) {
+    acct.user = u || null;
+    if (u) store.put("acct", u); else { try { localStorage.removeItem("acct"); localStorage.removeItem("sync:at"); localStorage.removeItem("sync:dirty"); } catch (e) {} }
+    paintAcct(); acct.listeners.forEach((f) => f(acct.user));
+  }
+  function paintAcct() {
+    $$("[data-acct]").forEach((a) => {
+      const u = acct.user;
+      a.innerHTML = u ? esc((u.name || u.email).split(/[ @]/)[0].slice(0, 14)) : Lh("Sign in", "साइन इन");
+      a.title = u ? u.email : "";
+    });
+  }
+  paintAcct();
+  const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
+  function mergeState(a, b) {
+    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) } };
+    for (const [k, v] of Object.entries(a.paath || {})) out.paath[k] = Math.max(v, out.paath[k] || 0);
+    for (const [k, v] of Object.entries(a.japalog || {})) out.japalog[k] = Math.max(v, out.japalog[k] || 0);
+    return out;
+  }
+  function writeState(d) { for (const k of SYNC_KEYS) if (d[k]) store.set(k, JSON.stringify(d[k])); }
+  let pushT;
+  async function push() {
+    if (!acct.user) return;
+    try { const r = await api("/api/state", { method: "PUT", body: { data: syncData() } }); store.set("sync:at", String(r.updated)); store.set("sync:dirty", "0"); }
+    catch (e) { if (e.status === 401) setUser(null); }
+  }
+  syncSoon = () => { if (!acct.user) return; store.set("sync:dirty", "1"); clearTimeout(pushT); pushT = setTimeout(push, 1500); };
+  async function pull(merge) {
+    if (!acct.user) return;
+    const r = await api("/api/state");
+    if (!r.data) return push();
+    if (merge || store.get("sync:dirty", "0") === "1") { writeState(mergeState(syncData(), r.data)); return push(); }
+    if (r.updated > +store.get("sync:at", "0")) { writeState(r.data); store.set("sync:at", String(r.updated)); }
+  }
+  async function refreshAccount() {
+    if (!acct.user) return;
+    const last = +store.get("acct:check", "0");
+    if (Date.now() - last < 120000) return;
+    store.set("acct:check", String(Date.now()));
+    try { const r = await api("/api/me"); if (!r.user) return setUser(null); setUser(r.user); await pull(false); } catch (e) { /* offline: keep the local state */ }
+  }
+  refreshAccount();
+  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f) };
+
+  /* ---------- offline ---------- */
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(() => {});
+})();

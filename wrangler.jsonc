@@ -1,0 +1,18 @@
+{
+  "name": "mantra-sangraha",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    // only page requests go through the Worker (to be counted); CSS/JS/search index are served directly
+    "run_worker_first": ["/*", "!/assets/*", "!/sw.js"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "mantra-sangraha-stats", "database_id": "e95d8ba0-28ec-4ae7-a3bd-340f1d7fb400" }
+  ],
+  // daily clean-up of visitor hashes (06:00 IST)
+  "triggers": { "crons": ["30 0 * * *"] }
+}

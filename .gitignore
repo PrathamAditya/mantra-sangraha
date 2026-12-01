@@ -1,0 +1,10 @@
+# secrets
+.stats-key
+.dev.vars
+.env*
+# generated / local
+public/
+.wrangler/
+node_modules/
+__pycache__/
+*.pyc
