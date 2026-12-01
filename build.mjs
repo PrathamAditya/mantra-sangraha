@@ -11,6 +11,12 @@ const ctx = vm.createContext({ window: W });
 for (const f of ["data.js", "texts.js", "gita.js", "veda.js", "gods.js", "library.js"])
   vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, { filename: f });
 if (fs.existsSync(path.join(SRC, "videos.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "videos.js"), "utf8"), ctx, { filename: "videos.js" });
+// optional: Hindi meaning of every Gita verse (src/gita-hi.js) and the spoken Gita (audio/gita/<chapter>.mp3 + .json)
+if (fs.existsSync(path.join(SRC, "gita-hi.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "gita-hi.js"), "utf8"), ctx, { filename: "gita-hi.js" });
+const GITA_HI = W.GITA_HI || null, GITA_HI_SRC = W.GITA_HI_SRC || null;
+const AUDIO = path.join(ROOT, "audio");
+const ANY_AUDIO_FN = () => GITA_TEXT.some((ch) => hasAudio(ch.n));
+const hasAudio = (ch) => fs.existsSync(path.join(AUDIO, "gita", `${ch}.mp3`)) && fs.existsSync(path.join(AUDIO, "gita", `${ch}.json`));
 const VID = W.VIDEOS || {};
 const { GODS, TAGS, TYPES, MANTRAS, TEXTS, VIDHI, WEEK, GITA_TEXT, VEDA_TEXTS, GOD_PROFILES, GITA_META, GITA_FAMOUS, BOOKS, FESTIVALS, MONTHLY, BHAJANS, TAG_KW } = W;
 const VERSION = "v4-" + new Date().toISOString().slice(0, 16).replace(/[-:]/g, "");
@@ -267,6 +273,18 @@ const playAllBtn = (ids, label) => { const vs = ids.map((id) => VID[id]).filter(
   return vs.length ? `<button type="button" class="playall" data-yt-list="${vs.join(",")}" data-yt-label="${esc(label.en)}">${Lo(label)} <small>${L(`${vs.length} videos`, `${devNum(vs.length)} वीडियो`)}</small></button>` : ""; };
 const godChip = (id) => `<a class="god-tag" href="${url.god(id)}" style="--god:${GOD_PROFILES[id].color}">${Lo(GODS[id])}</a>`;
 
+const GPLAYER = `<div id="gplayer" class="gplayer" hidden role="region" aria-label="Audio player">
+  <div class="gp-in">
+    <button type="button" class="gp-b" data-gp-prev aria-label="Previous verse">‹</button>
+    <button type="button" class="gp-play" data-gp-play aria-pressed="false"></button>
+    <button type="button" class="gp-b" data-gp-next aria-label="Next verse">›</button>
+    <span class="gp-now" data-gp-now aria-live="polite"></span>
+    <button type="button" class="gp-opt" data-gp-mode title="What to play"></button>
+    <button type="button" class="gp-opt" data-gp-rate title="Speed"></button>
+    <label class="gp-cont"><input type="checkbox" data-gp-cont> ${L("Next chapter", "अगला अध्याय")}</label>
+    <button type="button" class="x gp-x" data-gp-close aria-label="Close player">×</button>
+  </div>
+</div>`;
 /* ---------------- shared renderers ---------------- */
 function mantraCard(m) {
   const s = [m.t.en, m.t.hi, m.sa, m.rom, m.m.en, m.m.hi, GODS[m.god].en, GODS[m.god].hi, GODS[m.god].alias, ...m.tags.map((x) => TAGS[x].en + " " + TAGS[x].hi + " " + (TAG_KW[x] || "")), TYPES[m.type].en].join(" ");
@@ -316,7 +334,7 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
   ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
   <p class="vx" lang="${lang}">${nl(text)}</p>
   <p class="rom vr">${nl(translit(text, lang))}</p>
-  ${famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${ref}
+  ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${ref}
 </li>`;
   }).join("\n");
 }
@@ -542,25 +560,28 @@ ${gm.length ? JAPA_DIALOG : ""}`, data: gm.length ? { mantras: Object.fromEntrie
 <section class="god-hero gita-hero" style="--god:#1e3a8a;--god2:#f59e0b"><div class="wrap god-hero-in">
   <div>${crumbs([[null, { en: "Gita", hi: "गीता" }]])}<h1>${L("Shrimad Bhagavad Gita", "श्रीमद्भगवद्गीता")}</h1>
   <p class="tagline">${L("700 verses · 18 chapters · Mahabharata, Bhishma Parva 25–42", "७०० श्लोक · १८ अध्याय · महाभारत, भीष्म पर्व २५–४२")}</p>
-  <p class="lead">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. The Sanskrit text below comes from Sanskrit Wikisource. Each chapter has a short summary, and well-known verses are marked with their meaning.", "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं, कर्म, ज्ञान, ध्यान और भक्ति। नीचे सम्पूर्ण संस्कृत पाठ संस्कृत विकिस्रोत से है; हर अध्याय का संक्षिप्त सार है, और प्रसिद्ध श्लोक अर्थ सहित चिह्नित हैं।")}</p></div>
+  <p class="lead">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. Every verse is given in Sanskrit with its Hindi meaning from Lokmanya Tilak’s Gita Rahasya (Hindi translation by Madhavrao Sapre, 1917)." + (ANY_AUDIO_FN() ? " Each chapter can also be heard verse by verse." : ""), "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं: कर्म, ज्ञान, ध्यान और भक्ति। हर श्लोक संस्कृत में है, साथ में लोकमान्य तिलक के गीतारहस्य से हिन्दी अर्थ (हिन्दी अनुवाद माधवराव सप्रे, १९१७)।" + (ANY_AUDIO_FN() ? " हर अध्याय श्लोक-दर-श्लोक सुना भी जा सकता है।" : ""))}</p></div>
   <div class="god-art">${mandala("#1e3a8a", "#f59e0b", 18, "mandala")}<span class="glyph" lang="hi">गी</span></div>
 </div></section>
 <div class="wrap"><ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Ln(c.n)}</span><span><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></span></a></li>`).join("")}</ol>
 <section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section></div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
-    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], body: `
+    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: hasAudio(c.n) ? ["/assets/gita-audio.js"] : [], body: `
 <div class="rprogress"><i></i></div>
 <article class="wrap read-wrap" data-text="gita-${c.n}" data-title-en="Bhagavad Gita ${c.n}" data-title-hi="गीता अध्याय ${devNum(c.n)}">
   ${crumbs([["/gita/", { en: "Gita", hi: "गीता" }], [null, { en: `Chapter ${c.n}`, hi: `अध्याय ${devNum(c.n)}` }]])}
   <header class="read-head">
     <div><p class="kicker">${L(`Bhagavad Gita · Chapter ${c.n}`, `श्रीमद्भगवद्गीता · अध्याय ${devNum(c.n)}`)}</p><h1>${Lo(GITA_META[i])}</h1><p class="poet" lang="sa">${esc(c.name)}</p>
     <p class="meta">${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)} · ${L(`~${minutes(c.v, "sa")} min`, `~${devNum(minutes(c.v, "sa"))} मिनट`)}</p></div></header>
-  <details class="r-about" open><summary>${L("What happens in this chapter", "इस अध्याय में")}</summary><p>${Lo(GITA_META[i].s)}</p><p class="r-src">${L("Text: Sanskrit Wikisource (public domain). Well-known verses are marked and shown with their meaning.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक)। प्रसिद्ध श्लोक चिह्नित हैं और अर्थ सहित दिए गए हैं।")}</p></details>
+  <details class="r-about" open><summary>${L("What happens in this chapter", "इस अध्याय में")}</summary><p>${Lo(GITA_META[i].s)}</p><p class="r-src">${L("Sanskrit: Sanskrit Wikisource (public domain).", "संस्कृत पाठ: संस्कृत विकिस्रोत (सार्वजनिक)।")}${GITA_HI_SRC ? ` ${L(esc(GITA_HI_SRC.en), esc(GITA_HI_SRC.hi))} <a href="${GITA_HI_SRC.url}" rel="noopener">${L("Source", "स्रोत")}</a>.` : ""}${hasAudio(c.n) ? ` ${L("Audio: a computer voice made with AI4Bharat’s Indic Parler-TTS (Apache 2.0), not a recorded recitation.", "ऑडियो: एआई४भारत के इंडिक पार्लर-टीटीएस (अपाचे २.०) से बनी कंप्यूटर आवाज़, किसी का गाया पाठ नहीं।")}` : ""}</p></details>
+  ${hasAudio(c.n) ? `<div class="glisten" data-gaudio="${c.n}"${next ? ` data-next="${url.gita(next.n)}"` : ""}><button type="button" class="glisten-btn" data-gaudio-open><span class="yt-btn" aria-hidden="true">▶</span><span><b>${L("Listen, verse by verse", "सुनें, श्लोक-दर-श्लोक")}</b><small>${L("Audio only: each verse in Sanskrit, then its meaning in Hindi. Keeps playing with the screen locked.", "केवल ऑडियो: हर श्लोक संस्कृत में, फिर उसका हिन्दी अर्थ। स्क्रीन बन्द होने पर भी चलता रहता है।")}</small></span></button></div>` : ""}
   ${ytBlock("gita-" + c.n, `Bhagavad Gita chapter ${c.n} sanskrit chanting`)}
   ${readerTools("gita-" + c.n, false)}
+  ${GITA_HI ? `<label class="rtoggle ghi-toggle"><input type="checkbox" data-ghi checked> ${L("Hindi meaning", "हिन्दी अर्थ")}</label>` : ""}
   <ol class="verses">${versesHTML(c.v, "sa", { gita: c.n })}</ol>
   ${readerEnd("gita-" + c.n)}
+  ${hasAudio(c.n) ? GPLAYER : ""}
   <nav class="prevnext">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
 </article>` });
   });
@@ -696,10 +717,11 @@ page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व
 <h2>${L("Visitor count", "विज़िटर गिनती")}</h2>
 <p>${L("To know how many people the site helps, our server counts page views and daily unique visitors. No script runs in your browser and nothing is stored on your device. Your IP address is never saved: it is mixed with a secret that changes every day into a one-way code, used only to avoid counting you twice on the same day, and deleted after two days. Only the daily totals, page names and country totals are kept.", "साइट कितने लोगों के काम आ रही है, यह जानने के लिए हमारा सर्वर पृष्ठ-दर्शन और दैनिक अद्वितीय विज़िटर गिनता है। आपके ब्राउज़र में कोई स्क्रिप्ट नहीं चलती और आपके डिवाइस पर कुछ नहीं रखा जाता। आपका IP पता कभी सहेजा नहीं जाता: उसे हर दिन बदलनेवाले एक गुप्त कोड के साथ मिलाकर एकतरफ़ा कोड बनाया जाता है, जो केवल उसी दिन आपको दोबारा गिनने से बचाता है और दो दिन बाद मिटा दिया जाता है। केवल दैनिक योग, पृष्ठों के नाम और देशवार योग रखे जाते हैं।")}</p>
 <h2>${L("Videos", "वीडियो")}</h2>
-<p>${L("Recitations are YouTube videos by their creators, chosen automatically from popular recordings and checked to be available. The player loads from youtube-nocookie.com only after you press play; until then no request is made to YouTube or Google.", "गायन यूट्यूब पर उनके निर्माताओं के वीडियो हैं, जो लोकप्रिय रिकॉर्डिंग में से स्वतः चुने गए और उपलब्धता के लिए जाँचे गए। प्लेयर youtube-nocookie.com से तभी लोड होता है जब आप प्ले दबाते हैं; उससे पहले यूट्यूब या गूगल को कोई अनुरोध नहीं जाता।")}</p>
+<p>${L("Recitations are YouTube videos by their creators, chosen automatically from popular recordings and checked to be available. The player loads from youtube-nocookie.com only after you press play; until then no request is made to YouTube or Google.", "गायन यूट्यूब पर उनके निर्माताओं के वीडियो हैं, जो लोकप्रिय रिकॉर्डिंग में से स्वतः चुने गए और उपलब्धता के लिए जाँचे गए। प्लेयर यूट्यूब के बिना-कुकी वाले पते (नोकुकी) से तभी लोड होता है जब आप प्ले दबाते हैं; उससे पहले यूट्यूब या गूगल को कोई अनुरोध नहीं जाता।")}</p>
 <h2>${L("Where the texts come from", "पाठ कहाँ से आए")}</h2>
 <ul>
 <li>${L("<b>Sanskrit texts</b>, the Bhagavad Gita (all 700 verses), Upanishads, Vedic suktas, Vishnu Sahasranama and most stotras, were taken from <a href=\"https://sa.wikisource.org\">Sanskrit Wikisource</a>, whose texts are in the public domain, many transcribed from old printed editions (the 1910 Vani Vilas Press edition of Shankaracharya’s stotras, a 1953 Brihat Stotra Ratnakar). OCR and typing errors were corrected against the standard versions.", "<b>संस्कृत पाठ</b>, भगवद्गीता (सभी ७०० श्लोक), उपनिषद्, वैदिक सूक्त, विष्णु सहस्रनाम और अधिकांश स्तोत्र, <a href=\"https://sa.wikisource.org\">संस्कृत विकिस्रोत</a> से लिए गए हैं, जिसके पाठ सार्वजनिक हैं और कई पुराने मुद्रित संस्करणों (शंकराचार्य स्तोत्रों का १९१० का वाणी विलास प्रेस संस्करण, १९५३ का बृहत्स्तोत्ररत्नाकर) से लिखे गए हैं। स्कैन से पढ़े पाठ (ओसीआर) और टंकण की त्रुटियाँ मानक पाठ से मिलाकर सुधारी गई हैं।")}</li>
+<li>${L("<b>Hindi meaning of the Gita</b>: Lokmanya Bal Gangadhar Tilak’s <i>Gita Rahasya</i>, in Madhavrao Sapre’s Hindi translation (first Hindi edition 1917; text of the 7th printing, 1933, from the <a href=\"https://archive.org/details/tilak-gita-rahasya-hindi_202010\">hindikosh digital edition</a>). Both died in the 1920s, so it is in the public domain. Tilak’s own glosses are kept in round brackets; his commentary is left out. One slip in the digital edition (18.73) was corrected from the 1917 edition.", "<b>गीता का हिन्दी अर्थ</b>: लोकमान्य बाल गंगाधर तिलक का <i>गीतारहस्य</i>, माधवराव सप्रे का हिन्दी अनुवाद (प्रथम हिन्दी संस्करण १९१७; पाठ सप्तम मुद्रण, १९३३, <a href=\"https://archive.org/details/tilak-gita-rahasya-hindi_202010\">हिन्दीकोश डिजिटल संस्करण</a> से)। दोनों का देहान्त १९२० के दशक में हुआ, इसलिए यह सार्वजनिक है। तिलक की अपनी व्याख्या कोष्ठकों में रखी गई है; विस्तृत टीका छोड़ दी गई है। डिजिटल संस्करण की एक भूल (१८.७३) १९१७ के संस्करण से सुधारी गई।")}</li>
 <li>${L("<b>Hindi chalisas, aartis and bhajans</b> follow the popular versions sung today. They live in oral tradition, so wording differs between regions and families.", "<b>हिन्दी चालीसा, आरती और भजन</b> आज गाए जानेवाले प्रचलित पाठ के अनुसार हैं। ये मौखिक परम्परा में जीवित हैं, इसलिए क्षेत्र और परिवार के अनुसार शब्दों में भेद मिलता है।")}</li>
 <li>${L("<b>Stories</b> on the deity pages are short retellings, each with the book where the full account is found. <b>Meanings</b> and introductions are our own plain-language summaries.", "<b>देवताओं के पृष्ठों की कथाएँ</b> संक्षिप्त पुनर्कथन हैं, और हर कथा के साथ वह ग्रन्थ दिया है जहाँ पूरा वर्णन मिलता है। <b>अर्थ</b> और परिचय हमारे अपने सरल सार हैं।")}</li>
 </ul>
@@ -715,6 +737,8 @@ fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"))
 for (const f of ["kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
 fs.cpSync(path.join(ASSETS, "fonts"), path.join(OUT, "assets", "fonts"), { recursive: true });
+if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
+fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
 fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX));
 fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(ASSETS, "sw.js"), "utf8").replace("__VERSION__", VERSION));

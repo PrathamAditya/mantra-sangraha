@@ -88,6 +88,21 @@ check for any engine change.
 - No other predictions (phala). /kundli/method/ documents all of it with verses and sources; keep it in sync.
 - Share links: `#k=` kundli, `#m=` [groom, bride], `#p=` prefill groom, `#id=` saved kundli (base64url JSON).
 
+## Gita: Hindi meaning and audio (1–2 Dec 2026, asked for by a reader, Satyam)
+- `src/gita-hi.js`: Hindi meaning of all 700 verses from Tilak's *Gita Rahasya*, Hindi tr. Madhavrao Sapre (1917; text of
+  the 7th printing 1933, hindikosh digital edition on archive.org, public domain). Made by `tools/extract_tilak_hindi.py`
+  from `pdftotext` output: it rejoins letters the PDF splits ("के वल") using a Hindi word list, drops Tilak's commentary
+  in [ ], keeps his glosses in ( ), puts joint translations (4.30–31, 8.9–10, 10.12–13, 12.3–4) on the last verse of the
+  group, and corrects 18.73 ("हे अच्युत") from the 1917 edition. Gita Press, Ramsukhdas, Tejomayananda, the IIT Kanpur
+  Gita Supersite and the GitHub datasets built from them are copyrighted: do not use them.
+- Audio: `tools/tts/` (uv project with Modal). `prepare_items.mjs` lists the clips, `tts_gita.py` speaks them with
+  AI4Bharat Indic Parler-TTS (Apache 2.0; gated on Hugging Face, needs the Modal secret `huggingface` = HF_TOKEN) and
+  `assemble_all` joins each chapter into `audio/gita/<n>.mp3` + `<n>.json` ([saStart, saEnd, hiStart, hiEnd] per verse).
+  `audio/` is not in git (large); build.mjs copies it into public/ and shows the Listen button only for chapters that
+  have audio. `assets/gita-audio.js` plays Sanskrit, Hindi or both from the one file, follows the verse, and works with
+  the screen locked. Static assets do not answer Range requests, so `/audio/*` is served by the Worker with 206 support
+  (needed for seeking and for Safari). Wikimedia Commons has CC BY-SA human recitations of chapters 1–3 (not used yet).
+
 ## Accounts and data
 Email + password (PBKDF2-SHA256 100k), recovery code instead of reset email, `__Host-ms` HttpOnly session cookie,
 Origin check on writes, rate limits on auth. Routes: /api/me, signup, login, reset, logout, password, recovery, name,

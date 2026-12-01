@@ -8,3 +8,9 @@ public/
 node_modules/
 __pycache__/
 *.pyc
+
+# TTS working files
+tools/tts/.venv/
+tools/tts/*.done.json
+tools/tts/items.json
+audio/

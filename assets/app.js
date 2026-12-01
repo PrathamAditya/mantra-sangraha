@@ -67,6 +67,12 @@
     menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest("[data-menu-close]")) menu.close(); else if (e.target.closest("a[href^='#']")) menu.close(); });
     $$("a", menu).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
   } else $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { location.href = "/prayers/"; }));
+  // Gita: show or hide the Hindi meaning under each verse (remembered)
+  if (store.get("ghi", "1") === "0") root.classList.add("noghi");
+  $$("[data-ghi]").forEach((c) => {
+    c.checked = !root.classList.contains("noghi");
+    c.addEventListener("change", () => { root.classList.toggle("noghi", !c.checked); store.set("ghi", c.checked ? "1" : "0"); });
+  });
   $$("[data-roman]").forEach((c) => {
     c.checked = !root.classList.contains("noroman");
     c.addEventListener("change", () => {

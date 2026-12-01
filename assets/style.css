@@ -943,3 +943,34 @@ html, body { overflow-x: clip; }
 @media (max-width: 560px) { .reader .vx { font-size: calc(1.17rem * var(--rscale)); line-height: 1.95; } .reader .verse { padding: 18px 2px; } }
 /* keep the large mandala inside the screen */
 .hero-home.sanctum { overflow-x: clip; }
+
+/* Gita: Hindi meaning under each verse, and the audio player */
+.vhi { margin: 10px auto 0; max-width: 58ch; font: calc(1.02rem * var(--rscale))/1.75 var(--dev); color: var(--ink); }
+.reader .vhi { text-align: center; }
+.noghi .vhi { display: none; }
+.ghi-toggle { display: flex; justify-content: flex-end; margin: -4px 0 10px; }
+.glisten { margin: 6px 0 12px; }
+.glisten-btn { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 14px 18px; border-radius: var(--r); color: var(--temple-ink);
+  border: 1px solid color-mix(in srgb, var(--temple-gold) 50%, transparent);
+  background: radial-gradient(80% 140% at 0% 50%, rgba(255, 178, 80, .22), transparent 60%), var(--temple); }
+.glisten-btn .yt-btn { width: 46px; height: 46px; flex: none; background: var(--temple-gold); color: var(--temple); font-size: 1rem; }
+.glisten-btn b { display: block; font: 600 1.1rem/1.3 var(--serif); color: #fff4e2; }
+[data-lang="hi"] .glisten-btn b { font: 600 1rem/1.4 var(--dev); }
+.glisten-btn small { display: block; color: var(--temple-muted); font-size: .86rem; margin-top: 2px; }
+.glisten-btn:hover { border-color: var(--temple-gold); }
+.gplayer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--temple2); color: var(--temple-ink); box-shadow: 0 -1px 0 var(--temple-gold), 0 -3px 0 var(--kumkum), 0 -10px 30px rgba(0, 0, 0, .25); }
+.gp-in { max-width: 800px; margin: 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gp-play { min-width: 92px; height: 40px; border-radius: 999px; border: 0; background: var(--temple-gold); color: var(--temple2); font-weight: 700; padding: 0 16px; }
+.gp-b { width: 38px; height: 38px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--temple-gold) 50%, transparent); background: transparent; color: var(--temple-ink); font-size: 1.4rem; line-height: 1; }
+.gp-now { flex: 1; min-width: 110px; font-size: .92rem; color: #fff1dc; }
+.gp-opt { height: 32px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--temple-gold) 45%, transparent); background: transparent; color: var(--temple-ink); padding: 0 12px; font-size: .84rem; }
+.gp-cont { display: inline-flex; align-items: center; gap: 5px; font-size: .82rem; color: var(--temple-muted); }
+.gp-cont input { accent-color: var(--temple-gold); }
+.gp-x { color: var(--temple-muted); }
+.gp-b:hover, .gp-opt:hover { border-color: var(--temple-gold); }
+@media (max-width: 560px) { .gp-now { order: -1; flex-basis: 100%; text-align: center; } .gp-in { justify-content: center; } }
+body.listening { padding-bottom: 120px; }
+.reader .verse.playing { background-color: color-mix(in srgb, #ffb347 20%, transparent); border-radius: var(--r); box-shadow: inset 3px 0 0 var(--saffron); }
+body.listening .verse { cursor: pointer; }
+@media print { .glisten, .gplayer, .ghi-toggle { display: none !important; } }

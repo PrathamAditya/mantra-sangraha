@@ -96,11 +96,33 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px 8px;
   return new Response(html, { headers: { ...PRIVATE, "content-type": "text/html; charset=utf-8" } });
 }
 
+// Audio with byte ranges: static assets always answer 200 with the whole file, but browsers need 206 partial
+// responses to seek in a track, and Safari will not play media without them.
+async function audio(req, env) {
+  const res = await env.ASSETS.fetch(new Request(req.url, { method: "GET" }));
+  if (res.status !== 200) return res;
+  const type = url => (url.endsWith(".json") ? "application/json" : "audio/mpeg");
+  const headers = { "content-type": type(new URL(req.url).pathname), "accept-ranges": "bytes", "cache-control": "public, max-age=604800" };
+  const range = req.headers.get("range");
+  if (!range || headers["content-type"] !== "audio/mpeg") {
+    return new Response(req.method === "HEAD" ? null : res.body, { headers: { ...headers, "content-length": res.headers.get("content-length") || "" } });
+  }
+  const buf = await res.arrayBuffer(), size = buf.byteLength;
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  let start = m && m[1] !== "" ? +m[1] : NaN, end = m && m[2] !== "" ? +m[2] : size - 1;
+  if (m && m[1] === "" && m[2] !== "") { start = Math.max(0, size - +m[2]); end = size - 1; }   // "bytes=-500": the last 500
+  if (!(start >= 0) || start >= size || end < start) return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });
+  end = Math.min(end, size - 1);
+  return new Response(req.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206,
+    headers: { ...headers, "content-range": `bytes ${start}-${end}/${size}`, "content-length": String(end - start + 1) } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith("/api/")) return api(req, env, ctx, url);
     if (url.pathname === "/stats" || url.pathname === "/stats/" || url.pathname === "/stats.json") return stats(env, url);
+    if (url.pathname.startsWith("/audio/")) return audio(req, env);
     const res = await env.ASSETS.fetch(req);
     if (req.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html") && shouldCount(req))
       ctx.waitUntil(record(req, env, url).catch((e) => console.error("count failed", e)));

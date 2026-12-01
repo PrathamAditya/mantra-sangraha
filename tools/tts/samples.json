@@ -1,0 +1,38 @@
+[
+ {
+  "id": "sample-sa-aryan",
+  "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+  "desc": "Aryan speaks slowly and steadily in a calm, devotional tone, like a priest reciting scripture. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ },
+ {
+  "id": "sample-sa-rohit",
+  "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+  "desc": "Rohit speaks slowly and steadily in a calm, devotional tone, like a priest reciting scripture. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ },
+ {
+  "id": "sample-sa-divya",
+  "text": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन । मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥",
+  "desc": "Divya speaks slowly and steadily in a calm, devotional tone, like someone reciting scripture. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ },
+ {
+  "id": "sample-hi-rohit",
+  "text": "तुम्हारा अधिकार केवल कर्म पर है, उसके फलों पर कभी नहीं। फल को कर्म का हेतु मत बनाओ, और अकर्म में भी आसक्ति न हो।",
+  "desc": "Rohit speaks at a slow, gentle pace in a warm, calm voice. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ },
+ {
+  "id": "sample-hi-divya",
+  "text": "तुम्हारा अधिकार केवल कर्म पर है, उसके फलों पर कभी नहीं। फल को कर्म का हेतु मत बनाओ, और अकर्म में भी आसक्ति न हो।",
+  "desc": "Divya speaks at a slow, gentle pace in a warm, calm voice. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ },
+ {
+  "id": "sample-hi-aryan",
+  "text": "तुम्हारा अधिकार केवल कर्म पर है, उसके फलों पर कभी नहीं। फल को कर्म का हेतु मत बनाओ, और अकर्म में भी आसक्ति न हो।",
+  "desc": "Aryan speaks at a slow, gentle pace in a warm, calm voice. The recording is very clear, with no background noise, and the speaker is close to the microphone.",
+  "seed": 7
+ }
+]
