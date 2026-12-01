@@ -2,6 +2,9 @@
   "name": "mantra-sangraha",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  // the site answers on its own domain and on workers.dev
+  "routes": [{ "pattern": "mantra.amoebax.in", "custom_domain": true }],
+  "workers_dev": true,
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
