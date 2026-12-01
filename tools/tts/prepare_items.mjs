@@ -21,12 +21,12 @@ W.GITA_TEXT.forEach((c, ci) => c.v.forEach((v, vi) => {
   const id = `${ci + 1}-${vi + 1}`;
   items.push({ id: `${id}-sa`, text: saSpeak(v), desc: VOICE.sa, seed: 7 });
   const hi = W.GITA_HI && W.GITA_HI[ci] && W.GITA_HI[ci][vi];
-  if (hi) items.push({ id: `${id}-hi`, text: hi, desc: VOICE.hi, seed: 7 });
+  if (hi && !hi.startsWith("(श्लोक")) items.push({ id: `${id}-hi`, text: hi, desc: VOICE.hi, seed: 7 });  // skip "translated with the next verse" notes
 }));
 
 if (process.argv[2] === "samples") {
   // three voices to compare, on one well-known verse and its meaning
-  const v = W.GITA_TEXT[1].v[46], m = W.GITA_FAMOUS.find((x) => x[0] === 2 && x[1] === 47)[2].hi;
+  const v = W.GITA_TEXT[1].v[46], m = W.GITA_HI ? W.GITA_HI[1][46] : W.GITA_FAMOUS.find((x) => x[0] === 2 && x[1] === 47)[2].hi;
   const s = [
     ["sample-sa-aryan", saSpeak(v), VOICE.sa],
     ["sample-sa-rohit", saSpeak(v), VOICE.sa.replace("Aryan", "Rohit")],
