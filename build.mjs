@@ -404,11 +404,6 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
     ["/puja-vidhi/", "दी", { en: "Do a puja at home", hi: "घर पर पूजा करें" }, { en: "Step by step, with what to offer and what to say.", hi: "क्रम से, क्या अर्पित करें और क्या बोलें।" }],
     ["/kundli/", "ज्यो", { en: "Make a kundli", hi: "कुण्डली बनाएँ" }, { en: "Birth chart, dashas and a summary, worked out from BPHS.", hi: "जन्म कुण्डली, दशाएँ और सार, बृ.पा.हो. से।" }]
   ].map(([h, g, t, d]) => `<a class="door" href="${h}"><span class="door-g" lang="hi" aria-hidden="true">${g}</span><span><b>${Lo(t)}</b><small>${Lo(d)}</small></span></a>`).join("");
-  const steps = [
-    [{ en: "Choose", hi: "चुनें" }, { en: "Start from a god, or from a kind of prayer: chalisa, aarti, mantra, stotra.", hi: "किसी देवता से शुरू करें, या पाठ के प्रकार से: चालीसा, आरती, मन्त्र, स्तोत्र।" }],
-    [{ en: "Read or listen", hi: "पढ़ें या सुनें" }, { en: "Every text is in Devanagari with roman letters. Press हिं at the top for Hindi throughout.", hi: "हर पाठ देवनागरी में है, अर्थ सहित। ऊपर के भाषा बटन से पूरी साइट अंग्रेज़ी में बदल सकते हैं।" }],
-    [{ en: "Keep your place", hi: "याद रखें" }, { en: "Save favourites, mark a paath as read and set a goal. Sign in to keep them on every device.", hi: "पसंदीदा सहेजें, पाठ पूरा होने पर चिह्नित करें, संकल्प रखें। साइन इन करें तो हर डिवाइस पर मिलेगा।" }]
-  ].map(([t, d], i) => `<li><span class="step-n">${Ln(i + 1)}</span><div><b>${Lo(t)}</b><p>${Lo(d)}</p></div></li>`).join("");
   const groupCards = GROUPS.filter((g) => g.id !== "help").map((g) => `<section class="hgroup"><h3>${Lo(g.t)}</h3><div class="hlinks">${groupLinks(g)}</div></section>`).join("");
   page({ path: "/", bodyClass: "home", body: `
 <section class="hero-home sanctum">${TORAN}
@@ -427,13 +422,12 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
   <nav class="doors" aria-label="Start here">${doors}</nav>
   <section id="today" class="today" aria-label="Today"></section>
   <section class="votd" id="votd" aria-label="Verse of the day"></section>
-  <section class="howto">${csec("New here? How to use the site", "पहली बार? साइट ऐसे उपयोग करें", "मार्गदर्शनम्")}<ol class="steps3">${steps}</ol></section>
   ${csec("Pray to a deity", "देवता के अनुसार", "देवदर्शनम्")}
   <div class="gtiles">${tiles}</div>
   ${csec("Everything on the site", "साइट पर सब कुछ", "अनुक्रमणिका")}
   <div class="hgroups">${groupCards}</div>
   <div class="two">
-    <section><h2 class="sec-title">${L("Upcoming festivals", "आनेवाले पर्व")}</h2><div id="fest-next" class="fest-next"></div><a class="linkbtn" href="/festivals/">${L("All festivals", "सभी पर्व")} →</a></section>
+    <section><h2 class="sec-title">${L("Upcoming festivals", "आनेवाले पर्व")}</h2><div id="fest-next" class="fest-next" data-panchang="home"></div><a class="linkbtn" href="/festivals/">${L("All festivals", "सभी पर्व")} →</a></section>
     <section><h2 class="sec-title">${L("Where the texts come from", "पाठ कहाँ से लिए गए")}</h2><div class="books-mini">${books}</div><a class="linkbtn" href="/granth/">${L("All books", "सभी ग्रन्थ")} →</a></section>
   </div>
 </div>`, data: { week, day, votd, fest } });
@@ -465,6 +459,7 @@ const JAPA_DIALOG = `<dialog id="japa"><form method="dialog" class="japa-in">
   <div class="mala"><svg class="mala-svg" viewBox="0 0 260 260" aria-hidden="true"></svg><button type="button" class="tap" data-japa-tap aria-label="Count"><span data-japa-n>0</span><small>${L("of 108", "१०८ में से")}</small></button></div>
   <p data-japa-rounds></p>
   <div class="japa-actions"><button type="button" class="btn" data-japa-undo>${L("Undo", "पीछे")}</button><button type="button" class="btn" data-japa-reset>${L("Reset", "रीसेट")}</button></div>
+<p class="center japa-awake"><label><input type="checkbox" data-japa-awake checked> ${L("Keep the screen on while counting", "गिनते समय स्क्रीन चालू रखें")}</label> <span class="muted">${L("Space or Enter also counts a bead.", "स्पेस या एण्टर दबाने से भी एक मनका गिना जाता है।")}</span></p>
 </form></dialog>`;
 listing("mantra", MANTRAS, mantraCard);
 for (const k of TEXT_KINDS) listing(k, ALL.filter((t) => t.kind === k), (t) => textCard(t));
@@ -614,12 +609,22 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
   const byMonth = MONTHS.map(([en, hi], i) => ({ en, hi, m: i + 1, fs: FESTIVALS.filter((f) => f.m[0] === i + 1) })).filter((x) => x.fs.length);
   page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेण्डर" }, active: "/festivals/", body: `
 <div class="wrap">${crumbs([[null, { en: "Festivals", hi: "पर्व" }]])}
-<header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेण्डर")}</h1><p>${L("Hindu festivals follow the lunar calendar, so their Gregorian dates move every year. Each festival below gives its tithi (lunar day), the usual months, and what to read.", "हिन्दू पर्व चान्द्र पंचांग से चलते हैं, इसलिए अंग्रेज़ी तिथियाँ हर वर्ष बदलती हैं। नीचे हर पर्व की तिथि, सामान्य महीने और पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
+<header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेण्डर")}</h1><p>${L("Hindu festivals follow the lunar calendar, so their dates move every year. The dates below are worked out in your browser from the positions of the Sun and Moon, for the place you choose. What to read is listed with each festival.", "हिन्दू पर्व चान्द्र पंचांग से चलते हैं, इसलिए उनकी तिथियाँ हर वर्ष बदलती हैं। नीचे की तिथियाँ आपके ब्राउज़र में सूर्य और चन्द्रमा की स्थिति से, आपके चुने स्थान के लिए निकाली गई हैं। हर पर्व के साथ पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
+<div class="ftools" data-panchang="festivals"><label>${L("Dates for", "तिथियाँ किसके लिए")} <select data-place aria-label="Place"></select></label><p class="fnow" data-pnow></p></div>
+<div class="ftimeline"></div>
 <div class="months">${byMonth.map((mo) => `<section class="month" data-month="${mo.m}"><h2>${L(mo.en, mo.hi)}</h2>${mo.fs.map((f) => { const g = GOD_PROFILES[f.god];
   return `<article class="fest" id="${f.id}" style="--god:${g.color};--god2:${g.color2}" data-months="${f.m.join(" ")}"><div class="fest-dot"></div><div><h3>${Lo(f.t)} <span class="soon" hidden>${L("coming up", "आनेवाला")}</span></h3><p class="when">${Lo(f.when)}</p><p>${Lo(f.d)}</p>
   <div class="pills static">${godChip(f.god)}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div></div></article>`; }).join("")}</section>`).join("")}</div>
-<section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x) => `<a class="fest-row" href="${url.god(x.god)}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
-<p class="note">${L("Months follow the purnimanta (north Indian) reckoning where the two systems differ. Always check your local panchang for exact dates.", "जहाँ दोनों पद्धतियों में अन्तर है, वहाँ महीने पूर्णिमान्त (उत्तर भारतीय) पद्धति से दिए गए हैं। सटीक तिथि के लिए स्थानीय पंचांग देखें।")}</p></div>` });
+<section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x, i) => `<a class="fest-row" data-vrata="${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}" href="${url.god(x.god)}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
+<details class="fmethod"><summary>${L("How these dates are worked out", "ये तिथियाँ कैसे निकाली जाती हैं")}</summary>
+<ul>
+<li>${L("A tithi is each 12° the Moon gains on the Sun. The moments are found from the Sun’s and Moon’s positions (Astronomy Engine, the same one used for the kundli).", "तिथि चन्द्रमा का सूर्य से हर १२° आगे बढ़ना है। क्षण सूर्य और चन्द्र की स्थिति से निकाले जाते हैं (वही खगोल-गणना जो कुण्डली में प्रयुक्त है)।")}</li>
+<li>${L("Lunar months run from new moon to new moon and are named by the sign the Sun is in at the new moon (Meena is Chaitra, Mesha is Vaishakha, and so on). A month in which the Sun enters no new sign is the leap (adhika) month; festivals are kept in the regular month, except Ganga Dussehra, which Drik Panchang places in the leap month.", "चान्द्र मास अमावस्या से अमावस्या तक चलते हैं और अमावस्या पर सूर्य जिस राशि में हो उससे नाम पाते हैं (मीन में चैत्र, मेष में वैशाख, आदि)। जिस मास में सूर्य किसी नई राशि में प्रवेश न करे, वह अधिक मास है; पर्व सामान्य मास में मनाए जाते हैं, केवल गंगा दशहरा को दृक् पंचांग अधिक मास में रखता है।")}</li>
+<li>${L("Each festival takes the first day on which its tithi holds at the moment its rule asks for: sunrise, forenoon, midday, afternoon, dusk (pradosh) or midnight (nishita). These are the usual rules of the Dharmasindhu and Nirnaya Sindhu tradition as followed by Drik Panchang, in simplified form.", "हर पर्व उस पहले दिन पड़ता है जिस दिन उसकी तिथि उस क्षण रहती है जो उसका नियम माँगता है: सूर्योदय, पूर्वाह्न, मध्याह्न, अपराह्न, प्रदोष या निशीथ। ये धर्मसिन्धु और निर्णयसिन्धु परम्परा के सामान्य नियम हैं, जैसे दृक् पंचांग अपनाता है, सरल रूप में।")}</li>
+<li>${L("Checked against Drik Panchang’s published dates for New Delhi, 2026 and 2027: every festival listed here agrees. The one difference is Holi 2026. When Bhadra lasts past midnight, panchangs differ on the day of Holika Dahan, so both readings are shown.", "दृक् पंचांग की नई दिल्ली के लिए २०२६ और २०२७ की प्रकाशित तिथियों से मिलान किया: यहाँ के सभी पर्व मेल खाते हैं। एकमात्र अन्तर होली २०२६ का है। भद्रा के मध्यरात्रि के बाद तक रहने पर होलिका दहन के दिन पर पंचांग भिन्न हैं, इसलिए दोनों रूप दिए गए हैं।")}</li>
+<li>${L("Sunrise and sunset are for the place chosen. The times of a tithi are given in that place’s local time.", "सूर्योदय और सूर्यास्त चुने हुए स्थान के हैं। तिथि के समय उसी स्थान के स्थानीय समय में दिए गए हैं।")}</li>
+</ul></details>
+<p class="note">${L("Months follow the purnimanta (north Indian) reckoning where the two systems differ. Dates can differ by a day between places and traditions, so check your local panchang or temple for the exact day.", "जहाँ दोनों पद्धतियों में अन्तर है, वहाँ महीने पूर्णिमान्त (उत्तर भारतीय) पद्धति से दिए गए हैं। स्थान और परम्परा के अनुसार तिथि एक दिन भिन्न हो सकती है, इसलिए सही दिन के लिए स्थानीय पंचांग या मन्दिर से पूछें।")}</p></div>` });
 }
 
 /* ---- puja vidhi ---- */
@@ -647,6 +652,7 @@ page({ path: "/japa/", title: { en: "Japa Mala", hi: "जप माला" }, ac
 <div class="mala big"><svg class="mala-svg" viewBox="0 0 260 260" aria-hidden="true"></svg><button type="button" class="tap" data-japa-tap aria-label="Count"><span data-japa-n>0</span><small>${L("of 108", "१०८ में से")}</small></button></div>
 <p class="center" data-japa-rounds></p>
 <div class="japa-actions"><button type="button" class="btn" data-japa-undo>${L("Undo", "पीछे")}</button><button type="button" class="btn" data-japa-reset>${L("Reset", "रीसेट")}</button></div>
+<p class="center japa-awake"><label><input type="checkbox" data-japa-awake checked> ${L("Keep the screen on while counting", "गिनते समय स्क्रीन चालू रखें")}</label> <span class="muted">${L("Space or Enter also counts a bead.", "स्पेस या एण्टर दबाने से भी एक मनका गिना जाता है।")}</span></p>
 <section class="japa-log"><h2 class="sec-title">${L("Your last 7 days", "पिछले ७ दिन")}</h2><div class="bars" data-japa-bars></div><p class="meta center" data-japa-total></p></section>
 </div>`, bodyClass: "japa-page", data: { mantras: Object.fromEntries(MANTRAS.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } });
 
@@ -744,7 +750,7 @@ page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ �
 /* ---------------- assets ---------------- */
 fs.copyFileSync(path.join(ASSETS, "style.css"), path.join(OUT, "assets", "style.css"));
 fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"));
-for (const f of ["kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
+for (const f of ["panchang.js", "panchang-ui.js", "kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
 fs.cpSync(path.join(ASSETS, "fonts"), path.join(OUT, "assets", "fonts"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"), path.join(OUT, "assets", "gods"), { recursive: true });
@@ -752,6 +758,8 @@ if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive:
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
 fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX));
+// every Gita verse, for line-level search: [chapter, verse, Sanskrit, roman]
+fs.writeFileSync(path.join(OUT, "assets", "gita-verses.json"), JSON.stringify(GITA_TEXT.flatMap((c) => c.v.map((v, i) => { const sa = v.x.replace(/॥\s*[०-९0-9.\-–]*\s*॥?/g, "").replace(/\s+/g, " ").trim(); return [c.n, i + 1, sa, translit(sa, "sa")]; }))));
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /api/\nDisallow: /stats\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((x) => !x.startsWith("/404") && !x.startsWith("/account")).map((x) => `<url><loc>${SITE}${x}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(ASSETS, "sw.js"), "utf8").replace("__VERSION__", VERSION));

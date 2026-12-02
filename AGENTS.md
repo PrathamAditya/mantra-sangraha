@@ -1,6 +1,6 @@
 # AGENTS.md: context for anyone (human or AI) working on Mantra Sangraha
 
-Read this first, then README.md (feature-level notes). Last updated 1 Dec 2026.
+Read this first, then README.md (feature-level notes). Last updated 2 Dec 2026.
 
 ## What this is
 An ad-free, tracker-free library of Hindu prayers in English and Hindi, plus a Vedic kundli (birth chart) tool.
@@ -50,6 +50,7 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
     assets/kundli.js     astronomy + Jyotish engine (window.Kundli), runs in the browser and in build.mjs (vm)
     assets/kundli-common.js  shared kundli UI helpers (window.KC): form + place search, chart SVG, saved store
     assets/kundli-text.js    classical descriptions for the kundli summary (window.KTEXT)
+    assets/panchang.js   tithi, lunar months and festival dates for a place (window.Panchang; also runs in Node); panchang-ui.js renders them
     assets/kundli-ui.js  /kundli/ page; kundli-match.js /kundli/match/; account.js /account/
     assets/vendor/astronomy.min.js  Astronomy Engine 2.1.19 (MIT)
     worker/index.js      serves assets, counts visits (D1), /stats dashboard; worker/api.js accounts + /api/geo
@@ -114,6 +115,24 @@ Museum), c. 1825 Brahma (V&A), a 16th-c. Nepali Surya mandala with the grahas (W
 `assets/gods/*.webp` + `src/god-images.js`. Commons rate-limits downloads hard: fetch slowly with a descriptive
 User-Agent. Check every new picture by eye (Shani Deva.jpg has a mouse pointer in it; the crop leaves it out) and
 prefer calm, single-deity scenes.
+
+## Festival calendar and today's panchang (2 Dec 2026)
+`assets/panchang.js` finds festival dates from the Moon and Sun (Astronomy Engine + the Lahiri ayanamsa from kundli.js), in the
+browser, for a place chosen on /festivals/ (18 places, default from the browser time zone). `panchang-ui.js` fills the festivals
+page (dated timeline for the next 13 months, tithi start and end, monthly vratas) and the home page (next five festivals, today's
+tithi and nakshatra on the Today card). app.js loads the engine only where a page has `[data-panchang]`.
+- Month: amanta, named by the Sun's sign at the new moon (Meena = Chaitra); a month with no sankranti is adhika and is skipped.
+  Krishna paksha is named by the purnimanta month (the site's convention). Each festival has a row in `FEST` (month, paksha,
+  tithi, reference moment: sunrise, purvahna, madhyahna, aparahna, sunset, pradosh, nishita). The festival takes the first civil day
+  on which the tithi holds at that moment (nishita uses a 48-minute window); if none, the day the tithi starts.
+- Special cases, all calibrated against Drik Panchang (New Delhi, 2026 and 2027, fetched 2 Dec 2026): Janmashtami moves to the next
+  day if Ashtami still holds at sunrise; Holi gives Holika Dahan the evening before and shows an alternative when Bhadra (first
+  half of Purnima) lasts past midnight (Drik had Holi 4 Mar 2026, the main reading says 3 Mar); Ganga Dussehra uses the adhika
+  month when there is one (Drik); Vaikuntha Ekadashi is the Shukla Ekadashi that falls while the Sun is in sidereal Dhanu (none in
+  2027); Makar Sankranti moves to the next day if the Sun enters Capricorn after sunset.
+- All 24 listed festivals matched Drik for 2026 and 2027 except Holi 2026. Dates can still differ by a day by place and
+  tradition; the page says so. When adding a festival, add it to `FEST` and re-check against a published panchang.
+- `/assets/gita-verses.json` (built by build.mjs) holds every Gita verse for line-level search on /search/.
 
 ## Accounts and data
 Email + password (PBKDF2-SHA256 100k), recovery code instead of reset email, `__Host-ms` HttpOnly session cookie,

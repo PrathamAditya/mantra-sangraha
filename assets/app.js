@@ -176,7 +176,32 @@
     $("[data-japa-tap]", sc).onclick = () => { japa.n++; logJapa(1); if (navigator.vibrate) navigator.vibrate(japa.n % 108 === 0 ? [80, 60, 80] : 8); japaRender(); saveJapa(); };
     $("[data-japa-undo]", sc).onclick = () => { if (japa.n > 0) { japa.n--; logJapa(-1); } japaRender(); saveJapa(); };
     $("[data-japa-reset]", sc).onclick = () => { japa.n = 0; japaRender(); saveJapa(); };
+    const keep = $("[data-japa-awake]", sc);
+    if (keep) { keep.checked = store.get("japa:awake", "1") === "1"; keep.onchange = () => { store.set("japa:awake", keep.checked ? "1" : "0"); wake(); }; }
+    if (!japa.keys) {
+      japa.keys = true;
+      // Space or Enter counts a bead when nothing else has focus (page or open dialog)
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== " " && e.key !== "Enter") return;
+        const t = e.target, tag = t && t.tagName;
+        if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA" || tag === "A" || (tag === "BUTTON" && !t.hasAttribute("data-japa-tap")) || !japa.scope) return;
+        const dlg = $("#japa"), onPage = $("main [data-japa-select]");
+        if (dlg && dlg.open && japa.scope === dlg || onPage && japa.scope !== dlg) { e.preventDefault(); $("[data-japa-tap]", japa.scope).click(); }
+      });
+    }
+    wake();
   }
+  // keep the screen on while counting (Screen Wake Lock, where the browser has it)
+  let lock = null;
+  async function wake() {
+    const keep = $("[data-japa-awake]", japa.scope || document), on = !keep || keep.checked;
+    try {
+      if (lock && !on) { await lock.release(); lock = null; }
+      if (!lock && on && "wakeLock" in navigator && document.visibilityState === "visible") { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); }
+    } catch (e) { lock = null; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && japa.scope) wake(); });
+  $("#japa") && $("#japa").addEventListener("close", async () => { try { if (lock) await lock.release(); } catch (e) { /* ignore */ } lock = null; });
   function saveJapa() { if (japa.id) { const c = store.json("japacount", {}); c[japa.id] = japa.n; store.put("japacount", c); } }
   function openJapa(id) {
     const dlg = $("#japa"); if (!dlg || !pageData || !pageData.mantras) return;
@@ -319,6 +344,8 @@
   const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"] };
   let indexP = null;
   const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()).then((rows) => { rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); }); return rows; }));
+  let versesP = null;
+  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); }); return rows; }));
   const sform = $("[data-search-form]");
   if (sform) {
     const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]");
@@ -342,8 +369,18 @@
         if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
       }
       res.sort((a, b) => b[0] - a[0]);
-      status.innerHTML = Lh(`${res.length} results`, `${devNum(res.length)} परिणाम`);
+      // single verses of the Gita (loaded once, when a search is first typed)
+      let verses = [];
+      if (toks.some((t) => t.length >= 3)) {
+        try {
+          for (const v of await loadVerses()) { if (toks.every((t) => v._t.includes(t) || (t.length > 3 && /[a-z]/.test(t) && v._ta.includes(noA(t))))) verses.push(v); }
+        } catch (e) { verses = []; }
+      }
+      const total = res.length + verses.length;
+      status.innerHTML = Lh(`${total} results`, `${devNum(total)} परिणाम`);
+      const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
       out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
+        + (verses.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + verses.slice(0, 30).map(vrow).join("") + (verses.length > 30 ? `<p class="empty">${Lh(`${verses.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(verses.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
         || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")}</p>`;
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 120); });
@@ -478,6 +515,15 @@
   }
   refreshAccount();
   window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f) };
+
+  /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
+  if ($("[data-panchang]")) {
+    const v = ($("script[src*='/assets/app.js']").src.split("?")[1] || "");
+    (function load(list) {
+      if (!list.length) return;
+      const s = document.createElement("script"); s.src = list[0] + "?" + v; s.onload = () => load(list.slice(1)); document.head.appendChild(s);
+    })(["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-ui.js"]);
+  }
 
   /* ---------- offline ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(() => {});
