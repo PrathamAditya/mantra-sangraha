@@ -10,6 +10,7 @@ const W = {};
 const ctx = vm.createContext({ window: W });
 for (const f of ["data.js", "texts.js", "gita.js", "veda.js", "gods.js", "library.js"])
   vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, { filename: f });
+if (fs.existsSync(path.join(SRC, "veda-more.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "veda-more.js"), "utf8"), ctx, { filename: "veda-more.js" });
 if (fs.existsSync(path.join(SRC, "videos.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "videos.js"), "utf8"), ctx, { filename: "videos.js" });
 // optional: Hindi meaning of every Gita verse (src/gita-hi.js) and the spoken Gita (audio/gita/<chapter>.mp3 + .json)
 if (fs.existsSync(path.join(SRC, "gita-hi.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "gita-hi.js"), "utf8"), ctx, { filename: "gita-hi.js" });
@@ -35,7 +36,7 @@ const KINDS = {
   stotra:  { en: "Stotra", hi: "स्तोत्र", pl: { en: "Stotras", hi: "स्तोत्र" }, intro: { en: "Sanskrit hymns, many by Adi Shankaracharya, checked against old printed editions.", hi: "संस्कृत स्तोत्र, अधिकतर आदि शंकराचार्य के, पुराने मुद्रित संस्करणों से मिलाकर जाँचे हुए।" } },
   stuti:   { en: "Stuti", hi: "स्तुति", pl: { en: "Stutis", hi: "स्तुतियाँ" }, intro: { en: "Prayers of praise from Tulsidas, the Devi Mahatmya and Shankaracharya.", hi: "तुलसीदास, देवी माहात्म्य और शंकराचार्य की स्तुतियाँ।" } },
   paath:   { en: "Paath", hi: "पाठ", pl: { en: "Paath", hi: "पाठ" }, intro: { en: "Longer recitations such as the Vishnu Sahasranama, Shri Suktam and Aditya Hridayam.", hi: "लम्बे पाठ, जैसे विष्णु सहस्रनाम, श्री सूक्त और आदित्यहृदय।" } },
-  veda:    { en: "Veda & Upanishad", hi: "वेद व उपनिषद्", pl: { en: "Vedas & Upanishads", hi: "वेद व उपनिषद्" }, intro: { en: "Hymns of the Rigveda and two Upanishads.", hi: "ऋग्वेद के सूक्त और दो उपनिषद्।" } },
+  veda:    { en: "Veda & Upanishad", hi: "वेद व उपनिषद्", pl: { en: "Vedas & Upanishads", hi: "वेद व उपनिषद्" }, intro: { en: "Hymns from the Rigveda, Yajurveda, Samaveda and Atharvaveda, and two Upanishads.", hi: "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद के सूक्त, और दो उपनिषद्।" } },
   bhajan:  { en: "Bhajan", hi: "भजन", pl: { en: "Bhajans of the saints", hi: "सन्तों के भजन" }, intro: { en: "Songs of Mirabai, Surdas, Tulsidas, Narsinh Mehta and Tukaram.", hi: "मीराबाई, सूरदास, तुलसीदास, नरसी मेहता और तुकाराम के पद।" } }
 };
 const TEXT_KINDS = ["chalisa", "aarti", "stotra", "stuti", "paath", "veda", "bhajan"];
@@ -55,10 +56,13 @@ for (const t of ALL) if (!BOOK_OF[t.id] && (t.kind === "aarti" || t.kind === "ch
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nl = (s) => esc(s).replace(/\n/g, "<br>");
-const L = (en, hi, tag = "span") => `<${tag} class="l-en">${en}</${tag}><${tag} class="l-hi" lang="hi">${hi}</${tag}>`;
+// Hindi text never shows 1 2 3: digits outside HTML tags become Devanagari
+const hiDigits = (s) => String(s).replace(/(<[^>]*>)|(?<![A-Za-z\d])\d+/g, (m, tag) => tag || m.replace(/\d/g, (d) => "०१२३४५६७८९"[d]));
+const L = (en, hi, tag = "span") => `<${tag} class="l-en">${en}</${tag}><${tag} class="l-hi" lang="hi">${hiDigits(hi)}</${tag}>`;
 const Lo = (o, tag) => L(esc(o.en), esc(o.hi), tag);
 const devNum = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
 const Ln = (n) => L(String(n), devNum(n));
+const Lp = (n) => L(String(n), `(${devNum(n)})`); // list numbers: 1 in English, (१) in Hindi
 const url = { text: (id) => `/read/${id}/`, god: (id) => `/gods/${id}/`, gita: (n) => `/gita/${n}/`, kind: (k) => `/${k}/`, mantra: (id) => `/mantra/#${id}` };
 const itemUrl = (id) => (TEXT[id] ? url.text(id) : MANTRA[id] ? url.mantra(id) : "#");
 const itemTitle = (id) => (TEXT[id] || MANTRA[id]).t;
@@ -142,7 +146,7 @@ const GROUPS = [
     ...["mantra", "chalisa", "aarti", "stotra", "stuti", "paath", "bhajan"].map((k) => [`/${k}/`, KINDS[k].pl, { en: `${kindCount(k)} texts`, hi: `${devNum(kindCount(k))} पाठ` }])] },
   { id: "books", t: { en: "Scriptures", hi: "ग्रन्थ" }, items: [
     ["/gita/", { en: "Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, { en: "All 700 verses, chapter by chapter", hi: "सभी ७०० श्लोक, अध्याय अनुसार" }],
-    ["/veda/", KINDS.veda.pl, { en: "Rigveda hymns and Upanishads", hi: "ऋग्वेद के सूक्त और उपनिषद्" }],
+    ["/veda/", KINDS.veda.pl, { en: "Hymns of the four Vedas and Upanishads", hi: "चारों वेदों के सूक्त और उपनिषद्" }],
     ["/granth/", { en: "Library", hi: "ग्रन्थ-सूची" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
   { id: "worship", t: { en: "Worship at home", hi: "घर पर पूजा" }, items: [
     ["/gods/", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Stories, festivals and offerings for 20 deities", hi: "२० देवताओं की कथाएँ, पर्व और भोग" }],
@@ -341,6 +345,7 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
   ${labEn ? `<span class="vk">${L(esc(labEn), esc(labHi))}${famous ? ` <span class="star">${L("well-known verse", "प्रसिद्ध श्लोक")}</span>` : ""}</span>` : ""}
   ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
   <p class="vx" lang="${lang}">${nl(text)}</p>
+  <button type="button" class="vmark" data-mark="${i}"></button>
   <p class="rom vr">${nl(translit(text, lang))}</p>
   ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${ref}
 </li>`;
@@ -506,7 +511,7 @@ for (const t of ALL) {
     <p class="meta">${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p></div>
   </header>
   <details class="r-about" open><summary>${L("About this text", "इस पाठ के बारे में")}</summary><p>${Lo(t.about)}</p>
-    <p class="r-src">${t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
+    <p class="r-src">${t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
   ${ytBlock(t.id, t.t.en + (t.kind === "aarti" && !/aarti/i.test(t.t.en) ? " aarti" : ""))}
   ${readerTools(t.id, t.kind === "aarti")}
   <ol class="verses">${versesHTML(t.v, t.lang, { refrain: t.refrain, kind: t.kind })}</ol>
@@ -567,7 +572,7 @@ ${gm.length ? JAPA_DIALOG : ""}`, data: gm.length ? { mantras: Object.fromEntrie
   <p class="lead">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. Every verse is given in Sanskrit with its Hindi meaning from Lokmanya Tilak’s Gita Rahasya (Hindi translation by Madhavrao Sapre, 1917)." + (ANY_AUDIO_FN() ? " Each chapter can also be heard verse by verse." : ""), "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं: कर्म, ज्ञान, ध्यान और भक्ति। हर श्लोक संस्कृत में है, साथ में लोकमान्य तिलक के गीतारहस्य से हिन्दी अर्थ (हिन्दी अनुवाद माधवराव सप्रे, १९१७)।" + (ANY_AUDIO_FN() ? " हर अध्याय श्लोक-दर-श्लोक सुना भी जा सकता है।" : ""))}</p></div>
   <div class="god-art">${mandala("#1e3a8a", "#f59e0b", 18, "mandala")}<span class="glyph" lang="hi">गी</span></div>
 </div></section>
-<div class="wrap"><ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Ln(c.n)}</span><span><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></span></a></li>`).join("")}</ol>
+<div class="wrap"><ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Lp(c.n)}</span><span><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></span></a></li>`).join("")}</ol>
 <section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section></div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
@@ -635,7 +640,7 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
 <div class="wrap">${crumbs([[null, { en: "Puja Vidhi", hi: "पूजा विधि" }]])}
 <header class="page-head"><h1>${L("Daily home puja", "दैनिक गृह पूजा")}</h1><p>${L("A simple panchopachara puja anyone can do, step by step. Tick the steps as you go; ticks reset each day.", "सरल पंचोपचार पूजा, क्रम से, जिसे कोई भी कर सकता है। हर चरण पूरा होने पर टिक करें; टिक हर दिन नए सिरे से शुरू होते हैं।")}</p></header>
 <section class="vidhi-block"><div class="v-prog"><i></i></div><p class="meta" data-steps-done></p>
-<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Ln(i + 1)}</span></label><div class="step-body"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p>
+<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Lp(i + 1)}</span></label><div class="step-body"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p>
   ${s.items ? `<p class="lbl2">${L("Keep ready", "तैयार रखें")}</p><div class="pills static">${s.items.en.map((x, j) => `<span class="pill">${L(esc(x), esc(s.items.hi[j]))}</span>`).join("")}</div>` : ""}
   ${s.list ? `<ul class="offer">${s.list.en.map((x, j) => `<li>${L(esc(x), esc(s.list.hi[j]))}</li>`).join("")}</ul>` : ""}${saBlock(s.sa)}${link(s.link)}</div></li>`).join("")}</ol>
 <button type="button" class="btn" data-vidhi-reset>${L("Start again", "फिर से शुरू करें")}</button></section>
@@ -719,6 +724,7 @@ page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे �
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
 <header class="page-head"><h1>${L("Saved & your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
+<h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
 <h2 class="sec-title">${L("Paath completed", "पूर्ण पाठ")}</h2><div class="results" data-paathlist></div></div>` });
 page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व परिचय" }, body: `
 <div class="wrap narrow">${crumbs([[null, { en: "About", hi: "परिचय" }]])}
@@ -872,7 +878,7 @@ function KUNDLI_PAGES() {
 <p>${L("Two parts: the astronomy that places the planets, and the rules of Brihat Parashara Hora Shastra (BPHS) that turn those positions into a kundli. References are to chapter and verse of the Sanskrit text on Wikisource.", "दो भाग: ग्रहों की स्थिति निकालनेवाला गणित, और बृहत्पाराशरहोराशास्त्र के नियम जो उन स्थितियों से कुण्डली बनाते हैं। सन्दर्भ विकिस्रोत पर उपलब्ध संस्कृत पाठ के अध्याय और श्लोक के हैं।")}</p></header>
 <div class="prose kmethod">
 <h2>${L("1. Where the planets are", "१. ग्रह कहाँ हैं")}</h2>
-<p>${L("Positions come from <a href=\"https://github.com/cosinekitty/astronomy\">Astronomy Engine</a> by Don Cross: the VSOP87 theory for the Sun and planets, the Moon from the Improved Lunar Ephemeris based on E. W. Brown’s theory, and IAU 2000B nutation. Positions are apparent (corrected for light-time and aberration), seen from the centre of the Earth.", "स्थितियाँ डॉन क्रॉस के <a href=\"https://github.com/cosinekitty/astronomy\">एस्ट्रोनॉमी इंजन</a> से आती हैं: सूर्य और ग्रहों के लिए VSOP87 सिद्धान्त, चन्द्र के लिए ई. डब्ल्यू. ब्राउन के सिद्धान्त पर आधारित इम्प्रूव्ड लूनर एफ़ेमेरिस, और IAU 2000B अयन-चलन। स्थितियाँ दृश्य हैं (प्रकाश-काल और विपथन संशोधित), पृथ्वी के केन्द्र से देखी हुई।").replace("लिए VSOP87 सिद्धान्त", "लिए वीएसओपी-८७ सिद्धान्त").replace("और IAU 2000B अयन-चलन", "और आईएयू २००० बी नूटेशन")}</p>
+<p>${L("Positions come from <a href=\"https://github.com/cosinekitty/astronomy\">Astronomy Engine</a> by Don Cross: the VSOP87 theory for the Sun and planets, the Moon from the Improved Lunar Ephemeris based on E. W. Brown’s theory, and IAU 2000B nutation. Positions are apparent (corrected for light-time and aberration), seen from the centre of the Earth.", "स्थितियाँ डॉन क्रॉस के <a href=\"https://github.com/cosinekitty/astronomy\">एस्ट्रोनॉमी इंजन</a> से आती हैं: सूर्य और ग्रहों के लिए VSOP87 सिद्धान्त, चन्द्र के लिए ई. डब्ल्यू. ब्राउन के सिद्धान्त पर आधारित इम्प्रूव्ड लूनर एफ़ेमेरिस, और आई.ए.यू. २०००बी अयन-चलन। स्थितियाँ दृश्य हैं (प्रकाश-काल और विपथन संशोधित), पृथ्वी के केन्द्र से देखी हुई।").replace("लिए VSOP87 सिद्धान्त", "लिए वीएसओपी-८७ सिद्धान्त").replace("और आई.ए.यू. २०००बी अयन-चलन", "और आईएयू २००० बी नूटेशन")}</p>
 <p>${L("Before publishing, the results were compared with the Swiss Ephemeris, which most astrology software uses, on 120 random charts between 1850 and 2090. The largest differences: planets 12 arcseconds, Moon 47 arcseconds, Lagna 2 arcseconds, Rahu under 1 arcsecond (mean node) or 32 arcseconds (true node). A degree has 3,600 arcseconds, so none of these can move a planet into another sign or nakshatra except within a few seconds of a boundary.", "प्रकाशन से पहले परिणाम स्विस एफ़ेमेरिस (जिसे अधिकतर ज्योतिष सॉफ़्टवेयर प्रयोग करते हैं) से १८५० से २०९० के बीच की १२० यादृच्छिक कुण्डलियों पर मिलाए गए। सबसे बड़ा अन्तर: ग्रह १२ विकला, चन्द्र ४७ विकला, लग्न २ विकला, राहु १ विकला से कम (मध्यम) या ३२ विकला (स्पष्ट)। एक अंश में ३,६०० विकला होती हैं, इसलिए सीमा के बिलकुल पास के अतिरिक्त कोई ग्रह दूसरी राशि या नक्षत्र में नहीं जा सकता।")}</p>
 <p>${L("Rahu is the Moon’s ascending node. The mean node uses the formula in Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed., 1998), eq. 47.7. The true node is worked out from the Moon’s orbit at the moment of birth. Ketu is always opposite Rahu.", "राहु चन्द्र का आरोही पात है। मध्यम पात ज्याँ मीयस की <i>एस्ट्रोनॉमिकल एल्गोरिद्म्स</i> (द्वितीय संस्करण, १९९८) के सूत्र ४७.७ से है। स्पष्ट पात जन्म के क्षण की चन्द्र-कक्षा से निकाला जाता है। केतु सदा राहु के सामने रहता है।")}</p>
 <h2>${L("2. The sidereal zodiac", "२. निरयन राशिचक्र")}</h2>

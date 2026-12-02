@@ -139,6 +139,21 @@
       <p class="mtotal"><b>${pts(total)}</b> <span>${Lh("of 36 gunas", "/ ३६ गुण")}</span></p>
       <div class="mbar" role="img" aria-label="${total} of 36"><span style="width:${pct.toFixed(1)}%"></span><i style="left:${(18 / 36 * 100).toFixed(1)}%"></i></div>
       <p class="mverdict">${verdict(total)}${open.length ? Lh(`, but with ${open.length > 1 ? "Nadi and Bhakoot dosha" : open[0][0] + " dosha"} and no exception that removes it. Many almanacs treat that as more important than the total.`, `, परन्तु ${open.length > 1 ? "नाड़ी और भकूट दोष" : open[0][1] + " दोष"} है और उसे हटानेवाला कोई अपवाद नहीं। कई पंचांग इसे कुल गुणों से अधिक महत्त्व देते हैं।`) : m.nadi.dosha || m.bhakoot.dosha ? Lh(". A dosha is present but an exception applies; see below.", "। दोष है पर अपवाद लागू होता है; नीचे देखें।") : "."}</p></section>`;
+    // a plain reading of the result, built only from what was calculated above
+    const listE = (ks) => ks.map((k) => KOOTA[k.id][0]).join(", "), listH = (ks) => ks.map((k) => KOOTA[k.id][1]).join(", ");
+    const pe = (() => { const w = Math.floor(total), h = total - w >= 0.5; return w || !h ? `${w}${h ? "½" : ""}` : "½"; })(), ph = pe.replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+    const full = m.kootas.filter((k) => k.score === k.max), none = m.kootas.filter((k) => k.score === 0);
+    const mgDiff = m.manglik.a !== m.manglik.b;
+    const general = `<section class="ksec mgeneral"><h2>${Lh("In general", "सामान्य विवेचन")}</h2>
+      <p>${Lh(`${esc(na)} and ${esc(nb)} score ${pe} of 36. ${total >= 25 ? "That is a good result" : total >= 18 ? "That is above the 18 points most families ask for" : "That is below the 18 points most families ask for"}.`,
+        `${esc(na)} और ${esc(nb)} को ३६ में से ${ph} गुण मिले हैं। ${total >= 25 ? "यह अच्छा परिणाम है" : total >= 18 ? "यह उन १८ गुणों से ऊपर है जो अधिकतर परिवार माँगते हैं" : "यह उन १८ गुणों से कम है जो अधिकतर परिवार माँगते हैं"}।`)}
+      ${full.length ? Lh(` Full marks in ${listE(full)}.`, ` पूरे अंक: ${listH(full)}।`) : ""}${none.length ? Lh(` Nothing scored in ${listE(none)}.`, ` शून्य अंक: ${listH(none)}।`) : ""}</p>
+      <p>${m.nadi.dosha || m.bhakoot.dosha
+        ? Lh(`${m.nadi.dosha ? "Nadi dosha" : ""}${m.nadi.dosha && m.bhakoot.dosha ? " and " : ""}${m.bhakoot.dosha ? "Bhakoot dosha" : ""} ${m.nadi.dosha && m.bhakoot.dosha ? "are" : "is"} present${(m.nadi.dosha && !m.nadi.ex.length) || (m.bhakoot.dosha && !m.bhakoot.ex.length) ? "" : ", and the exception given in Muhurta Chintamani applies"}. See the remedies below.`,
+          `${m.nadi.dosha ? "नाड़ी दोष" : ""}${m.nadi.dosha && m.bhakoot.dosha ? " और " : ""}${m.bhakoot.dosha ? "भकूट दोष" : ""} है${(m.nadi.dosha && !m.nadi.ex.length) || (m.bhakoot.dosha && !m.bhakoot.ex.length) ? "" : ", और मुहूर्तचिन्तामणि में दिया गया अपवाद लागू होता है"}। नीचे उपाय देखें।`)
+        : Lh("Neither Nadi nor Bhakoot dosha is present, which are the two that families look at most.", "न नाड़ी दोष है, न भकूट दोष, जिन्हें परिवार सबसे अधिक देखते हैं।")}
+        ${mgDiff ? Lh(" Only one of them has Mangal dosha.", " केवल एक में मंगल दोष है।") : m.manglik.a ? Lh(" Both have Mangal dosha, which is traditionally taken to cancel out.", " दोनों में मंगल दोष है, जिसे परम्परा से परस्पर निरस्त माना जाता है।") : Lh(" Neither has Mangal dosha.", " किसी में मंगल दोष नहीं।")}</p>
+      <p class="muted small">${Lh("Guna milan compares only the two Moons. It does not look at the rest of the chart, the running dashas or the people themselves, so treat it as one input.", "गुण मिलान केवल दोनों चन्द्रमाओं की तुलना करता है। यह शेष कुण्डली, चल रही दशाओं या स्वयं व्यक्तियों को नहीं देखता, इसलिए इसे एक आधार भर मानें।")}</p></section>`;
     const row = (k) => { const [va, vb] = value(k), K8 = KOOTA[k.id];
       return `<tr><th scope="row">${Lh(K8[0], K8[1])} <small class="kn">${Lh(`max ${k.max}`, `अधिकतम ${devNum(k.max)}`)}</small><span class="mdesc">${Lh(K8[2], K8[3])}</span></th><td>${va}</td><td>${vb}</td>
         <td class="mpts"><b>${pts(k.score)}</b><span class="mmini"><span style="width:${(k.score / k.max * 100).toFixed(0)}%"></span></span></td></tr>
@@ -159,6 +174,32 @@
       <div class="mdosha ${mBoth ? "ok" : "bad"}"><h3>${Lh("Mangal dosha", "मंगल दोष")}</h3><p>${mgLine(na, mgA)}${Lh(".", "।")}<br>${mgLine(nb, mgB)}${Lh(".", "।")}</p><p>${mBoth ? (m.manglik.a ? Lh("Both have it, which is traditionally taken to cancel out.", "दोनों में है, जिसे परम्परा से परस्पर निरस्त माना जाता है।") : Lh("Neither has it.", "किसी में नहीं।")) : Lh("Only one has it. Families differ widely on how much weight to give this and which exceptions to apply.", "केवल एक में है। इसे कितना महत्त्व दें और कौन से अपवाद मानें, इस पर परिवारों में बहुत मतभेद है।")}</p></div>
       </div></section>`;
 
+    // upayas: each item says where it comes from, so a reader can tell the text from later practice
+    const TAG = { text: ["In the text", "मूल पाठ में"], comm: ["Commentary", "टीका में"], trad: ["Popular tradition", "लोक-परम्परा"], none: ["No remedy found", "कोई उपाय नहीं मिला"] };
+    const it = (tag, en, hi) => `<li><span class="mtag mtag-${tag}">${Lh(TAG[tag][0], TAG[tag][1])}</span> ${Lh(en, hi)}</li>`;
+    const blk = (title, items) => `<div class="mupaya"><h3>${title}</h3><ul>${items.join("")}</ul></div>`;
+    const ups = [];
+    if (m.nadi.dosha) ups.push(blk(Lh("Nadi dosha", "नाड़ी दोष"), m.nadi.ex.length
+      ? [it("text", "An exception applies (shown above), so the text treats the dosha as cancelled: Muhurta Chintamani 6.35.", "ऊपर दिखाया अपवाद लागू होता है, इसलिए पाठ इस दोष को निरस्त मानता है: मुहूर्तचिन्तामणि ६.३५।")]
+      : [it("text", "Muhurta Chintamani 6.34 names the fault but gives no remedy in the verse. Its cancellations are in 6.35: same Moon sign with different nakshatras, or the same nakshatra in different signs or padas.", "मुहूर्तचिन्तामणि ६.३४ दोष बताता है, पर श्लोक में उपाय नहीं देता। निरस्त होने की स्थितियाँ ६.३५ में हैं: एक राशि पर अलग नक्षत्र, या एक नक्षत्र पर अलग राशि या चरण।"),
+         it("comm", "The Piyushadhara commentary on 6.34 quotes a remedy: Mahamrityunjaya japa and homa, and gifts of gold, cows, grain and cloth.", "६.३४ पर पीयूषधारा टीका एक उपाय उद्धृत करती है: महामृत्युंजय जप व होम, और स्वर्ण, गौ, अन्न व वस्त्र का दान।")]));
+    if (m.bhakoot.dosha) ups.push(blk(Lh("Bhakoot dosha", "भकूट दोष"), m.bhakoot.ex.length
+      ? [it("text", "An exception applies (shown above): the two Moon-sign lords are the same or friends. Muhurta Chintamani 6.32.", "ऊपर दिखाया अपवाद लागू होता है: दोनों राशि-स्वामी एक हैं या मित्र हैं। मुहूर्तचिन्तामणि ६.३२।")]
+      : [it("text", "Muhurta Chintamani 6.32 cancels it when the sign lords are the same or friends. That does not apply here.", "मुहूर्तचिन्तामणि ६.३२ इसे तब निरस्त करता है जब राशि-स्वामी एक हों या मित्र हों। यहाँ वह लागू नहीं है।"),
+         it("none", "The classical texts we checked give no remedy for it; the cancellations are the traditional answer.", "हमारे देखे हुए शास्त्रीय ग्रन्थ इसका कोई उपाय नहीं देते; निरस्त होने की स्थितियाँ ही परम्परागत उत्तर हैं।")]));
+    if (m.gana.dosha) ups.push(blk(Lh("Gana dosha", "गण दोष"), m.gana.ex.length
+      ? [it("text", "An exception applies (shown above). Muhurta Chintamani 6.33 and 6.35.", "ऊपर दिखाया अपवाद लागू होता है। मुहूर्तचिन्तामणि ६.३३ व ६.३५।")]
+      : [it("text", "Muhurta Chintamani 6.33 cancels it when the sign lords and the navamsha lords are friends; 6.35 cancels it for the same sign or nakshatra with a difference as under Nadi.", "मुहूर्तचिन्तामणि ६.३३ इसे तब निरस्त करता है जब राशि-स्वामी और नवांश-स्वामी मित्र हों; ६.३५ नाड़ी की तरह एक राशि या नक्षत्र के भेद में इसे निरस्त करता है।"),
+         it("none", "No remedy is given for it in the texts we checked.", "हमारे देखे हुए ग्रन्थों में इसका कोई उपाय नहीं दिया गया।")]));
+    if (mgDiff) ups.push(blk(Lh("Mangal dosha", "मंगल दोष"), [
+      it("text", "Brihat Parashara Hora Shastra 80.47 speaks of Mars in the 1st, 4th, 7th, 8th or 12th house from the Lagna as a widowhood yoga when no benefic aspects or joins it. It does not count from the Moon or Venus; that is later practice. Verse 80.49 says the yoga is cancelled when the partner has the matching yoga.", "बृहत्पाराशर होराशास्त्र ८०.४७ लग्न से १, ४, ७, ८ या १२वें भाव में मंगल को, जब उस पर कोई शुभ दृष्टि या योग न हो, वैधव्य योग कहता है। इसमें चन्द्र या शुक्र से गणना नहीं है; वह बाद की परम्परा है। श्लोक ८०.४९ के अनुसार जोड़ीदार में वैसा ही योग हो तो यह भंग हो जाता है।"),
+      it("text", "Muhurta Chintamani 6.7 prescribes, for such a yoga, Savitri or Pippala vrata, or first marrying the girl to an image of Vishnu, a pipal tree or a water pot (kumbha), and then to the groom.", "मुहूर्तचिन्तामणि ६.७ ऐसे योग में सावित्री या पैप्पल व्रत, या कन्या का पहले विष्णु की मूर्ति, पीपल या कुम्भ से विवाह कराकर फिर वर को देना बताता है।"),
+      it("text", "Brihat Parashara Hora Shastra chapter 84 describes graha shanti: an image of the planet, its mantra, havan and feeding Brahmins.", "बृहत्पाराशर होराशास्त्र का अध्याय ८४ ग्रह-शान्ति बताता है: ग्रह की प्रतिमा, उसका मन्त्र, हवन और ब्राह्मण-भोजन।"),
+      it("comm", "Mangalnath temple in Ujjain: the Skanda Purana (Avanti Khanda) tells of Mars born of Shiva and of worship on Tuesday at the linga on the Shipra. It does not mention marriage.", "उज्जैन का मंगलनाथ: स्कन्द पुराण (अवन्ती खण्ड) में शिव से मंगल के जन्म और शिप्रा तट पर शिवलिंग की मंगलवार की पूजा का वर्णन है। उसमें विवाह का उल्लेख नहीं है।"),
+      it("trad", "Tuesday fasts, Hanuman worship, the Mars mantra, and gifts of red lentils, red cloth or coral. We found no classical text for these.", "मंगलवार का व्रत, हनुमान जी की उपासना, मंगल का मन्त्र, और मसूर, लाल वस्त्र या मूँगे का दान। इनके लिए हमें कोई शास्त्रीय ग्रन्थ नहीं मिला।")]));
+    const upaya = `<section class="ksec"><h2>${Lh("Upayas (remedies)", "उपाय")}</h2>
+      ${ups.length ? ups.join("") : `<p>${Lh("No dosha here needs a remedy.", "यहाँ किसी दोष के लिए उपाय की आवश्यकता नहीं।")}</p>`}
+      <p class="muted small">${Lh("Each item says whether it is in the text, only in a commentary, or popular tradition. Verse numbers follow the method page; editions number a little differently (the verse on a shared sign or nakshatra is 6.37 in the Kedar Datt Joshi edition). These are devotional practices, not guarantees; nothing here can predict how a marriage will go, and many families set doshas aside altogether.", "हर बिन्दु बताता है कि वह मूल पाठ में है, केवल टीका में, या लोक-परम्परा है। श्लोक-संख्या विधि-पृष्ठ के अनुसार है; संस्करणों में संख्या थोड़ी भिन्न है (एक राशि या नक्षत्र वाला श्लोक केदारदत्त जोशी संस्करण में ६.३७ है)। ये भक्ति-परक आचार हैं, कोई गारण्टी नहीं; इनसे विवाह का भविष्य नहीं बताया जा सकता, और बहुत से परिवार दोषों को मानते ही नहीं।")}</p></section>`;
     const fig = (c, n) => `<figure class="kfig">${C.chartSVG(style, c.r.lagna, C.chartItems(c.r, 1), ["Rashi", "राशि", "D1"])}<figcaption>${esc(n)} · ${Lh("Lagna", "लग्न")} ${sName(c.r.lagna)} · ${Lh("Moon", "चन्द्र")} ${sName(c.r.planets.Mo.sign)}, ${nak(c.r.planets.Mo.nak)} ${Nn(c.r.planets.Mo.pada)}</figcaption></figure>`;
     const enc = (d) => C.b64(JSON.stringify(C.slim(d)));
     const charts = `<section class="ksec"><div class="ksec-h"><h2>${Lh("Birth charts", "जन्म कुण्डलियाँ")}</h2>${C.styleToggle(style)}</div>
@@ -168,7 +209,7 @@
     const dashas = `<section class="ksec"><h2>${Lh("Running dashas", "चल रही दशाएँ")}</h2><div class="facts"><div class="fact"><span>${esc(na)}</span><b>${cur(a)}</b></div><div class="fact"><span>${esc(nb)}</span><b>${cur(b)}</b></div></div>
       <p class="muted small">${Lh("Astrologers usually also look at the dashas both will run in the years after marriage, the 7th house and its lord, and Venus, none of which guna milan counts.", "ज्योतिषी सामान्यतः विवाह के बाद के वर्षों की दोनों की दशाएँ, सातवाँ भाव और उसका स्वामी, और शुक्र भी देखते हैं, जिन्हें गुण मिलान नहीं गिनता।")}</p></section>`;
     const foot = `<p class="muted small kfoot">${Lh("Ashtakoota points follow the tables used in North Indian almanacs; the rules come from texts on muhurta such as Muhurta Chintamani, not from BPHS. <a href=\"/kundli/method/#matching\">How matching is calculated</a>. A score is a starting point for a conversation, not a verdict on two people.", "अष्टकूट के अंक उत्तर भारतीय पंचांगों की सारणियों के अनुसार हैं; ये नियम मुहूर्तचिन्तामणि जैसे मुहूर्त-ग्रन्थों से हैं, बृ.पा.हो. से नहीं। <a href=\"/kundli/method/#matching\">मिलान की गणना कैसे होती है</a>। गुण बातचीत का आरम्भ हैं, दो व्यक्तियों पर अन्तिम निर्णय नहीं।")}</p>`;
-    out.innerHTML = head + score + table + doshas + charts + dashas + foot;
+    out.innerHTML = head + score + general + table + doshas + upaya + charts + dashas + foot;
     out.hidden = false;
   }
 

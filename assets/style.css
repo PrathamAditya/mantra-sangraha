@@ -1020,3 +1020,20 @@ body.listening .verse { cursor: pointer; }
 .japa-awake { margin: 4px 0 14px; font-size: .88rem; }
 .japa-awake label { font-weight: 600; margin-right: 6px; }
 .fest-row[data-vrata] { row-gap: 2px; }
+
+/* bookmark under each verse, Hindi list numbers in brackets */
+.vmark { display: block; margin: 4px auto 0; border: 0; background: transparent; color: var(--muted); font-size: .78rem; padding: 2px 8px; border-radius: 6px; cursor: pointer; opacity: .55; }
+.vmark:hover, .vmark:focus-visible, .vmark.on { opacity: 1; color: var(--accent); }
+.vmark.on { font-weight: 600; }
+@media (hover: none) { .vmark { opacity: .8; } }
+[data-lang="hi"] .chn { width: 52px; font-size: 1.2rem; }
+[data-lang="hi"] .num { width: auto; min-width: 34px; padding: 0 8px; border-radius: 16px; height: 30px; }
+
+/* kundli milan: general reading and upayas */
+.mgeneral p { margin: 0 0 8px; }
+.mupaya { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 10px 14px; margin: 0 0 10px; }
+.mupaya h3 { margin: 0 0 6px; font-size: 1rem; }
+.mupaya ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.mupaya li { font-size: .92rem; line-height: 1.55; }
+.mtag { display: inline-block; font-size: .7rem; font-weight: 650; letter-spacing: .03em; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); margin-right: 4px; vertical-align: 1px; }
+.mtag-text { color: var(--accent); border-color: currentColor; }

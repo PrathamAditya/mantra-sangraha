@@ -10,7 +10,7 @@
     json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
   };
-  const SYNC_KEYS = ["favs", "paath", "goals", "japalog"];
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "bookmarks"];
   let syncSoon = () => {};
   const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
   const T = (en, hi) => (lang() === "hi" ? hi : en);
@@ -18,7 +18,8 @@
   const N = (n) => (lang() === "hi" ? devNum(n) : String(n));
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const nl = (s) => esc(s).replace(/\n/g, "<br>");
-  const Lh = (en, hi) => `<span class="l-en">${en}</span><span class="l-hi" lang="hi">${hi}</span>`;
+  const hiDigits = (s) => String(s).replace(/(<[^>]*>)|(?<![A-Za-z\d])\d+/g, (m, tag) => tag || m.replace(/\d/g, (d) => "०१२३४५६७८९"[d]));
+  const Lh = (en, hi) => `<span class="l-en">${en}</span><span class="l-hi" lang="hi">${hiDigits(hi)}</span>`;
   const pageData = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return null; } })();
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
@@ -273,13 +274,42 @@
       if (e.target.closest("a")) return;
       verses.forEach((x) => x.classList.remove("cur")); v.classList.add("cur"); store.set(posKey, String(i));
     }));
+    // bookmark: one per text, set from the button under any verse
+    const marks = () => store.json("bookmarks", {});
+    const paintMarks = () => {
+      const m = marks()[id], at = m ? m.n : -1;
+      verses.forEach((v, i) => {
+        const b = $(".vmark", v); if (!b) return; const on = i === at;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.innerHTML = on ? Lh("Bookmarked", "पुस्तक-चिह्न लगा है") : Lh("Bookmark here", "यहाँ चिह्न लगाएँ");
+      });
+    };
+    rw.addEventListener("click", (e) => {
+      const b = e.target.closest(".vmark"); if (!b) return;
+      const all = marks(), n = +b.dataset.mark;
+      if (all[id] && all[id].n === n) { delete all[id]; toast(T("Bookmark removed", "पुस्तक-चिह्न हटाया")); }
+      else { all[id] = { n, t: Date.now() }; toast(T("Bookmarked. Come back to it from the top of this page or from Saved.", "पुस्तक-चिह्न लगा। इसे इस पृष्ठ के ऊपर या “सहेजे गए” से खोलें।")); }
+      store.put("bookmarks", all); paintMarks(); showResume();
+    });
+    document.addEventListener("langchange", paintMarks);
+    paintMarks();
     const saved = +store.get(posKey, "-1");
-    if (saved > 2 && verses[saved] && !location.hash) {
-      const b = document.createElement("button"); b.type = "button"; b.className = "resume";
-      b.innerHTML = Lh(`Continue from verse ${saved + 1}`, `पद ${devNum(saved + 1)} से आगे पढ़ें`);
-      b.onclick = () => { verses[saved].classList.add("cur"); verses[saved].scrollIntoView({ block: "center", behavior: "smooth" }); b.remove(); };
-      $("#rtools").after(b);
-    }
+    const showResume = () => {
+      const old = $(".resume"); if (old) old.remove();
+      const m = marks()[id];
+      if (m && verses[m.n] && !location.hash) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "resume";
+        b.innerHTML = Lh(`Go to your bookmark, verse ${m.n + 1}`, `पुस्तक-चिह्न पर जाएँ, पद ${devNum(m.n + 1)}`);
+        b.onclick = () => { verses[m.n].classList.add("cur"); verses[m.n].scrollIntoView({ block: "center", behavior: "smooth" }); };
+        $("#rtools").after(b);
+      } else if (saved > 2 && verses[saved] && !location.hash) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "resume";
+        b.innerHTML = Lh(`Continue from verse ${saved + 1}`, `पद ${devNum(saved + 1)} से आगे पढ़ें`);
+        b.onclick = () => { verses[saved].classList.add("cur"); verses[saved].scrollIntoView({ block: "center", behavior: "smooth" }); b.remove(); };
+        $("#rtools").after(b);
+      }
+    };
+    showResume();
     // tools
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-r]"); if (!b) return;
@@ -395,6 +425,13 @@
       const find = (id) => byU["/read/" + id + "/"] || byU["/mantra/#" + id] || (id.startsWith("gita-") ? byU["/gita/" + id.slice(5) + "/"] : null);
       const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
       savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
+      const ml = Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+      const me = $("[data-marklist]");
+      if (me) {
+        me.innerHTML = ml.map(([id, m]) => { const r = find(id); if (!r) return ""; const u = r.u.split("#")[0] + "#v" + (m.n + 1);
+          return `<a class="result" href="${u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
+          || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
+      }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
     });
@@ -486,7 +523,8 @@
   paintAcct();
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
-    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) } };
+    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, bookmarks: { ...(b.bookmarks || {}) } };
+    for (const [k, v] of Object.entries(a.bookmarks || {})) if (!out.bookmarks[k] || (v.t || 0) >= (out.bookmarks[k].t || 0)) out.bookmarks[k] = v;
     for (const [k, v] of Object.entries(a.paath || {})) out.paath[k] = Math.max(v, out.paath[k] || 0);
     for (const [k, v] of Object.entries(a.japalog || {})) out.japalog[k] = Math.max(v, out.japalog[k] || 0);
     return out;
