@@ -40,7 +40,7 @@
     return `<section class="ksec"><h2>${Lh("Ashtakavarga", "अष्टकवर्ग")}</h2>
       <p>${Lh("Each of the seven planets and the Lagna gives a bindu (point) to certain houses counted from itself. A planet’s own ashtakavarga has 0 to 8 bindus in each sign; the seven added together are the Sarvashtakavarga, 337 bindus in all, an average of 28 a sign.",
         "सात ग्रह और लग्न अपने से गिने कुछ भावों को एक-एक बिन्दु देते हैं। किसी ग्रह के अपने अष्टकवर्ग में हर राशि में ० से ८ बिन्दु होते हैं; सातों का योग सर्वाष्टकवर्ग है, कुल ३३७ बिन्दु, औसतन २८ प्रति राशि।")}</p>
-      <div class="kav-wrap">${chart}<div class="kav-note"><p>${Lh(`Most bindus: the ${ordEn(best[0].h)} house (${best[0].n}) and the ${ordEn(best[1].h)} (${best[1].n}). Fewest: the ${ordEn(best[11].h)} (${best[11].n}).`, `सबसे अधिक बिन्दु: ${ho(best[0].h)} भाव (${devNum(best[0].n)}) और ${ho(best[1].h)} (${devNum(best[1].n)})। सबसे कम: ${ho(best[11].h)} (${devNum(best[11].n)})।`)}</p>
+      <div class="kav-wrap">${chart}<div class="kav-note"><p>${Lh(`Most bindus: the ${ordEn(best[0].h)} house (${best[0].n}) and the ${ordEn(best[1].h)} (${best[1].n}). Fewest: the ${ordEn(best[11].h)} (${best[11].n}).`, `सबसे अधिक बिन्दु: ${ho(best[0].h)} भाव में (${devNum(best[0].n)}) और ${ho(best[1].h)} में (${devNum(best[1].n)})। सबसे कम: ${ho(best[11].h)} में (${devNum(best[11].n)})।`)}</p>
       <p class="muted small">${Lh("In the chart, signs with 28 or more bindus are in bold. In the table, 5 or more of a planet’s 8 are marked: when that planet moves through such a sign it is usually read as favourable, 4 as middling and fewer as weak.", "चक्र में २८ या अधिक बिन्दुवाली राशियाँ गहरे अक्षरों में हैं। सारणी में किसी ग्रह के ८ में से ५ या अधिक चिह्नित हैं: उस राशि में ग्रह का गोचर सामान्यतः शुभ, ४ पर मध्यम और कम पर निर्बल माना जाता है।")}</p></div></div>
       ${table}
       <p class="muted small">${Lh("Places from BPHS chapter 66. BPHS calls these benefic points rekhas and uses “bindu” for the malefic ones; most almanacs today call the benefic points bindus, as this page does. Each planet’s total over the twelve signs is fixed (Sun 48, Moon 49, Mars 39, Mercury 54, Jupiter 56, Venus 52, Saturn 39).", "स्थान बृ.पा.हो. अध्याय ६६ से। बृ.पा.हो. इन शुभ अंकों को रेखा और अशुभ को बिन्दु कहता है; आज अधिकतर पंचांग शुभ अंकों को ही बिन्दु कहते हैं, जैसा यह पृष्ठ करता है। बारह राशियों में हर ग्रह का योग निश्चित है (सूर्य ४८, चन्द्र ४९, मंगल ३९, बुध ५४, गुरु ५६, शुक्र ५२, शनि ३९)।")}</p></section>`;
@@ -68,9 +68,9 @@
     const hTopic = (h) => Lh(`the ${ordEn(h)} (${TX.house[h - 1][0]})`, `${ho(h)} (${TX.house[h - 1][1]})`);
     const mg = r.manglik, mgOn = mg.lagna || mg.moon || mg.venus;
     const facts = [
-      strong.length ? Lh("Well placed by sign: ", "राशि से बलवान: ") + strong.map(dig).join(", ") + "." : "",
-      weak.length ? Lh("In the sign of its fall: ", "नीच राशि में: ") + weak.map((p) => pName(p)).join(", ") + "." : "",
-      r.yogas.length ? Lh(`${r.yogas.length === 1 ? "One yoga" : `${r.yogas.length} yogas`} found: `, `${devNum(r.yogas.length)} योग: `) + r.yogas.map((y) => Lh(esc(y.en), esc(y.hi))).join(", ") + ". " + `<a href="#kyogas">${Lh("Details", "विवरण")}</a>` : Lh("None of the yogas checked here is present.", "यहाँ जाँचे गए योगों में से कोई नहीं बनता।"),
+      strong.length ? Lh("Well placed by sign: ", "राशि से बलवान: ") + strong.map(dig).join(", ") + Lh(".", "।") : "",
+      weak.length ? Lh("In the sign of its fall: ", "नीच राशि में: ") + weak.map((p) => pName(p)).join(", ") + Lh(".", "।") : "",
+      r.yogas.length ? Lh(`${r.yogas.length === 1 ? "One yoga" : `${r.yogas.length} yogas`} found: `, `${devNum(r.yogas.length)} योग: `) + r.yogas.map((y) => Lh(esc(y.en), esc(y.hi))).join(", ") + Lh(". ", "। ") + `<a href="#kyogas">${Lh("Details", "विवरण")}</a>` : Lh("None of the yogas checked here is present.", "यहाँ जाँचे गए योगों में से कोई नहीं बनता।"),
       Lh("Ashtakavarga is highest in ", "अष्टकवर्ग में सबसे अधिक बिन्दु: ") + hTopic(hs[0].h) + Lh(" and ", " और ") + hTopic(hs[1].h) + Lh(` houses, lowest in `, ` भाव में; सबसे कम `) + hTopic(hs[11].h) + Lh(".", " में।"),
       Lh(`For matching: ${C.GANA[r.avakahada.gana][0]} gana, ${C.NADI[r.avakahada.nadi][0]} nadi. Mangal dosha rule ${mgOn ? "is met" : "is not met"}.`, `मिलान के लिए: ${C.GANA[r.avakahada.gana][1]} गण, ${C.NADI[r.avakahada.nadi][1]} नाड़ी। मंगल दोष का नियम ${mgOn ? "लागू होता है" : "लागू नहीं होता"}।`) + ` <a href="#kmatch">${Lh("Details", "विवरण")}</a>`,
       `<span data-ksat-sum>${satSummary(r, off)}</span>`
@@ -83,7 +83,7 @@
       const met = lh === 6 ? malWith.length > 0 && benAsp.length === 0 : benAsp.length === 0 && benWith.length === 0;
       const said = [malWith.length ? Lh(`joined by ${malWith.map((p) => K.PN[p][0]).join(", ")}`, `${malWith.map((p) => K.PN[p][1]).join(", ")} के साथ`) : "", benWith.length ? Lh(`joined by ${benWith.map((p) => K.PN[p][0]).join(", ")}`, `${benWith.map((p) => K.PN[p][1]).join(", ")} के साथ`) : "",
         benAsp.length ? Lh(`aspected by ${benAsp.map((p) => K.PN[p][0]).join(", ")}`, `${benAsp.map((p) => K.PN[p][1]).join(", ")} की दृष्टि`) : Lh("no benefic aspect", "शुभ दृष्टि नहीं")].filter(Boolean).join(Lh("; ", "; "));
-      lgNote = `<p class="ksum-cond">${Lh(`Here, ${K.PN[lord][0]}: ${said}. The condition is ${met ? "met" : "not met, so the verse does not apply as stated"}.`, `यहाँ: ${K.PN[lord][1]} — ${said}। शर्त ${met ? "पूरी होती है" : "पूरी नहीं होती, इसलिए श्लोक जैसा कहा है वैसा लागू नहीं"}।`)}</p>`;
+      lgNote = `<p class="ksum-cond">${Lh(`Here, ${K.PN[lord][0]}: ${said}. The condition is ${met ? "met" : "not met, so the verse does not apply as stated"}.`, `यहाँ: ${K.PN[lord][1]} — ${said}। शर्त ${met ? "पूरी होती है" : "पूरी नहीं होती, इसलिए श्लोक में जैसा कहा है वैसा लागू नहीं होता"}।`)}</p>`;
     }
     let lgText = tx(TX.lagnesha[lh - 1]);
     if (lh === 7) { const mal = MALEFIC.includes(lord); lgText = mal ? Lh("The lagna lord here is a malefic, for which the verse says the spouse’s health is a worry.", "यहाँ लग्नेश पापग्रह है, जिसके लिए श्लोक जीवनसाथी के स्वास्थ्य की चिन्ता बताता है।")
@@ -192,7 +192,7 @@
       ${fact(Lh("Karana", "करण"), nm(K.KARANAS[r.panchang.karana]))}
       ${r.panchang.sunrise ? fact(Lh("Sunrise · sunset", "सूर्योदय · सूर्यास्त"), `${fTime(r.panchang.sunrise, off)} · ${r.panchang.sunset ? fTime(r.panchang.sunset, off) : "–"}`) : ""}
       ${fact(Lh("Name syllable", "नामाक्षर"), Lh(esc(r.avakahada.aksharEn), esc(r.avakahada.akshar)))}
-      ${curMD ? fact(Lh("Current dasha", "वर्तमान दशा"), `${pName(curMD.lord)} – ${pName(curAD.lord)} ${Lh("until", "तक")} ${fDate(curAD.end, off)}`) : ""}
+      ${curMD ? fact(Lh("Current dasha", "वर्तमान दशा"), `${pName(curMD.lord)} – ${pName(curAD.lord)} ${Lh("until ", "")}${fDate(curAD.end, off)}${Lh("", " तक")}`) : ""}
       ${fact(Lh("Ayanamsa (Lahiri)", "अयनांश (लाहिड़ी)"), dms(r.ayanamsa))}
     </div></section>`;
 
@@ -236,7 +236,7 @@
       ${fact(Lh("Nadi", "नाड़ी"), nm(C.NADI[av.nadi]))}${fact(Lh("Rashi lord", "राशि स्वामी"), pName(K.LORD[mo.sign]))}</div>
       <h3>${Lh("Mangal dosha", "मंगल दोष")}</h3>
       <p>${Lh(`Mars is in the ${ordEn(pl.Ma.house)} house from the Lagna, the ${ordEn(marsFrom(mo.sign))} from the Moon and the ${ordEn(marsFrom(pl.Ve.sign))} from Venus.`, `मंगल लग्न से ${ho(pl.Ma.house)}, चन्द्र से ${ho(marsFrom(mo.sign))} और शुक्र से ${ho(marsFrom(pl.Ve.sign))} भाव में है।`)}
-      ${mgFrom.length ? Lh("The rule (Mars in the 1st, 2nd, 4th, 7th, 8th or 12th) is met from: ", "नियम (मंगल १, २, ४, ७, ८ या १२वें भाव में) इनसे लागू होता है: ") + mgFrom.join(", ") + "." : Lh("The rule (Mars in the 1st, 2nd, 4th, 7th, 8th or 12th) is not met from any of them.", "नियम (मंगल १, २, ४, ७, ८ या १२वें भाव में) इनमें से किसी से लागू नहीं होता।")}</p>
+      ${mgFrom.length ? Lh("The rule (Mars in the 1st, 2nd, 4th, 7th, 8th or 12th) is met from: ", "नियम (मंगल १, २, ४, ७, ८ या १२वें भाव में) इनसे लागू होता है: ") + mgFrom.join(", ") + Lh(".", "।") : Lh("The rule (Mars in the 1st, 2nd, 4th, 7th, 8th or 12th) is not met from any of them.", "नियम (मंगल १, २, ४, ७, ८ या १२वें भाव में) इनमें से किसी से लागू नहीं होता।")}</p>
       <p><a href="/kundli/match/#p=${C.b64(JSON.stringify(C.slim(d)))}">${Lh("Match this kundli with another (guna milan)", "इस कुण्डली को दूसरी से मिलाएँ (गुण मिलान)")}</a></p>
       <p class="muted small">${Lh("The Mangal dosha rule comes from later marriage-matching practice, not from BPHS, and families apply different exceptions. Varna to Nadi are the attributes of the birth star used in Ashtakoota matching.", "मंगल दोष का नियम बाद की विवाह-मिलान परम्परा से है, बृ.पा.हो. से नहीं, और परिवार अलग-अलग अपवाद मानते हैं। वर्ण से नाड़ी तक जन्म-नक्षत्र के वे गुण हैं जो अष्टकूट मिलान में लिए जाते हैं।")}</p></section>`;
 

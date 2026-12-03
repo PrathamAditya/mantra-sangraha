@@ -412,7 +412,7 @@ window.TYPES = {
     "ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे ॥",
     "Om Aim Hreem Kleem Chamundayai Vichche",
     "An invocation of Chamunda, the combined power of Saraswati, Lakshmi and Kali, whose seed syllables are Aim, Hreem and Kleem.",
-    "चामुण्डा देवी का आवाहन, जो सरस्वती, लक्ष्मी और काली की संयुक्त शक्ति हैं, ऐं, ह्रीं और क्लीं इनके बीज अक्षर हैं।",
+    "चामुण्डा देवी का आवाहन, जो सरस्वती, लक्ष्मी और काली की संयुक्त शक्ति हैं; ऐं, ह्रीं और क्लीं इनके बीज अक्षर हैं।",
     "The nine-syllable core mantra of Devi worship, chanted in Navratri.",
     "देवी उपासना का नौ अक्षरों का मूल मन्त्र; नवरात्रि में जपा जाता है।");
 
@@ -457,7 +457,7 @@ window.TYPES = {
     "जयन्ती मङ्गला काली भद्रकाली कपालिनी ।\nदुर्गा क्षमा शिवा धात्री स्वाहा स्वधा नमोऽस्तु ते ॥",
     "Jayanti Mangala Kali Bhadrakali Kapalini\nDurga Kshama Shiva Dhatri Svaha Svadha Namostu Te",
     "A string of the Goddess’s names (Jayanti, Mangala, Kali, Bhadrakali, Kapalini, Durga, Kshama, Shiva, Dhatri, Svaha, Svadha): salutations to you.",
-    "देवी के नामों की माला, जयन्ती, मङ्गला, काली, भद्रकाली, कपालिनी, दुर्गा, क्षमा, शिवा, धात्री, स्वाहा, स्वधा, आपको नमस्कार है।",
+    "देवी के नामों की माला: जयन्ती, मङ्गला, काली, भद्रकाली, कपालिनी, दुर्गा, क्षमा, शिवा, धात्री, स्वाहा, स्वधा; आपको नमस्कार है।",
     "From the Siddha Kunjika / Argala stotra tradition.",
     "सिद्धकुञ्जिका / अर्गला स्तोत्र की परम्परा से।");
 
@@ -616,7 +616,7 @@ window.TYPES = {
     "उग्रं वीरं महाविष्णुं ज्वलन्तं सर्वतोमुखम् ।\nनृसिंहं भीषणं भद्रं मृत्युमृत्युं नमाम्यहम् ॥",
     "Ugram Viram Maha Vishnum Jvalantam Sarvato Mukham\nNrisimham Bhishanam Bhadram Mrityu Mrityum Namamyaham",
     "I bow to Narasimha: fierce, heroic, the great Vishnu, blazing, facing every direction, terrible yet auspicious, the death of death itself.",
-    "मैं उन नृसिंह को नमन करता हूँ जो उग्र, वीर, महाविष्णु, प्रज्वलित, सब ओर मुखवाले, भयंकर होते हुए भी कल्याणकारी और मृत्यु के भी मृत्यु हैं।",
+    "मैं उन नृसिंह को नमन करता हूँ जो उग्र, वीर, महाविष्णु, प्रज्वलित, सब ओर मुखवाले, भयंकर होते हुए भी कल्याणकारी और मृत्यु की भी मृत्यु हैं।",
     "A well-known Narasimha mantra for protection from fear and enemies.",
     "भय और शत्रुओं से रक्षा के लिए प्रसिद्ध नृसिंह मन्त्र।");
 

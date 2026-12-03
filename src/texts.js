@@ -2726,7 +2726,7 @@ window.TEXTS = [
 },
 "about": {
 "en": "Eight verses on offering a single bilva (bel) leaf to Shiva (“ekabilvam Shivarpitam”). Recited while offering bel leaves on Mondays and in Shravan.",
-"hi": "शिवजी को एक बिल्वपत्र अर्पित करने की महिमा के आठ श्लोक, “एकबिल्वं शिवार्पितम्”)। सोमवार और श्रावण में बेलपत्र चढ़ाते समय पढ़े जाते हैं।"
+"hi": "शिवजी को एक बिल्वपत्र अर्पित करने की महिमा के आठ श्लोक (“एकबिल्वं शिवार्पितम्”)। सोमवार और श्रावण में बेलपत्र चढ़ाते समय पढ़े जाते हैं।"
 },
 "v": [
 {

@@ -1040,3 +1040,23 @@ body.listening .verse { cursor: pointer; }
 
 .addr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .addr { font: 600 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--r-sm); background: var(--card); word-break: break-all; }
+
+/* Contribute button, to the right of Menu */
+.givebtn { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .88rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.givebtn:hover { filter: brightness(1.08); }
+@media (max-width: 420px) { .givebtn { height: 32px; padding: 0 10px; font-size: .78rem; } }
+@media (max-width: 480px) {
+  .top-in { gap: 8px; }
+  .brand { gap: 7px; }
+  .brand b { font-size: 1rem; }
+  .om { width: 32px; height: 32px; font-size: 19px; }
+  .tools { gap: 3px; }
+  .tools .icon { width: 32px; height: 32px; }
+  .seg button { padding: 4px 7px; }
+  .menubtn { width: 32px; height: 32px; }
+  .givebtn { height: 32px; padding: 0 9px; font-size: .74rem; }
+}
+/* on phones the Om mark stands for the name, so the Contribute button fits */
+@media (max-width: 420px) { .brand b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+/* mid widths: keep the Contribute button without crowding the bar (Sign in stays in the Menu) */
+@media (min-width: 1061px) and (max-width: 1360px) { .top-in { gap: 12px; } .mainnav a { padding: 7px 9px; } .acct.wide-only { display: none; } }

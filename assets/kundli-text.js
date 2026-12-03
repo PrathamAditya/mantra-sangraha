@@ -14,7 +14,7 @@ window.KTEXT = {
     ["In control of their desires, well liked, learned in the scriptures, wealthy, and devoted to charity and dharma.", "इन्द्रियों पर संयम, लोकप्रिय, शास्त्रों के ज्ञाता, धनी, दान और धर्म में रत।", "16.5"],
     ["Described unfavourably: careless in eating, self-serving, ungrateful, given to wrongdoing and skilled at deceiving others.", "प्रतिकूल वर्णन: भोजन में असंयमी, स्वार्थी, कृतघ्न, अनुचित कर्म में प्रवृत्त और दूसरों को छलने में कुशल।", "16.5"],
     ["Has many servants and much wealth, enjoys comforts, honours the gods and ancestors, and is very enterprising.", "अनेक सेवक और बहुत धन, सुख-भोग, देवताओं और पितरों का आदर करनेवाले, बड़े उद्यमी।", "16.6"],
-    ["Sweet-spoken and generous, bright in appearance, fond of travel, and works in the service of rulers.", "मधुरभाषी और दानी, कान्तिमान, भ्रमणप्रिय, और राजसेवा में।", "16.6"],
+    ["Sweet-spoken and generous, bright in appearance, fond of travel, and works in the service of rulers.", "मधुरभाषी और दानी, कान्तिमान, भ्रमणप्रिय, और राजसेवा में रत।", "16.6"],
     ["Well liked, earns wealth through learning, enjoys comforts and lives happily.", "लोकप्रिय, विद्या से धन कमानेवाले, सुख-भोग और सुखी जीवन।", "16.7"],
     ["Energetic and resourceful, but described as bold, shameless and hard-hearted, with a leaning toward drink and dishonesty.", "उत्साही और साधन-सम्पन्न, पर वर्णन में साहसी, निर्लज्ज और कठोर-हृदय, मद्य और बेईमानी की ओर झुकाव।", "16.7"],
     ["Fond of colourful clothes and garlands, with attractive eyes and a well-formed body.", "रंगीन वस्त्रों और मालाओं के प्रेमी, सुन्दर नेत्र और सुडौल शरीर।", "16.8"],

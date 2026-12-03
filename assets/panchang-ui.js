@@ -77,12 +77,12 @@
         a.prepend(badge);
         const calc = document.createElement("p"); calc.className = "fcalc";
         let h = "";
-        if (e.monthSpan) h = `${Lh("The month runs from ", "मास आरम्भ: ")}${dateL(D(e.y, e.m, e.d))}${Lh(" to ", " से ")}${dateL(D(e.end.y, e.end.m, e.end.d))}${Lh(". Mondays fall within it.", " तक। सोमवार इसी में पड़ते हैं।")}`;
+        if (e.monthSpan) h = `${Lh("The month runs from ", "यह मास ")}${dateL(D(e.y, e.m, e.d))}${Lh(" to ", " से ")}${dateL(D(e.end.y, e.end.m, e.end.d))}${Lh(". Mondays fall within it.", " तक चलता है। सोमवार इसी में पड़ते हैं।")}`;
         else if (e.sankranti) h = `${Lh("The Sun enters Capricorn on ", "सूर्य का मकर में प्रवेश: ")}${dtL(e.ms)} ${tzL()}${Lh(". If this is after sunset, the festival moves to the next day.", "। यदि यह सूर्यास्त के बाद हो, तो पर्व अगले दिन होता है।")}`;
         else {
           h = `${masaL(e.masa)} ${pakshaL(e.p)} ${tithiL(e.p === "S" ? e.t : 15 + e.t)}${Lh(", from ", ", ")}${dtL(e.start)}${Lh(" to ", " से ")}${dtL(e.endMs)} ${tzL()}`;
-          if (e.dahan) h += `<br>${Lh("Holika Dahan the evening before, ", "होलिका दहन एक दिन पहले, ")}${dateL(e.dahan)}.`;
-          if (e.alt) h += `<br>${Lh("Bhadra lasts past midnight, so some panchangs give Holika Dahan on ", "भद्रा मध्यरात्रि के बाद तक रहती है, इसलिए कुछ पंचांगों में होलिका दहन ")}${dateL(e.alt.dahan)}${Lh(" and Holi on ", " और होली ")}${dateL(e.alt.holi)}${Lh(".", " को है।")}`;
+          if (e.dahan) h += `<br>${Lh("Holika Dahan the evening before, ", "होलिका दहन एक दिन पहले, ")}${dateL(e.dahan)}${Lh(".", "।")}`;
+          if (e.alt) h += `<br>${Lh("Bhadra lasts past midnight, so some panchangs give Holika Dahan on ", "भद्रा मध्यरात्रि के बाद तक रहती है, इसलिए कुछ पंचांगों में होलिका दहन ")}${dateL(e.alt.dahan)}${Lh(" and Holi on ", " को और होली ")}${dateL(e.alt.holi)}${Lh(".", " को है।")}`;
         }
         calc.innerHTML = h;
         const w = $(".when", a); w.hidden = true; w.after(calc);
