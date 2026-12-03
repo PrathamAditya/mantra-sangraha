@@ -274,6 +274,7 @@
       if (e.target.closest("a")) return;
       verses.forEach((x) => x.classList.remove("cur")); v.classList.add("cur"); store.set(posKey, String(i));
     }));
+    { const ab = $("details.r-about", rw); if (ab && matchMedia("(max-width: 560px)").matches) ab.removeAttribute("open"); }
     // bookmark: one per text, set from the button under any verse
     const marks = () => store.json("bookmarks", {});
     const paintMarks = () => {
@@ -281,7 +282,9 @@
       verses.forEach((v, i) => {
         const b = $(".vmark", v); if (!b) return; const on = i === at;
         b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-        b.innerHTML = on ? Lh("Bookmarked", "पुस्तक-चिह्न लगा है") : Lh("Bookmark here", "यहाँ चिह्न लगाएँ");
+        const lab = on ? Lh("Bookmarked", "पुस्तक-चिह्न लगा है") : Lh("Bookmark here", "यहाँ चिह्न लगाएँ");
+        b.setAttribute("aria-label", T(on ? "Bookmarked, press to remove" : "Bookmark here", on ? "पुस्तक-चिह्न लगा है, हटाने के लिए दबाएँ" : "यहाँ पुस्तक-चिह्न लगाएँ"));
+        b.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 3h12v18l-6-4.2L6 21z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="vm-t">${lab}</span>`;
       });
     };
     rw.addEventListener("click", (e) => {
