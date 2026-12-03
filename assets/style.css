@@ -1037,3 +1037,6 @@ body.listening .verse { cursor: pointer; }
 .mupaya li { font-size: .92rem; line-height: 1.55; }
 .mtag { display: inline-block; font-size: .7rem; font-weight: 650; letter-spacing: .03em; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--muted); margin-right: 4px; vertical-align: 1px; }
 .mtag-text { color: var(--accent); border-color: currentColor; }
+
+.addr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.addr { font: 600 .95rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 6px 10px; border: 1px dashed var(--line); border-radius: var(--r-sm); background: var(--card); word-break: break-all; }

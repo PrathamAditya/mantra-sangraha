@@ -552,6 +552,10 @@
     try { const r = await api("/api/me"); if (!r.user) return setUser(null); setUser(r.user); await pull(false); } catch (e) { /* offline: keep the local state */ }
   }
   refreshAccount();
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    toast((await copyText(b.dataset.copy)) ? T("Copied", "कॉपी हुआ") : b.dataset.copy);
+  });
   window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f) };
 
   /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
