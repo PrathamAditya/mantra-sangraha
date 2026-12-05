@@ -384,6 +384,82 @@
     extra: [off("Press Information Bureau (Ministry of Home Affairs), 22 March 2023: Sharda Peeth “is one of the Mahashakti Peeths”.", "पत्र सूचना कार्यालय (गृह मन्त्रालय), २२ मार्च २०२३: शारदा पीठ ‘महाशक्तिपीठों में से एक है’।", { en: "PIB: Maa Sharda Devi Temple at Kupwara inaugurated", hi: "पत्र सूचना कार्यालय: कुपवाड़ा में माँ शारदा देवी मन्दिर का उद्घाटन" }, "https://pib.gov.in/PressReleasePage.aspx?PRID=1909532")],
     recite: ["saraswati-vandana", "om-jai-saraswati-mata"] });
 
+  // the three disputed Jyotirlingas: each temple's own claim, from an official (government or temple-trust) page
+  const claim = (t, url) => ({ t, url });
+  P.vaidyanath.alt = [
+    { id: "deoghar", n: { en: "Baidyanath Dham", hi: "बैद्यनाथ धाम" }, where: { en: "Deoghar, Jharkhand", hi: "देवघर, झारखण्ड" }, ll: [24.492, 86.700], llsrc: "Baidyanath Temple",
+      basis: { en: "Deoghar district: “one of the twelve Jyotirlinga in India”.", hi: "देवघर ज़िला प्रशासन: ‘भारत के बारह ज्योतिर्लिंगों में से एक’।" },
+      claim: claim({ en: "Deoghar district, Government of Jharkhand", hi: "देवघर ज़िला, झारखण्ड सरकार" }, "https://deoghar.nic.in/tourist-place/baidyanath-temple/") },
+    { id: "parli", n: { en: "Vaijnath temple", hi: "वैजनाथ मन्दिर" }, where: { en: "Parli, Beed district, Maharashtra", hi: "परली, बीड ज़िला, महाराष्ट्र" }, ll: [18.843, 76.535], llsrc: "Shri Vaijnath Temple",
+      basis: { en: "Maharashtra Tourism: “one of India’s most revered Jyotirlingas”. The verse as popularly recited reads “paralyāṃ vaijanāthaṃ ca” (Vaijanatha at Parli) where the Shiva Purana has “chitabhumau”.", hi: "महाराष्ट्र पर्यटन: ‘भारत के सबसे पूज्य ज्योतिर्लिंगों में से एक’। प्रचलित पाठ में शिव पुराण के ‘चिताभूमौ’ के स्थान पर ‘परल्यां वैजनाथं च’ (परली में वैजनाथ) है।" },
+      claim: claim({ en: "Maharashtra Tourism: Parli Vaijnath", hi: "महाराष्ट्र पर्यटन: परली वैजनाथ" }, "https://maharashtratourism.gov.in/temple/parli-vaijnath/"),
+      claim2: claim({ en: "The popular verse, Sanskrit Wikisource (no edition named)", hi: "प्रचलित श्लोक, संस्कृत विकिस्रोत (संस्करण का उल्लेख नहीं)" }, WS + "ज्योतिर्लिङ्गम्") },
+    { id: "baijnath", n: { en: "Baijnath temple", hi: "बैजनाथ मन्दिर" }, where: { en: "Baijnath, Kangra district, Himachal Pradesh", hi: "बैजनाथ, कांगड़ा ज़िला, हिमाचल प्रदेश" }, ll: [32.050, 76.650], llsrc: "Baijnath, Himachal Pradesh (town)",
+      basis: { en: "Himachal Tourism: the temple “houses a divine Linga which is counted as one of the 12 Jyotirlingas”.", hi: "हिमाचल पर्यटन: मन्दिर में ‘एक दिव्य लिंग है जिसकी गणना १२ ज्योतिर्लिंगों में होती है’।" },
+      claim: claim({ en: "Himachal Pradesh Tourism: temples", hi: "हिमाचल प्रदेश पर्यटन: मन्दिर" }, "https://himachaltourism.gov.in/destination/temples/") }
+  ];
+  P.nageshwar.alt = [
+    { id: "aundha", n: { en: "Aundha Nagnath", hi: "औंढा नागनाथ" }, where: { en: "Aundha, Hingoli district, Maharashtra", hi: "औंढा, हिंगोली ज़िला, महाराष्ट्र" }, ll: [19.537, 77.042], llsrc: "Aundha Nagnath Temple",
+      basis: { en: "Hingoli district: “considered to be the Eighth (adya), of the 12 jyotirlingas”. The longer stotram (verse 6) places Naganatha “in the south, in the town of Sadanga”.", hi: "हिंगोली ज़िला प्रशासन: ‘१२ ज्योतिर्लिंगों में आठवाँ (आद्य) माना जाता है’। लम्बा स्तोत्र (श्लोक ६) नागनाथ को ‘दक्षिण में सदंग नगर में’ बताता है।" },
+      claim: claim({ en: "Hingoli district, Government of Maharashtra: Aundha Nagnath", hi: "हिंगोली ज़िला, महाराष्ट्र सरकार: औंढा नागनाथ" }, "https://hingoli.nic.in/en/tourist-place/aundha-nagnath/") },
+    { id: "dwarka", n: { en: "Nageshwar temple", hi: "नागेश्वर मन्दिर" }, where: { en: "near Dwarka, Gujarat", hi: "द्वारका के पास, गुजरात" }, ll: [22.336, 69.087], llsrc: "Nageshwar Jyotirlinga",
+      basis: { en: "Devbhumi Dwarka district: “one of the 12 swayambhu (self-existent) jyothirlingas” and “Nageshwar was believed to be known as ‘Darukavana’”. The Shiva Purana places the Daruka forest by the western sea (29.7).", hi: "देवभूमि द्वारका ज़िला प्रशासन: ‘१२ स्वयम्भू ज्योतिर्लिंगों में से एक’ और ‘नागेश्वर को दारुकावन माना जाता था’। शिव पुराण दारुकावन को पश्चिमी समुद्र के तट पर बताता है (२९.७)।" },
+      claim: claim({ en: "Devbhumi Dwarka district, Government of Gujarat: Nageshwar temple", hi: "देवभूमि द्वारका ज़िला, गुजरात सरकार: नागेश्वर मन्दिर" }, "https://devbhumidwarka.nic.in/tourist-place/nageshwar-temple/") },
+    { id: "jageshwar", n: { en: "Jageshwar Dham", hi: "जागेश्वर धाम" }, where: { en: "Jageshwar, Almora district, Uttarakhand", hi: "जागेश्वर, अल्मोड़ा ज़िला, उत्तराखण्ड" }, ll: [29.637, 79.855], llsrc: "Jageshwar",
+      basis: { en: "The temple trust: Jageshwar Dham “is known as one of Jyotirlinga (Astham Jyotirlingas - Nagesham Darukavane)”.", hi: "मन्दिर प्रबन्धन समिति: जागेश्वर धाम ‘ज्योतिर्लिंगों में से एक (आठवाँ ज्योतिर्लिंग, नागेशं दारुकावने)’ माना जाता है।" },
+      claim: claim({ en: "Jageshwar Mandir Prabandhan Samiti, Almora (official portal, archived Dec 2023)", hi: "जागेश्वर मन्दिर प्रबन्धन समिति, अल्मोड़ा (आधिकारिक पोर्टल, दिसम्बर २०२३ की प्रति)" }, "https://web.archive.org/web/20231210015553/https://jageshwar-jyotirlinga.uk.gov.in/") }
+  ];
+  P.bhimashankar.alt = [
+    { id: "assam", n: { en: "Bhimashankar near Guwahati", hi: "गुवाहाटी के पास भीमाशंकर" }, where: { en: "Kamrup, Assam (the official page does not name the village, so no dot is drawn)", hi: "कामरूप, असम (आधिकारिक पृष्ठ गाँव का नाम नहीं देता, इसलिए बिन्दु नहीं बनाया गया)" }, ll: null,
+      basis: { en: "Assam Tourism lists a “Bhimshankar Jyotir Linga which is believed to be one of the 12 places” where Shiva appeared as a pillar of light. The Shiva Purana places the descent in Kamarupa (20.2).", hi: "असम पर्यटन ‘भीमशंकर ज्योतिर्लिंग’ का उल्लेख करता है, ‘जिसे उन १२ स्थानों में से एक माना जाता है’ जहाँ शिव ज्योति-स्तम्भ के रूप में प्रकट हुए। शिव पुराण अवतरण कामरूप में बताता है (२०.२)।" },
+      claim: claim({ en: "Assam Tourism, circuit page (archived April 2025)", hi: "असम पर्यटन, यात्रा-पथ पृष्ठ (अप्रैल २०२५ की प्रति)" }, "https://web.archive.org/web/20250418190246/https://tourism.assam.gov.in/portlet-sub-innerpage/circuit2") },
+    { id: "pune", n: { en: "Bhimashankar temple", hi: "भीमाशंकर मन्दिर" }, where: { en: "Bhimashankar, Pune district, Maharashtra (Sahyadri)", hi: "भीमाशंकर, पुणे ज़िला, महाराष्ट्र (सह्याद्रि)" }, ll: [19.072, 73.536], llsrc: "Bhimashankar Temple",
+      basis: { en: "Maharashtra Tourism: “one of the twelve revered Jyotirlingas of Lord Shiva”. The Shiva Purana says the demon Bhima lived on the Sahya mountain (20.5).", hi: "महाराष्ट्र पर्यटन: ‘भगवान् शिव के बारह पूज्य ज्योतिर्लिंगों में से एक’। शिव पुराण कहता है कि भीम असुर सह्य पर्वत पर रहता था (२०.५)।" },
+      claim: claim({ en: "Maharashtra Tourism: Bhimashankar", hi: "महाराष्ट्र पर्यटन: भीमाशंकर" }, "https://maharashtratourism.gov.in/temple/bhimashankar/") }
+  ];
+
+  // Ashtavinayak: the eight Ganesha shrines of Maharashtra, in the order of the yatra given by Maharashtra Tourism
+  const MT = (pl) => `https://maharashtratourism.gov.in/ashtavinayak/${pl}/`, MTL = "https://maharashtratourism.gov.in/wp-content/uploads/2024/07/MH-Leaflet-Ashta-Vinayak-Slides.pdf";
+  const gfest = (pl, en, hi) => ({ en, hi, src: { en: "Maharashtra Tourism", hi: "महाराष्ट्र पर्यटन" }, url: MT(pl) });
+  const AV = ["ganapati-atharvashirsha", "sankatnashan-ganesh-stotram"];
+  add("av-morgaon", { n: { en: "Morgaon", hi: "मोरगाँव" }, form: { en: "Ganesha as Mayureshvara (Moreshvar), riding the peacock", hi: "मयूरेश्वर (मोरेश्वर) गणेश" },
+    where: { en: "Morgaon, Pune district, Maharashtra", hi: "मोरगाँव, पुणे ज़िला, महाराष्ट्र" }, region: "w", ll: [18.276, 74.321], llsrc: "Ganesha Temple, Morgaon", assoc: null,
+    extra: [{ k: { en: "Scripture cited", hi: "उद्धृत ग्रन्थ" }, v: { en: "The temple trust says the eight forms of Ganesha described in the Mudgala Purana are installed here (not checked against the text).", hi: "मन्दिर न्यास के अनुसार मुद्गल पुराण में वर्णित गणेश के आठ रूप यहाँ स्थापित हैं (ग्रन्थ से मिलान नहीं किया गया)।" },
+      src: { en: "Chinchwad Devasthan Trust: Sri Mayureshwar temple", hi: "चिंचवड देवस्थान ट्रस्ट: श्री मयूरेश्वर मन्दिर" }, url: "https://morgaon.chinchwaddeosthan.org/sri-k%e1%b9%a3etra-morgaon/about-sri-mayureshwar-temple/?lang=en" }],
+    fest: gfest("morgaon", "Ganesh Chaturthi, in Bhadrapada (August–September), is the grandest festival.", "भाद्रपद (अगस्त–सितम्बर) की गणेश चतुर्थी सबसे बड़ा पर्व है।"), recite: AV });
+  add("av-siddhatek", { n: { en: "Siddhatek", hi: "सिद्धटेक" }, form: { en: "Ganesha as Siddhivinayaka", hi: "सिद्धिविनायक गणेश" },
+    where: { en: "Siddhatek, Ahmednagar (Ahilyanagar) district, Maharashtra", hi: "सिद्धटेक, अहमदनगर (अहिल्यानगर) ज़िला, महाराष्ट्र" }, region: "w", ll: [18.444, 74.726], llsrc: "Siddhivinayak Temple, Siddhatek", assoc: null,
+    fest: gfest("siddhatek", "Ganesh Chaturthi, and Ganesh Jayanti in the month of Magha.", "गणेश चतुर्थी, और माघ मास में गणेश जयन्ती।"), recite: AV });
+  add("av-pali", { n: { en: "Pali", hi: "पाली" }, form: { en: "Ganesha as Ballaleshvara", hi: "बल्लालेश्वर गणेश" },
+    where: { en: "Pali, Raigad district, Maharashtra", hi: "पाली, रायगढ़ ज़िला, महाराष्ट्र" }, region: "w", ll: [18.536, 73.224], llsrc: "Ballaleshwar Pali", assoc: null,
+    fest: gfest("pali", "Ganesh Chaturthi, and the Maghi Utsav in Magha (January–February).", "गणेश चतुर्थी, और माघ (जनवरी–फ़रवरी) में माघी उत्सव।"), recite: AV });
+  add("av-mahad", { n: { en: "Mahad", hi: "महड" }, form: { en: "Ganesha as Varadavinayaka", hi: "वरदविनायक गणेश" },
+    where: { en: "Mahad, Raigad district, Maharashtra (no checked coordinates)", hi: "महड, रायगढ़ ज़िला, महाराष्ट्र (जाँचे हुए निर्देशांक उपलब्ध नहीं)" }, region: "w", ll: null, assoc: null,
+    fest: gfest("mahad", "Ganesh Chaturthi, in Bhadrapada (August–September), is the most significant festival.", "भाद्रपद (अगस्त–सितम्बर) की गणेश चतुर्थी सबसे प्रमुख पर्व है।"), recite: AV });
+  add("av-theur", { n: { en: "Theur", hi: "थेऊर" }, form: { en: "Ganesha as Chintamani", hi: "चिन्तामणि गणेश" },
+    where: { en: "Theur, Pune district, Maharashtra", hi: "थेऊर, पुणे ज़िला, महाराष्ट्र" }, region: "w", ll: [18.524, 74.046], llsrc: "Chintamani Temple, Theur", assoc: null,
+    fest: { en: "The Dvara-yatra, from Bhadrapada Shuddha Pratipada to Chaturthi, and Magha Shuddha Chaturthi.", hi: "द्वारयात्रा, भाद्रपद शुक्ल प्रतिपदा से चतुर्थी तक, और माघ शुक्ल चतुर्थी।", src: { en: "Chinchwad Devasthan Trust: Theur festivals", hi: "चिंचवड देवस्थान ट्रस्ट: थेऊर के उत्सव" }, url: "https://theur.chinchwaddeosthan.org/festivals/?lang=en" }, recite: AV });
+  add("av-lenyadri", { n: { en: "Lenyadri", hi: "लेण्याद्रि" }, form: { en: "Ganesha as Girijatmaja, son of Girija (Parvati), in a rock-cut cave", hi: "गिरिजात्मज गणेश (गिरिजा-पुत्र), शैलकृत गुफा में" },
+    where: { en: "Lenyadri, near Junnar, Pune district, Maharashtra", hi: "लेण्याद्रि, जुन्नर के पास, पुणे ज़िला, महाराष्ट्र" }, region: "w", ll: [19.243, 73.886], llsrc: "Lenyadri", assoc: null,
+    extra: [{ k: { en: "Scripture cited", hi: "उद्धृत ग्रन्थ" }, v: { en: "Maharashtra Tourism says Lenyadri is “mentioned in the Ganesha Purana and Sthala Purana” (not checked against the text). The Archaeological Survey of India notes that the local sthala purana calls the site Lenyadri.", hi: "महाराष्ट्र पर्यटन के अनुसार लेण्याद्रि का ‘गणेश पुराण और स्थल पुराण में उल्लेख’ है (ग्रन्थ से मिलान नहीं किया गया)। भारतीय पुरातत्व सर्वेक्षण के अनुसार स्थानीय स्थल पुराण इसे लेण्याद्रि कहता है।" },
+      src: { en: "Maharashtra Tourism, Ashtavinayak leaflet (2024)", hi: "महाराष्ट्र पर्यटन, अष्टविनायक पत्रक (२०२४)" }, url: MTL }],
+    fest: gfest("lenyadri", "Ganesh Chaturthi is the most important festival.", "गणेश चतुर्थी सबसे महत्त्वपूर्ण पर्व है।"), recite: AV });
+  add("av-ozar", { n: { en: "Ozar", hi: "ओझर" }, form: { en: "Ganesha as Vighneshvara", hi: "विघ्नेश्वर गणेश" },
+    where: { en: "Ozar, Pune district, Maharashtra", hi: "ओझर, पुणे ज़िला, महाराष्ट्र" }, region: "w", ll: [19.188, 73.960], llsrc: "Vigneshwara Temple, Ozar", assoc: null,
+    fest: gfest("ozar", "Ganesh Chaturthi, in August or September, is the most significant festival.", "अगस्त या सितम्बर की गणेश चतुर्थी सबसे प्रमुख पर्व है।"), recite: AV });
+  add("av-ranjangaon", { n: { en: "Ranjangaon", hi: "रांजणगाँव" }, form: { en: "Ganesha as Mahaganapati", hi: "महागणपति" },
+    where: { en: "Ranjangaon, Pune district, Maharashtra", hi: "रांजणगाँव, पुणे ज़िला, महाराष्ट्र" }, region: "w", ll: [18.750, 74.233], llsrc: "Ranjangaon Ganpati", assoc: null,
+    fest: gfest("ranjangaon", "Ganesh Chaturthi is the most celebrated festival.", "गणेश चतुर्थी सबसे धूमधाम से मनाया जानेवाला पर्व है।"), recite: AV });
+
+  // Panch Kedar (temple-committee tradition; Kedarnath is the Jyotirlinga entry above)
+  const BK = { en: "Shri Badarinath-Shri Kedarnath Temple Committee: Shri Kedarnath", hi: "श्री बदरीनाथ-श्री केदारनाथ मन्दिर समिति: श्री केदारनाथ" }, BKU = "https://badrinath-kedarnath.gov.in/AboutUs/shri-kedarnath.aspx";
+  const pk = (id, n, part, ll, llsrc) => add(id, { n, form: { en: "Shiva", hi: "शिव" }, where: { en: "Garhwal Himalaya, Uttarakhand", hi: "गढ़वाल हिमालय, उत्तराखण्ड" }, region: "n", ll, llsrc,
+    assoc: part, assocK: { en: "Temple tradition", hi: "मन्दिर-परम्परा" }, src: BK, url: BKU, recite: ["lingashtakam", "rudrashtakam"] });
+  pk("pk-tungnath", { en: "Tungnath", hi: "तुंगनाथ" }, { en: "Where the arms of Shiva appeared", hi: "जहाँ शिव की भुजाएँ प्रकट हुईं" }, [30.489, 79.215], "Tungnath");
+  pk("pk-rudranath", { en: "Rudranath", hi: "रुद्रनाथ" }, { en: "Where the face of Shiva appeared", hi: "जहाँ शिव का मुख प्रकट हुआ" }, [30.533, 79.333], "Rudranath");
+  pk("pk-madhyamaheshwar", { en: "Madhyamaheshwar", hi: "मध्यमहेश्वर" }, { en: "Where the belly of Shiva appeared", hi: "जहाँ शिव का उदर प्रकट हुआ" }, [30.637, 79.216], "Madhyamaheshwar");
+  pk("pk-kalpeshwar", { en: "Kalpeshwar", hi: "कल्पेश्वर" }, { en: "Where the locks of hair and the head of Shiva appeared", hi: "जहाँ शिव की जटाएँ और सिर प्रकट हुए" }, [30.577, 79.423], "Kalpeshwar");
+
   window.TIRTHAS = P;
 
   /* ---------------- circuits ---------------- */
@@ -427,6 +503,22 @@
         { t: { en: "Devi Bhagavata Purana 7.30 (Devipitha-varnana), Sanskrit Wikisource", hi: "देवीभागवत पुराण ७.३० (देवीपीठ-वर्णन), संस्कृत विकिस्रोत" }, url: DB },
         { t: { en: "D. C. Sircar, The Śākta Pīṭhas (1948; book edition 1950), on the 51 seats of the Pithanirnaya / Tantrachudamani and the 108 of the Devi Bhagavata", hi: "डी. सी. सरकार, द शाक्त पीठज़ (१९४८; पुस्तक १९५०), पीठनिर्णय/तन्त्रचूडामणि के ५१ और देवीभागवत के १०८ पीठों पर" }, url: "https://archive.org/details/in.ernet.dli.2015.367514" }
       ] },
+    { id: "ashtavinayak", god: "ganesha", t: { en: "Ashtavinayak", hi: "अष्टविनायक" }, sub: { en: "The eight Ganesha shrines of Maharashtra", hi: "महाराष्ट्र के आठ गणेश-धाम" },
+      intro: { en: "Eight temples of Ganesha in the Pune, Ahmednagar (Ahilyanagar) and Raigad districts. The yatra starts and ends at Morgaon and usually takes three days.", hi: "पुणे, अहमदनगर (अहिल्यानगर) और रायगढ़ ज़िलों में गणेश के आठ मन्दिर। यात्रा मोरगाँव से आरम्भ होकर वहीं समाप्त होती है और प्रायः तीन दिन लेती है।" },
+      verse: null, kw: "ashtavinayak ashtavinayaka yatra ganpati maharashtra morgaon siddhatek pali mahad theur lenyadri ozar ranjangaon अष्टविनायक गणपति मोरगाँव सिद्धटेक पाली महड थेऊर लेण्याद्रि ओझर रांजणगाँव",
+      lead: [{ en: "No Purana verse that lists the eight together was found. The scriptures that the temples and Maharashtra Tourism cite are noted under each place, with who cites them.", hi: "आठों को एक साथ गिनानेवाला कोई पुराण-श्लोक नहीं मिला। मन्दिर और महाराष्ट्र पर्यटन जिन ग्रन्थों का उल्लेख करते हैं, वे हर स्थान के साथ, उद्धृत करनेवाले के नाम सहित, दिए गए हैं।" }],
+      order: { en: "Morgaon, Siddhatek, Pali, Mahad, Theur, Lenyadri, Ozar, Ranjangaon, and back to Morgaon: the yatra “starts and ends at Morgaon and typically spans three days and 2 nights”.", hi: "मोरगाँव, सिद्धटेक, पाली, महड, थेऊर, लेण्याद्रि, ओझर, रांजणगाँव, और फिर मोरगाँव: यात्रा ‘मोरगाँव से आरम्भ होकर वहीं समाप्त होती है और प्रायः तीन दिन, दो रात लेती है’।",
+        src: { en: "Maharashtra Tourism, Ashtavinayak leaflet (2024)", hi: "महाराष्ट्र पर्यटन, अष्टविनायक पत्रक (२०२४)" }, url: "https://maharashtratourism.gov.in/wp-content/uploads/2024/07/MH-Leaflet-Ashta-Vinayak-Slides.pdf" },
+      places: ["av-morgaon", "av-siddhatek", "av-pali", "av-mahad", "av-theur", "av-lenyadri", "av-ozar", "av-ranjangaon"], placesTitle: { en: "The eight, in the order of the yatra", hi: "आठों धाम, यात्रा के क्रम से" },
+      recite: ["ganapati-atharvashirsha", "sankatnashan-ganesh-stotram", "ganesha-pancharatnam", "ganesh-chalisa", "jai-ganesh-deva", "ganesha-vakratunda"],
+      notes: [], sources: [] },
+    { id: "panch-kedar", god: "shiva", t: { en: "Panch Kedar", hi: "पंचकेदार" }, sub: { en: "Five Shiva temples of the Garhwal Himalaya", hi: "गढ़वाल हिमालय के पाँच शिव-मन्दिर" },
+      intro: { en: "Kedarnath, Tungnath, Rudranath, Madhyamaheshwar and Kalpeshwar, in Uttarakhand.", hi: "उत्तराखण्ड में केदारनाथ, तुंगनाथ, रुद्रनाथ, मध्यमहेश्वर और कल्पेश्वर।" },
+      verse: null, kw: "panch kedar panchkedar tungnath rudranath madhyamaheshwar madmaheshwar kalpeshwar kedarnath पंचकेदार पंच केदार तुंगनाथ रुद्रनाथ मध्यमहेश्वर कल्पेश्वर",
+      lead: [{ en: "The temple committee gives the legend: after the Kurukshetra war the Pandavas sought Shiva to be freed of the sin of killing their kin. He eluded them, took the form of a bull at Kedarnath and dived into the ground, leaving his hump at Kedarnath; the other parts of his body appeared at the four other places. This is the temple tradition as published by the committee; no Purana chapter was checked for it.", hi: "मन्दिर समिति यह कथा देती है: कुरुक्षेत्र युद्ध के बाद पाण्डव स्वजनों के वध के पाप से मुक्ति के लिए शिव को खोजने लगे। शिव उनसे बचते रहे, केदारनाथ में बैल का रूप लेकर धरती में समा गए और केदारनाथ में उनका कूबड़ रह गया; उनके शरीर के अन्य भाग चार अन्य स्थानों पर प्रकट हुए। यह समिति द्वारा प्रकाशित मन्दिर-परम्परा है; इसके लिए किसी पुराण-अध्याय से मिलान नहीं किया गया।" }],
+      places: ["kedarnath", "pk-tungnath", "pk-rudranath", "pk-madhyamaheshwar", "pk-kalpeshwar"],
+      recite: ["lingashtakam", "rudrashtakam", "shiv-panchakshara-stotram", "shiva-mahimna-stotram"],
+      notes: [], sources: [{ t: BK, url: BKU }] },
     { id: "char-dham", god: "vishnu", t: { en: "Char Dham", hi: "चार धाम" }, sub: { en: "Four abodes at the four edges of India", hi: "भारत के चारों छोरों पर चार धाम" },
       intro: { en: "Badrinath in the north, Puri in the east, Rameswaram in the south and Dwarka in the west.", hi: "उत्तर में बदरीनाथ, पूर्व में पुरी, दक्षिण में रामेश्वरम् और पश्चिम में द्वारका।" },
       verse: null, kw: "char dham chardham four dhams badrinath dwarka puri rameswaram shankaracharya math चार धाम बदरीनाथ द्वारका पुरी रामेश्वरम् शंकराचार्य मठ",
