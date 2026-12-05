@@ -88,7 +88,7 @@
   const shift = (y, m, d, k) => { const n = new Date(Date.UTC(y, m - 1, d) + k * DAY); return { y: n.getUTCFullYear(), m: n.getUTCMonth() + 1, d: n.getUTCDate() }; };
   const today = () => P.local(S.pl, Date.now());
   const evL = (e) => { const t = Lh(esc(e.en), esc(e.hi)); return e.href ? `<a href="${esc(e.href)}">${t}</a>` : t; };
-  const kindCls = (e) => (e.kind === "festival" ? "fest" : e.id === "ekadashi" ? "eka" : e.kind === "sankranti" ? "sank" : "vrat");
+  const kindCls = (e) => (e.kind === "festival" ? "fest" : e.id === "ekadashi" || e.id === "parana" ? "eka" : e.kind === "sankranti" ? "sank" : "vrat");
 
   /* ---------- day view ---------- */
   function dayView() {
@@ -126,7 +126,10 @@
       return k === "abhijit" && D.wd === 3 ? Lh("not on Wednesday (Muhurta Chintamani 6.54)", "बुधवार को वर्जित (मुहूर्तचिन्तामणि ६.५४)") : Lh("none", "नहीं");
     };
     const mrow = ([k, label, src]) => `<li><span class="pc-mn">${label}<small>${src}</small></span><span class="pc-mt">${mtime(k)}</span></li>`;
-    const ev = D.events;
+    const ev = D.events.slice();
+    const yd = shift(S.y, S.m, S.d, -1), ydEv = P.month ? P.events(S.pl, D.from - 2 * DAY, D.from - 1) : [];
+    for (const e of ydEv) if (e.id === "ekadashi" && e.parana && e.parana.y === S.y && e.parana.m === S.m && e.parana.d === S.d)
+      ev.push({ id: "parana", kind: "vrat", en: `${e.en.replace(/ \(Vaishnava\)$/, "")} parana${e.vaishnava ? " (Vaishnava)" : ""}`, hi: `${e.hi.replace(/ \(वैष्णव\)$/, "")} का पारण${e.vaishnava ? " (वैष्णव)" : ""}`, href: e.href, paranaOf: e, y: yd.y });
     const head = `<div class="pc-leaf">
   <div class="pc-leaf-date"><p class="pc-kicker">${isToday ? Lh("Today", "आज") : Lh("Panchang for", "पंचांग")}</p>
     <h2>${dateL(S.y, S.m, S.d, D.wd)}</h2>
@@ -175,8 +178,10 @@ ${D.sunrise && D.sunset ? strip(D) : ""}
     if (e.kind === "sankranti" && e.ms) return ` <small>${Lh("Sun enters at ", "सूर्य का प्रवेश ")}${timeL(e.ms, ref)}</small>`;
     if (e.id === "ekadashi" && e.name) {
       const n = e.name, src = n.popular ? Lh(`popular name; ${n.ref} calls it ${n.text.en}`, `लोक-प्रचलित नाम; ${n.ref.replace("Padma Purana, Uttara Khanda", "पद्मपुराण, उत्तरखण्ड")} में ${n.text.hi}`) : Lh(n.ref, n.ref.replace("Padma Purana, Uttara Khanda", "पद्मपुराण, उत्तरखण्ड"));
-      return ` <small>${e.vaishnava ? Lh("Vaishnava day · ", "वैष्णव दिन · ") : ""}${src}</small>`;
+      const q = e.parana, pr = q ? `<br><span class="pc-parana">${Lh(`Parana (breaking the fast): ${q.d} ${MON[q.m - 1][0].slice(0, 3)}, `, `पारण: ${q.d} ${MON[q.m - 1][1]}, `)}${rangeL([q.start, q.end], q)}</span>` : "";
+      return ` <small>${e.vaishnava ? Lh("Vaishnava day · ", "वैष्णव दिन · ") : ""}${src}${pr}</small>`;
     }
+    if (e.id === "parana") return ` <small>${rangeL([e.paranaOf.parana.start, e.paranaOf.parana.end], ref)}</small>`;
     if (e.id === "purnima" && e.fast) return ` <small>${Lh("Purnima holds at midday", "मध्याह्न में पूर्णिमा")}</small>`;
     if (e.id === "amavasya" && e.darsha) return ` <small>${Lh("Amavasya holds in the afternoon", "अपराह्न में अमावस्या")}</small>`;
     return "";

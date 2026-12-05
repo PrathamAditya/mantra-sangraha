@@ -36,7 +36,7 @@
 .pc-leaf-sun span { display: block; font-size: .8rem; color: var(--muted); }
 .pc-leaf-sun b { font-weight: 600; font-size: 1.05rem; }
 .pc-ev { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; }
-.pc-ev li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: .92rem; background: var(--bg); }
+.pc-ev li { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 12px; font-size: .92rem; background: var(--bg); }
 .pc-ev li a { text-decoration: none; font-weight: 600; }
 .pc-ev li small { color: var(--muted); }
 .pc-ev-fest a, .pc-ev-fest { color: var(--accent); }
