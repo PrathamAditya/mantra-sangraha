@@ -78,7 +78,10 @@
 .ml-mname { margin: 0; font: 600 1.05rem/1.35 var(--serif); }
 [data-lang="hi"] .ml-mname { font-family: var(--dev); }
 .ml-mname small { font: 400 .8rem var(--sans); color: var(--muted); margin-left: 4px; }
-.ml-change, .ml-link { border: 0; background: none; padding: 6px 2px; color: var(--accent); font-size: .88rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.ml-link { border: 0; background: none; padding: 6px 2px; color: var(--accent); font-size: .88rem; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.ml-link:hover { text-decoration-color: currentColor; }
+.ml-change { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 13px; min-height: 34px; color: var(--accent); font-size: .84rem; font-weight: 600; cursor: pointer; }
+.ml-change:hover, .ml-change[aria-expanded="true"] { border-color: var(--accent); }
 .ml-sa { margin: 8px auto 2px; font: 500 clamp(1.45rem, 5.2vw, 2rem)/1.6 var(--dev); color: var(--sa); max-width: 30ch; text-wrap: balance; }
 .ml-sa.l { font-size: clamp(1.2rem, 4.2vw, 1.55rem); max-width: 34ch; }
 .ml-sa.xl { font-size: clamp(1.05rem, 3.6vw, 1.25rem); line-height: 1.75; max-width: 40ch; }

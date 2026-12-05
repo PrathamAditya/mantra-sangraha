@@ -536,9 +536,9 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     this.holdG.classList.toggle("off", held == null);
     // the arrow shows which way the next bead goes: at the end of a mala it has already turned
     this.dirG.style.transform = (S0.k === MALA ? !S0.fwd : S0.fwd) ? "" : "scaleX(-1)";
-    // beads already counted in this mala are a little quieter
+    // beads already counted in this mala are a little quieter (a finished mala shows whole again)
     for (let i = 1; i <= MALA; i++) {
-      const c = S0.fwd ? i <= S0.k : i > MALA - S0.k;
+      const c = S0.k < MALA && (S0.fwd ? i <= S0.k : i > MALA - S0.k);
       if (this.counted[i] !== c) { this.counted[i] = c; this.beads[i - 1].classList.toggle("c", c); }
     }
     if (still) { void this.ring.getBoundingClientRect(); requestAnimationFrame(() => this.el.classList.remove("ml-still")); }
