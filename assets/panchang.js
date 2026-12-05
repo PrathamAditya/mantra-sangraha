@@ -1158,9 +1158,10 @@
         if (r.nak !== undefined) {
           const N = months[k + 1]; if (!N) return;
           const hits = nakDay(pl, r.nak, r.at, M.start, N.start);
-          // two in one month: the one nearer the full moon (Drik Panchang on Karthigai Deepam: "coincides with Pournami")
-          let h = hits[0];
-          if (hits.length > 1 && r.at !== "sunrise") h = hits.reduce((p, q) => (Math.abs(sdiff(elong(q.sp.start), 180)) < Math.abs(sdiff(elong(p.sp.start), 180)) ? q : p));
+          // two in one month: the later one. NOT YET VERIFIED against Drik Panchang (its pages for those years could not be fetched); it gives
+          // Onam 15 Sep 2024, Karthigai Deepam 13 Dec 2024 and Thaipusam 10 Feb 2025, as these were widely kept (the earlier occurrences
+          // fall in the first days of the month). In 2026 and 2027 each month has one.
+          const h = hits[hits.length - 1];
           if (h) out.push({ id, ...h.day, ...tod(h.day), solar: info, nak: { i: r.nak, en: NAKSHATRA[r.nak][0], hi: NAKSHATRA[r.nak][1], start: h.sp.start, end: h.sp.end } });
           return;
         }
