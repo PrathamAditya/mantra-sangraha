@@ -96,7 +96,7 @@ export default function (H) {
     <p class="tr-form">${Lo(p.form)}</p>
     <dl class="tr-dl">
       ${row(L("Where", "स्थान"), where)}
-      ${row(L("In the scriptures", "शास्त्र में"), `${Lo(p.assoc)}${srcLine(p.src, p.url)}`)}
+      ${p.assoc ? row(L("In the scriptures", "शास्त्र में"), `${Lo(p.assoc)}${srcLine(p.src, p.url)}`) : ""}
       ${p.extra ? p.extra.map((e) => row(Lo(e.k), `${Lo(e.v)}${e.src ? srcLine(e.src, e.url) : ""}`)).join("") : ""}
       ${p.fest ? row(L("Festival", "पर्व"), `${Lo(p.fest)}${p.fest.src ? srcLine(p.fest.src, p.fest.url) : ""}`) : ""}
       ${p.season ? row(L("When to go", "कब जाएँ"), `${Lo(p.season)}${p.season.src ? srcLine(p.season.src, p.season.url) : ""}`) : ""}
@@ -113,7 +113,7 @@ export default function (H) {
     const seen = new Map(), add = (src, url) => { if (src && url && !seen.has(url)) seen.set(url, src); };
     if (TX[set.verse]) add(TX[set.verse].src, TX[set.verse].url);
     for (const id of set.texts || []) if (TX[id]) add(TX[id].src, TX[id].url);
-    for (const pid of set.places) { const p = P[pid]; add(p.src, p.url); for (const e of p.extra || []) add(e.src, e.url);
+    for (const pid of set.places) { const p = P[pid]; if (p.assoc) add(p.src, p.url); for (const e of p.extra || []) add(e.src, e.url);
       if (p.fest && p.fest.url) add(p.fest.src, p.fest.url); if (p.season && p.season.url) add(p.season.src, p.season.url);
       for (const a of p.alt || []) if (a.claim) add(a.claim.t, a.claim.url); }
     for (const s of set.sources || []) add(s.t, s.url);
@@ -129,7 +129,7 @@ export default function (H) {
     page({ path: `/tirtha/${set.id}/`, title: set.t, desc: `${set.t.en}: ${set.sub.en}. The verse that lists them, every place with its scriptural source, and what to recite.`, active: "/tirtha/", theme: [g.color, g.color2], bodyClass: "tirtha-page", scripts: ["/assets/tirtha.js"], body: `
 <div class="wrap">
   ${crumbs([crumbTop, [null, set.t]])}
-  <header class="page-head"><h1>${Lo(set.t)}</h1><p>${Lo(set.sub)}. ${Lo(set.intro)}</p></header>
+  <header class="page-head"><h1>${Lo(set.t)}</h1><p>${L(`${esc(set.sub.en)}. ${esc(set.intro.en)}`, `${esc(set.sub.hi)}। ${esc(set.intro.hi)}`)}</p></header>
   ${set.verse ? `<div class="tr-leaf">${verses(TX[set.verse], { id: "verse" })}</div>` : ""}
   ${set.lead ? set.lead.map((x) => `<p class="tr-lead">${Lo(x)}</p>`).join("") : ""}
   ${set.notes && set.notes.length ? `<ul class="tr-notes">${set.notes.map((n) => `<li>${Lo(n)}</li>`).join("")}</ul>` : ""}

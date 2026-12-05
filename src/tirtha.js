@@ -257,6 +257,28 @@
     assoc: { en: "Dvaravati, the capital of Krishna in the Mahabharata and the Harivamsha.", hi: "द्वारवती, महाभारत और हरिवंश में श्रीकृष्ण की राजधानी।" },
     src: { en: "Monier-Williams (1899), s.v. dvāra-vatī, p. 504 (citing the Mahabharata and Harivamsha)", hi: "मोनियर-विलियम्स (१८९९), ‘द्वारवती’, पृ. ५०४ (महाभारत और हरिवंश के सन्दर्भ सहित)" }, url: MW });
 
+  // Char Dham and the Himalayan Chota Char Dham (Rameswaram and Kedarnath are the Jyotirlinga entries above)
+  add("badrinath", { n: { en: "Badrinath", hi: "बदरीनाथ" }, form: { en: "Vishnu as Badri-Narayana", hi: "बदरी-नारायण रूप में विष्णु" },
+    where: { en: "Chamoli district, Uttarakhand, on the Alaknanda", hi: "चमोली ज़िला, उत्तराखण्ड, अलकनन्दा तट पर" }, region: "n", ll: [30.745, 79.491], llsrc: "Badrinath Temple",
+    assoc: { en: "Before leaving the world, Krishna sends Uddhava to “my ashram called Badari”, to bathe there and behold the Alakananda.", hi: "पृथ्वी छोड़ने से पहले श्रीकृष्ण उद्धव को ‘बदरी नामक मेरे आश्रम’ भेजते हैं, वहाँ स्नान करने और अलकनन्दा के दर्शन के लिए।" },
+    src: { en: "Bhagavata Purana 11.29.41–42; the Skanda Purana has a Badarikashrama Mahatmya (Vaishnava Khanda)", hi: "श्रीमद्भागवत पुराण ११.२९.४१–४२; स्कन्द पुराण में बदरिकाश्रम माहात्म्य है (वैष्णव खण्ड)" },
+    url: WS + "श्रीमद्भागवतपुराणम्/स्कन्धः_११/अध्यायः_२९", recite: ["vishnu-sahasranama", "achyutashtakam", "om-jai-jagdish-hare"] });
+  add("dwarkadhish", { n: { en: "Dwarkadhish, Dwarka", hi: "द्वारकाधीश, द्वारका" }, form: { en: "Krishna as Dwarkadhish, king of Dwarka", hi: "द्वारका के राजा श्रीकृष्ण" },
+    where: { en: "Dwarka, Gujarat", hi: "द्वारका, गुजरात" }, region: "w", ll: [22.238, 68.968], llsrc: "Dwarkadhish Temple", city: "dwarka",
+    assoc: { en: "Dvaravati, the capital of Krishna in the Mahabharata and the Harivamsha.", hi: "द्वारवती, महाभारत और हरिवंश में श्रीकृष्ण की राजधानी।" },
+    src: { en: "Monier-Williams (1899), s.v. dvāra-vatī, p. 504", hi: "मोनियर-विलियम्स (१८९९), ‘द्वारवती’, पृ. ५०४" }, url: MW, recite: ["madhurashtakam", "aarti-kunj-bihari"] });
+  add("puri", { n: { en: "Jagannath, Puri", hi: "जगन्नाथ, पुरी" }, form: { en: "Vishnu as Jagannatha, with Balabhadra and Subhadra", hi: "जगन्नाथ रूप में विष्णु, बलभद्र और सुभद्रा सहित" },
+    where: { en: "Puri, Odisha, on the Bay of Bengal", hi: "पुरी, ओडिशा, बंगाल की खाड़ी के तट पर" }, region: "e", ll: [19.805, 85.818], llsrc: "Jagannath Temple, Puri",
+    assoc: { en: "The Purushottama Kshetra Mahatmya of the Skanda Purana is given to this place and to King Indradyumna; it says that here Janardana “has taken a body made of wood” (19.54).", hi: "स्कन्द पुराण का पुरुषोत्तम क्षेत्र माहात्म्य इसी स्थान और राजा इन्द्रद्युम्न को समर्पित है; उसके अनुसार यहाँ जनार्दन ने ‘दारुमय देह’ धारण किया है (१९.५४)।" },
+    src: { en: "Skanda Purana, Vaishnava Khanda, Purushottama Kshetra Mahatmya, ch. 19–20", hi: "स्कन्द पुराण, वैष्णव खण्ड, पुरुषोत्तम क्षेत्र माहात्म्य, अध्याय १९–२०" },
+    url: WS + "स्कन्दपुराणम्/खण्डः_२_(वैष्णवखण्डः)/पुरुषोत्तमजगन्नाथमाहात्म्यम्/अध्यायः_१९", recite: ["achyutashtakam", "vishnu-sahasranama"] });
+  add("yamunotri", { n: { en: "Yamunotri", hi: "यमुनोत्री" }, form: { en: "The goddess Yamuna, at the source of the river", hi: "देवी यमुना, नदी के उद्गम पर" },
+    where: { en: "Uttarkashi district, Uttarakhand", hi: "उत्तरकाशी ज़िला, उत्तराखण्ड" }, region: "n", ll: [31.017, 78.450], llsrc: "Yamunotri Temple", assoc: null });
+  add("gangotri", { n: { en: "Gangotri", hi: "गंगोत्री" }, form: { en: "The goddess Ganga, near the source of the Bhagirathi", hi: "देवी गंगा, भागीरथी के उद्गम के पास" },
+    where: { en: "Uttarkashi district, Uttarakhand", hi: "उत्तरकाशी ज़िला, उत्तराखण्ड" }, region: "n", ll: [30.994, 78.941], llsrc: "Gangotri",
+    assoc: { en: "King Bhagiratha’s penance brings the Ganga down from heaven; Shiva receives her on his head and she follows Bhagiratha’s chariot. The river is called Bhagirathi after him.", hi: "राजा भगीरथ के तप से गंगा स्वर्ग से उतरती हैं; शिव उन्हें अपने सिर पर धारण करते हैं और वे भगीरथ के रथ के पीछे चलती हैं। उन्हीं के नाम पर नदी भागीरथी कहलाती है।" },
+    src: { en: "Valmiki Ramayana, Bala Kanda 42–44 (the name Bhagirathi: 44)", hi: "वाल्मीकि रामायण, बालकाण्ड ४२–४४ (भागीरथी नाम: ४४)" }, url: WS + "रामायणम्/बालकाण्डम्/सर्गः_४३", recite: ["om-jai-gange-mata"] });
+
   window.TIRTHAS = P;
 
   /* ---------------- circuits ---------------- */
