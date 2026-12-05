@@ -223,8 +223,9 @@ export async function api(req, env, ctx, url) {
       return json(r ? { data: JSON.parse(r.data), updated: r.updated } : { data: null, updated: 0 });
     }
     // the synced localStorage keys (SYNC_KEYS in app.js): favs, paath, goals, japalog, bookmarks, and from Dec 2026 sadhana
-    // (practice tracker) and reminders (notification choices). Any key name is accepted, so new keys need no Worker change;
-    // the blob as a whole is capped (200 000 characters, raised from 100 000 for the sadhana log).
+    // (practice tracker), japadays (japa count per date and mantra, up to about 20 kB) and reminders (notification choices).
+    // Any key name is accepted, so new keys need no Worker change; the blob as a whole is capped (200 000 characters,
+    // raised from 100 000 for the sadhana log and japadays).
     if (path === "/api/state" && method === "PUT") {
       const b = await body(req, 210000);
       if (!b.data || typeof b.data !== "object" || Array.isArray(b.data)) return err("data");
