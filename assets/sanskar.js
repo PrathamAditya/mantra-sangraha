@@ -179,7 +179,7 @@
     function pitruList(m, pl, fromMs, count, deathMs) {
       const k = m.k, groups = monthsNamed(5, fromMs - 60 * DAY, fromMs + (count + 1) * 366 * DAY), fromKey = key(dayOf(pl, fromMs)), out = [];
       // tithis to show: the tithi itself; for Chaturdashi or Purnima deaths, Dvadashi and Amavasya instead (DS)
-      const special = (m.tithi === 15 || m.tithi === 29) ? "dvadashi-amavasya" : null;
+      const special = (m.tithi === 15 || m.k === 14) ? "dvadashi-amavasya" : null;   // Purnima, or Chaturdashi of either paksha
       const want = special ? [27, 30] : [m.tithi === 30 ? 30 : 15 + k];
       for (const g of groups) {
         const M = g.nija; if (!M) continue;
