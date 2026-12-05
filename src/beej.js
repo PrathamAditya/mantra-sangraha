@@ -9,10 +9,15 @@
   const L = window.MANTRAS;
   const M = (id, god, tags, tEn, tHi, sa, rom, mEn, mHi, uEn, uHi) => {
     if (L.some((m) => m.id === id)) return;
-    L.push({ id, god, type: "beej", tags: tags.split(" "), t: { en: tEn, hi: tHi }, sa, rom, m: { en: mEn, hi: mHi }, u: { en: uEn, hi: uHi } });
+    // keep the list grouped by deity (the japa mala picker shows one heading per run of a deity): insert after the
+    // deity's last mantra; the Navagraha mantras go after Shani's, next to Surya's and Shani's own beej mantras
+    const last = (g) => L.map((m) => m.god).lastIndexOf(g);
+    let at = last(god);
+    if (at < 0 && god === "navagraha") at = last("shani");
+    L.splice(at < 0 ? L.length : at + 1, 0, { id, god, type: "beej", tags: tags.split(" "), t: { en: tEn, hi: tHi }, sa, rom, m: { en: mEn, hi: mHi }, u: { en: uEn, hi: uHi } });
   };
-  const KAL = "Kalyan, Upasana Anka (Gita Press, Gorakhpur, January 1968), pp. 533–534";
-  const KAL_HI = "कल्याण, उपासना अंक (गीताप्रेस, गोरखपुर, जनवरी १९६८), पृ. ५३३–५३४";
+  const KAL = "The Kalyan Upasana Anka (Gita Press, Gorakhpur, January 1968, pp. 533–534)";
+  const KAL_HI = "कल्याण उपासना अंक (गीताप्रेस, गोरखपुर, जनवरी १९६८, पृ. ५३३–५३४)";
   const SEED = "The seed syllables are not translated.";
   const SEED_HI = "बीज अक्षरों का अनुवाद नहीं किया जाता।";
   // the Navagraha beej mantras of the popular manuals (Surya and Shani are already in data.js: surya-beej, shani-beej)
