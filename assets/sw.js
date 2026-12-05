@@ -1,7 +1,7 @@
 // Offline support: network-first for everything, falling back to whatever was cached on earlier visits.
 const CACHE = "mantra-__VERSION__";
 // Stored on install so these work offline on a first visit (practice tracker and mala need no network).
-const CORE = ["/", "/assets/style.css", "/assets/app.js", "/japa/", "/puja-vidhi/", "/sadhana/", "/assets/sadhana.js", "/assets/sadhana-page.js", "/assets/mala.js"];
+const CORE = ["/", "/assets/style.css", "/assets/app.js", "/japa/", "/puja-vidhi/", "/sadhana/", "/assets/sadhana.js", "/assets/sadhana-page.js", "/assets/mala.js", "/assets/script.js"];
 // each file on its own: one that is missing (or a network error) must not stop the service worker from installing
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
