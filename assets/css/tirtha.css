@@ -1,0 +1,116 @@
+/* /tirtha/ pilgrimage pages. Shared tokens only (dark mode follows them); classes prefixed tr-. */
+
+/* verses on a manuscript leaf (pothi): double margin rules, as on the reader pages */
+.tr-leaf { position: relative; margin: 22px 0; padding: 18px 46px 12px; background: var(--leaf, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); border-radius: var(--r-sm); box-shadow: var(--shadow); }
+.tr-leaf::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 16px; right: 16px; border-left: 4px double var(--rule, var(--accent)); border-right: 4px double var(--rule, var(--accent)); opacity: .5; pointer-events: none; }
+.tr-text-h { margin: 0 0 6px; font-size: 1.12rem; }
+.tr-verses { list-style: none; margin: 0; padding: 0; }
+.tr-verses li { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.tr-verses li:last-child { border-bottom: 0; }
+.tr-verses .sa { margin: 0; font-size: 1.18rem; line-height: 1.85; }
+.tr-verses .rom { margin: 2px 0 4px; }
+.tr-tr { margin: 4px 0 0; }
+.tr-vn { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.tr-cite { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.tr-cite a, .tr-sources a, .tr-claims a, .tr-dl a:not(.pill) { color: var(--accent); }
+.tr-note { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
+.tr-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 0 20px; }
+.tr-intro p { max-width: 70ch; }
+.tr-lead { max-width: 70ch; }
+.tr-notes { margin: 14px 0 0; padding-left: 20px; color: var(--muted); max-width: 72ch; }
+.tr-notes li { margin: 4px 0; }
+
+/* circuit cards on the index */
+.tr-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.tr-set { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--r); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }
+.tr-set:hover { border-color: var(--accent); border-top-color: var(--accent); }
+.tr-set b { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; }
+:root[data-lang="hi"] .tr-set b { font-family: var(--dev); }
+.tr-set small { color: var(--muted); }
+.tr-set .sa { margin: 6px 0 2px; }
+.tr-count { margin-top: auto; font-size: .82rem; color: var(--muted); }
+
+/* layout: places beside a sticky map on wide screens */
+.tr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.tr-layout.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tr-side { position: sticky; top: 84px; margin-top: 52px; }
+@media (max-width: 900px) {
+  .tr-layout, .tr-layout.wide { grid-template-columns: minmax(0, 1fr); }
+  .tr-side { position: static; margin-top: 18px; order: -1; }
+}
+
+/* the dot plot */
+.tr-map { margin: 0; }
+.tr-map svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.tr-frame { fill: none; stroke: var(--line); }
+.tr-grid line { stroke: var(--line2); stroke-width: 1; }
+.tr-axis text { font: 12px var(--sans); fill: var(--muted); }
+.tr-axis.l-hi text { font-family: var(--dev); font-size: 12.5px; }
+.tr-dot circle { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.tr-dot circle.tr-hit { fill: transparent; stroke: none; }
+.tr-dot:hover circle:not(.tr-hit), .tr-dot:focus-visible circle:not(.tr-hit) { fill: var(--gold); }
+.tr-dot:focus { outline: none; }
+.tr-dot:focus-visible circle:not(.tr-hit) { stroke: var(--ink); }
+.tr-dot.tr-dim circle:not(.tr-hit) { fill: var(--line); }
+.tr-labels text { font: 600 15px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.tr-labels.l-hi text { font-family: var(--dev); font-size: 15.5px; }
+.tr-map figcaption { max-width: 520px; margin: 6px auto 0; font-size: .82rem; color: var(--muted); }
+.tr-hover { display: block; min-height: 1.4em; color: var(--ink); font-weight: 600; }
+.tr-mapnote { display: block; }
+.tr-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+
+/* one place */
+.tr-place { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.tr-place:target { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); border-radius: var(--r-sm); }
+.tr-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--gold); color: var(--accent); font: 600 .95rem var(--serif); background: var(--card); }
+:root[data-lang="hi"] .tr-num { font-family: var(--dev); }
+.tr-pbody h3 { margin: 4px 0 2px; font-size: 1.3rem; }
+.tr-form { margin: 0 0 8px; color: var(--muted); }
+.tr-dl { margin: 0; display: grid; gap: 8px; }
+.tr-dl > div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; }
+.tr-dl dt { font-size: .84rem; color: var(--muted); padding-top: 2px; }
+.tr-dl dd { margin: 0; }
+.tr-dl .pills.static { display: inline-flex; }
+.tr-ll { font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .tr-dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tr-place { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tr-leaf { padding: 14px 22px 10px; margin-left: -6px; margin-right: -6px; }
+  .tr-leaf::before { left: 7px; right: 7px; }
+}
+.tr-claims { margin: 12px 0 0; padding: 10px 14px; border: 1px dashed color-mix(in srgb, var(--gold) 55%, var(--line)); border-radius: var(--r-sm); background: var(--card); }
+.tr-claims-h { margin: 0 0 4px; font-weight: 600; }
+.tr-claims ul { margin: 0; padding-left: 18px; }
+.tr-claims li { margin: 8px 0; scroll-margin-top: 90px; }
+.tr-claims li p { margin: 4px 0 0; }
+
+/* sections after the places */
+.tr-sub { margin: 22px 0 8px; font-size: 1.05rem; }
+.tr-order p, .tr-after p { max-width: 72ch; }
+.tr-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+.tr-table th, .tr-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tr-table th { font-size: .84rem; color: var(--muted); font-weight: 600; }
+.tr-scroll { overflow-x: auto; }
+.tr-sources { margin: 40px 0 10px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: .9rem; }
+.tr-sources summary { cursor: pointer; font-weight: 600; }
+.tr-sources ul { padding-left: 18px; }
+.tr-sources li { margin: 4px 0; overflow-wrap: anywhere; }
+.tr-next { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; margin: 30px 0 50px; }
+.tr-next a { display: flex; flex-direction: column; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); color: var(--ink); text-decoration: none; }
+.tr-next a:hover { border-color: var(--accent); }
+.tr-next small { color: var(--muted); }
+
+/* region list on the index */
+.tr-regions { columns: 2 260px; column-gap: 24px; }
+.tr-region { break-inside: avoid; margin: 0 0 14px; }
+.tr-region h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--accent); }
+.tr-region ul { list-style: none; margin: 0; padding: 0; }
+.tr-region li { padding: 4px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); font-size: .92rem; }
+.tr-region li a b { font-weight: 600; }
+.tr-region .muted { font-size: .84rem; }
+.tr-in { display: block; font-size: .78rem; color: var(--muted); }
+.tr-bath { margin-top: 10px; }
+
+/* checklist */
+.tr-links { padding-left: 18px; }
+.tr-links li { margin: 6px 0; }
