@@ -12,13 +12,27 @@ Live: https://mantra.amoebax.in (also https://mantra-sangraha.prathamadityasalho
 - Every page carries English + हिन्दी; the toggle switches instantly (Hindi = Devanagari only). Reader: A−/A+, auto-scroll,
   wake lock, resume from last verse, paath counter + sankalp, petal shower, circling diya on aartis.
 
-## Design (1 Dec 2026)
-- Header: brand, seven main sections (`NAV` in build.mjs), search, language, **Menu** (a side panel with every page in five
-  groups: `GROUPS` in build.mjs, also used for the footer and the home page). Below 1060px only the Menu shows; below 760px
-  Saved, Sign in and the theme switch move into the menu.
-- `/prayers/`: what each kind of text is, roughly how long it takes, and a few to start from.
-- Home: greeting + search + often-read links, four "start here" paths, today's prayers, verse of the day, a 3-step how-to.
-- Fonts are self-hosted from `assets/fonts/` (EB Garamond for Latin headings, Noto Serif Devanagari; both SIL OFL).
+## Design (December 2026: "sacred time")
+- **Header**: brand, seven sections ordered by the practitioner's day (`NAV` in build.mjs: Today, Prayers, Gita, Worship,
+  Panchang, Kundli, My Sadhana), search, language, **Menu** (a side panel with every page in six groups: Daily, Prayers,
+  Scriptures, Worship, Jyotish, Help; `GROUPS` in build.mjs, also used for the footer), Contribute. Below 1440px Saved,
+  Sign in and the theme switch live in the menu; below 1140px only the Menu shows the sections.
+- **Sky band**: the title band of every page shows the sky of the moment (dawn, day, dusk, night), worked out from real
+  sunrise and sunset (`html[data-sky]`, INIT in build.mjs, `MS.sky` in app.js, `[data-sky]` tokens in style.css).
+  Force a phase with `?sky=dusk` when checking the design.
+- **Home = Today (आज)**: weekday, lunar date and samvat in the masthead (sun on its arc, the real Moon at night, a diya on
+  the horizon); a panchang leaf (tithi and nakshatra with end times, sunrise, Rahu kaal, today's vrat or festival) from
+  `Panchang.day()` when the engine has it, else `Panchang.now()`/`sun()`; Now (part of the day and its shloka from
+  "Shlokas through the day"); the sadhana widget; the deity of the weekday with its prayers; the Gita verse of the day;
+  vrats and festivals ahead (`Panchang.events()` or festivals + nextVrata); a doorway to the library. Rendering is split
+  between app.js (Now, deity, verse, sun) and panchang-ui.js (leaf, lunar date, coming days, Moon).
+- **Reader**: verses on a pothi leaf in Tiro Devanagari, meaning beneath in Noto Serif; a quiet reading bar (Paath mode,
+  A−/A+, auto-scroll, copy, share, save, roman). **Paath mode** shows one stanza at a time full screen, turned by tap,
+  swipe, arrow keys or Space, with a progress line and wake lock; at the end it offers to add one to the paath count;
+  Esc returns to the same verse.
+- **/puja/**: the worship hub (puja vidhi, vrat, festivals, tirtha, japa, gods; the day's rhythm; weekday deities).
+- Fonts are self-hosted in `assets/fonts/` (licences in `LICENSES.txt`): EB Garamond (English), Noto Serif Devanagari
+  (Hindi prose), Tiro Devanagari Hindi subset (Sanskrit, verses, Hindi headings). All SIL OFL.
 - Kundli: a **summary** at the top (`sectionSummary` in kundli-ui.js): key facts read off the chart, then Brihat Jataka 16–17
   (Moon's nakshatra and sign) and BPHS 24.1–12 (Lagna lord's house), paraphrased in `assets/kundli-text.js`; BPHS 24.6/24.12
   conditions are checked and stated. Sources on /kundli/method/#summary.

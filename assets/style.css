@@ -11,14 +11,15 @@
 /* ---------- tokens ---------- */
 :root {
   --bg: #f7f2e8; --bg2: #efe7d8; --card: #fffcf6; --ink: #2b2018; --muted: #67594a; --line: #e0d4bf; --line2: #ebe2d2;
-  --accent: #9a2a17; --accent-ink: #fffaf2; --accent-soft: #f5e4d6; --sa: #7a2110; --gold: #8f6a22; --glow: #e2a64a;
+  --accent: #9a2a17; --accent-ink: #fffaf2; --accent-soft: #f5e4d6; --sa: #7a2110; --gold: #80601d; --glow: #e2a64a;
   --god: #9a2a17; --god2: #c08a2e;
   --kumkum: #a12b18; --saffron: #c96c16; --leaf: #fbf6ec; --rule: #b9452d; --night: #171a2c; --night-ink: #efe6d6; --night-muted: #bdb3a6; --night-gold: #dcb466;
   --shadow: 0 1px 0 rgba(70, 45, 20, .05); --shadow-hi: 0 1px 0 rgba(70, 45, 20, .06), 0 10px 26px -18px rgba(70, 45, 20, .35);
   --display: "MS Tiro", "MS Deva", "Noto Serif Devanagari", "Tiro Devanagari Hindi", "Nirmala UI", "Kohinoor Devanagari", serif;
   --dev: "MS Deva", "Noto Serif Devanagari", "Tiro Devanagari Hindi", "Nirmala UI", "Mangal", "Kohinoor Devanagari", serif;
-  --serif: "MS Garamond", "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --serif: "MS Garamond", "MS Tiro", "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  /* Latin in the system sans; Devanagari in the same lines (all of Hindi mode) in Noto Serif Devanagari */
+  --sans: "MS Deva", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
   --r: 10px; --r-sm: 6px; --rscale: 1; --head-h: 60px;
   color-scheme: light;
 }
@@ -56,6 +57,8 @@
 /* ---------- base ---------- */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 24px); }
+/* Devanagari reads best a little larger than Latin at the same size: everything sized in rem grows 6% in Hindi mode */
+:root[data-lang="hi"] { font-size: 106.25%; }
 html, body { overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 [data-lang="hi"] body { line-height: 1.75; }
