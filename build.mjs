@@ -126,7 +126,7 @@ const NAV = [
   ["/puja/", { en: "Worship", hi: "पूजा" }], ["/panchang/", { en: "Panchang", hi: "पंचांग" }], ["/kundli/", { en: "Kundli", hi: "कुण्डली" }], ["/sadhana/", { en: "My Sadhana", hi: "साधना" }]
 ];
 // which header item lights up for pages that are not in NAV
-const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/",
+const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/",
   "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
 // every page on the site, in groups: used by the menu panel and the footer
@@ -140,6 +140,7 @@ const GROUPS = [
   { id: "pray", t: { en: "Prayers", hi: "पाठ" }, items: [
     ["/prayers/", { en: "All prayers, explained", hi: "सभी पाठ, परिचय सहित" }, { en: "What a chalisa, aarti or stotra is, and where to begin", hi: "चालीसा, आरती, स्तोत्र क्या हैं, और कहाँ से शुरू करें" }],
     ...["mantra", "chalisa", "aarti", "stotra", "stuti", "paath", "bhajan"].map((k) => [`/${k}/`, KINDS[k].pl, { en: `${kindCount(k)} texts`, hi: `${devNum(kindCount(k))} पाठ` }]),
+    ["/beej/", { en: "Beej mantras", hi: "बीज मन्त्र" }, { en: "What each seed syllable means, from the texts", hi: "हर बीज अक्षर का अर्थ, ग्रन्थों से" }],
     ["/listen/", { en: "Listen", hi: "सुनें" }, { en: "Recordings and a playlist for each deity", hi: "रिकॉर्डिंग और हर देवता की प्लेलिस्ट" }]] },
   { id: "books", t: { en: "Scriptures", hi: "ग्रन्थ" }, items: [
     ["/gita/", { en: "Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, { en: "All 700 verses, chapter by chapter", hi: "सभी ७०० श्लोक, अध्याय के अनुसार" }],
@@ -313,13 +314,14 @@ const GPLAYER = `<div id="gplayer" class="gplayer" hidden role="region" aria-lab
 /* ---------------- shared renderers ---------------- */
 function mantraCard(m) {
   const s = [m.t.en, m.t.hi, m.sa, m.rom, m.m.en, m.m.hi, GODS[m.god].en, GODS[m.god].hi, GODS[m.god].alias, ...m.tags.map((x) => TAGS[x].en + " " + TAGS[x].hi + " " + (TAG_KW[x] || "")), TYPES[m.type].en].join(" ");
-  return `<article class="card mcard" id="${m.id}" data-id="${m.id}" data-god="${m.god}" data-tags="${m.tags.join(" ")}" data-s="${esc(s)}">
+  return `<article class="card mcard" id="${m.id}" data-id="${m.id}" data-god="${m.god}" data-tags="${[...m.tags, ...(m.type === "beej" ? ["beej"] : [])].join(" ")}" data-s="${esc(s)}">
   <div class="card-head">${godChip(m.god)}<span class="type">${Lo(TYPES[m.type])}</span></div>
   <h3>${Lo(m.t)}</h3>
   <p class="sa" lang="sa">${nl(m.sa)}</p>
   <p class="rom">${nl(m.rom)}</p>
   <p class="meaning"><b>${L("Meaning", "अर्थ")}:</b> ${Lo(m.m)}</p>
   <p class="use"><b>${L("Traditional use", "पारम्परिक उपयोग")}:</b> ${Lo(m.u)}</p>
+  ${m.type === "beej" ? `<p class="use"><a href="/beej/">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}
   <div class="tagrow">${m.tags.map((x) => `<span>${Lo(TAGS[x])}</span>`).join("")}</div>
   <div class="actions">
     <button type="button" class="act" data-act="copy">${L("Copy", "कॉपी")}</button>
@@ -479,7 +481,7 @@ function listing(kind, items, cardFn) {
   const gods = [...new Set(items.map((x) => x.god))];
   const chips = `<button type="button" class="chip" aria-pressed="true" data-fgod="all">${L("All", "सभी")}</button>` +
     Object.keys(GODS).filter((g) => gods.includes(g)).map((g) => `<button type="button" class="chip" aria-pressed="false" data-fgod="${g}">${Lo(GODS[g])}</button>`).join("");
-  const tags = kind === "mantra" ? `<div class="row"><span class="lbl">${L("Purpose", "उद्देश्य")}</span><div class="chips"><button type="button" class="chip" aria-pressed="true" data-ftag="all">${L("All", "सभी")}</button>${Object.keys(TAGS).map((t) => `<button type="button" class="chip" aria-pressed="false" data-ftag="${t}">${Lo(TAGS[t])}</button>`).join("")}</div></div>` : "";
+  const tags = kind === "mantra" ? `<div class="row"><span class="lbl">${L("Purpose", "उद्देश्य")}</span><div class="chips"><button type="button" class="chip" aria-pressed="true" data-ftag="all">${L("All", "सभी")}</button>${Object.keys(TAGS).map((t) => `<button type="button" class="chip" aria-pressed="false" data-ftag="${t}">${Lo(TAGS[t])}</button>`).join("")}<button type="button" class="chip" aria-pressed="false" data-ftag="beej">${L("Beej mantras", "बीज मन्त्र")}</button></div></div>` : "";
   page({ path: url.kind(kind), title: KINDS[kind].pl, active: url.kind(kind), desc: KINDS[kind].intro.en, bodyClass: "listing", scripts: kind === "mantra" ? MALA_JS : [], body: `
 <div class="wrap">
   ${crumbs([[null, KINDS[kind].pl]])}
@@ -585,7 +587,7 @@ for (const t of ALL) {
   <section><h2 class="sec-title">${L("Stories from the scriptures", "शास्त्रों की कथाएँ")}</h2>
   <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p></article>`).join("")}</div></section>
   ${byKind}
-  ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3><div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}
+  ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3>${gm.some((m) => m.type === "beej") ? `<p class="small"><a href="/beej/${id === "navagraha" ? "#navagraha" : ""}">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}<div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}
   ${fests.length ? `<section><h2 class="sec-title">${L("Festivals", "पर्व")}</h2><div class="fest-list">${fests.map((f) => `<a class="fest-row" href="/festivals/#${f.id}"><b>${Lo(f.t)}</b><span>${Lo(f.when)}</span></a>`).join("")}</div></section>` : ""}
 </div>
 `, data: gm.length ? { mantras: Object.fromEntries(gm.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });

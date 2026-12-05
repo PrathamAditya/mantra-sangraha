@@ -639,7 +639,7 @@ window.TYPES = {
     "Chanted on Saturdays for Saturn’s peace.",
     "शनिवार को शनि ग्रह की शान्ति के लिए जपा जाता है।");
 
-  M("shani-beej", "shani", "mantra", "planets",
+  M("shani-beej", "shani", "beej", "planets",
     "Shani Beej Mantra", "शनि बीज मन्त्र",
     "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः ॥",
     "Om Praam Preem Praum Sah Shanaishcharaya Namah",
