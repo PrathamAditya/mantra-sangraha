@@ -3,6 +3,15 @@ Fonts in this folder, all under the SIL Open Font License 1.1 (text below):
 - noto-serif-deva.woff2: Noto Serif Devanagari, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 - tiro-deva.woff2: Tiro Devanagari Hindi 1.65, Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo),
   subset to the Devanagari blocks with fontTools (pyftsubset) on 5 Dec 2026. Reserved Font Name: none declared.
+- noto-serif-beng/guru/gujr/orya/taml/telu/knda/mlym.woff2: Noto Serif Bengali 3.000, Gurmukhi 2.004, Gujarati 2.106,
+  Oriya 1.051, Tamil 2.004, Telugu 2.005, Kannada 2.005, Malayalam 2.104 (Regular, unhinted), Copyright 2022 The Noto Project
+  Authors (https://github.com/notofonts/bengali, .../gurmukhi, .../gujarati, .../oriya, .../tamil, .../telugu, .../kannada,
+  .../malayalam), from the official release zips on github.com/notofonts, subset to each script's Unicode block plus
+  dandas, ZWJ/ZWNJ, U+25CC, the Vedic svara marks, digits and basic punctuation (Tamil also ² ³ ⁴) with fontTools on
+  5 Dec 2026, used by assets/script.js. Reserved Font Name: none declared.
+- eb-garamond-italic.woff2: EB Garamond Italic 1.003 at weight 400, Copyright 2017 The EB Garamond Project Authors
+  (https://github.com/octaviopardo/EBGaramond12), from github.com/google/fonts (ofl/ebgaramond), subset to Latin and the
+  IAST letters and marks with fontTools on 5 Dec 2026 (the roman line in IAST). Reserved Font Name: none declared.
 
 Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
 

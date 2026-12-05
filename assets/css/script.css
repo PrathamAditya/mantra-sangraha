@@ -1,0 +1,71 @@
+/* Scripts (assets/script.js): every Sanskrit and Hindi text in the reader's own script.
+   One self-hosted Noto Serif per script (OFL, assets/fonts/LICENSES.txt). A face is only used on elements that script.js
+   has turned into that script (lang="sa-Taml" and so on), so a visitor who keeps Devanagari downloads none of them. */
+@font-face { font-family: "MS Beng"; src: url(/assets/fonts/noto-serif-beng.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0980-09FF, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Guru"; src: url(/assets/fonts/noto-serif-guru.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0A00-0A7F, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Gujr"; src: url(/assets/fonts/noto-serif-gujr.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0A80-0AFF, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Orya"; src: url(/assets/fonts/noto-serif-orya.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0B00-0B7F, U+0964-0965, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Taml"; src: url(/assets/fonts/noto-serif-taml.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0B80-0BFF, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+00B2-00B3, U+2074, U+2019; }
+@font-face { font-family: "MS Telu"; src: url(/assets/fonts/noto-serif-telu.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0C00-0C7F, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Knda"; src: url(/assets/fonts/noto-serif-knda.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0C80-0CFF, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+@font-face { font-family: "MS Mlym"; src: url(/assets/fonts/noto-serif-mlym.woff2) format("woff2"); font-weight: 400; font-display: swap;
+  unicode-range: U+0D00-0D7F, U+0964-0965, U+0951-0952, U+200C-200D, U+25CC, U+0020-003F, U+00A0, U+2019; }
+/* IAST in the roman line: EB Garamond Italic, the italic of the site's English face, with every IAST letter and mark */
+@font-face { font-family: "MS IAST"; src: url(/assets/fonts/eb-garamond-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0100-017F, U+0300-0331, U+1E00-1EFF, U+2013-2014, U+2018-201D, U+2026; }
+
+/* text that script.js has transliterated (the Devanagari is kept in data-dev); signs a script lacks (ऽ) fall back to Tiro */
+:root [lang$="-Beng"] { font-family: "MS Beng", var(--display); }
+:root [lang$="-Guru"] { font-family: "MS Guru", var(--display); }
+:root [lang$="-Gujr"] { font-family: "MS Gujr", var(--display); }
+:root [lang$="-Orya"] { font-family: "MS Orya", var(--display); }
+:root [lang$="-Taml"] { font-family: "MS Taml", var(--display); }
+:root [lang$="-Telu"] { font-family: "MS Telu", var(--display); }
+:root [lang$="-Knda"] { font-family: "MS Knda", var(--display); }
+:root [lang$="-Mlym"] { font-family: "MS Mlym", var(--display); }
+:root [data-sc] { font-weight: 400; }
+/* Tamil and Malayalam words are long: let them break between letters on a narrow screen rather than overflow */
+:root [lang$="-Taml"], :root [lang$="-Mlym"] { overflow-wrap: anywhere; }
+
+/* If the page's INIT script marks html[data-script-pending] before the first paint (proposed for build.mjs), the texts wait
+   for script.js instead of showing Devanagari for a moment; INIT clears the mark after 3 s in any case */
+:root[data-script-pending] :is(.vx, .sa, .vref, .speaker, .sa-name) { visibility: hidden; }
+
+/* Roman (IAST): the roman line under each verse and mantra shows IAST, in Hindi mode too (the reader chose it) */
+:root .rom.sc-r { font-family: "MS IAST", var(--serif); font-style: italic; font-size: 1rem; letter-spacing: .005em; }
+:root[data-lang="hi"]:not(.noroman) .rom.sc-r:not([hidden]) { display: block !important; }
+.pm-v .rom.sc-r { font-size: 1.12rem; }
+
+/* the picker: a plain select with a short label */
+.sc-pick { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.sc-pick select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 8px; max-width: 14em; text-overflow: ellipsis; }
+.sc-pick select:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.sc-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+[data-lang="hi"] .sc-pick { font-family: var(--dev); }
+/* reading bar: next to Paath mode */
+.rtools .sc-pick { padding: 0 6px 0 2px; }
+.rtools .sc-pick select { max-width: 10.5em; padding: 3px 6px; }
+.sc-pick .sc-l { line-height: 1.2; }
+@media (max-width: 560px) { .rtools .sc-pick .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .rtools .sc-pick select { max-width: 9em; } }
+/* Paath mode: in the top bar, next to A− A+ */
+.sc-pm { margin-right: 6px; }
+.sc-pm .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sc-pm select { max-width: 9em; background: transparent; }
+.pm-top > span:not(.pm-title) { display: inline-flex; align-items: center; flex: none; }
+.pm-top, .pm-title { min-width: 0; }   /* the bar must not grow wider than the screen now that it holds a select */
+@media (max-width: 420px) { .sc-pm select { max-width: 7.5em; } }
+/* the mantra list, the mala and the menu panel */
+.sc-row .sc-pick { gap: 10px; }
+.sc-row .sc-pick select { max-width: 16em; }
+.ml-mmore:has(.sc-mala) { flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.sc-mala .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ml-mmore .sc-mala select { max-width: 9.5em; padding: 3px 6px; }
+.menu-foot .sc-menu { flex-basis: 100%; padding-top: 4px; }
+.menu-foot .sc-menu select { max-width: none; flex: 1; }
