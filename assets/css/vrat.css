@@ -1,0 +1,151 @@
+/* Vrat pages (/vrat/, /vrat/<id>/). Uses only the shared tokens, so it follows the redesign and dark mode. Prefix: vr- */
+.vr-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 0 4px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); font-size: .92rem; }
+.vr-bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.vr-bar select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 5px 8px; max-width: 100%; }
+.vr-today { margin: 0; color: var(--muted); }
+.vr-today b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.vr-wait { margin: 6px 0; }
+.vr-intro { color: var(--muted); max-width: 68ch; margin: 0 auto 18px; text-align: center; }
+
+/* next vrats */
+.vr-next { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.vr-next a { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-left: 3px solid var(--god); border-radius: var(--r-sm); background: var(--card); color: var(--ink); text-decoration: none; min-height: 64px; }
+.vr-next a:hover { border-color: var(--god); }
+.vr-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.vr-nm b { font-weight: 600; }
+.vr-nm small { color: var(--muted); font-size: .82rem; }
+.vr-rel { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.vr-badge { flex: none; display: grid; justify-items: center; width: 46px; padding: 3px 0; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); line-height: 1.1; }
+.vr-badge b { font: 600 1.15rem/1.1 var(--serif); }
+.vr-badge > span { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; }
+.vr-badge > small { font-size: .66rem; color: var(--muted); }
+@media (max-width: 720px) { .vr-next { grid-template-columns: 1fr; } }
+
+/* section index */
+.vr-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 28px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .92rem; }
+.vr-toc a { color: var(--muted); text-decoration: none; }
+.vr-toc a:hover { color: var(--accent); }
+.vr-wrap section[id], .vr-wrap article[id], .vr-wrap tr[id] { scroll-margin-top: 84px; }
+
+/* cards */
+.vr-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .vr-cards { grid-template-columns: 1fr; } }
+.vr-card, .vr-day { position: relative; padding: 16px 18px 12px; border: 1px solid color-mix(in srgb, var(--gold) 22%, var(--line)); border-top: 3px solid var(--god); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); min-width: 0; }
+.vr-card:target, .vr-day:target { box-shadow: 0 0 0 2px color-mix(in srgb, var(--god) 45%, transparent), var(--shadow); }
+.vr-card-head, .vr-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vr-card h3, .vr-day h3 { margin: 0; font-size: 1.28rem; }
+[data-lang="hi"] .vr-card h3, [data-lang="hi"] .vr-day h3 { font-size: 1.12rem; }
+.vr-card h3 a { color: inherit; text-decoration: none; }
+.vr-card h3 a:hover { color: var(--accent); }
+.vr-short { margin: 6px 0 2px; }
+.vr-rule { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.vr-when-next { margin: 8px 0; font-size: .92rem; }
+.vr-when-next > .vr-nx { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .78rem; font-weight: 600; }
+.vr-when-next small { color: var(--muted); }
+.vr-recite { margin: 10px 0 4px; gap: 6px; }
+.vr-recite .pill { padding: 5px 10px; font-size: .86rem; }
+.vr-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 6px; }
+.vr-card-foot .pills { gap: 6px; }
+.vr-wrap [data-sadhana-add]:empty { display: none; }
+.vr-add { font-size: .86rem; padding: 5px 12px; }
+.vr-card-foot .vr-add { margin-left: auto; }
+
+/* expandable details on the index */
+.vr-more { margin-top: 8px; border-top: 1px solid var(--line); }
+.vr-more > summary { cursor: pointer; padding: 8px 0 2px; color: var(--accent); font-weight: 600; font-size: .92rem; list-style-position: inside; }
+.vr-more > summary:hover { color: var(--ink); }
+.vr-more-in { padding: 4px 0 6px; font-size: .95rem; }
+.vr-more-in .vr-steps h3 { font-size: 1rem; }
+.vr-h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+.vr-h4 { font-size: 1rem; margin: 14px 0 4px; }
+
+/* weekly */
+.vr-week { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 400px) { .vr-week { grid-template-columns: 1fr; } }
+.vr-day { padding: 14px 16px 10px; }
+.vr-day h3 { font-size: 1.12rem; }
+
+/* keeping a vrat */
+.vr-keep { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.vr-keep > div { padding: 14px 16px; border-radius: var(--r); background: color-mix(in srgb, var(--bg2) 70%, var(--card)); border: 1px solid var(--line2); }
+.vr-keep h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.vr-keep p { margin: 0; font-size: .93rem; }
+.vr-method { margin-top: 30px; }
+
+/* a vrat's own page */
+.vr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.vr-facts .fact { grid-template-columns: 150px 1fr; }
+@media (max-width: 520px) { .vr-facts .fact { grid-template-columns: 1fr; gap: 2px; } }
+.vr-facts .fact b { font-weight: 400; }
+.vr-sec .sec-title { margin-top: 44px; }
+.vr-who { padding: 10px 14px; border-left: 3px solid var(--line); background: var(--card); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.vr-steps { list-style: none; margin: 8px 0; padding: 0; counter-reset: none; }
+.vr-steps > li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.vr-steps > li:last-child { border-bottom: 0; }
+.vr-sn { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--gold); font: 600 .95rem/1 var(--serif); }
+.vr-steps h3 { margin: 3px 0 4px; font-size: 1.08rem; }
+.vr-steps p { margin: 0; }
+.vr-sa { margin: 18px 0; padding: 14px 18px; border-radius: var(--r); background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line)); }
+.vr-sa .sa { font-size: 1.15rem; line-height: 1.8; margin: 4px 0; color: var(--sa); }
+.vr-sa .rom { margin: 0 0 6px; color: var(--muted); font-size: .9rem; font-style: italic; }
+.vr-sa p { margin: 4px 0; }
+.vr-lbl { margin: 0; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+[data-lang="hi"] .vr-lbl { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+.vr-katha p { margin: 0 0 10px; }
+.vr-katha .cite { margin: 6px 0 0; }
+.vr-nokatha { padding: 10px 14px; border: 1px dashed var(--line); border-radius: var(--r-sm); color: var(--muted); font-size: .93rem; }
+.vr-notes, .vr-src { margin: 8px 0; padding-left: 20px; }
+.vr-notes li, .vr-src li { margin: 0 0 8px; }
+.vr-src li { font-size: .92rem; }
+.vr-related { margin-top: 26px; }
+.vr-related .pills { display: inline-flex; vertical-align: middle; }
+
+/* tables */
+.vr-tablewrap { overflow-x: auto; margin: 12px 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.vr-table, .vr-ek { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.vr-table caption { caption-side: top; text-align: left; padding: 10px 14px 4px; font-weight: 600; }
+.vr-table th, .vr-table td, .vr-ek th, .vr-ek td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.vr-table th, .vr-ek th { font-size: .8rem; color: var(--muted); font-weight: 600; background: var(--bg2); }
+.vr-ek tr:last-child td, .vr-table tr:last-child td { border-bottom: 0; }
+.vr-ek-m { white-space: nowrap; color: var(--muted); font-size: .88rem; }
+.vr-ek-n b { font-weight: 600; }
+.vr-ek-n a, .vr-ch { white-space: nowrap; }
+.vr-ek-next { white-space: nowrap; font-size: .88rem; }
+.vr-ek tr.vr-soon td { background: color-mix(in srgb, var(--accent-soft) 60%, transparent); }
+.vr-ek tr:target td { background: var(--accent-soft); }
+@media (max-width: 640px) {
+  .vr-tablewrap:has(.vr-ek) { overflow: visible; border: 0; background: none; }
+  .vr-ek thead { display: none; }
+  .vr-ek, .vr-ek tbody, .vr-ek tr, .vr-ek td { display: block; width: auto; }
+  .vr-ek tr { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); }
+  .vr-ek td { padding: 2px 0; border: 0; white-space: normal; }
+  .vr-ek-next { margin-top: 4px; }
+}
+
+/* the full date list on a vrat's page */
+.vr-dates { list-style: none; margin: 10px 0; padding: 0; }
+.vr-dates > li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.vr-dates > li:last-child { border-bottom: 0; }
+.vr-dd { flex: 1; min-width: 0; line-height: 1.5; }
+.vr-dd small { color: var(--muted); font-size: .84rem; }
+.vr-dd .vr-rel { margin-left: 6px; }
+.vr-sub { font-weight: 600; color: var(--accent); font-size: .92rem; }
+.vr-vaish { display: inline-block; margin-top: 2px; }
+
+/* print: the steps, verses, recitations and katha */
+@media print {
+  .vr-noprint, .vr-bar, .vr-toc, .vr-actions, [data-sadhana-add], .vr-more > summary, .vr-method { display: none !important; }
+  .vr-page .page-head p { color: #333; }
+  .vr-card, .vr-day, .vr-sa, .vr-facts { box-shadow: none; break-inside: avoid; }
+  .vr-steps > li { break-inside: avoid; }
+  .vr-ek tr { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+.vr-mini { margin: 8px 0 2px; font-size: .9rem; line-height: 1.6; }
+.vr-mini a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.vr-mini a:hover { color: var(--accent); }
+.vr-mini-l { margin-right: 6px; color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+[data-lang="hi"] .vr-mini-l { text-transform: none; letter-spacing: 0; font-size: .86rem; }
+.vr-dot { color: var(--muted); }
+.vr-card .vr-rule { font-size: .88rem; }
+.vr-alt-l { margin: 6px 0 -4px; font-size: .82rem; color: var(--muted); }
