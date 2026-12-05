@@ -161,7 +161,7 @@
       if (hor.altitude < 2) { el.hidden = true; return; }
       let x = Math.min(0.97, Math.max(0.03, (hor.azimuth - 90) / 180)); if (pl.lat < 0) x = 1 - x;
       el.className = "sky-body moon"; el.innerHTML = moonSVG(A.MoonPhase(t), pl.lat < 0); el.hidden = false;
-      el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 270 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";
+      el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";
     } catch (e) { /* no moon then */ }
   }
   function home() {

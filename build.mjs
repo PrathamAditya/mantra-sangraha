@@ -118,20 +118,6 @@ function translit(text, lang) {
 }
 const minutes = (vs, lang) => Math.max(1, Math.round(vs.reduce((n, v) => n + v.x.length, 0) / (lang === "sa" ? 300 : 340)));
 
-/* mandala: deterministic decorative SVG in a deity's colours */
-function mandala(c1, c2, seed = 7, cls = "mandala") {
-  let s = seed, g = "";
-  const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-  const rings = [[78, 16, 10, 22], [60, 12, 8, 16], [42, 10, 7, 12], [26, 8, 6, 8]];
-  rings.forEach(([R, rx, ry0, n0], k) => {
-    const n = n0 + Math.floor(rnd() * 3) * 2, ry = ry0 + rnd() * 6, col = k % 2 ? c2 : c1, op = (0.28 + rnd() * 0.3).toFixed(2);
-    let ring = "";
-    for (let i = 0; i < n; i++) ring += `<ellipse cx="100" cy="${100 - R}" rx="${(rx * (0.6 + rnd() * 0.15)).toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${((360 / n) * i).toFixed(1)} 100 100)"/>`;
-    g += `<g fill="${col}" fill-opacity="${op}">${ring}</g><circle cx="100" cy="100" r="${R - ry}" fill="none" stroke="${col}" stroke-opacity=".35" stroke-width=".8"/>`;
-  });
-  return `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="${c1}" stroke-opacity=".3"/>${g}<circle cx="100" cy="100" r="12" fill="${c2}" fill-opacity=".55"/></svg>`;
-}
-const seedOf = (id) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 
 /* ---------------- page shell ---------------- */
 // the seven sections in the header, ordered by the practitioner's day; everything else is in the Menu panel
@@ -445,9 +431,9 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
   const MON = JSON.stringify([["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]]);
   const FILL = `(function(){var W=${WDN},M=${MON},d=new Date(),v=function(n){return String(n).replace(/\\d/g,function(x){return"०१२३४५६७८९"[x]})},L=function(e,h){return'<span class="l-en">'+e+'</span><span class="l-hi" lang="hi">'+h+'</span>'},q=function(s){return document.querySelector(s)};
 q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()))})();`;
-  page({ path: "/", bodyClass: "home", scripts: MALA_JS, body: `
+  page({ path: "/", bodyClass: "home", active: "/", scripts: MALA_JS, body: `
 <section class="sky sky-home" aria-labelledby="home-h">${SKY_BG}
-  <div class="sky-dome" aria-hidden="true"><svg class="sky-arc" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"><path d="M0 300A500 270 0 0 1 1000 300" vector-effect="non-scaling-stroke"/></svg><span class="sky-body" data-sky-body hidden></span></div>
+  <div class="sky-dome" aria-hidden="true"><svg class="sky-arc" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"><path d="M0 300A500 288 0 0 1 1000 300" vector-effect="non-scaling-stroke"/></svg><span class="sky-body" data-sky-body hidden></span></div>
   <div class="sky-in">
     <p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p>
     <h1 id="home-h" class="vh">${L("Mantra Sangraha: today’s panchang, prayers and scriptures", "मन्त्र संग्रह: आज का पंचांग, पाठ और ग्रन्थ")}</h1>
@@ -769,13 +755,13 @@ ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</sp
   const groups = ids.map((g) => { const p = GOD_PROFILES[g];
     const list = [...TEXT_KINDS.flatMap((k) => ALL.filter((t) => t.god === g && t.kind === k).map((t) => t.id)), ...MANTRAS.filter((m) => m.god === g).map((m) => m.id)].filter((id) => VID[id]);
     if (!list.length) return "";
-    return `<section class="listen-god" id="${g}" style="--god:${p.color};--god2:${p.color2}"><header>${mandala(p.color, p.color2, seedOf(g), "mandala mini")}<div><h2><a href="${url.god(g)}">${Lo(GODS[g])}</a></h2>${playAllBtn(list, { en: "Play all", hi: "सब चलाएँ" })}</div></header><ol class="tracks">${list.map(track).join("")}</ol></section>`; }).join("");
+    return `<section class="listen-god" id="${g}" style="--god:${p.color};--god2:${p.color2}"><header><div><h2><a href="${url.god(g)}">${Lo(GODS[g])}</a></h2>${playAllBtn(list, { en: "Play all", hi: "सब चलाएँ" })}</div></header><ol class="tracks">${list.map(track).join("")}</ol></section>`; }).join("");
   const gitaIds = GITA_TEXT.map((c) => "gita-" + c.n).filter((id) => VID[id]);
   page({ path: "/listen/", title: { en: "Listen", hi: "सुनें" }, active: "/listen/", body: `
 <div class="wrap">${crumbs([[null, { en: "Listen", hi: "सुनें" }]])}
 <header class="page-head"><h1>${L("Listen", "सुनें")}</h1><p>${L("One YouTube recording for most texts on this site. The player loads only when you press play. Recordings may differ slightly from the printed text.", "इस साइट के अधिकांश पाठों की एक यूट्यूब रिकॉर्डिंग। प्लेयर तभी लोड होता है जब आप प्ले दबाते हैं। रिकॉर्डिंग के शब्द छपे पाठ से थोड़े भिन्न हो सकते हैं।")}</p></header>
 <div id="listen-today"></div>
-${gitaIds.length ? `<section class="listen-god" style="--god:#1e3a8a;--god2:#f59e0b"><header>${mandala("#1e3a8a", "#f59e0b", 18, "mandala mini")}<div><h2><a href="/gita/">${L("Bhagavad Gita", "श्रीमद्भगवद्गीता")}</a></h2>${playAllBtn(gitaIds, { en: "All 18 chapters", hi: "सभी १८ अध्याय" })}</div></header><ol class="tracks">${gitaIds.map(track).join("")}</ol></section>` : ""}
+${gitaIds.length ? `<section class="listen-god" style="--god:#1e3a8a;--god2:#f59e0b"><header><div><h2><a href="/gita/">${L("Bhagavad Gita", "श्रीमद्भगवद्गीता")}</a></h2>${playAllBtn(gitaIds, { en: "All 18 chapters", hi: "सभी १८ अध्याय" })}</div></header><ol class="tracks">${gitaIds.map(track).join("")}</ol></section>` : ""}
 ${groups}
 <p class="note">${L("All videos belong to their creators and are played from YouTube. If a video disappears, use “More versions” on the text’s page.", "सभी वीडियो उनके निर्माताओं के हैं और यूट्यूब से चलते हैं। कोई वीडियो हट जाए तो पाठ के पृष्ठ पर “और संस्करण” देखें।")}</p></div>`,
     data: { weekLists: WEEK.map((w) => ({ en: w.en, hi: w.hi, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color,

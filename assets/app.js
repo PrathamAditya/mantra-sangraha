@@ -339,7 +339,6 @@
     let pm = null;
     function paathMode(start) {
       if (!verses.length) return;
-      const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
       const dlg = document.createElement("dialog"); dlg.className = "paath"; dlg.setAttribute("aria-label", T("Paath mode", "पाठ मोड"));
       dlg.innerHTML = `<div class="pm"><div class="pm-bar" aria-hidden="true"><i></i></div>
         <div class="pm-top"><span class="pm-title">${Lh(esc(rw.dataset.titleEn), esc(rw.dataset.titleHi))}</span><span><button type="button" class="tbtn" data-r="smaller" aria-label="${T("Smaller text", "छोटे अक्षर")}">${Lh("A−", "अ−")}</button><button type="button" class="tbtn" data-r="bigger" aria-label="${T("Larger text", "बड़े अक्षर")}">${Lh("A+", "अ+")}</button><button type="button" class="x" data-pm-close aria-label="${T("Close", "बन्द करें")}">×</button></span></div>
@@ -485,7 +484,7 @@
       const now = Date.now(), s = sunToday(now), t = (now - s.sr) / (s.ss - s.sr);
       if (t < 0 || t > 1) { if (!el.classList.contains("moon")) el.hidden = true; return; }
       el.className = "sky-body sun"; el.hidden = false; el.innerHTML = "";
-      el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 270 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";
+      el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";   // the arc in the masthead: half-ellipse, rx 500, ry 288 of 1000 x 300
     }
     function renderHome() {
       const d = new Date(), w = pageData.week[d.getDay()];

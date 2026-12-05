@@ -219,7 +219,7 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .sky-home { padding: 0; margin: 0; }
 .sky-home .sky-bg { left: 0; width: 100%; }
 .sky-in { position: relative; max-width: 780px; margin: 0 auto; padding: 50px 20px 96px; }
-.sky-dome { position: absolute; left: max(24px, calc(50% - 540px)); right: max(24px, calc(50% - 540px)); top: 18px; bottom: 0; pointer-events: none; }
+.sky-dome { position: absolute; left: max(24px, calc(50% - 540px)); right: max(24px, calc(50% - 540px)); top: 6px; bottom: 0; pointer-events: none; }
 .sky-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sky-arc path { fill: none; stroke: var(--sky-orn); stroke-opacity: .45; stroke-width: 1.2; stroke-dasharray: 1 7; stroke-linecap: round; }
 .sky-body { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; pointer-events: none; }
@@ -319,7 +319,7 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .door b { display: block; font: 600 1.3rem/1.25 var(--serif); margin-bottom: 4px; }
 [data-lang="hi"] .door b { font: 400 1.35rem/1.4 var(--display); }
 .door small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45; }
-@media (max-width: 560px) { .sky-in { padding: 26px 16px 70px; } .sky .tday-wd { font-size: 2.9rem; } [data-lang="hi"] .sky .tday-wd { font-size: 2.8rem; } .sky .tday-lunar { margin-top: 8px; font-size: 1.15rem; } .sky .tday-date { font-size: .94rem; } .home-wrap { padding-top: 36px; } .leaf-more { display: none; } }
+@media (max-width: 560px) { .sky-in { padding: 34px 16px 70px; } .sky-dome { top: 3px; left: 12px; right: 12px; } .sky-body.sun { width: 18px; height: 18px; margin: -9px 0 0 -9px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--sky-sun) 18%, transparent); } .sky-body.moon { width: 20px; height: 20px; margin: -10px 0 0 -10px; } .sky .tday-wd { font-size: 2.9rem; } [data-lang="hi"] .sky .tday-wd { font-size: 2.8rem; } .sky .tday-lunar { margin-top: 8px; font-size: 1.15rem; } .sky .tday-date { font-size: .94rem; } .home-wrap { padding-top: 36px; } .leaf-more { display: none; } }
 
 /* ---------- prayers hub ---------- */
 .tipbox { margin: 0 0 30px; padding: 18px 22px; border-radius: var(--r); background: var(--bg2); }
