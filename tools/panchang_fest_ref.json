@@ -1,0 +1,679 @@
+{
+ "source": "Drik Panchang (drikpanchang.com) festival pages, fetched 5 Dec 2026, for the place named (geoname id in the URL); dates as printed. Lists: Durga Puja calendar (Kolkata and New Delhi pages), Mahalaya Shraddha list, Diwali calendar (New Delhi), Dwadashi list (New Delhi). Regional month grids (Tamil 24 months, Malayalam 12) fetched 5 Dec 2026; after that Drik answered further requests with a challenge page, so the Bengali, Odia and Assamese month grids could not be fetched.",
+ "festivals": {
+  "raksha-bandhan": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-08-28"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-08-17"
+   }
+  ],
+  "nag-panchami": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-08-17"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-08-06"
+   }
+  ],
+  "dhanteras": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-11-06"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-10-27"
+   }
+  ],
+  "bhai-dooj": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-11-11"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-10-31"
+   }
+  ],
+  "tulsi-vivah": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-11-21"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-11-11"
+   }
+  ],
+  "kartik-purnima": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-11-24"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-11-14"
+   }
+  ],
+  "anant-chaturdashi": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-09-25"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-09-14"
+   }
+  ],
+  "rath-yatra": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-07-16"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-07-05"
+   },
+   {
+    "year": 2026,
+    "place": "puri",
+    "drikPlace": "Puri, India",
+    "date": "2026-07-16"
+   },
+   {
+    "year": 2027,
+    "place": "puri",
+    "drikPlace": "Puri, India",
+    "date": "2027-07-05"
+   }
+  ],
+  "buddha-purnima": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-05-01"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-05-20"
+   }
+  ],
+  "ugadi": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-03-19"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-04-07"
+   },
+   {
+    "year": 2026,
+    "place": "hyderabad",
+    "drikPlace": "Hyderabad, India",
+    "date": "2026-03-19"
+   },
+   {
+    "year": 2027,
+    "place": "hyderabad",
+    "drikPlace": "Hyderabad, India",
+    "date": "2027-04-07"
+   }
+  ],
+  "gudi-padwa": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-03-19"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-04-07"
+   },
+   {
+    "year": 2026,
+    "place": "mumbai",
+    "drikPlace": "Mumbai, India",
+    "date": "2026-03-19"
+   },
+   {
+    "year": 2027,
+    "place": "mumbai",
+    "drikPlace": "Mumbai, India",
+    "date": "2027-04-07"
+   }
+  ],
+  "karva-chauth": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-10-29"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-10-18"
+   }
+  ],
+  "ahoi-ashtami": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-11-01"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-10-22"
+   }
+  ],
+  "hartalika-teej": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-09-14"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-09-03"
+   }
+  ],
+  "vat-savitri": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-05-16"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-06-04"
+   }
+  ],
+  "vat-purnima": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-06-29"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-06-18"
+   }
+  ],
+  "rishi-panchami": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-09-15"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-09-04"
+   }
+  ],
+  "lohri": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-01-13"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-01-14"
+   },
+   {
+    "year": 2026,
+    "place": "amritsar",
+    "drikPlace": "Amritsar, India",
+    "date": "2026-01-13"
+   },
+   {
+    "year": 2027,
+    "place": "amritsar",
+    "drikPlace": "Amritsar, India",
+    "date": "2027-01-14"
+   }
+  ],
+  "pongal": [
+   {
+    "year": 2026,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2026-01-14"
+   },
+   {
+    "year": 2027,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2027-01-15"
+   }
+  ],
+  "puthandu": [
+   {
+    "year": 2026,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2026-04-14"
+   },
+   {
+    "year": 2027,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2027-04-14"
+   }
+  ],
+  "vishu": [
+   {
+    "year": 2026,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "date": "2026-04-15"
+   },
+   {
+    "year": 2027,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "date": "2027-04-15"
+   }
+  ],
+  "baisakhi": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2026-04-14"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "date": "2027-04-14"
+   },
+   {
+    "year": 2026,
+    "place": "amritsar",
+    "drikPlace": "Amritsar, India",
+    "date": "2026-04-14"
+   },
+   {
+    "year": 2027,
+    "place": "amritsar",
+    "drikPlace": "Amritsar, India",
+    "date": "2027-04-14"
+   }
+  ],
+  "pohela-boishakh": [
+   {
+    "year": 2026,
+    "place": "kolkata",
+    "drikPlace": "Kolkata, India",
+    "date": "2026-04-15"
+   },
+   {
+    "year": 2027,
+    "place": "kolkata",
+    "drikPlace": "Kolkata, India",
+    "date": "2027-04-15"
+   }
+  ],
+  "onam": [
+   {
+    "year": 2026,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "date": "2026-08-26"
+   },
+   {
+    "year": 2027,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "date": "2027-09-12"
+   },
+   {
+    "year": 2026,
+    "place": "kochi",
+    "drikPlace": "Cochin, India",
+    "date": "2026-08-26"
+   },
+   {
+    "year": 2027,
+    "place": "kochi",
+    "drikPlace": "Cochin, India",
+    "date": "2027-09-12"
+   }
+  ],
+  "thaipusam": [
+   {
+    "year": 2026,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2026-02-01"
+   },
+   {
+    "year": 2027,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2027-01-22"
+   }
+  ],
+  "karthigai-deepam": [
+   {
+    "year": 2026,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2026-11-24"
+   },
+   {
+    "year": 2027,
+    "place": "chennai",
+    "drikPlace": "Chennai, India",
+    "date": "2027-12-11"
+   }
+  ],
+  "naraka-chaturdashi": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Diwali calendar: Narak Chaturdashi",
+    "date": "2026-11-08"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Diwali calendar: Narak Chaturdashi",
+    "date": "2027-10-28"
+   }
+  ],
+  "pitru-paksha": [
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Mahalaya Shraddha list: Purnima Shraddha to Sarva Pitru Amavasya",
+    "date": "2026-09-26",
+    "end": "2026-10-10"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Mahalaya Shraddha list: Purnima Shraddha to Sarva Pitru Amavasya",
+    "date": "2027-09-15",
+    "end": "2027-09-29"
+   }
+  ],
+  "durga-puja": [
+   {
+    "year": 2026,
+    "place": "kolkata",
+    "drikPlace": "Kolkata, India",
+    "note": "Durga Puja calendar: Kalparambha to (Bengal) Durga Visarjan",
+    "date": "2026-10-17",
+    "end": "2026-10-21"
+   },
+   {
+    "year": 2027,
+    "place": "kolkata",
+    "drikPlace": "Kolkata, India",
+    "note": "Durga Puja calendar: Kalparambha to (Bengal) Durga Visarjan",
+    "date": "2027-10-05",
+    "end": "2027-10-10"
+   },
+   {
+    "year": 2026,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Durga Puja calendar: Kalparambha to Bengal Durga Visarjan",
+    "date": "2026-10-16",
+    "end": "2026-10-21"
+   },
+   {
+    "year": 2027,
+    "place": "delhi",
+    "drikPlace": "New Delhi, India",
+    "note": "Durga Puja calendar: Kalparambha to Bengal Durga Visarjan",
+    "date": "2027-10-05",
+    "end": "2027-10-10"
+   }
+  ],
+  "oriya-newyear": [
+   {
+    "year": 2026,
+    "place": "bhubaneswar",
+    "drikPlace": "Bhubaneshwar, India",
+    "note": "Pana Sankranti (Odia new year) = Baisakha 1",
+    "date": "2026-04-14"
+   },
+   {
+    "year": 2027,
+    "place": "bhubaneswar",
+    "drikPlace": "Bhubaneshwar, India",
+    "note": "Pana Sankranti (Odia new year) = Baisakha 1",
+    "date": "2027-04-14"
+   }
+  ],
+  "malayalam-newyear": [
+   {
+    "year": 2026,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "note": "Malayalam New Year = Chingam 1",
+    "date": "2026-08-17"
+   },
+   {
+    "year": 2027,
+    "place": "thiruvananthapuram",
+    "drikPlace": "Thiruvananthapuram, India",
+    "note": "Malayalam New Year = Chingam 1",
+    "date": "2027-08-18"
+   }
+  ]
+ },
+ "rakhi": [
+  {
+   "year": 2026,
+   "place": "delhi",
+   "date": "2026-08-28",
+   "window": [
+    "2026-08-28 05:57",
+    "2026-08-28 09:48"
+   ],
+   "note": "Bhadra got over before sunrise"
+  },
+  {
+   "year": 2027,
+   "place": "delhi",
+   "date": "2027-08-17",
+   "window": [
+    "2027-08-17 05:51",
+    "2027-08-17 12:58"
+   ],
+   "note": "Bhadra got over before sunrise"
+  }
+ ],
+ "mahadvadashi": {
+  "place": "delhi",
+  "source": "Drik Panchang Dwadashi list, New Delhi, 2026 and 2027",
+  "list": [
+   {
+    "date": "2026-05-27",
+    "type": "unmilini"
+   },
+   {
+    "date": "2026-08-24",
+    "type": "vanjuli"
+   },
+   {
+    "date": "2027-01-19",
+    "type": "trisprisha"
+   },
+   {
+    "date": "2027-03-05",
+    "type": "unmilini"
+   }
+  ],
+  "notComputed": [
+   {
+    "date": "2027-06-15",
+    "type": "pakshavardhini"
+   },
+   {
+    "date": "2027-09-12",
+    "type": "vijaya (Shravana nakshatra)"
+   }
+  ]
+ },
+ "solar": {
+  "tamil": {
+   "place": "chennai",
+   "drikPlace": "Chennai, India",
+   "source": "Tamil month panchangam grids, 24 months",
+   "starts": [
+    "2026-01-14",
+    "2026-02-13",
+    "2026-03-15",
+    "2026-04-14",
+    "2026-05-15",
+    "2026-06-15",
+    "2026-07-17",
+    "2026-08-17",
+    "2026-09-17",
+    "2026-10-18",
+    "2026-11-17",
+    "2026-12-16",
+    "2027-01-15",
+    "2027-02-13",
+    "2027-03-15",
+    "2027-04-14",
+    "2027-05-15",
+    "2027-06-16",
+    "2027-07-17",
+    "2027-08-17",
+    "2027-09-17",
+    "2027-10-18",
+    "2027-11-17",
+    "2027-12-16"
+   ]
+  },
+  "malayalam": {
+   "place": "thiruvananthapuram",
+   "drikPlace": "Thiruvananthapuram, India",
+   "source": "Malayalam month calendar grids (2026), Malayalam New Year page (Chingam 1, 2027) and Malayalam calendar page (Mandalakala begins = Vrischikam 1, 2027)",
+   "starts": [
+    "2026-01-15",
+    "2026-02-13",
+    "2026-03-15",
+    "2026-04-14",
+    "2026-05-15",
+    "2026-06-15",
+    "2026-07-17",
+    "2026-08-17",
+    "2026-09-17",
+    "2026-10-18",
+    "2026-11-17",
+    "2026-12-16",
+    "2027-08-18",
+    "2027-11-17"
+   ]
+  },
+  "bengali": {
+   "place": "kolkata",
+   "drikPlace": "Kolkata, India",
+   "source": "Pohela Boishakh pages (Boishakh 1), Durga Puja calendar with Bengali dates (Kartik 1 2026, Ashshin 1 2027), month grid July 2027 (Shrabon 1); Rabindranath Tagore Jayanti on 25 Boishakh (9 May 2026 and 2027) agrees",
+   "starts": [
+    "2026-04-15",
+    "2026-10-18",
+    "2027-04-15",
+    "2027-07-18",
+    "2027-09-18"
+   ]
+  },
+  "odia": {
+   "place": "bhubaneswar",
+   "drikPlace": "Bhubaneshwar, India",
+   "source": "Pana Sankranti pages",
+   "starts": [
+    "2026-04-14",
+    "2027-04-14"
+   ]
+  },
+  "assamese": {
+   "place": "guwahati",
+   "drikPlace": "Guwahati, India",
+   "source": "Magh Bihu (Assamese calendar pages)",
+   "starts": [
+    "2026-01-15",
+    "2027-01-15"
+   ]
+  }
+ }
+}
