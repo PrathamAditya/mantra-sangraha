@@ -108,6 +108,8 @@ export default function (H) {
 </article>`;
   }
 
+  const table = (t) => `<div class="tr-scroll"><table class="tr-table"><thead><tr>${t.head.map((h) => `<th>${Lo(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${Lo(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
   /* ---------- sources of a page ---------- */
   function sourcesOf(set) {
     const seen = new Map(), add = (src, url) => { if (src && url && !seen.has(url)) seen.set(url, src); };
@@ -116,6 +118,8 @@ export default function (H) {
     for (const pid of set.places) { const p = P[pid]; if (p.assoc) add(p.src, p.url); for (const e of p.extra || []) add(e.src, e.url);
       if (p.fest && p.fest.url) add(p.fest.src, p.fest.url); if (p.season && p.season.url) add(p.season.src, p.season.url);
       for (const a of p.alt || []) if (a.claim) add(a.claim.t, a.claim.url); }
+    for (const a of set.after || []) { if (a.url) add(a.src, a.url); for (const l of a.links || []) add(l.t, l.url); }
+    if (set.order && set.order.url) add(set.order.src, set.order.url);
     for (const s of set.sources || []) add(s.t, s.url);
     return `<details class="tr-sources"><summary>${L("Sources for this page", "इस पृष्ठ के स्रोत")}</summary><ul>${[...seen].map(([url, src]) => `<li>${ext(url, Lo(src))}</li>`).join("")}</ul>
   <p>${L("Coordinates: English Wikipedia and Wikidata, rounded to three decimals (about 100 m). Translations of the verses are our own.", "निर्देशांक: अंग्रेज़ी विकिपीडिया और विकिडेटा से, तीन दशमलव तक (लगभग १०० मीटर)। श्लोकों के अनुवाद हमारे अपने हैं।")}</p></details>`;
@@ -141,7 +145,7 @@ export default function (H) {
     </div>
     <aside class="tr-side">${dotmap(pts, { numbered: true, caption: MAPNOTE })}</aside>
   </div>
-  ${set.after ? set.after.map((sec) => `<section class="tr-after"${sec.id ? ` id="${sec.id}"` : ""}><h2 class="sec-title">${Lo(sec.t)}</h2>${sec.html ? sec.html(H) : (sec.p || []).map((x) => `<p>${Lo(x)}</p>`).join("")}${sec.src ? srcLine(sec.src, sec.url) : ""}</section>`).join("") : ""}
+  ${set.after ? set.after.map((sec) => `<section class="tr-after"${sec.id ? ` id="${sec.id}"` : ""}><h2 class="sec-title">${Lo(sec.t)}</h2>${(sec.p || []).map((x) => `<p>${Lo(x)}</p>`).join("")}${sec.table ? table(sec.table) : ""}${sec.src ? srcLine(sec.src, sec.url) : ""}${sec.links ? `<ul class="tr-links small">${sec.links.map((l) => `<li>${ext(l.url, Lo(l.t))}</li>`).join("")}</ul>` : ""}</section>`).join("") : ""}
   ${recite.length || (set.texts || []).length ? `<section class="tr-recite" id="recite"><h2 class="sec-title">${L("What to recite", "क्या पढ़ें")}</h2>
     ${(set.texts || []).map((id) => `<div class="tr-leaf">${verses(TX[id], { id: "text-" + id })}</div>`).join("")}
     ${recite.length ? `<h3 class="tr-sub">${L("On this site", "इस साइट पर")}</h3><div class="pills">${recite.map(linkItem).join("")}</div>
@@ -155,7 +159,7 @@ export default function (H) {
 
   /* ---------- index ---------- */
   {
-    const REG = [["n", { en: "North", hi: "उत्तर" }], ["c", { en: "Central", hi: "मध्य" }], ["w", { en: "West", hi: "पश्चिम" }], ["e", { en: "East and North-east", hi: "पूर्व और पूर्वोत्तर" }], ["s", { en: "South", hi: "दक्षिण" }], ["x", { en: "Outside India", hi: "भारत के बाहर" }]];
+    const REG = [["n", { en: "North", hi: "उत्तर" }], ["c", { en: "Central", hi: "मध्य" }], ["w", { en: "West", hi: "पश्चिम" }], ["e", { en: "East and North-east", hi: "पूर्व और पूर्वोत्तर" }], ["s", { en: "South", hi: "दक्षिण" }], ["x", { en: "Outside India", hi: "भारत के बाहर" }], ["u", { en: "Site not identified", hi: "स्थल अनिश्चित" }]];
     const all = [...new Set(SETS.flatMap((s) => s.places))];
     // one dot per distinct spot; a spot lists every circuit it belongs to
     const spotMap = new Map();
@@ -169,7 +173,7 @@ export default function (H) {
     const filters = `<div class="tr-filter" role="group" aria-label="Show a circuit" hidden><button type="button" class="chip" data-tr-set="all" aria-pressed="true">${L("All", "सभी")}</button>${SETS.map((s) => `<button type="button" class="chip" data-tr-set="${s.id}" aria-pressed="false">${Lo(s.t)}</button>`).join("")}</div>`;
     const regions = REG.map(([r, t]) => { const ids = all.filter((pid) => P[pid].region === r); if (!ids.length) return "";
       return `<section class="tr-region"><h3>${Lo(t)}</h3><ul>${ids.map((pid) => { const p = P[pid], ss = setsOf(pid).filter(([, q]) => q === pid), sp = spots(p);
-        return `<li><a href="/tirtha/${ss[0][0].id}/#${pid}"><b>${Lo(p.n)}</b></a> <span class="muted">${Lo(p.ll ? p.where : { en: "disputed location", hi: "विवादित स्थान" })}</span>
+        return `<li><a href="/tirtha/${ss[0][0].id}/#${pid}"><b>${Lo(p.n)}</b></a> <span class="muted">${Lo(p.ll ? p.where : p.alt ? { en: "disputed location", hi: "विवादित स्थान" } : { en: "site not identified", hi: "स्थल अनिश्चित" })}</span>
           <span class="tr-in">${ss.map(([s]) => Lo(s.t)).join(" · ")}${sp.length === 1 ? ` · ${ext(osm(sp[0].ll), L("OpenStreetMap", "ओपनस्ट्रीटमैप"))}` : ""}</span></li>`; }).join("")}</ul></section>`; }).join("");
     const T = (id) => TX[id];
     page({ path: "/tirtha/", title: { en: "Tirtha: pilgrimage", hi: "तीर्थ और तीर्थयात्रा" }, desc: "The great Hindu pilgrimage circuits: the twelve Jyotirlingas, Char Dham, Sapta Puri, the Shakti Peethas, Ashtavinayak and the Kumbh Mela, with the verses that list them, scriptural sources and what to recite.", active: "/tirtha/", bodyClass: "tirtha-page", scripts: ["/assets/tirtha.js"], body: `

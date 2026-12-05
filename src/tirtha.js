@@ -279,6 +279,111 @@
     assoc: { en: "King Bhagiratha’s penance brings the Ganga down from heaven; Shiva receives her on his head and she follows Bhagiratha’s chariot. The river is called Bhagirathi after him.", hi: "राजा भगीरथ के तप से गंगा स्वर्ग से उतरती हैं; शिव उन्हें अपने सिर पर धारण करते हैं और वे भगीरथ के रथ के पीछे चलती हैं। उन्हीं के नाम पर नदी भागीरथी कहलाती है।" },
     src: { en: "Valmiki Ramayana, Bala Kanda 42–44 (the name Bhagirathi: 44)", hi: "वाल्मीकि रामायण, बालकाण्ड ४२–४४ (भागीरथी नाम: ४४)" }, url: WS + "रामायणम्/बालकाण्डम्/सर्गः_४३", recite: ["om-jai-gange-mata"] });
 
+  // seasons of the two Himalayan dhams run by the temple committee (BKTC)
+  P.kedarnath.season = { en: "The shrine closes on the first day of Kartik (October–November) and reopens in Vaishakh (April–May), on a date the temple committee announces in advance.", hi: "मन्दिर कार्तिक के पहले दिन (अक्टूबर–नवम्बर) बन्द होता है और वैशाख (अप्रैल–मई) में फिर खुलता है; तिथि मन्दिर समिति पहले से घोषित करती है।",
+    src: { en: "Shri Badarinath-Shri Kedarnath Temple Committee", hi: "श्री बदरीनाथ-श्री केदारनाथ मन्दिर समिति" }, url: "https://badrinath-kedarnath.gov.in/AboutUs/shri-kedarnath.aspx" };
+  P.badrinath.season = { en: "Open from April or May to November.", hi: "अप्रैल या मई से नवम्बर तक खुला रहता है।",
+    src: { en: "Shri Badarinath-Shri Kedarnath Temple Committee", hi: "श्री बदरीनाथ-श्री केदारनाथ मन्दिर समिति" }, url: "https://badrinath-kedarnath.gov.in/AboutUs/shri-badrinath.aspx" };
+
+  // Kumbh Mela: the four sites. Rules as published by the Government of India's Kumbh site; nothing is computed here.
+  const KG = { en: "Kumbh Mela, Government of India / Uttar Pradesh (kumbh.gov.in), Astrological significance", hi: "कुम्भ मेला की आधिकारिक साइट, ज्योतिषीय महत्त्व" }, KGU = "https://kumbh.gov.in/en/astrologicalsignificance";
+  const NT = { en: "Nashik-Trimbakeshwar Kumbh Mela Authority, Government of Maharashtra", hi: "नासिक-त्र्यम्बकेश्वर कुम्भ मेला प्राधिकरण, महाराष्ट्र सरकार" }, NTU = "https://simhasthamahakumbh.maharashtra.gov.in/what-is-the-kumbh-mela";
+  const when = (en, hi, src = KG, url = KGU) => ({ k: { en: "When it is held", hi: "कब होता है" }, v: { en, hi }, src, url });
+  const river = (en, hi) => ({ k: { en: "River", hi: "नदी" }, v: { en, hi } });
+  add("kumbh-prayagraj", { n: { en: "Prayagraj (Prayaga)", hi: "प्रयागराज (प्रयाग)" }, form: { en: "The confluence of the Ganga and the Yamuna", hi: "गंगा और यमुना का संगम" },
+    where: { en: "Prayagraj, Uttar Pradesh", hi: "प्रयागराज, उत्तर प्रदेश" }, region: "n", ll: [25.436, 81.846], llsrc: "Prayagraj (city)",
+    assoc: { en: "Pulastya tells Bhishma that Prayaga is spoken of as greater than all tirthas (Mahabharata). The Matsya Purana says that in the month of Magha countless tirthas and rivers come to the confluence of the Ganga and the Yamuna, and that three days’ bathing there in Magha equals the gift of a hundred thousand cows.",
+             hi: "पुलस्त्य भीष्म से कहते हैं कि प्रयाग को सब तीर्थों से बढ़कर कहा जाता है (महाभारत)। मत्स्य पुराण कहता है कि माघ मास में असंख्य तीर्थ और नदियाँ गंगा-यमुना के संगम पर आती हैं, और माघ में वहाँ तीन दिन के स्नान का फल एक लाख गौओं के दान के बराबर है।" },
+    src: { en: "Mahabharata, Aranyaka Parva 83.79; Matsya Purana 107.7–8", hi: "महाभारत, आरण्यक पर्व ८३.७९; मत्स्य पुराण १०७.७–८" }, url: WS + "मत्स्यपुराणम्/अध्यायः_१०७",
+    extra: [river("Ganga and Yamuna, at their confluence", "गंगा और यमुना, संगम पर"),
+      when("When the Sun is in Capricorn (Makara) and Jupiter in Taurus (Vrishabha). The same page gives a second rule: Jupiter in Aries with the Sun and Moon in Capricorn, on the new moon.", "जब सूर्य मकर में और बृहस्पति वृषभ में हों। यही पृष्ठ दूसरा नियम भी देता है: बृहस्पति मेष में और सूर्य-चन्द्र मकर में, अमावस्या के दिन।")] });
+  add("kumbh-haridwar", { n: { en: "Haridwar", hi: "हरिद्वार" }, form: { en: "Gangadvara, where the Ganga enters the plains", hi: "गंगाद्वार, जहाँ गंगा मैदान में उतरती हैं" },
+    where: { en: "Har Ki Pauri, Haridwar, Uttarakhand", hi: "हर की पौड़ी, हरिद्वार, उत्तराखण्ड" }, region: "n", ll: [29.957, 78.171], llsrc: "Har Ki Pauri", city: "haridwar", assoc: null,
+    extra: [river("Ganga", "गंगा"), when("When Jupiter is in Aquarius (Kumbha) and the Sun enters Aries (Mesha).", "जब बृहस्पति कुम्भ में हों और सूर्य मेष में प्रवेश करें।")] });
+  add("kumbh-ujjain", { n: { en: "Ujjain (Simhastha)", hi: "उज्जैन (सिंहस्थ)" }, form: { en: "On the Shipra, in Mahakala’s city", hi: "क्षिप्रा तट पर, महाकाल की नगरी में" },
+    where: { en: "Ujjain, Madhya Pradesh", hi: "उज्जैन, मध्य प्रदेश" }, region: "c", ll: [23.170, 75.790], llsrc: "Ujjain (city)", city: "ujjain", assoc: null,
+    extra: [river("Shipra (Kshipra)", "क्षिप्रा"), when("When Jupiter is in Leo (Simha) and the Sun enters Aries (Mesha). A second rule: Jupiter in Libra, with the Sun and Moon together on Kartika Amavasya.", "जब बृहस्पति सिंह में हों और सूर्य मेष में प्रवेश करें। दूसरा नियम: बृहस्पति तुला में, और कार्तिक अमावस्या को सूर्य-चन्द्र साथ हों।")] });
+  add("kumbh-nashik", { n: { en: "Nashik and Trimbakeshwar (Simhastha)", hi: "नासिक और त्र्यम्बकेश्वर (सिंहस्थ)" }, form: { en: "On the Godavari, called the Gautami", hi: "गोदावरी तट पर, जिसे गौतमी कहते हैं" },
+    where: { en: "Ramkund (Ramtirth), Nashik, and Kushavarta, Trimbakeshwar, Maharashtra", hi: "रामकुण्ड (रामतीर्थ), नासिक, और कुशावर्त, त्र्यम्बकेश्वर, महाराष्ट्र" }, region: "w", ll: [19.997, 73.790], llsrc: "Nashik (city)", city: "nashik",
+    assoc: { en: "After Shiva gives the Ganga to Gautama as the Gautami, the Shiva Purana says: “From that day, when Jupiter is in Leo, all the tirthas, holy places and gods come here”, and with them Pushkara and the other lakes and the Ganga and the other rivers.",
+             hi: "शिव जब गौतम को गौतमी रूप में गंगा देते हैं, तब शिव पुराण कहता है: ‘उसी दिन से, जब बृहस्पति सिंह राशि में होते हैं, सब तीर्थ, क्षेत्र और देवता यहाँ आते हैं’, और उनके साथ पुष्कर आदि सरोवर तथा गंगा आदि नदियाँ।" },
+    src: krs(26, "verses 50–52", "श्लोक ५०–५२"), url: SP("२६"),
+    extra: [river("Godavari", "गोदावरी"), when("When Jupiter moves into Leo (Simha). A second rule: Jupiter, the Sun and the Moon in Cancer on the new moon.", "जब बृहस्पति सिंह में प्रवेश करें। दूसरा नियम: अमावस्या को बृहस्पति, सूर्य और चन्द्र कर्क में हों।"),
+      { k: { en: "Note", hi: "टिप्पणी" }, v: { en: "The Nashik-Trimbakeshwar authority gives the rule as Jupiter and the Sun in Leo.", hi: "नासिक-त्र्यम्बकेश्वर प्राधिकरण नियम को ‘बृहस्पति और सूर्य सिंह में’ बताता है।" }, src: NT, url: NTU }] });
+
+  // Ashtadasha Shakti Peetha: the stotram names the place and the goddess. A modern site is given only where an official
+  // (government or temple) page identifies it; otherwise the site is left unidentified (region "u").
+  const DB = WS + "देवीभागवतपुराणम्/स्कन्धः_०७/अध्यायः_३०";
+  const off = (en, hi, src, url) => ({ k: { en: "Official source", hi: "आधिकारिक स्रोत" }, v: { en, hi }, src, url });
+  const dbp = (v, en, hi) => ({ assoc: { en, hi }, src: { en: `Devi Bhagavata Purana 7.30.${v}`, hi: `देवीभागवत पुराण ७.३०.${v}` }, url: DB });
+  const STV = (n) => ({ en: `Named in verse ${n} of the stotram.`, hi: `स्तोत्र के श्लोक ${n} में नाम।` });
+  const sp = (id, o) => add(id, Object.assign({ assoc: null, recite: [] }, o));
+  sp("sp-lanka", { n: { en: "Shankari, Lanka", hi: "शांकरी, लंका" }, form: STV(1),
+    where: { en: "Lanka (Sri Lanka). The shrine is not identified here: no official source was found.", hi: "लंका (श्रीलंका)। मन्दिर यहाँ निश्चित नहीं किया गया: कोई आधिकारिक स्रोत नहीं मिला।" }, region: "x", ll: null });
+  sp("sp-kanchi", { n: { en: "Kamakshi, Kanchi", hi: "कामाक्षी, कांची" }, form: STV(1),
+    where: { en: "Kamakshi Amman temple, Kanchipuram, Tamil Nadu", hi: "कामाक्षी अम्मन मन्दिर, कांचीपुरम्, तमिलनाडु" }, region: "s", ll: [12.841, 79.703], llsrc: "Kamakshi Amman Temple", city: "kanchi",
+    fest: { en: "Navaratri, in September or October, is the most significant festival.", hi: "नवरात्र, सितम्बर या अक्टूबर में, सबसे प्रमुख पर्व है।", src: { en: "Incredible India (Ministry of Tourism): Kamatchi Amman Temple", hi: "इनक्रेडिबल इंडिया (पर्यटन मन्त्रालय): कामाक्षी अम्मन मन्दिर" }, url: "https://www.incredibleindia.gov.in/en/tamil-nadu/kanchipuram/kamatchi-amman-temple" } });
+  sp("sp-pradyumna", { n: { en: "Shrinkhala, Pradyumna", hi: "शृंखला, प्रद्युम्न" }, form: STV(1),
+    where: { en: "Not identified here: no official or textual source was found for the site.", hi: "यहाँ निश्चित नहीं: स्थल के लिए कोई आधिकारिक या ग्रन्थीय स्रोत नहीं मिला।" }, region: "u", ll: null });
+  sp("sp-krauncha", { n: { en: "Chamundi, Krauncha-pattana", hi: "चामुण्डी, क्रौंचपट्टन" }, form: STV(1),
+    where: { en: "Not identified here: no official source was found that names a modern site for Krauncha-pattana.", hi: "यहाँ निश्चित नहीं: क्रौंचपट्टन का आधुनिक स्थल बतानेवाला कोई आधिकारिक स्रोत नहीं मिला।" }, region: "u", ll: null });
+  sp("sp-alampur", { n: { en: "Jogulamba, Alampura", hi: "जोगुलाम्बा, अलमपुर" }, form: STV(2),
+    where: { en: "Jogulamba temple, Alampur, Telangana", hi: "जोगुलाम्बा मन्दिर, अलमपुर, तेलंगाना" }, region: "s", ll: [15.877, 78.132], llsrc: "Jogulamba Temple, Alampur",
+    extra: [off("Telangana Tourism: “the 5th Shakti Peeta among 18 shakti peetams”.", "तेलंगाना पर्यटन: ‘१८ शक्तिपीठों में पाँचवाँ’।", { en: "Telangana Tourism, Alampur Jogulamba Temple (archived 2022)", hi: "तेलंगाना पर्यटन, अलमपुर जोगुलाम्बा मन्दिर (२०२२ की प्रति)" }, "http://web.archive.org/web/20220728203014/https://telanganatourism.gov.in/partials/destinations/divine-destinations/mahabubnagar/alampur-jogulamba-temple.html")] });
+  sp("sp-srisailam", { n: { en: "Bhramarambika, Shrishaila", hi: "भ्रमराम्बिका, श्रीशैल" }, form: STV(2),
+    where: { en: "Bhramaramba shrine, Mallikarjuna temple, Srisailam, Andhra Pradesh", hi: "भ्रमराम्बा मन्दिर, मल्लिकार्जुन मन्दिर परिसर, श्रीशैलम्, आन्ध्र प्रदेश" }, region: "s", ll: [16.074, 78.868], llsrc: "Mallikarjuna Temple, Srisailam", city: "mallikarjuna",
+    ...dbp(61, "The Devi Bhagavata’s list of 108 seats names the goddess at Shrishaila as Madhavi.", "देवीभागवत की १०८ पीठों की सूची श्रीशैल पर देवी को माधवी कहती है।"),
+    extra: [off("Utsav portal (Ministry of Tourism), from the temple: “among the 18 Maha Shakti Peethas, the 6th is Sri Bhramaramba Devi temple”.", "उत्सव पोर्टल (पर्यटन मन्त्रालय), मन्दिर की ओर से: ‘१८ महाशक्तिपीठों में छठा श्री भ्रमराम्बा देवी मन्दिर है’।", { en: "Utsav (Ministry of Tourism): Srisailam temple", hi: "उत्सव (पर्यटन मन्त्रालय): श्रीशैलम् मन्दिर" }, "https://utsav.gov.in/view-darshan/srisailam-temple")],
+    fest: { en: "The Maha Shivaratri Brahmotsavam, eleven days in the month of Magha.", hi: "महाशिवरात्रि ब्रह्मोत्सव, माघ मास में ग्यारह दिन।", src: { en: "Utsav: Srisailam Maha Shivaratri Brahmotsavalu", hi: "उत्सव: श्रीशैलम् महाशिवरात्रि ब्रह्मोत्सव" }, url: "https://utsav.gov.in/view-event/srisailam-maha-sivaratri-bramhostavalu" } });
+  sp("sp-kolhapur", { n: { en: "Mahalakshmi, Kolhapura", hi: "महालक्ष्मी, कोल्हापुर" }, form: STV(2),
+    where: { en: "Mahalakshmi (Ambabai) temple, Kolhapur, Maharashtra", hi: "महालक्ष्मी (अम्बाबाई) मन्दिर, कोल्हापुर, महाराष्ट्र" }, region: "w", ll: [16.700, 74.233], llsrc: "Mahalakshmi Temple, Kolhapur",
+    extra: [off("Maharashtra Tourism: “one of the revered Shakti Peethas”.", "महाराष्ट्र पर्यटन: ‘पूज्य शक्तिपीठों में से एक’।", { en: "Maharashtra Tourism: Mahalaxmi temple", hi: "महाराष्ट्र पर्यटन: महालक्ष्मी मन्दिर" }, "https://maharashtratourism.gov.in/temple/mahalaxmi/")],
+    fest: { en: "Navaratri is the most celebrated festival.", hi: "नवरात्र सबसे धूमधाम से मनाया जानेवाला पर्व है।", src: { en: "Maharashtra Tourism: Mahalaxmi temple", hi: "महाराष्ट्र पर्यटन: महालक्ष्मी मन्दिर" }, url: "https://maharashtratourism.gov.in/temple/mahalaxmi/" },
+    recite: ["kanakadhara-stotram", "lakshmi-namastestu-mahamaye", "om-jai-lakshmi-mata"] });
+  sp("sp-mahur", { n: { en: "Ekavirika, Mahurya", hi: "एकवीरा, माहूर" }, form: STV(2),
+    where: { en: "Renuka Devi temple, Mahur, Nanded district, Maharashtra (the official pages name the goddess Renuka)", hi: "रेणुका देवी मन्दिर, माहूर, नांदेड़ ज़िला, महाराष्ट्र (आधिकारिक पृष्ठ देवी को रेणुका कहते हैं)" }, region: "w", ll: [19.848, 77.924], llsrc: "Mahur, Maharashtra (town)",
+    extra: [off("Nanded district: “considered to be one of the Shaktipith of Maharashtra”.", "नांदेड़ ज़िला प्रशासन: ‘महाराष्ट्र के शक्तिपीठों में से एक माना जाता है’।", { en: "Nanded district, Government of Maharashtra: Mahur Gadh", hi: "नांदेड़ ज़िला, महाराष्ट्र सरकार: माहूरगढ़" }, "https://nanded.gov.in/tourist-place/mahur-gadh/")],
+    fest: { en: "A large fair in honour of Renuka Devi every year on Dasara.", hi: "हर वर्ष दशहरे पर रेणुका देवी के सम्मान में बड़ा मेला।", src: { en: "Nanded district: Mahur Gadh", hi: "नांदेड़ ज़िला: माहूरगढ़" }, url: "https://nanded.gov.in/tourist-place/mahur-gadh/" } });
+  sp("sp-ujjain", { n: { en: "Mahakali, Ujjayini", hi: "महाकाली, उज्जयिनी" }, form: STV(3),
+    where: { en: "Ujjain, Madhya Pradesh (the dot marks the city). Which temple is meant is disputed; Madhya Pradesh Tourism calls the Harsiddhi temple one of the two Shakti Peethas of the state.", hi: "उज्जैन, मध्य प्रदेश (बिन्दु नगर का है)। कौन-सा मन्दिर अभिप्रेत है, इस पर मतभेद है; मध्य प्रदेश पर्यटन हरसिद्धि मन्दिर को राज्य के दो शक्तिपीठों में से एक कहता है।" }, region: "c", ll: [23.170, 75.790], llsrc: "Ujjain (city)", city: "ujjain",
+    extra: [off("Madhya Pradesh Tourism: “the Harsiddhi temple is one of the two revered Shakti Peethas of Madhya Pradesh”.", "मध्य प्रदेश पर्यटन: ‘हरसिद्धि मन्दिर मध्य प्रदेश के दो पूज्य शक्तिपीठों में से एक है’।", { en: "Madhya Pradesh Tourism: Harsiddhi temple", hi: "मध्य प्रदेश पर्यटन: हरसिद्धि मन्दिर" }, "https://www.mptourism.com/harsiddhi-temple-shakti-peetha-in-Ujjain.html")] });
+  sp("sp-pithapuram", { n: { en: "Puruhutika, Pithika", hi: "पुरुहूतिका, पीठिका" }, form: STV(3),
+    where: { en: "Kukkuteswara temple, Pithapuram, Kakinada district, Andhra Pradesh", hi: "कुक्कुटेश्वर मन्दिर, पिठापुरम्, काकीनाडा ज़िला, आन्ध्र प्रदेश" }, region: "s", ll: [17.107, 82.243], llsrc: "Kukkuteswara Temple",
+    extra: [off("Utsav portal, from the temple: “the 10th Sakthi Peetham of the 18 Shakti Peethas”.", "उत्सव पोर्टल, मन्दिर की ओर से: ‘१८ शक्तिपीठों में दसवाँ’।", { en: "Utsav (Ministry of Tourism): Puruhutika Devi Navaratri", hi: "उत्सव (पर्यटन मन्त्रालय): पुरुहूतिका देवी नवरात्र" }, "https://utsav.gov.in/view-event/shri-puruhutika-devi-ammavari-navaratri-ustavalu-padagaya-pitapuram-kakinada-district-1")],
+    fest: { en: "Navaratri, the major festival of the temple.", hi: "नवरात्र, इस मन्दिर का प्रमुख पर्व।", src: { en: "Utsav: Puruhutika Devi Navaratri", hi: "उत्सव: पुरुहूतिका देवी नवरात्र" }, url: "https://utsav.gov.in/view-event/shri-puruhutika-devi-ammavari-navaratri-ustavalu-padagaya-pitapuram-kakinada-district-1" } });
+  sp("sp-odhya", { n: { en: "Girija, Odhya", hi: "गिरिजा, ओढ्या" }, form: STV(3),
+    where: { en: "Biraja temple, Jajpur, Odisha: the district administration says Jajpur “is also known as Viraja Kshetra or Biraja Peetha”. No official source names the stotram’s Girija here.", hi: "बिरजा मन्दिर, जाजपुर, ओडिशा: ज़िला प्रशासन के अनुसार जाजपुर ‘विरजा क्षेत्र या बिरजा पीठ’ भी कहलाता है। कोई आधिकारिक स्रोत यहाँ स्तोत्र की गिरिजा का नाम नहीं लेता।" }, region: "e", ll: [20.834, 86.338], llsrc: "Biraja Temple",
+    extra: [off("Jajpur district, Government of Odisha: Biraja Kshetra.", "जाजपुर ज़िला, ओडिशा सरकार: बिरजा क्षेत्र।", { en: "Jajpur district: Biraja Khetra", hi: "जाजपुर ज़िला: बिरजा क्षेत्र" }, "https://jajpur.odisha.gov.in/en/tourism/tourist-places/biraja-khetra")] });
+  sp("sp-draksharamam", { n: { en: "Manikya, Dakshavataka", hi: "माणिक्या, दक्षवाटक" }, form: STV(3),
+    where: { en: "Manikyamba, in the Bhimeswara Swamy temple, Draksharamam, Andhra Pradesh", hi: "माणिक्याम्बा, भीमेश्वर स्वामी मन्दिर, द्राक्षारामम्, आन्ध्र प्रदेश" }, region: "s", ll: [16.793, 82.064], llsrc: "Draksharamam",
+    extra: [off("East Godavari district: “out of these eighteen Sri Manikyamba of Draksharama is the Twelfth”.", "पूर्वी गोदावरी ज़िला: ‘इन अठारह में द्राक्षाराम की श्री माणिक्याम्बा बारहवीं हैं’।", { en: "East Godavari district, Government of Andhra Pradesh: Draksharamam", hi: "पूर्वी गोदावरी ज़िला, आन्ध्र प्रदेश सरकार: द्राक्षारामम्" }, "https://eastgodavari.ap.gov.in/?p=8103")],
+    fest: { en: "Devi Navaratri, the month of Kartika, Dhanurmasa, Maha Shivaratri and the Kalyanam.", hi: "देवी नवरात्र, कार्तिक मास, धनुर्मास, महाशिवरात्रि और कल्याणोत्सव।", src: { en: "East Godavari district: Draksharamam", hi: "पूर्वी गोदावरी ज़िला: द्राक्षारामम्" }, url: "https://eastgodavari.ap.gov.in/?p=8103" } });
+  sp("sp-kamakhya", { n: { en: "Kamarupa, Harikshetra", hi: "कामरूपा, हरिक्षेत्र" }, form: STV(4),
+    where: { en: "Kamakhya temple, Nilachal hill, Guwahati, Assam", hi: "कामाख्या मन्दिर, नीलाचल पर्वत, गुवाहाटी, असम" }, region: "e", ll: [26.166, 91.706], llsrc: "Kamakhya Temple",
+    extra: [off("Assam Tourism: “the most sacred and oldest of the 51 shaktipeeths”.", "असम पर्यटन: ‘५१ शक्तिपीठों में सबसे पवित्र और प्राचीन’।", { en: "Assam Tourism: Kamakhya Temple", hi: "असम पर्यटन: कामाख्या मन्दिर" }, "https://assamtourism.gov.in/Kamakhya-Temple.php")],
+    fest: { en: "The annual Ambubachi Mela.", hi: "वार्षिक अम्बुबाची मेला।", src: { en: "Assam Tourism: Kamakhya Temple", hi: "असम पर्यटन: कामाख्या मन्दिर" }, url: "https://assamtourism.gov.in/Kamakhya-Temple.php" } });
+  sp("sp-prayag", { n: { en: "Madhaveshvari, Prayaga", hi: "माधवेश्वरी, प्रयाग" }, form: STV(4),
+    where: { en: "Prayagraj, Uttar Pradesh (the dot marks the city). The temple is not identified here: no official source was found.", hi: "प्रयागराज, उत्तर प्रदेश (बिन्दु नगर का है)। मन्दिर यहाँ निश्चित नहीं: कोई आधिकारिक स्रोत नहीं मिला।" }, region: "n", ll: [25.436, 81.846], llsrc: "Prayagraj (city)", city: "kumbh-prayagraj",
+    ...dbp(56, "The Devi Bhagavata’s list of 108 seats names the goddess at Prayaga as Lalita.", "देवीभागवत की १०८ पीठों की सूची प्रयाग में देवी को ललिता कहती है।") });
+  sp("sp-jwala", { n: { en: "Vaishnavi, Jvala", hi: "वैष्णवी, ज्वाला" }, form: STV(4),
+    where: { en: "Jawalamukhi temple, Kangra district, Himachal Pradesh", hi: "ज्वालामुखी मन्दिर, कांगड़ा ज़िला, हिमाचल प्रदेश" }, region: "n", ll: [31.875, 76.324], llsrc: "Jwalamukhi temple, Himachal Pradesh",
+    extra: [off("Kangra district: “one of the most revered 51 Shakti Peethas in India”.", "कांगड़ा ज़िला प्रशासन: ‘भारत के ५१ शक्तिपीठों में सबसे पूज्य में से एक’।", { en: "Kangra district, Government of Himachal Pradesh: Shri Jawalamukhi Mata temple", hi: "कांगड़ा ज़िला, हिमाचल प्रदेश सरकार: श्री ज्वालामुखी माता मन्दिर" }, "https://hpkangra.nic.in/tourist-place/shri-jawalamukhi-mata-temple/")],
+    fest: { en: "Navaratri, when crowds and special pujas are at their peak.", hi: "नवरात्र, जब भीड़ और विशेष पूजाएँ सबसे अधिक होती हैं।", src: { en: "Kangra district: Shri Jawalamukhi Mata temple", hi: "कांगड़ा ज़िला: श्री ज्वालामुखी माता मन्दिर" }, url: "https://hpkangra.nic.in/tourist-place/shri-jawalamukhi-mata-temple/" } });
+  sp("sp-gaya", { n: { en: "Mangalyagaurika, Gaya", hi: "मांगल्यगौरी, गया" }, form: STV(4),
+    where: { en: "Mangla Gauri temple, Gaya, Bihar", hi: "मंगला गौरी मन्दिर, गया, बिहार" }, region: "e", ll: [24.775, 85.002], llsrc: "Mangla Gauri Temple",
+    ...dbp(64, "The Devi Bhagavata’s list names the goddess at Gaya as Mangala.", "देवीभागवत की सूची गया में देवी को मंगला कहती है।"),
+    extra: [off("Bihar Tourism: “one of the eighteen Maha Shakti Peethas”.", "बिहार पर्यटन: ‘अठारह महाशक्तिपीठों में से एक’।", { en: "Bihar Tourism: Mangala Gauri", hi: "बिहार पर्यटन: मंगला गौरी" }, "https://tourism.bihar.gov.in/en/destinations/gaya/mangala-gauri")] });
+  sp("sp-varanasi", { n: { en: "Vishalakshi, Varanasi", hi: "विशालाक्षी, वाराणसी" }, form: STV(5),
+    where: { en: "Vishalakshi temple, Varanasi, Uttar Pradesh", hi: "विशालाक्षी मन्दिर, वाराणसी, उत्तर प्रदेश" }, region: "n", ll: [25.309, 83.011], llsrc: "Vishalakshi Temple", city: "kashi",
+    ...dbp(55, "The Devi Bhagavata’s list begins with this seat: “Vishalakshi in Varanasi”.", "देवीभागवत की सूची इसी पीठ से आरम्भ होती है: ‘वाराणसी में विशालाक्षी’।"),
+    extra: [off("Incredible India: “associated with the Shakti Peeths, sacred sites linked to Goddess Sati”.", "इनक्रेडिबल इंडिया: ‘शक्तिपीठों से जुड़ा, जो देवी सती से सम्बद्ध पवित्र स्थल हैं’।", { en: "Incredible India (Ministry of Tourism): Vishalakshi Temple", hi: "इनक्रेडिबल इंडिया (पर्यटन मन्त्रालय): विशालाक्षी मन्दिर" }, "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/vishalakshi-temple")],
+    fest: { en: "Navaratri.", hi: "नवरात्र।", src: { en: "Incredible India: Vishalakshi Temple", hi: "इनक्रेडिबल इंडिया: विशालाक्षी मन्दिर" }, url: "https://www.incredibleindia.gov.in/en/uttar-pradesh/varanasi/vishalakshi-temple" } });
+  sp("sp-kashmir", { n: { en: "Sarasvati, Kashmira", hi: "सरस्वती, कश्मीर" }, form: STV(5),
+    where: { en: "Sharada Peeth, a ruined temple at Sharda in the Neelum valley, Kashmir, on the Pakistan-administered side of the Line of Control. A Maa Sharda Devi temple at Kupwara, Jammu and Kashmir, was inaugurated in March 2023.", hi: "शारदा पीठ, नीलम घाटी में शारदा गाँव का खण्डहर मन्दिर, कश्मीर, नियन्त्रण रेखा के पार पाकिस्तान के प्रशासन वाले भाग में। कुपवाड़ा, जम्मू और कश्मीर में माँ शारदा देवी मन्दिर का उद्घाटन मार्च २०२३ में हुआ।" }, region: "n", ll: [34.792, 74.190], llsrc: "Sharada Peeth (Wikidata Q3765487)",
+    ...dbp(77, "The Devi Bhagavata’s list names the goddess in Kashmir as Medha.", "देवीभागवत की सूची कश्मीर में देवी को मेधा कहती है।"),
+    extra: [off("Press Information Bureau (Ministry of Home Affairs), 22 March 2023: Sharda Peeth “is one of the Mahashakti Peeths”.", "पत्र सूचना कार्यालय (गृह मन्त्रालय), २२ मार्च २०२३: शारदा पीठ ‘महाशक्तिपीठों में से एक है’।", { en: "PIB: Maa Sharda Devi Temple at Kupwara inaugurated", hi: "पत्र सूचना कार्यालय: कुपवाड़ा में माँ शारदा देवी मन्दिर का उद्घाटन" }, "https://pib.gov.in/PressReleasePage.aspx?PRID=1909532")],
+    recite: ["saraswati-vandana", "om-jai-saraswati-mata"] });
+
   window.TIRTHAS = P;
 
   /* ---------------- circuits ---------------- */
@@ -305,6 +410,112 @@
       notes: [
         { en: "Kalabhairava Ashtakam and Annapurna Stotram name Kashi in their own verses (“Kashika-puradhinatha”, “Kashi-puradhishvari”).", hi: "कालभैरवाष्टक और अन्नपूर्णा स्तोत्र अपने ही श्लोकों में काशी का नाम लेते हैं (‘काशिकापुराधिनाथ’, ‘काशीपुराधीश्वरी’)।" }
       ],
-      sources: [] }
+      sources: [] },
+    { id: "shakti-peetha", god: "durga", t: { en: "Ashtadasha Shakti Peetha", hi: "अष्टादश शक्तिपीठ" }, sub: { en: "The eighteen great seats of the Goddess", hi: "देवी के अठारह महापीठ" },
+      intro: { en: "Eighteen seats of the Goddess, each named by place and by the form of the Goddess there, in a short stotram recited every evening.", hi: "देवी के अठारह पीठ, हर एक स्थान और वहाँ की देवी के नाम से, एक छोटे स्तोत्र में, जिसका पाठ सायंकाल किया जाता है।" },
+      verse: "shaktipitha-stotram", cardVerse: 0, kw: "shakti peeth shaktipeeth shakti peetha 18 shakti peethas ashtadasha 51 shakti peeth sati kamakhya jwalamukhi vishalakshi शक्तिपीठ अष्टादश शक्तिपीठ १८ शक्तिपीठ ५१ शक्तिपीठ सती कामाख्या ज्वालामुखी विशालाक्षी",
+      lead: [
+        { en: "Lists of the Shakti Peethas differ from text to text. The Devi Bhagavata Purana (7.30.55–84) names 108 seats with the form of the Goddess at each, and calls them “the seats that are parts of the body of Sati Devi” (7.30.85). The Pithanirnaya, which says it is a section of the Tantrachudamani, describes 51. This page gives the eighteen of the stotram and does not attempt a list of 51.", hi: "शक्तिपीठों की सूचियाँ ग्रन्थ-ग्रन्थ में भिन्न हैं। देवीभागवत पुराण (७.३०.५५–८४) १०८ पीठों के नाम हर स्थान की देवी सहित देता है और उन्हें ‘सती देवी के अंग-स्वरूप पीठ’ कहता है (७.३०.८५)। पीठनिर्णय, जो स्वयं को तन्त्रचूडामणि का अंश बताता है, ५१ पीठों का वर्णन करता है। यह पृष्ठ स्तोत्र के अठारह पीठ देता है और ५१ की कोई सूची नहीं बनाता।" },
+        { en: "The stotram gives only the place and the goddess. Where a government or temple source identifies the modern site, it is given with that source. Where none was found, the site is left unidentified.", hi: "स्तोत्र केवल स्थान और देवी का नाम देता है। जहाँ किसी सरकारी या मन्दिर-स्रोत ने आधुनिक स्थल बताया है, वहाँ वह स्रोत सहित दिया गया है। जहाँ कोई स्रोत नहीं मिला, वहाँ स्थल अनिश्चित छोड़ा गया है।" },
+        { en: "On the pilgrimage itself, the Devi Bhagavata says one should go to these seats following the rules of yatra, offer tarpana and shraddha to the ancestors, and do a great puja of the Goddess (7.30.87–88).", hi: "यात्रा के विषय में देवीभागवत कहता है कि इन पीठों पर यात्रा-विधि से जाएँ, पितरों का तर्पण और श्राद्ध करें, और भगवती की महापूजा करें (७.३०.८७–८८)।" }
+      ],
+      places: ["sp-lanka", "sp-kanchi", "sp-pradyumna", "sp-krauncha", "sp-alampur", "sp-srisailam", "sp-kolhapur", "sp-mahur", "sp-ujjain", "sp-pithapuram", "sp-odhya", "sp-draksharamam", "sp-kamakhya", "sp-prayag", "sp-jwala", "sp-gaya", "sp-varanasi", "sp-kashmir"],
+      placesTitle: { en: "The 18 seats, in the order of the stotram", hi: "अठारह पीठ, स्तोत्र के क्रम से" },
+      recite: ["mahishasura-mardini", "devi-aparadha-kshamapana", "bhavani-ashtakam", "ya-devi-stuti", "durga-chalisa", "jai-ambe-gauri"],
+      notes: [],
+      sources: [
+        { t: { en: "Devi Bhagavata Purana 7.30 (Devipitha-varnana), Sanskrit Wikisource", hi: "देवीभागवत पुराण ७.३० (देवीपीठ-वर्णन), संस्कृत विकिस्रोत" }, url: DB },
+        { t: { en: "D. C. Sircar, The Śākta Pīṭhas (1948; book edition 1950), on the 51 seats of the Pithanirnaya / Tantrachudamani and the 108 of the Devi Bhagavata", hi: "डी. सी. सरकार, द शाक्त पीठज़ (१९४८; पुस्तक १९५०), पीठनिर्णय/तन्त्रचूडामणि के ५१ और देवीभागवत के १०८ पीठों पर" }, url: "https://archive.org/details/in.ernet.dli.2015.367514" }
+      ] },
+    { id: "char-dham", god: "vishnu", t: { en: "Char Dham", hi: "चार धाम" }, sub: { en: "Four abodes at the four edges of India", hi: "भारत के चारों छोरों पर चार धाम" },
+      intro: { en: "Badrinath in the north, Puri in the east, Rameswaram in the south and Dwarka in the west.", hi: "उत्तर में बदरीनाथ, पूर्व में पुरी, दक्षिण में रामेश्वरम् और पश्चिम में द्वारका।" },
+      verse: null, kw: "char dham chardham four dhams badrinath dwarka puri rameswaram shankaracharya math चार धाम बदरीनाथ द्वारका पुरी रामेश्वरम् शंकराचार्य मठ",
+      lead: [
+        { en: "No Purana verse that names these four together was found. The grouping is a tradition: the Government of India’s and Gujarat’s tourism departments name the four together as the Char Dham.", hi: "इन चारों के नाम एक साथ देनेवाला कोई पुराण-श्लोक नहीं मिला। यह समूह परम्परा से है: भारत सरकार और गुजरात के पर्यटन विभाग चारों को साथ में चार धाम कहते हैं।" },
+        { en: "By tradition the four are linked with Adi Shankaracharya. The Sringeri Sharada Peetham says he founded four monasteries (amnaya peethas) in the four directions, three of them at the dhams, and that he entrusted the worship at the Ramanathaswamy temple in Rameswaram to Maharashtrian brahmins. The temple committee says Badrinath is “believed to be established” by him.", hi: "परम्परा से ये चारों आदि शंकराचार्य से जुड़े हैं। श्रृंगेरी शारदा पीठ के अनुसार उन्होंने चारों दिशाओं में चार मठ (आम्नाय पीठ) स्थापित किए, जिनमें से तीन धामों पर हैं, और रामेश्वरम् के रामनाथस्वामी मन्दिर की पूजा महाराष्ट्रीय ब्राह्मणों को सौंपी। मन्दिर समिति के अनुसार बदरीनाथ की स्थापना उन्हीं के द्वारा ‘मानी जाती है’।" }
+      ],
+      places: ["badrinath", "puri", "rameswaram", "dwarkadhish"], placesTitle: { en: "The four dhams, by direction", hi: "चारों धाम, दिशा के क्रम से" },
+      recite: ["vishnu-sahasranama", "achyutashtakam", "om-jai-jagdish-hare", "madhurashtakam", "ram-raksha-stotram", "lingashtakam"],
+      notes: [{ en: "They are listed here by direction. No order for visiting them was found in the sources.", hi: "यहाँ इन्हें दिशा के क्रम से दिया गया है। स्रोतों में दर्शन का कोई क्रम नहीं मिला।" }],
+      after: [{ id: "mathas", t: { en: "The four amnaya peethas of Adi Shankaracharya", hi: "आदि शंकराचार्य के चार आम्नाय पीठ" },
+        p: [{ en: "As listed by the Sringeri Sharada Peetham:", hi: "श्रृंगेरी शारदा पीठ के अनुसार:" }],
+        table: { head: [{ en: "Direction", hi: "दिशा" }, { en: "Peetha", hi: "पीठ" }, { en: "Place", hi: "स्थान" }],
+          rows: [[{ en: "North (Uttaramnaya)", hi: "उत्तर (उत्तराम्नाय)" }, { en: "Jyotir Peetham (Jyotirmath)", hi: "ज्योतिष्पीठ (ज्योतिर्मठ)" }, { en: "Badrinath (Jyotirdhama), Uttarakhand", hi: "बदरीनाथ (ज्योतिर्धाम), उत्तराखण्ड" }],
+            [{ en: "East (Purvamnaya)", hi: "पूर्व (पूर्वाम्नाय)" }, { en: "Govardhana Peetham", hi: "गोवर्धन पीठ" }, { en: "Puri, Odisha", hi: "पुरी, ओडिशा" }],
+            [{ en: "South (Dakshinamnaya)", hi: "दक्षिण (दक्षिणाम्नाय)" }, { en: "Sringeri Sharada Peetham", hi: "श्रृंगेरी शारदा पीठ" }, { en: "Sringeri, Karnataka", hi: "श्रृंगेरी, कर्नाटक" }],
+            [{ en: "West (Paschimamnaya)", hi: "पश्चिम (पश्चिमाम्नाय)" }, { en: "Kalika Peetham (Dwaraka Math)", hi: "कालिका पीठ (द्वारका मठ)" }, { en: "Dwarka, Gujarat", hi: "द्वारका, गुजरात" }]] },
+        src: { en: "Sringeri Sharada Peetham, Amnaya Peethams (official site, archived 26 Nov 2026)", hi: "श्रृंगेरी शारदा पीठ, आम्नाय पीठ (आधिकारिक साइट, २६ नवम्बर २०२६ की प्रति)" }, url: "http://web.archive.org/web/20261126024156/https://www.sringeri.net/history/amnaya-peethams" }],
+      sources: [
+        { t: { en: "Incredible India (Ministry of Tourism): Sri Jagannath Temple, Puri", hi: "इनक्रेडिबल इंडिया (पर्यटन मन्त्रालय): श्री जगन्नाथ मन्दिर, पुरी" }, url: "https://www.incredibleindia.gov.in/en/odisha/puri/sri-jagannath-temple" },
+        { t: { en: "Gujarat Tourism: Dwarkadhish Temple", hi: "गुजरात पर्यटन: द्वारकाधीश मन्दिर" }, url: "https://gujarattourism.com/saurashtra/devbhoomi-dwarka/dwarkadhish-temple.html" },
+        { t: { en: "Sringeri Sharada Peetham: Sri Adi Shankaracharya (archived 21 Nov 2026)", hi: "श्रृंगेरी शारदा पीठ: श्री आदि शंकराचार्य (२१ नवम्बर २०२६ की प्रति)" }, url: "http://web.archive.org/web/20261121025817/https://www.sringeri.net/history/sri-adi-shankaracharya" },
+        { t: { en: "Shri Badarinath-Shri Kedarnath Temple Committee", hi: "श्री बदरीनाथ-श्री केदारनाथ मन्दिर समिति" }, url: "https://badrinath-kedarnath.gov.in/" }
+      ] },
+    { id: "chota-char-dham", god: "shiva", t: { en: "Chota Char Dham", hi: "छोटा चार धाम" }, sub: { en: "The four Himalayan shrines of Uttarakhand", hi: "उत्तराखण्ड के चार हिमालयी धाम" },
+      intro: { en: "Yamunotri, Gangotri, Kedarnath and Badrinath, in the Garhwal Himalaya. The temples close for the winter.", hi: "गढ़वाल हिमालय में यमुनोत्री, गंगोत्री, केदारनाथ और बदरीनाथ। शीतकाल में मन्दिर बन्द रहते हैं।" },
+      verse: null, kw: "chota char dham uttarakhand char dham yatra yamunotri gangotri kedarnath badrinath registration छोटा चार धाम उत्तराखण्ड चारधाम यात्रा यमुनोत्री गंगोत्री केदारनाथ बदरीनाथ",
+      order: { en: "Yamunotri, the westernmost shrine, is traditionally the starting point. From there the yatra moves from west to east: Gangotri, Kedarnath, Badrinath.", hi: "सबसे पश्चिमी धाम यमुनोत्री परम्परा से यात्रा का आरम्भ है। वहाँ से यात्रा पश्चिम से पूर्व की ओर चलती है: गंगोत्री, केदारनाथ, बदरीनाथ।",
+        src: { en: "Uttarakhand Tourism, “Faith sees no fear at Yamunotri”", hi: "उत्तराखण्ड पर्यटन, यमुनोत्री पर लेख" }, url: "https://uttarakhandtourism.gov.in/blogs/faith-sees-no-fear-at-yamunotri" },
+      places: ["yamunotri", "gangotri", "kedarnath", "badrinath"],
+      recite: ["om-jai-gange-mata", "lingashtakam", "rudrashtakam", "vishnu-sahasranama", "achyutashtakam"],
+      notes: [{ en: "Registration is compulsory for the Char Dham yatra of Uttarakhand. See the pilgrim’s checklist for the official portals.", hi: "उत्तराखण्ड की चारधाम यात्रा के लिए पंजीकरण अनिवार्य है। आधिकारिक पोर्टल के लिए यात्री-सूची देखें।" }],
+      after: [{ id: "dates-2026", t: { en: "Opening and closing in 2026", hi: "२०२६ में कपाट खुलने और बन्द होने की तिथियाँ" },
+        p: [{ en: "The dates are fixed afresh each year. Badrinath’s opening date is announced on Vasant Panchami at the royal court in Narendra Nagar. For 2026, as reported by All India Radio:", hi: "तिथियाँ हर वर्ष नए सिरे से तय होती हैं। बदरीनाथ के कपाट खुलने की तिथि वसन्त पंचमी पर नरेन्द्र नगर के राज दरबार में घोषित होती है। २०२६ के लिए, आकाशवाणी के अनुसार:" }],
+        table: { head: [{ en: "Dham", hi: "धाम" }, { en: "Opened", hi: "कपाट खुले" }, { en: "Closed for winter", hi: "शीतकाल के लिए बन्द" }],
+          rows: [[{ en: "Yamunotri", hi: "यमुनोत्री" }, { en: "not found", hi: "नहीं मिला" }, { en: "11 November, Bhai Dooj", hi: "११ नवम्बर, भाई दूज" }],
+            [{ en: "Gangotri", hi: "गंगोत्री" }, { en: "not found", hi: "नहीं मिला" }, { en: "10 November, Annakut", hi: "१० नवम्बर, अन्नकूट" }],
+            [{ en: "Kedarnath", hi: "केदारनाथ" }, { en: "22 April", hi: "२२ अप्रैल" }, { en: "11 November, Bhai Dooj", hi: "११ नवम्बर, भाई दूज" }],
+            [{ en: "Badrinath", hi: "बदरीनाथ" }, { en: "23 April", hi: "२३ अप्रैल" }, { en: "16 November", hi: "१६ नवम्बर" }]] },
+        links: [
+          { t: { en: "All India Radio: Badrinath opening date announced (23 Jan 2026)", hi: "आकाशवाणी: बदरीनाथ के कपाट खुलने की तिथि घोषित (२३ जनवरी २०२६)" }, url: "https://newsonair.gov.in/hi/%e0%a4%89%e0%a4%a4%e0%a5%8d%e0%a4%a4%e0%a4%b0%e0%a4%be%e0%a4%96%e0%a4%82%e0%a4%a1-%e0%a4%95%e0%a5%87-%e0%a4%9a%e0%a4%ae%e0%a5%8b%e0%a4%b2%e0%a5%80-%e0%a4%ae%e0%a5%87%e0%a4%82-%e0%a4%b8%e0%a5%8d/" },
+          { t: { en: "All India Radio: Kedarnath to open on 22 April (15 Feb 2026)", hi: "आकाशवाणी: केदारनाथ २२ अप्रैल को खुलेगा (१५ फ़रवरी २०२६)" }, url: "https://www.newsonair.gov.in/uttarakhand-kedarnath-temple-will-be-opened-on-april-22" },
+          { t: { en: "All India Radio: Kedarnath and Yamunotri close for winter (11 Nov 2026)", hi: "आकाशवाणी: केदारनाथ और यमुनोत्री शीतकाल के लिए बन्द (११ नवम्बर २०२६)" }, url: "https://newsonair.gov.in/kedarnath-and-yamunotri-dhams-to-close-for-winter-today/" },
+          { t: { en: "All India Radio: Gangotri closed on Annakut (11 Nov 2026)", hi: "आकाशवाणी: गंगोत्री अन्नकूट पर बन्द (११ नवम्बर २०२६)" }, url: "https://newsonair.gov.in/hi/the-doors-of-kedarnath-and-yamunotri-shrines-will-be-closed-for-the-winter/" },
+          { t: { en: "All India Radio: Badrinath closes, Char Dham yatra ends (17 Nov 2026)", hi: "आकाशवाणी: बदरीनाथ के कपाट बन्द, चारधाम यात्रा सम्पन्न (१७ नवम्बर २०२६)" }, url: "https://newsonair.gov.in/hi/chardham-yatra-concludes-in-uttarakhand-badrinath-shrine-closes-for-winter/" }] }],
+      sources: [{ t: { en: "Incredible India: On the road to divinity from Haridwar (“usually traversed from the west to east”)", hi: "इनक्रेडिबल इंडिया: हरिद्वार से चारधाम (‘प्रायः पश्चिम से पूर्व’)" }, url: "https://www.incredibleindia.gov.in/en/uttarakhand/haridwar/on-the-road-to-divinity-from-haridwar" }] },
+    { id: "kumbh", god: "ganga", t: { en: "Kumbh Mela", hi: "कुम्भ मेला" }, sub: { en: "The great bathing festival at four river sites", hi: "चार नदी-तीर्थों पर स्नान का महापर्व" },
+      intro: { en: "Held in turn at Prayagraj, Haridwar, Ujjain and Nashik-Trimbakeshwar, each time Jupiter and the Sun stand in the signs set for that place.", hi: "प्रयागराज, हरिद्वार, उज्जैन और नासिक-त्र्यम्बकेश्वर में बारी-बारी से, जब बृहस्पति और सूर्य उस स्थान के लिए निश्चित राशियों में हों।" },
+      verse: null, kw: "kumbh mela kumbh maha kumbh ardh kumbh simhastha prayagraj haridwar ujjain nashik trimbakeshwar 2027 कुम्भ कुंभ महाकुम्भ अर्धकुम्भ सिंहस्थ प्रयागराज हरिद्वार उज्जैन नासिक",
+      lead: [
+        { en: "The rule for each site is given below as published by the official Kumbh website. No Purana verse that states the Kumbh rule itself could be found in the texts on Sanskrit Wikisource. The Shiva Purana does say that all the tirthas come to the Gautami (Godavari) when Jupiter is in Leo, which is the Simhastha of Nashik and Trimbakeshwar.", hi: "हर स्थान का नियम नीचे आधिकारिक कुम्भ वेबसाइट के अनुसार दिया गया है। संस्कृत विकिस्रोत के ग्रन्थों में कुम्भ का नियम बतानेवाला कोई पुराण-श्लोक नहीं मिला। शिव पुराण यह अवश्य कहता है कि बृहस्पति के सिंह में होने पर सब तीर्थ गौतमी (गोदावरी) पर आते हैं; यही नासिक-त्र्यम्बकेश्वर का सिंहस्थ है।" },
+        { en: "The signs are those of the Indian (sidereal) zodiac used in the panchang. This site does not compute future Kumbh dates; only dates published by an official body are listed.", hi: "राशियाँ पंचांग की भारतीय (निरयण) राशियाँ हैं। यह साइट आगे के कुम्भ की तिथियाँ स्वयं नहीं निकालती; केवल आधिकारिक संस्थाओं की प्रकाशित तिथियाँ दी गई हैं।" }
+      ],
+      places: ["kumbh-prayagraj", "kumbh-haridwar", "kumbh-ujjain", "kumbh-nashik"], placesTitle: { en: "The four sites", hi: "चार स्थान" },
+      recite: ["om-jai-gange-mata", "lingashtakam", "vishnu-sahasranama"],
+      reciteNote: { en: "Texts on this site for the Ganga and for Shiva and Vishnu, worshipped at these sites. No text is prescribed for the Kumbh in the sources above.", hi: "गंगा, और इन स्थानों पर पूजित शिव और विष्णु के, इस साइट पर उपलब्ध पाठ। ऊपर के स्रोतों में कुम्भ के लिए कोई पाठ निर्धारित नहीं है।" },
+      after: [{ id: "dates", t: { en: "Dates published by official bodies", hi: "आधिकारिक संस्थाओं द्वारा प्रकाशित तिथियाँ" },
+        table: { head: [{ en: "Mela", hi: "मेला" }, { en: "Dates", hi: "तिथियाँ" }],
+          rows: [[{ en: "Maha Kumbh, Prayagraj, 2025 (held)", hi: "महाकुम्भ, प्रयागराज, २०२५ (सम्पन्न)" }, { en: "13 January to 26 February 2025 (Paush Purnima to Maha Shivaratri)", hi: "१३ जनवरी से २६ फ़रवरी २०२५ (पौष पूर्णिमा से महाशिवरात्रि)" }],
+            [{ en: "Simhastha, Nashik-Trimbakeshwar, 2027", hi: "सिंहस्थ, नासिक-त्र्यम्बकेश्वर, २०२७" }, { en: "Flag raised 31 October 2026, when Jupiter entered Leo; main mela 15 June to 30 September 2027; Amrut Snans 2 August, 31 August and 11 September 2027 (Ramtirth, Nashik) and 12 September 2027 (Kushavarta, Trimbakeshwar); flag lowered 24 July 2028", hi: "ध्वजारोहण ३१ अक्टूबर २०२६, जब बृहस्पति सिंह में आए; मुख्य मेला १५ जून से ३० सितम्बर २०२७; अमृत स्नान २ अगस्त, ३१ अगस्त और ११ सितम्बर २०२७ (रामतीर्थ, नासिक) तथा १२ सितम्बर २०२७ (कुशावर्त, त्र्यम्बकेश्वर); ध्वजावतरण २४ जुलाई २०२८" }],
+            [{ en: "Haridwar 2027, Ujjain 2028", hi: "हरिद्वार २०२७, उज्जैन २०२८" }, { en: "No dates found on an official site yet", hi: "अभी किसी आधिकारिक साइट पर तिथियाँ नहीं मिलीं" }]] },
+        links: [
+          { t: { en: "kumbh.gov.in: Maha Kumbh 2025 bathing dates", hi: "कुम्भ मेला की आधिकारिक साइट: महाकुम्भ २०२५ स्नान तिथियाँ" }, url: "https://kumbh.gov.in/en/bathingdates" },
+          { t: { en: "Nashik-Trimbakeshwar Simhastha 2027: questions and answers (official)", hi: "नासिक-त्र्यम्बकेश्वर सिंहस्थ २०२७: प्रश्नोत्तर (आधिकारिक)" }, url: "https://simhasthamahakumbh.maharashtra.gov.in/faqs" }] },
+        { id: "unesco", t: { en: "World heritage", hi: "विश्व धरोहर" }, p: [{ en: "UNESCO inscribed the Kumbh Mela in 2017 on the Representative List of the Intangible Cultural Heritage of Humanity, describing it as held at Allahabad (Prayagraj), Haridwar, Ujjain and Nashik by rotation.", hi: "यूनेस्को ने २०१७ में कुम्भ मेले को मानवता की अमूर्त सांस्कृतिक धरोहर की प्रतिनिधि सूची में शामिल किया, यह बताते हुए कि यह प्रयागराज, हरिद्वार, उज्जैन और नासिक में बारी-बारी से होता है।" }],
+          src: { en: "UNESCO Intangible Cultural Heritage: Kumbh Mela", hi: "यूनेस्को अमूर्त सांस्कृतिक धरोहर: कुम्भ मेला" }, url: "https://ich.unesco.org/en/RL/kumbh-mela-01258" }],
+      sources: [{ t: { en: "Press Information Bureau: Maha Kumbh 2025, 13 January to 26 February", hi: "पत्र सूचना कार्यालय: महाकुम्भ २०२५, १३ जनवरी से २६ फ़रवरी" }, url: "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2106476&reg=48&lang=2" }] }
   ];
+
+  /* ---------------- pilgrim's checklist: official links only ---------------- */
+  window.TIRTHA_CHECKLIST = {
+    intro: { en: "Registrations and official websites, as stated by the official sites themselves (read on 5 December 2026). Rules change every year, so check the official site before you travel.", hi: "पंजीकरण और आधिकारिक वेबसाइटें, जैसा आधिकारिक साइटें स्वयं बताती हैं (५ दिसम्बर २०२६ को पढ़ा गया)। नियम हर वर्ष बदलते हैं, इसलिए यात्रा से पहले आधिकारिक साइट देख लें।" },
+    items: [
+      { id: "char-dham", t: { en: "Char Dham yatra, Uttarakhand", hi: "चारधाम यात्रा, उत्तराखण्ड" },
+        p: [{ en: "Registration is compulsory for the Char Dham (Yamunotri, Gangotri, Kedarnath, Badrinath) and Hemkund Sahib yatra. Keep the registration certificate ready at the verification points.", hi: "चारधाम (यमुनोत्री, गंगोत्री, केदारनाथ, बदरीनाथ) और हेमकुण्ड साहिब यात्रा के लिए पंजीकरण अनिवार्य है। जाँच-स्थलों पर पंजीकरण प्रमाणपत्र तैयार रखें।" },
+          { en: "Helicopter tickets for Kedarnath are sold only through IRCTC, says the temple committee.", hi: "मन्दिर समिति के अनुसार केदारनाथ के हेलिकॉप्टर टिकट केवल आईआरसीटीसी से मिलते हैं।" },
+          { en: "The temples close in winter: see the Chota Char Dham page for the season and the 2026 dates.", hi: "शीतकाल में मन्दिर बन्द रहते हैं: मौसम और २०२६ की तिथियों के लिए छोटा चार धाम पृष्ठ देखें।" }],
+        links: [{ t: { en: "Registration portal (Uttarakhand Tourism Development Board)", hi: "पंजीकरण पोर्टल (उत्तराखण्ड पर्यटन विकास परिषद)" }, url: "https://registrationandtouristcare.uk.gov.in/" },
+          { t: { en: "Shri Badarinath-Shri Kedarnath Temple Committee", hi: "श्री बदरीनाथ-श्री केदारनाथ मन्दिर समिति" }, url: "https://badrinath-kedarnath.gov.in/" },
+          { t: { en: "Kedarnath helicopter booking (IRCTC)", hi: "केदारनाथ हेलिकॉप्टर बुकिंग (आईआरसीटीसी)" }, url: "https://heliyatra.irctc.co.in/" }] },
+      { id: "amarnath", t: { en: "Shri Amarnath Ji yatra, Jammu and Kashmir", hi: "श्री अमरनाथ जी यात्रा, जम्मू और कश्मीर" },
+        p: [{ en: "The Shrine Board asks every pilgrim to get a Compulsory Health Certificate from an authorised doctor, to register through the official process, and to carry the permit and a valid photo identity card. Registration, RFID, medical and age rules are notified for each yatra year.", hi: "श्राइन बोर्ड हर यात्री से अधिकृत डॉक्टर का अनिवार्य स्वास्थ्य प्रमाणपत्र लेने, आधिकारिक प्रक्रिया से पंजीकरण करने और परमिट तथा वैध फ़ोटो पहचान-पत्र साथ रखने को कहता है। पंजीकरण, आरएफ़आईडी, चिकित्सा और आयु के नियम हर यात्रा-वर्ष के लिए अधिसूचित होते हैं।" }],
+        links: [{ t: { en: "Shri Amarnathji Shrine Board: information and tips", hi: "श्री अमरनाथजी श्राइन बोर्ड: जानकारी" }, url: "https://jksasb.nic.in/information_tips.html" },
+          { t: { en: "Yatra permit registration (Shrine Board)", hi: "यात्रा परमिट पंजीकरण (श्राइन बोर्ड)" }, url: "https://jksasb.nic.in/onlineservices/index.html" }] },
+      { id: "kumbh", t: { en: "Kumbh Mela", hi: "कुम्भ मेला" },
+        p: [{ en: "The next Simhastha is at Nashik and Trimbakeshwar in 2027; its authority publishes the snan calendar and advisories.", hi: "अगला सिंहस्थ २०२७ में नासिक और त्र्यम्बकेश्वर में है; उसका प्राधिकरण स्नान-तिथियाँ और सूचनाएँ प्रकाशित करता है।" }],
+        links: [{ t: { en: "Nashik-Trimbakeshwar Simhastha Kumbh Mela 2027 (Government of Maharashtra)", hi: "नासिक-त्र्यम्बकेश्वर सिंहस्थ कुम्भ मेला २०२७ (महाराष्ट्र सरकार)" }, url: "https://simhasthamahakumbh.maharashtra.gov.in/" },
+          { t: { en: "Kumbh Mela, Prayagraj (official site)", hi: "कुम्भ मेला, प्रयागराज (आधिकारिक साइट)" }, url: "https://kumbh.gov.in/" }] }
+    ],
+    foot: { en: "This page lists only what the official sites say. It is not travel or medical advice.", hi: "यह पृष्ठ केवल वही बताता है जो आधिकारिक साइटें कहती हैं। यह यात्रा या चिकित्सा सलाह नहीं है।" }
+  };
 })();
