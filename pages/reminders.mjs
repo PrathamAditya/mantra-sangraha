@@ -1,10 +1,12 @@
 // /reminders/: subscribe a calendar app to a calendar file and/or turn on browser notifications (Web Push).
 // At build time this module also writes:
-//   public/cal/<place>-<lang>-<variant>.ics   calendar files for every city in Panchang.PLACES (assets/reminders-cal.js)
+//   public/cal/data/<city>.json + names.json  every city's events, compact; worker/ics.js turns them into calendar files
 //   public/assets/reminders-names.js          festival names for the browser (window.RM_FEST, from src/library.js)
 //   public/manifest*.webmanifest, icons/      the web app manifest (iPhone push works only from the Home Screen)
-// The Worker runs no astronomy: calendars are static files, and each browser works out its own notification schedule.
+// The Worker runs no astronomy: it formats calendars from that data, and each browser works out its own notifications.
 import vm from "node:vm";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 
 const GROUPS = [
   ["festivals", "Festivals", "पर्व-त्योहार"], ["ekadashi", "Ekadashi", "एकादशी"], ["purnima", "Purnima (full moon)", "पूर्णिमा"],
@@ -31,26 +33,60 @@ export default function (H) {
     if (!ctx[g]) vm.runInThisContext(fs.readFileSync(path.join(ASSETS, f), "utf8"), { filename: f });
   const PLACES = ctx.Panchang.PLACES, RC = ctx.RemCal;
 
-  /* ---------- calendar files: every city, both languages, each variant; one month back to 24 months ahead ---------- */
-  // Every deploy rebuilds them; they run out 24 months after the build, so the site must be redeployed at least yearly.
+  /* ---------- event data for the calendar files: every city, all nine kinds ----------
+     Window: the 1st of last month to the end of the month 24 months on, so it is the same all month and the calendars run out
+     about two years after the build (redeploy at least yearly). Worked out once a month: the result is kept in .cache/cal/<v>/,
+     v = hash of the engine files, src/library.js, this file and the build month (YYYY-MM). Format: see worker/ics.js. */
   {
-    // the build day (00:00 UTC) stands for "now": two builds on the same day write identical files, which wrangler does not upload again
-    const DAY = 864e5, now = Math.floor(Date.now() / DAY) * DAY, t0 = performance.now(), dir = path.join(OUT, "cal");
-    fs.mkdirSync(dir, { recursive: true });
-    let files = 0, bytes = 0;
-    for (const [k, pl] of Object.entries(PLACES)) {
-      const l = ctx.Panchang.local(pl, now), today = Date.UTC(l.y, l.m - 1, l.d), to = Date.UTC(l.y + 2, l.m - 1, l.d);
-      const raw = RC.eventsRaw(pl, today - 31 * DAY, to, RC.ORDER);           // all kinds once; each file picks its own
-      for (const [variant, groups] of Object.entries(RC.VARIANTS)) {
-        const list = RC.pick(raw, groups);
-        for (const lang of ["en", "hi"]) {
-          const ics = RC.buildICS({ list, pl, placeKey: k, placeName: lang === "hi" ? pl.hi : pl.en, lang, variant, groups, now, url: RC.SITE + RC.feedPath(k, lang, variant) });
-          fs.writeFileSync(path.join(OUT, RC.feedPath(k, lang, variant)), ics);
-          files++; bytes += Buffer.byteLength(ics);
-        }
+    const t0 = performance.now(), now = new Date(), Y = now.getUTCFullYear(), Mo = now.getUTCMonth() + 1, month = now.toISOString().slice(0, 7);
+    const hash = crypto.createHash("sha256");
+    for (const f of ["vendor/astronomy.min.js", "kundli.js", "panchang.js", "reminders-cal.js"]) hash.update(fs.readFileSync(path.join(ASSETS, f)));
+    hash.update(fs.readFileSync(path.join(ROOT, "src", "library.js"))); hash.update(fs.readFileSync(fileURLToPath(import.meta.url))); hash.update(month);
+    const v = hash.digest("hex").slice(0, 12), CACHE = path.join(ROOT, ".cache", "cal"), dir = path.join(CACHE, v);
+    const cached = fs.existsSync(path.join(dir, "names.json"));
+    if (!cached) {
+      const P = ctx.Panchang, DAY = 864e5, pad = (n) => String(n).padStart(2, "0");
+      const names = [], nameIx = new Map(), ids = [], idIx = new Map(), files = {};
+      const nameOf = (en, hi) => { const k = en + "\u0000" + hi; if (!nameIx.has(k)) { nameIx.set(k, names.length); names.push([en, hi]); } return nameIx.get(k); };
+      const idOf = (id) => { if (!idIx.has(id)) { idIx.set(id, ids.length); ids.push(id); } return idIx.get(id); };
+      const ym = (y, m) => { const d = new Date(Date.UTC(y, m - 1, 1)); return [d.getUTCFullYear(), d.getUTCMonth() + 1]; };
+      const [fy, fm] = ym(Y, Mo - 1), [ty, tm] = ym(Y + 2, Mo + 1);
+      for (const [k, pl] of Object.entries(PLACES)) {
+        const from = RC.localMidnight(pl, fy, fm, 1), to = RC.localMidnight(pl, ty, tm, 1) - 1;
+        const list = RC.pick(RC.eventsRaw(pl, from, to, RC.ORDER), RC.ORDER), base = Date.UTC(fy, fm - 1, 1);
+        const zones = [], zoneOf = (ms) => {
+          if (pl.tz === "Asia/Kolkata") return 0;
+          let z = pl.tz; try { z = new Intl.DateTimeFormat("en-US", { timeZone: pl.tz, timeZoneName: "short" }).formatToParts(new Date(ms)).find((x) => x.type === "timeZoneName").value.replace(/^GMT\+0$/, "GMT"); } catch (e) { /* keep the zone name */ }
+          if (!zones.includes(z)) zones.push(z);
+          return zones.indexOf(z);
+        };
+        const ev = list.map((e) => {
+          const day = Date.UTC(e.y, e.m - 1, e.d);
+          const lm = (ms) => { const l = P.local(pl, ms); return (Date.UTC(l.y, l.m - 1, l.d) - day) / 60000 + l.h * 60 + l.mi; };   // minutes after the date's midnight
+          const g = RC.ORDER.indexOf(e.group), own = e.group === "festivals" ? null : RC.GROUPS[e.group].id || "sankranti";
+          const n = e.tithi || 0, fr = P.FEST[e.id];
+          const a = [(day - base) / DAY, g + 10 * zoneOf(e.start || e.ms || day + 12 * 36e5), nameOf(e.en, e.hi), e.id === own ? -1 : idOf(e.id), n,
+            e.masa != null ? e.masa + (e.adhika ? 12 : 0) : -1];
+          if (n && e.start && e.end) a.push(lm(e.start), lm(e.end));
+          else if (e.ms) a.push(lm(e.ms), e.sign != null ? e.sign : fr && fr.sankranti !== undefined ? fr.sankranti / 30 : 0);
+          if (e.parana && e.parana.start && e.parana.end) { while (a.length < 8) a.push(0); a.push(lm(e.parana.start), lm(e.parana.end)); }
+          return a;
+        });
+        files[k] = { v, k, en: pl.en, hi: pl.hi, tz: pl.tz, z: zones, stamp: `${Y}${pad(Mo)}01`, base: `${fy}-${pad(fm)}-01`, ev };
       }
+      const tn = []; for (let n = 1; n <= 30; n++) { const t = P.tithiName(n); tn[n] = [t.en, t.hi]; }
+      const namesFile = { v, masa: P.MASA.map((m) => [m[0], m[1]]), tithi: tn, rashi: ctx.Kundli.SIGNS.map((s) => [s[1], s[2]]), names, ids };
+      fs.mkdirSync(dir, { recursive: true });
+      for (const [k, f] of Object.entries(files)) fs.writeFileSync(path.join(dir, `${k}.json`), JSON.stringify(f));
+      fs.writeFileSync(path.join(dir, "names.json"), JSON.stringify(namesFile));
+      // keep only this month's data
+      for (const d of fs.readdirSync(CACHE)) if (d !== v && /^[0-9a-f]{12}$/.test(d)) fs.rmSync(path.join(CACHE, d), { recursive: true, force: true });
     }
-    console.log(`reminders: ${files} calendar files, ${(bytes / 1048576).toFixed(1)} MB, ${Object.keys(PLACES).length} cities, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    const out = path.join(OUT, "cal", "data");
+    fs.mkdirSync(out, { recursive: true });
+    let bytes = 0, n = 0;
+    for (const f of fs.readdirSync(dir)) { fs.copyFileSync(path.join(dir, f), path.join(out, f)); bytes += fs.statSync(path.join(out, f)).size; n++; }
+    console.log(`reminders: calendar data ${cached ? "from .cache" : "worked out"} for ${Object.keys(PLACES).length} cities: ${n} files, ${(bytes / 1024).toFixed(0)} KB, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
   }
 
   /* ---------- manifest and icons ---------- */
@@ -74,7 +110,7 @@ export default function (H) {
   const hm = (h, m) => `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
   const timeOpts = (from, to, def) => { let s = ""; for (let h = from; h <= to; h++) for (const m of [0, 15, 30, 45]) s += opt(hm(h, m), `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`, devNum(hm(h, m)), hm(h, m) === def); return s; };
   const placeOpts = Object.entries(PLACES).map(([k, p]) => opt(k, p.en, p.hi, k === "delhi")).join("") + opt("other", "Another place…", "कोई और स्थान…");
-  const oneOpts = GROUPS.map(([k, en, hi]) => opt(k, en, hi, k === "ekadashi")).join("");
+  const calBoxes = GROUPS.map(([k, en, hi]) => `<label class="rm-check"><input type="checkbox" data-rm-cal="${k}"${["festivals", "ekadashi", "purnima", "amavasya"].includes(k) ? " checked" : ""}> ${L(esc(en), esc(hi))}</label>`).join("");
   const evRows = GROUPS.map(([k, en, hi]) => `<tr><th scope="row" id="rm-g-${k}">${L(esc(en), esc(hi))}</th>`
     + `<td><input type="checkbox" data-rm-ev="${k}" data-when="e" aria-labelledby="rm-g-${k} rm-col-e"></td>`
     + `<td><input type="checkbox" data-rm-ev="${k}" data-when="d" aria-labelledby="rm-g-${k} rm-col-d"></td></tr>`).join("");
@@ -104,12 +140,7 @@ ${crumbs([[null, { en: "Reminders", hi: "व्रत-पर्व सूचन�
 <h2 class="sec-title" id="rm-h-cal">${L("2. Add to your calendar", "२. अपने कैलेंडर में जोड़ें")}</h2>
 <p>${L("Your calendar app subscribes to a link and checks it on its own, so new dates appear without you doing anything. Nothing about you is stored: each city has its own calendar files, the same for everyone.",
   "आपका कैलेंडर ऐप एक लिंक की सदस्यता लेता है और उसे अपने-आप देखता रहता है, इसलिए नई तिथियाँ बिना कुछ किए आ जाती हैं। आपके बारे में कुछ भी नहीं रखा जाता: हर शहर की अपनी कैलेंडर फ़ाइलें हैं, सबके लिए एक जैसी।")}</p>
-<fieldset class="rm-variant"><legend>${L("Which days", "कौन-से दिन")}</legend>
-<label class="rm-check"><input type="radio" name="rm-var" value="main" data-rm-var checked> ${L("The main days: festivals, Ekadashi, Purnima and Amavasya", "मुख्य दिन: पर्व-त्योहार, एकादशी, पूर्णिमा और अमावस्या")}</label>
-<label class="rm-check"><input type="radio" name="rm-var" value="all" data-rm-var> ${L("All nine kinds: the main days and Pradosh, Sankashti, Vinayaka Chaturthi, Masik Shivratri, Sankranti", "सभी नौ प्रकार: मुख्य दिन और प्रदोष, संकष्टी, विनायक चतुर्थी, मासिक शिवरात्रि, संक्रान्ति")}</label>
-<span class="rm-one"><label class="rm-check"><input type="radio" name="rm-var" value="one" data-rm-var> ${L("Only one kind:", "केवल एक प्रकार:")}</label>
-<label class="kf"><span class="rm-sr">${L("Kind of day", "दिन का प्रकार")}</span><select data-rm-one>${oneOpts}</select></label></span>
-<p class="small muted">${L("You can subscribe to more than one calendar, for example the main days and Pradosh.", "एक से अधिक कैलेंडर की सदस्यता ले सकते हैं, जैसे मुख्य दिन और प्रदोष।")}</p></fieldset>
+<fieldset class="rm-groups"><legend>${L("Which days", "कौन-से दिन")}</legend>${calBoxes}</fieldset>
 <fieldset class="rm-lang"><legend>${L("Language of the calendar", "कैलेंडर की भाषा")}</legend>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="en" data-rm-cal-lang> ${L("English", "अंग्रेज़ी")}</label>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="hi" data-rm-cal-lang> ${L("Hindi", "हिन्दी")}</label></fieldset>

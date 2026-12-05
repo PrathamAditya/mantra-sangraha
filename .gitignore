@@ -14,3 +14,6 @@ tools/tts/.venv/
 tools/tts/*.done.json
 tools/tts/items.json
 audio/
+
+# calendar data worked out by pages/reminders.mjs, reused within a month
+.cache/
