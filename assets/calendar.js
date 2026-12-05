@@ -241,7 +241,7 @@
     busy = true;
     const Ds = [], P0 = G.Panchang;
     let m = 1;
-    const step = () => { Ds.push(CalData.month(P0, yearPl, Y, m)); if (++m <= 12) { (G.requestIdleCallback ? G.requestIdleCallback(step, { timeout: 300 }) : setTimeout(step, 20)); return; } busy = false; yearDs = Ds; cb(Ds); };
+    const pl0 = yearPl, step = () => { if (pl0 !== yearPl) return; Ds.push(CalData.month(P0, pl0, Y, m)); if (++m <= 12) { (G.requestIdleCallback ? G.requestIdleCallback(step, { timeout: 300 }) : setTimeout(step, 20)); return; } busy = false; yearDs = Ds; cb(Ds); };
     step();
   }
   function ensureLunar() {
@@ -252,7 +252,6 @@
     yearData((Ds) => { const N0 = CalData.names(G.Panchang); lp.innerHTML = lunarYear(Ds, N0, "purnimanta"); la.innerHTML = lunarYear(Ds, N0, "amanta"); lunarDone = true; markToday(yearPl); });
   }
   $$("[data-cl-view]").forEach((b) => b.addEventListener("click", ensureLunar));
-  ensureLunar();
 
   /* ---------- today ---------- */
   function markToday(pl) {
@@ -266,9 +265,9 @@
 
   /* ---------- the visitor's place ---------- */
   const P = G.Panchang;
-  if (!P || !P.solarMonths || !P.savedPlace) { markToday("delhi"); return; }
+  if (!P || !P.solarMonths || !P.savedPlace) { markToday("delhi"); ensureLunar(); return; }
   const sp = P.savedPlace(), spKey = typeof sp === "string" ? sp : "custom", note = $("[data-cl-place]");
-  if (spKey === "delhi") { markToday("delhi"); return; }
+  if (spKey === "delhi") { markToday("delhi"); ensureLunar(); return; }
   const pl = typeof sp === "string" ? Object.assign({ key: sp }, P.PLACES[sp]) : sp;
   const N = CalData.names(P), saved = new Map();
   const keep = (el) => { if (el && !saved.has(el)) saved.set(el, el.innerHTML); };
