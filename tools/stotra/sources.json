@@ -1,0 +1,34 @@
+{
+ "narayana-kavacham": {
+  "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_६/अध्यायः_८",
+  "revid": 333891,
+  "check": "GRETIL sa_bhAgavatapurANa (Ulrich Stiehl), 6.8.1-42"
+ },
+ "gajendra-moksha": {
+  "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_८/अध्यायः_३",
+  "revid": 342572,
+  "check": "GRETIL sa_bhAgavatapurANa (Ulrich Stiehl), 8.3.1-33"
+ },
+ "devi-kavacham": {
+  "url": "https://sa.wikisource.org/wiki/देव्याः_कवचम्",
+  "revid": 310223,
+  "check": "https://sa.wikisource.org/wiki/चण्डीकवचम् (revid 207188, another recension)"
+ },
+ "argala-stotram": {
+  "url": "https://sa.wikisource.org/wiki/अर्गलास्तोत्रम्",
+  "revid": 305095
+ },
+ "keelaka-stotram": {
+  "url": "https://sa.wikisource.org/wiki/कीलकस्तोत्रम्",
+  "revid": 305048
+ },
+ "siddha-kunjika-stotram": {
+  "url": "https://sa.wikisource.org/wiki/सिद्धकुञ्चिकास्तोत्रम्",
+  "revid": 32862
+ },
+ "mahalakshmi-ashtakam": {
+  "url": "https://sa.wikisource.org/wiki/श्रीमहालक्ष्म्यष्टकम्",
+  "revid": 54882,
+  "check": "https://sa.wikisource.org/wiki/श्रीमहालक्ष्मी_अष्टकं (revid 415867)"
+ }
+}

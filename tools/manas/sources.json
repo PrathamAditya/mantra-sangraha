@@ -1,0 +1,308 @@
+{
+ "sundarkand": {
+  "text": {
+   "edition": "Ramcharitmanas, Belvedere Press, Prayag, 1925 (ed. with Hindi commentary by Mahavir Prasad Malviya Veer); DLI item 2015.342236",
+   "scan": "https://commons.wikimedia.org/wiki/File:%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%B0%E0%A4%BF%E0%A4%A4%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8.pdf",
+   "index": "https://hi.wikisource.org/wiki/विषयसूची:रामचरितमानस.pdf",
+   "pages": "scan pages 850-921 = printed pages 781-848",
+   "page_revisions": {
+    "850": {
+     "revid": 458899,
+     "quality": 1
+    },
+    "851": {
+     "revid": 636426,
+     "quality": 3
+    },
+    "852": {
+     "revid": 639569,
+     "quality": 3
+    },
+    "853": {
+     "revid": 458905,
+     "quality": 0
+    },
+    "854": {
+     "revid": 636430,
+     "quality": 3
+    },
+    "855": {
+     "revid": 636435,
+     "quality": 3
+    },
+    "856": {
+     "revid": 632020,
+     "quality": 3
+    },
+    "857": {
+     "revid": 636437,
+     "quality": 3
+    },
+    "858": {
+     "revid": 636439,
+     "quality": 3
+    },
+    "859": {
+     "revid": 636440,
+     "quality": 3
+    },
+    "860": {
+     "revid": 636442,
+     "quality": 3
+    },
+    "861": {
+     "revid": 636445,
+     "quality": 3
+    },
+    "862": {
+     "revid": 636447,
+     "quality": 3
+    },
+    "863": {
+     "revid": 636525,
+     "quality": 3
+    },
+    "864": {
+     "revid": 636530,
+     "quality": 3
+    },
+    "865": {
+     "revid": 636541,
+     "quality": 3
+    },
+    "866": {
+     "revid": 458924,
+     "quality": 0
+    },
+    "867": {
+     "revid": 639573,
+     "quality": 3
+    },
+    "868": {
+     "revid": 636547,
+     "quality": 3
+    },
+    "869": {
+     "revid": 636568,
+     "quality": 3
+    },
+    "870": {
+     "revid": 636580,
+     "quality": 3
+    },
+    "871": {
+     "revid": 636583,
+     "quality": 3
+    },
+    "872": {
+     "revid": 636587,
+     "quality": 3
+    },
+    "873": {
+     "revid": 636589,
+     "quality": 3
+    },
+    "874": {
+     "revid": 636592,
+     "quality": 3
+    },
+    "875": {
+     "revid": 636705,
+     "quality": 3
+    },
+    "876": {
+     "revid": 636734,
+     "quality": 3
+    },
+    "877": {
+     "revid": 632603,
+     "quality": 3
+    },
+    "878": {
+     "revid": 632637,
+     "quality": 3
+    },
+    "879": {
+     "revid": 636741,
+     "quality": 3
+    },
+    "880": {
+     "revid": 636749,
+     "quality": 3
+    },
+    "881": {
+     "revid": 636755,
+     "quality": 3
+    },
+    "882": {
+     "revid": 636760,
+     "quality": 3
+    },
+    "883": {
+     "revid": 636764,
+     "quality": 3
+    },
+    "884": {
+     "revid": 636769,
+     "quality": 3
+    },
+    "885": {
+     "revid": 636771,
+     "quality": 3
+    },
+    "886": {
+     "revid": 636775,
+     "quality": 3
+    },
+    "887": {
+     "revid": 636778,
+     "quality": 3
+    },
+    "888": {
+     "revid": 636784,
+     "quality": 3
+    },
+    "889": {
+     "revid": 636805,
+     "quality": 3
+    },
+    "890": {
+     "revid": 636808,
+     "quality": 3
+    },
+    "891": {
+     "revid": 636817,
+     "quality": 3
+    },
+    "892": {
+     "revid": 636819,
+     "quality": 3
+    },
+    "893": {
+     "revid": 636836,
+     "quality": 3
+    },
+    "894": {
+     "revid": 636907,
+     "quality": 3
+    },
+    "895": {
+     "revid": 633560,
+     "quality": 3
+    },
+    "896": {
+     "revid": 636914,
+     "quality": 3
+    },
+    "897": {
+     "revid": 634113,
+     "quality": 3
+    },
+    "898": {
+     "revid": 634533,
+     "quality": 3
+    },
+    "899": {
+     "revid": 634582,
+     "quality": 3
+    },
+    "900": {
+     "revid": 636603,
+     "quality": 3
+    },
+    "901": {
+     "revid": 636606,
+     "quality": 3
+    },
+    "902": {
+     "revid": 636609,
+     "quality": 3
+    },
+    "903": {
+     "revid": 635254,
+     "quality": 3
+    },
+    "904": {
+     "revid": 636610,
+     "quality": 3
+    },
+    "905": {
+     "revid": 635275,
+     "quality": 3
+    },
+    "906": {
+     "revid": 636614,
+     "quality": 3
+    },
+    "907": {
+     "revid": 636675,
+     "quality": 3
+    },
+    "908": {
+     "revid": 636682,
+     "quality": 3
+    },
+    "909": {
+     "revid": 635349,
+     "quality": 3
+    },
+    "910": {
+     "revid": 635541,
+     "quality": 3
+    },
+    "911": {
+     "revid": 635562,
+     "quality": 3
+    },
+    "912": {
+     "revid": 635621,
+     "quality": 3
+    },
+    "913": {
+     "revid": 635625,
+     "quality": 3
+    },
+    "914": {
+     "revid": 636685,
+     "quality": 3
+    },
+    "915": {
+     "revid": 636695,
+     "quality": 3
+    },
+    "916": {
+     "revid": 635681,
+     "quality": 3
+    },
+    "917": {
+     "revid": 635695,
+     "quality": 3
+    },
+    "918": {
+     "revid": 635738,
+     "quality": 3
+    },
+    "919": {
+     "revid": 635753,
+     "quality": 3
+    },
+    "920": {
+     "revid": 635788,
+     "quality": 3
+    },
+    "921": {
+     "revid": 636730,
+     "quality": 3
+    }
+   }
+  },
+  "comparison": {
+   "text": "Kavita Kosh, सुन्दर काण्ड / रामचरितमानस / तुलसीदास (Gita Press-type text), revision 224814, used only to find transcription errors"
+  },
+  "english": {
+   "edition": "F. S. Growse, The Ramayana of Tulsi Das, 6th ed., Allahabad: Ram Narain Lal, 1914",
+   "url": "https://archive.org/details/rmyanaoftuls00tulauoft",
+   "check": "1st ed., Allahabad 1883, https://archive.org/details/in.ernet.dli.2015.43864"
+  }
+ }
+}
