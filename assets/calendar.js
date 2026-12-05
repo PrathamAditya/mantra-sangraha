@@ -241,7 +241,7 @@
     busy = true;
     const Ds = [], P0 = G.Panchang;
     let m = 1;
-    const pl0 = yearPl, step = () => { if (pl0 !== yearPl) return; Ds.push(CalData.month(P0, pl0, Y, m)); if (++m <= 12) { (G.requestIdleCallback ? G.requestIdleCallback(step, { timeout: 300 }) : setTimeout(step, 20)); return; } busy = false; yearDs = Ds; cb(Ds); };
+    const pl0 = yearPl, step = () => { if (pl0 !== yearPl) return; Ds.push(CalData.month(P0, pl0, Y, m)); if (++m <= 12) { setTimeout(step, 0); return; } busy = false; yearDs = Ds; cb(Ds); };
     step();
   }
   function ensureLunar() {
@@ -286,7 +286,7 @@
     if (e.target.closest("[data-cl-delhi]")) { for (const [el, html] of saved) el.innerHTML = html; showingSaved = false; yearDs = null; yearPl = "delhi"; lunarDone = false; busy = false; paintNote(); markToday("delhi"); regroup(); ensureLunar(); }
     else if (e.target.closest("[data-cl-mine]")) { showingSaved = true; repaint(); }
   });
-  const later = (f) => (G.requestIdleCallback ? G.requestIdleCallback(f, { timeout: 300 }) : setTimeout(f, 30));
+  const later = (f) => setTimeout(f, 0);   // one month at a time, so the page can paint and respond between them
   function repaint() {
     try {
       if (kind === "month") {
