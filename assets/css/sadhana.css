@@ -99,6 +99,7 @@
 .sd-chosen { margin: 0 0 12px; padding: 8px 12px; border-radius: var(--r-sm); background: var(--accent-soft); }
 .sd-chosen .linkbtn { padding: 0 0 0 8px; border: 0; background: none; }
 .sd-err { color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+.sd-form.sd-noitems > :not([data-sd-vnoitem]) { display: none; }
 .sd-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; }
 .sd-preset { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font-size: .88rem; font-variant-numeric: tabular-nums; }
 .sd-preset:hover { border-color: var(--accent); color: var(--accent); }

@@ -641,6 +641,7 @@
     if (!o || !o.kind) return null;
     if (o.select && typeof document !== "undefined") { const el = document.querySelector(o.select); if (el) o = { ...o, id: el.value }; }
     const id = String(o.id || "");
+    if (o.kind === "text" && /^gita-([1-9]|1[0-8])$/.test(id)) return { kind: "text", ref: id, u: "/gita/" + id.slice(5) + "/", sk: "gita", en: o.en, hi: o.hi, n: o.n };
     if (o.kind === "text") return { kind: "text", ref: id, u: "/read/" + id + "/", en: o.en, hi: o.hi, n: o.n };
     if (o.kind === "mantra") return { kind: "japa", ref: id, u: "/mantra/#" + id, sk: "mantra", en: o.en, hi: o.hi, n: o.n };
     if (o.kind === "vrat" && VRAT[id]) return { kind: "vrat", ref: id, u: "/vrat/#" + id, en: VRAT[id][0] + " vrat", hi: VRAT[id][1] + " व्रत" };
@@ -683,13 +684,14 @@
     document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sadhana-add]"); if (b) { e.preventDefault(); go(b); } });
     document.addEventListener("keydown", (e) => { const b = e.target.closest && e.target.closest("[data-sadhana-add]"); if (b && b.tagName !== "BUTTON" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(b); } });
     document.addEventListener("langchange", () => all().forEach(paintAdd));
+    document.addEventListener("change", (e) => { if (e.target.tagName === "SELECT") all().forEach(paintAdd); });   // {"select": ...} buttons
     listeners.push(() => all().forEach(paintAdd));
   }
 
   /* ---------- start ---------- */
   const api = {
     // for other pages
-    add, mountToday, read, onChange: (f) => listeners.push(f), upcoming,
+    add, mountToday, read, merge, onChange: (f) => listeners.push(f), upcoming,
     // for the /sadhana/ page and tests
     _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, restore, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,

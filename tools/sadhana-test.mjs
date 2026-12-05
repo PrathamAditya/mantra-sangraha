@@ -9,13 +9,16 @@ const SRC = fs.readFileSync(new URL("../assets/sadhana.js", import.meta.url), "u
 let NOW = Date.parse("2026-12-05T04:00:00Z");   // 09:30 IST
 const RealDate = Date;
 class FakeDate extends RealDate { constructor(...a) { if (a.length) super(...a); else super(NOW); } static now() { return NOW; } }
-function fresh() {
+const ENGINE = ["vendor/astronomy.min.js", "kundli.js", "panchang.js"].map((f) => fs.readFileSync(new URL("../assets/" + f, import.meta.url), "utf8"));
+function fresh(withEngine) {
   const mem = {};
   const localStorage = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
   const W = { localStorage, Date: FakeDate, console, Intl, Math, JSON, setTimeout, clearTimeout };
   W.window = W; W.globalThis = W;
-  vm.runInContext(SRC, vm.createContext(W), { filename: "sadhana.js" });
-  return { S: W.Sadhana, _: W.Sadhana._, mem };
+  const C = vm.createContext(W);
+  if (withEngine) for (const src of ENGINE) vm.runInContext(src, C);
+  vm.runInContext(SRC, C, { filename: "sadhana.js" });
+  return { S: W.Sadhana, _: W.Sadhana._, mem, W };
 }
 const at = (iso) => { NOW = Date.parse(iso); };
 let passed = 0;
@@ -363,9 +366,30 @@ test("add-to-practice specs", () => {
   assert.equal(_.specOf('{"kind":"mantra","id":"gayatri-mantra"}').kind, "japa");
   assert.equal(_.specOf('{"kind":"gita","id":"plan-18"}').kind, "gita");
   assert.equal(_.specOf('{"kind":"gita","id":"2"}').ref, "gita-2");
+  assert.equal(_.specOf('{"kind":"text","id":"gita-2"}').u, "/gita/2/", "the reader's own id on a Gita chapter page");
+  assert.equal(_.specOf('{"kind":"text","id":"hanuman-chalisa"}').u, "/read/hanuman-chalisa/");
   assert.equal(_.specOf('{"kind":"vrat","id":"pradosh"}').u, "/vrat/#pradosh");
   assert.equal(_.specOf('{"kind":"vrat","id":"nonsense"}'), null);
   assert.equal(_.specOf("not json"), null);
+});
+
+test("vrat days: the engine's nextVrata now, Panchang.events() when the panchang agent adds it", () => {
+  at("2026-12-05T04:00:00Z");
+  const { S, _, W } = fresh(true);
+  const list = S.upcoming(40);
+  assert.ok(list.length >= 4, JSON.stringify(list));
+  assert.ok(list.every((e, i) => e.date >= "2026-12-05" && e.date <= _.addDays("2026-12-05", 39) && (!i || list[i - 1].date <= e.date)), "inside the range, in order");
+  assert.ok(list.some((e) => e.id === "ekadashi" && e.kind === "vrat" && e.href === "/vrat/#ekadashi"));
+  W.Panchang.nextVrata = () => { throw new Error("should come from the cache"); };
+  same(S.upcoming(40), list, "worked out once a day, then cached");
+  // with events(): festivals come along, other kinds and past days are left out
+  W.Panchang.events = () => [
+    { id: "pradosh", kind: "vrat", y: 2026, m: 12, d: 6, en: "Pradosh", hi: "प्रदोष", href: "/vrat/#pradosh" },
+    { id: "gita-jayanti", kind: "festival", y: 2026, m: 12, d: 20, en: "Gita Jayanti", hi: "गीता जयन्ती", href: "/festivals/#gita-jayanti" },
+    { id: "makar-sankranti", kind: "sankranti", y: 2026, m: 12, d: 7, en: "x", hi: "x", href: "" },
+    { id: "ekadashi", kind: "vrat", y: 2026, m: 12, d: 4, en: "Ekadashi", hi: "एकादशी", href: "/vrat/#ekadashi" }];
+  const l2 = S.upcoming(20);
+  same(l2.map((e) => [e.id, e.date]), [["pradosh", "2026-12-06"], ["gita-jayanti", "2026-12-20"]]);
 });
 
 console.log(`\n${passed} tests passed`);

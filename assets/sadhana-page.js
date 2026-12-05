@@ -90,7 +90,7 @@
     const link = (e) => `<a href="${esc(e.href)}">${Lh(esc(e.en), esc(e.hi))}</a>${mine.has(e.id) ? ` <span class="sd-mine">${Lh("in your niyam", "आपके नियम में")}</span>` : ""}`;
     box.innerHTML = (now.length ? `<p class="sd-vtoday"><b>${Lh("Today is", "आज")}</b> ${now.map(link).join(", ")}</p>` : "")
       + (next.length ? `<p class="sd-vnext"><b>${Lh("Coming up", "आगे")}</b> ${next.map((e) => `${link(e)} <span class="sd-vd">${relDay(e.date)}</span>`).join(" · ")}</p>` : "")
-      + `<div class="sd-vfoot">${placeSel()}<a class="small" href="/festivals/">${Lh("Festival calendar", "पर्व-पञ्चांग")}</a></div>`;
+      + `<div class="sd-vfoot">${placeSel()}<a class="small" href="/festivals/">${Lh("Festival dates", "पर्वों की तिथियाँ")}</a></div>`;
   }
   function computeVrat() {
     if (!window.Panchang) return;
@@ -125,7 +125,7 @@
   const form = $("[data-sd-add]"), qIn = $("[data-sd-q]"), picks = $("[data-sd-picks]"), chosenEl = $("[data-sd-chosen]");
   let chosen = null;
   const normQ = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‌‍]/g, "").replace(/ँ/g, "ं").replace(/[।॥,.;:!?'"“”‘’()\[\]\-–—|\/]/g, " ").replace(/\s+/g, " ").trim();
-  PICK.forEach((r) => { r._n = normQ(r.en + " " + r.hi + " " + r.ref.replace(/-/g, " ")); });
+  PICK.forEach((r) => { r._n = normQ(r.en + " " + r.hi + " " + r.ref.replace(/-/g, " ")); r._en = normQ(r.en).replace(/^shri /, ""); r._hi = normQ(r.hi).replace(/^श्री /, ""); });
   const SUGGEST = { text: ["hanuman-chalisa", "vishnu-sahasranama", "aditya-hridayam", "shiv-chalisa", "gita-12", "ram-raksha-stotram"], japa: ["gayatri-mantra", "shiva-om-namah-shivaya", "krishna-hare-krishna", "ganesha-om-gam"] };
   const addKind = () => (form.querySelector("[name=sdk]:checked") || {}).value || "text";
   function showKind() {
@@ -147,7 +147,10 @@
     const k = addKind();
     if (chosen || (k !== "text" && k !== "japa")) { picks.innerHTML = ""; return; }
     const rows = PICK.filter((r) => (k === "japa" ? r.k === "mantra" : r.k !== "mantra")), toks = normQ(qIn.value).split(" ").filter(Boolean);
-    const res = toks.length ? rows.filter((r) => toks.every((t) => r._n.includes(t))).slice(0, 8) : SUGGEST[k].map((id) => rows.find((r) => r.ref === id)).filter(Boolean);
+    // names that begin with what was typed come first, then shorter names
+    const q = toks.join(" "), rank = (r) => (r._en.startsWith(q) || r._hi.startsWith(q) ? 0 : (" " + r._n).includes(" " + toks[0]) ? 1 : 2);
+    const res = toks.length ? rows.filter((r) => toks.every((t) => r._n.includes(t))).sort((a, b) => rank(a) - rank(b) || a.en.length - b.en.length).slice(0, 8)
+      : SUGGEST[k].map((id) => rows.find((r) => r.ref === id)).filter(Boolean);
     const KL = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"] };
     picks.innerHTML = (!toks.length && res.length ? `<li class="sd-picks-h small muted">${Lh("Often chosen", "प्रायः चुने जाने वाले")}</li>` : "")
       + res.map((r) => `<li><button type="button" class="sd-pick" data-sd-pick="${esc(r.ref)}"><span class="rk">${Lh(...(KL[r.k] || ["", ""]))}</span><span>${Lh(esc(r.en), esc(r.hi))}</span></button></li>`).join("")
@@ -204,7 +207,7 @@
     const items = _.live(s).filter((it) => _.current(it) && it.kind !== "vrat");
     sel.innerHTML = items.map((it) => opt(it.id, it.en, it.hi, it.id === cur)).join("");
     $("[data-sd-vnoitem]", vform).hidden = !!items.length;
-    sel.closest(".kf").hidden = !items.length;
+    vform.classList.toggle("sd-noitems", !items.length);
     paintVowForm(s);
   }
   function paintVowForm(s) {
