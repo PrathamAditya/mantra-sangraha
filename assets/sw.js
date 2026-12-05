@@ -3,14 +3,57 @@ const CACHE = "mantra-__VERSION__";
 const CORE = ["/", "/assets/style.css", "/assets/app.js", "/japa/", "/puja-vidhi/"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "rm-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const u = new URL(req.url);
-  if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
+  // API answers and calendar feeds are never cached here
+  if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/") || u.pathname.startsWith("/cal/")) return;
   e.respondWith(
     fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("/")))
   );
+});
+
+// Reminders (see /reminders/ and worker/push.js). Pushes carry no payload: the words are fetched from the site, keyed by a
+// hash of this browser's push address, so nothing readable travels through the push service.
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function messages() {
+  try {
+    const sub = await self.registration.pushManager.getSubscription();
+    if (sub) {
+      const id = b64u(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(sub.endpoint)));
+      const r = await fetch("/api/push/msg?id=" + id, { cache: "no-store" });
+      const j = await r.json();
+      if (j && Array.isArray(j.n) && j.n.length) return j.n.slice(0, 3);
+    }
+  } catch (e) { /* offline or no subscription: fall through */ }
+  // the language the reminders page saved last ("rm-meta" cache, written by assets/reminders.js)
+  let hi = false; try { const r = await caches.match("/__rm-lang", { cacheName: "rm-meta" }); hi = !!r && (await r.text()) === "hi"; } catch (e) { /* ignore */ }
+  return [hi ? { title: "मन्त्र संग्रह", body: "आज की सूचना देखने के लिए खोलें।", url: "/reminders/", tag: "rm-generic" }
+    : { title: "Mantra Sangraha", body: "Open to see today's reminder.", url: "/reminders/", tag: "rm-generic" }];
+}
+self.addEventListener("push", (e) => {
+  e.waitUntil(messages().then((list) => Promise.all(list.map((m) => self.registration.showNotification(m.title, {
+    body: m.body, tag: m.tag || "rm", icon: "/icons/icon-192.png", badge: "/icons/badge-96.png", data: { url: m.url || "/" }
+  })))));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "/", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+    for (const c of list) if (c.url === url && "focus" in c) return c.focus();
+    return self.clients.openWindow(url);
+  }));
+});
+// The browser replaced the push address: subscribe again with the same key and move the stored choices to the new address.
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil((async () => {
+    const old = e.oldSubscription;
+    let sub = e.newSubscription;
+    if (!sub && old && old.options) sub = await self.registration.pushManager.subscribe(old.options);
+    if (old && sub && old.endpoint !== sub.endpoint)
+      await fetch("/api/push/move", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: old.endpoint, next: sub.endpoint }) });
+  })().catch(() => {}));
 });
