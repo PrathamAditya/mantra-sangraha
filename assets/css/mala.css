@@ -231,6 +231,8 @@ dialog.ml-eyes::backdrop { background: #0a0705; }
 .ml-eyes-m { font-size: 1rem; color: #33271e; }
 .ml-eyes-msg { min-height: 1.4em; font-size: 1rem; color: #4d3b2c; padding: 0 20px; text-align: center; }
 .ml-eyes.hide .ml-eyes-n, .ml-eyes.hide .ml-eyes-m { visibility: hidden; }
+.ml-eyes .ml-eh-s, .ml-eyes.hide .ml-eh-h { display: none; }
+.ml-eyes.hide .ml-eh-s { display: inline; }
 .ml-eyes-bar { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
 .ml-eyes-bar button { pointer-events: auto; min-height: 44px; padding: 8px 18px; border: 1px solid #2b2019; border-radius: 999px; background: transparent; color: #75604c; font-size: .9rem; }
 .ml-eyes-bar button:focus-visible { outline: 1px solid #75604c; outline-offset: 2px; }

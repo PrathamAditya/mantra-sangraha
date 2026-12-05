@@ -590,7 +590,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     d.className = "ml-eyes" + (st.hide ? " hide" : "") + (st.hints ? "" : " nohint");
     d.setAttribute("aria-label", T("Japa with eyes closed", "आँखें बन्द करके जप"));
     d.innerHTML = `<button type="button" class="ml-eyes-tap" aria-label="${esc(T("Count a bead", "एक मनका गिनें"))}"><span class="ml-eyes-n" aria-hidden="true"></span><span class="ml-eyes-m" aria-hidden="true"></span><span class="ml-eyes-msg" aria-hidden="true"></span></button>
-<div class="ml-eyes-bar"><button type="button" class="ml-eyes-x">${Lh("Exit", "बाहर")}</button><button type="button" class="ml-eyes-hide" aria-pressed="${st.hide}">${Lh("Hide count", "गिनती छिपाएँ")}</button></div>
+<div class="ml-eyes-bar"><button type="button" class="ml-eyes-x">${Lh("Exit", "बाहर")}</button><button type="button" class="ml-eyes-hide"><span class="ml-eh-h">${Lh("Hide count", "गिनती छिपाएँ")}</span><span class="ml-eh-s">${Lh("Show count", "गिनती दिखाएँ")}</span></button></div>
 <p class="ml-eyes-hint">${Lh("Tap or swipe down anywhere to count. Back or Esc to leave.", "गिनने के लिए कहीं भी टैप करें या नीचे की ओर स्वाइप करें। लौटने के लिए बैक या एस्केप।")}${canVibrate ? "" : `<br>${Lh("This device cannot vibrate. Your count is still kept.", "यह डिवाइस कम्पन नहीं कर सकता। गिनती फिर भी रखी जाती है।")}`}</p>
 <p class="ml-vh" aria-live="polite" data-eyes-live></p>`;
     (this.dlg && this.dlg.open ? this.dlg : doc.body).appendChild(d);
@@ -614,7 +614,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
       }
     };
     d.querySelector(".ml-eyes-x").addEventListener("click", () => E.close());
-    d.querySelector(".ml-eyes-hide").addEventListener("click", (e) => { const h = !d.classList.contains("hide"); d.classList.toggle("hide", h); e.currentTarget.setAttribute("aria-pressed", String(h)); setSetting("hide", h); });
+    d.querySelector(".ml-eyes-hide").addEventListener("click", () => { const h = !d.classList.contains("hide"); d.classList.toggle("hide", h); setSetting("hide", h); });
     d.addEventListener("cancel", (e) => { e.preventDefault(); E.close(); });
     E.layer = pushLayer(() => E.close(true));
     d.showModal(); tap.focus();
