@@ -467,8 +467,9 @@
 
   /* ---------- vrat days from the panchang engine ---------- */
   const ZONE = { "Asia/Calcutta": "delhi", "Asia/Kolkata": "delhi", "Europe/London": "london", "America/New_York": "newyork", "America/Toronto": "toronto", "Asia/Dubai": "dubai", "Asia/Singapore": "singapore", "Australia/Sydney": "sydney" };
-  function placeKey() {   // the same rule as assets/panchang-ui.js
-    const P = G.Panchang, k = ls.get("place") || "";
+  function placeKey() {   // a PLACES key or the custom place object (Panchang.savedPlace, shared with every page)
+    const P = G.Panchang; if (P && P.savedPlace) return P.savedPlace();
+    const k = ls.get("place") || "";
     if (k && P && P.PLACES[k]) return k;
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
     return ZONE[tz] || "delhi";
@@ -476,7 +477,7 @@
   // vrat (and festival) days from today for `span` days: [{ id, kind, date, en, hi, href }], or null without the engine
   function upcoming(span = 16, only) {
     const P = G.Panchang; if (!P) return null;
-    const pk = placeKey(), td = today(), ck = pk + "|" + td + "|" + span + "|" + (only ? only.join(",") : "*"), loc = local();
+    const pk = placeKey(), td = today(), ck = (typeof pk === "string" ? pk : [pk.lat, pk.lon, pk.tz].join(",")) + "|" + td + "|" + span + "|" + (only ? only.join(",") : "*"), loc = local();
     if (loc.vr && loc.vr.k === ck) return loc.vr.r;
     const [y, m, d] = ymd(td), from = Date.UTC(y, m - 1, d) - 14 * 3600e3, to = Date.UTC(y, m - 1, d) + span * DAY, last = addDays(td, span - 1);
     let out = [];

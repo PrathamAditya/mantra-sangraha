@@ -20,8 +20,9 @@
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
     return ZONE[tz] || "delhi";
   }
-  let KEY = placeKey();
-  const place = () => P.PLACES[KEY];
+  // KEY is a PLACES key or a custom place object chosen on /panchang/ (P.savedPlace); every engine function takes either
+  let KEY = P.savedPlace ? P.savedPlace() : placeKey();
+  const place = () => (typeof KEY === "string" ? P.PLACES[KEY] : KEY);
 
   /* ---------- formatting (both languages in one string, switched by CSS) ---------- */
   const dateEn = (d) => `${WD[d.wd][0]} ${d.d} ${MON[d.m - 1][0]}`, dateHi = (d) => `${WD[d.wd][1]} ${N(d.d)} ${MON[d.m - 1][1]}`;
@@ -104,8 +105,9 @@
     };
     if (sel) {
       sel.innerHTML = Object.keys(P.PLACES).map((k) => `<option value="${k}" data-en="${esc(P.PLACES[k].en)}" data-hi="${esc(P.PLACES[k].hi)}">${esc(lang() === "hi" ? P.PLACES[k].hi : P.PLACES[k].en)}</option>`).join("");
-      sel.value = KEY;
-      sel.addEventListener("change", () => { KEY = sel.value; store.set("place", KEY); fill(); monthly(); });
+      if (typeof KEY !== "string") sel.insertAdjacentHTML("afterbegin", `<option value="custom">${esc(KEY.en || "")}</option>`);
+      sel.value = typeof KEY === "string" ? KEY : "custom";
+      sel.addEventListener("change", () => { if (sel.value === "custom") return; KEY = sel.value; store.set("place", KEY); fill(); monthly(); });
     }
     fill();
     monthly();

@@ -79,7 +79,7 @@
   /* ---------- vrat days ---------- */
   function placeSel() {
     const P = window.Panchang, k = _.placeKey();
-    return `<label class="sd-place"><span>${Lh("Place for the dates", "तिथियों के लिए स्थान")}</span><select data-sd-place>${Object.keys(P.PLACES).map((p) => opt(p, P.PLACES[p].en, P.PLACES[p].hi, p === k)).join("")}</select></label>`;
+    return `<label class="sd-place"><span>${Lh("Place for the dates", "तिथियों के लिए स्थान")}</span><select data-sd-place>${typeof k === "string" ? "" : `<option value="custom" selected>${esc(k.en || "")}</option>`}${Object.keys(P.PLACES).map((p) => opt(p, P.PLACES[p].en, P.PLACES[p].hi, p === k)).join("")}</select></label>`;
   }
   function renderVrat(s) {
     const box = $("[data-sd-vrat]");
@@ -418,7 +418,7 @@
     if (t.matches("[data-sd-whenof]")) return edit((s) => _.updateItem(s, t.dataset.sdWhenof, { when: t.value }));
     if (t.matches("[data-sd-nof]")) { const n = parseNum(t.value); if (n >= 1 && n <= 1008) edit((s) => _.updateItem(s, t.dataset.sdNof, { n })); else { toast(T("Write a number from 1 to 1008.", "१ से १००८ तक की संख्या लिखें।")); render(); } return; }
     if (t.matches("[data-sd-nameof]")) { const v = t.value.trim(); if (v) edit((s) => _.updateItem(s, t.dataset.sdNameof, { en: v, hi: v })); return; }
-    if (t.matches("[data-sd-place]")) { _.ls.set("place", t.value); vr = null; renderVrat(read()); computeVrat(); }
+    if (t.matches("[data-sd-place]") && t.value !== "custom") { _.ls.set("place", t.value); vr = null; renderVrat(read()); computeVrat(); }
   });
   root.addEventListener("click", (e) => {
     const b = e.target.closest("button, a"); if (!b || !root.contains(b)) return;

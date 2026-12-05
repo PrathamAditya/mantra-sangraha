@@ -814,7 +814,23 @@
     return out;
   }
 
-  G.Panchang = { PLACES, MASA, TITHI, NAKSHATRA, FEST, VRATA, tithiName, tithiAt, tithiSpan, months, festivals, now, nextVrata, local, offsetMin, sun, sankranti,
+  /* The visitor's place as the site remembers it (shared by every page): localStorage "place" holds a PLACES key, or "custom" with
+     {en, lat, lon, tz} in "placeObj" (set on /panchang/). Returns a PLACES key, or the custom place object (key "custom"); every
+     function here accepts either. Without a saved place, a default from the browser's time zone. */
+  const ZONE = { "Asia/Calcutta": "delhi", "Asia/Kolkata": "delhi", "Europe/London": "london", "America/New_York": "newyork", "America/Toronto": "toronto", "Asia/Dubai": "dubai", "Asia/Singapore": "singapore", "Australia/Sydney": "sydney" };
+  function savedPlace() {
+    let k = "", o = null, tz = "";
+    try { k = G.localStorage.getItem("place") || ""; o = JSON.parse(G.localStorage.getItem("placeObj") || "null"); } catch (e) { /* no storage */ }
+    if (k && PLACES[k]) return k;
+    if (k === "custom" && o && isFinite(o.lat) && isFinite(o.lon) && Math.abs(o.lat) <= 90 && Math.abs(o.lon) <= 180 && typeof o.tz === "string") {
+      try { new Intl.DateTimeFormat("en-US", { timeZone: o.tz }); const n = String(o.en || "").slice(0, 80); return { key: "custom", en: n, hi: n, lat: +o.lat, lon: +o.lon, tz: o.tz }; } catch (e) { /* bad zone */ }
+    }
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
+    return ZONE[tz] || Object.keys(PLACES).find((x) => PLACES[x].tz === tz) || "delhi";
+  }
+  const placeOf = (pl) => (typeof pl === "string" ? { key: pl, ...PLACES[pl] } : pl);
+
+  G.Panchang = { savedPlace, placeOf, PLACES, MASA, TITHI, NAKSHATRA, FEST, VRATA, tithiName, tithiAt, tithiSpan, months, festivals, now, nextVrata, local, offsetMin, sun, sankranti,
     day, month, events, EKADASHI, RITU, AYANA, YOGA, KARANA, RASHI, VARA, RAHU_PART, lunarMonth, samvat, sankrantis,
     _: { refMoment, firstDay, ekadashiDays, parana, madhyahnaDay, sunriseDay, moonriseOf, moonEvent, reach, parts, elong, elongApp, moonSid, sunSid, yogaLon, localMidnight, phaseAfter, dayFor } };
 })(typeof window !== "undefined" ? window : globalThis);
