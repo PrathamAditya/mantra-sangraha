@@ -102,7 +102,7 @@
     }).join("")}</td></tr>`;
     const tithiName = (x) => `${pakshaL(x.p)} ${nm(x)}`;
     const padas = (x) => {
-      const s0 = D.sunrise || x.start, s1 = D.nextSunrise || x.end;
+      const s0 = D.from, s1 = D.to;
       const shown = x.padas.map((e, j) => ({ j: j + 1, e })).filter((p) => p.e > s0 && (p.j === 1 ? x.start : x.padas[p.j - 2]) < s1 && p.e < x.end);
       return shown.length ? `<small class="pc-pada">${shown.map((p) => Lh(`pada ${p.j} till `, `चरण ${p.j} `) + timeL(p.e, ref) + Lh("", " तक")).join(", ")}</small>` : "";
     };
@@ -131,7 +131,8 @@
   <div class="pc-leaf-date"><p class="pc-kicker">${isToday ? Lh("Today", "आज") : Lh("Panchang for", "पंचांग")}</p>
     <h2>${dateL(S.y, S.m, S.d, D.wd)}</h2>
     <p class="pc-hindu">${masaL(D.masa)} ${pakshaL(D.paksha)} ${Lh(esc(t0.en), esc(t0.hi))}${Lh(", Vikram Samvat ", ", विक्रम संवत् ")}${Lh(D.samvat.vikram, D.samvat.vikram)}</p>
-    <p class="pc-where">${placeName()} <span class="muted">· ${coordsL()} · ${tzL()}</span></p></div>
+    <p class="pc-where">${placeName()} <span class="muted">· ${coordsL()} · ${tzL()}</span></p>
+    ${D.sunrise && D.sunset ? "" : `<p class="pc-polar small">${Lh("The Sun does not both rise and set here on this day, so the day is counted from midnight and the muhurtas, which divide daylight and night, are not given.", "इस दिन यहाँ सूर्य का उदय और अस्त दोनों नहीं होते, इसलिए दिन मध्यरात्रि से गिना गया है, और दिन-रात को बाँटनेवाले मुहूर्त नहीं दिए गए हैं।")}</p>`}</div>
   <div class="pc-leaf-sun">
     <div><span>${Lh("Sunrise", "सूर्योदय")}</span><b>${timeL(D.sunrise, ref)}</b></div>
     <div><span>${Lh("Sunset", "सूर्यास्त")}</span><b>${timeL(D.sunset, ref)}</b></div>
@@ -239,10 +240,13 @@ ${list}</div>`;
     if (prev) prev.innerHTML = S.view === "month" ? Lh("Previous month", "पिछला महीना") : Lh("Previous day", "पिछला दिन");
     if (next) next.innerHTML = S.view === "month" ? Lh("Next month", "अगला महीना") : Lh("Next day", "अगला दिन");
     if (sel) {
-      const opts = Object.keys(P.PLACES).map((k) => `<option value="${k}">${esc(lang() === "hi" ? P.PLACES[k].hi : P.PLACES[k].en)}</option>`);
-      if (S.pl.key === "custom") opts.unshift(`<option value="custom">${esc(S.pl.en || coords())}</option>`);
-      opts.push(`<option value="__search">${esc(lang() === "hi" ? "दूसरा स्थान खोजें…" : "Search for another place…")}</option>`);
-      sel.innerHTML = opts.join("");
+      const hi = lang() === "hi", opt = (k) => `<option value="${k}">${esc(hi ? P.PLACES[k].hi : P.PLACES[k].en)}</option>`, keys = Object.keys(P.PLACES);
+      const india = keys.filter((k) => P.PLACES[k].tz === "Asia/Kolkata"), abroad = keys.filter((k) => P.PLACES[k].tz !== "Asia/Kolkata");
+      const sortBy = (a, b) => (hi ? P.PLACES[a].hi : P.PLACES[a].en).localeCompare(hi ? P.PLACES[b].hi : P.PLACES[b].en, hi ? "hi" : "en");
+      sel.innerHTML = (S.pl.key === "custom" ? `<option value="custom">${esc(S.pl.en || coords())}</option>` : "")
+        + `<optgroup label="${hi ? "भारत" : "India"}">${india.sort(sortBy).map(opt).join("")}</optgroup>`
+        + `<optgroup label="${hi ? "अन्य देश" : "Other countries"}">${abroad.sort(sortBy).map(opt).join("")}</optgroup>`
+        + `<option value="__search">${esc(hi ? "दूसरा स्थान खोजें…" : "Search for another place…")}</option>`;
       sel.value = S.pl.key;
     }
   }
@@ -303,7 +307,9 @@ ${list}</div>`;
     const b = e.target.closest("[data-pick]"); if (!b) return;
     const p = found[+b.dataset.pick];
     const name = [p.name, p.admin, p.country].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(", ");
-    S.pl = { key: "custom", en: name.slice(0, 80), hi: "", lat: Math.round(+p.lat * 1e4) / 1e4, lon: Math.round(+p.lon * 1e4) / 1e4, tz: p.tz };
+    // a town that is already in the list is stored by its key, so the festivals and home pages use it too
+    const known = Object.keys(P.PLACES).find((k) => P.PLACES[k].tz === p.tz && Math.abs(P.PLACES[k].lat - p.lat) < 0.05 && Math.abs(P.PLACES[k].lon - p.lon) < 0.05);
+    S.pl = known ? placeFromKey(known) : { key: "custom", en: name.slice(0, 80), hi: "", lat: Math.round(+p.lat * 1e4) / 1e4, lon: Math.round(+p.lon * 1e4) / 1e4, tz: p.tz };
     remember(S.pl); found = []; paintResults(); qIn.value = ""; search.hidden = true; render(false);
   });
 

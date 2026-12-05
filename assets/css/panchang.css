@@ -30,6 +30,7 @@
 .pc-hindu { margin: 0 0 6px; font-family: var(--serif); font-size: 1.12rem; color: var(--sa); }
 :root[data-lang="hi"] .pc-hindu { font-family: var(--dev); }
 .pc-where { margin: 0; font-size: .9rem; }
+.pc-polar { margin: 8px 0 0; color: var(--muted); }
 .pc-leaf-sun { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
 .pc-leaf-sun div { border: 1px solid var(--line2); border-radius: var(--r-sm); padding: 8px 10px; background: var(--bg); }
 .pc-leaf-sun span { display: block; font-size: .8rem; color: var(--muted); }
@@ -105,6 +106,13 @@
 .pc-more { color: var(--muted); }
 .pc-moon { position: absolute; top: 9px; right: 8px; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink); }
 .pc-moon.new { background: var(--ink); }
+/* in dark mode the full moon is the bright disc and the new moon the dark one */
+:root[data-theme="dark"] .pc-moon.full { background: var(--ink); }
+:root[data-theme="dark"] .pc-moon.new { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pc-moon.full { background: var(--ink); }
+  :root:not([data-theme="light"]) .pc-moon.new { background: transparent; }
+}
 .pc-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: .84rem; }
 .pc-legend .pc-moon { position: relative; top: 2px; right: auto; display: inline-block; }
 .pc-mlist-sec { margin-top: 18px; }
@@ -157,8 +165,8 @@
   .pc-print .pc-cal td { border: 1px solid #000; height: 82px; background: #fff !important; }
   .pc-print .pc-cell a { min-height: 82px; color: #000; padding: 4px 5px; }
   .pc-print .pc-tt, .pc-print .pc-skip, .pc-print .pc-more, .pc-print .pc-ev-vrat, .pc-print .pc-ev-eka, .pc-print .pc-ev-sank { color: #000 !important; }
-  .pc-print .pc-moon { border-color: #000; }
-  .pc-print .pc-moon.new { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pc-print .pc-moon, .pc-legend .pc-moon { border-color: #000 !important; background: #fff !important; }
+  .pc-print .pc-moon.new, .pc-legend .pc-moon.new { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pc-print .pc-today { outline: 0; }
   .pc-print .pc-cap { display: none; }
   .pc-print .pc-mlist-sec { border: 0; padding: 0; margin-top: 8px; break-before: avoid; background: none; }

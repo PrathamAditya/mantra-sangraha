@@ -45,17 +45,90 @@
     jaipur: { en: "Jaipur", hi: "जयपुर", lat: 26.9124, lon: 75.7873, tz: "Asia/Kolkata" },
     amritsar: { en: "Amritsar", hi: "अमृतसर", lat: 31.634, lon: 74.8723, tz: "Asia/Kolkata" },
     varanasi: { en: "Varanasi", hi: "वाराणसी", lat: 25.3176, lon: 82.9739, tz: "Asia/Kolkata" },
+    // added Dec 2026: the other large Indian cities, a few tirthas, and the main cities of the diaspora. Coordinates and time zones
+    // from GeoNames (through Open-Meteo's geocoder, the one /api/geo uses), city centres, checked by name, state and country.
+    pune: { en: "Pune", hi: "पुणे", lat: 18.5196, lon: 73.8554, tz: "Asia/Kolkata" },
+    surat: { en: "Surat", hi: "सूरत", lat: 21.1959, lon: 72.8302, tz: "Asia/Kolkata" },
+    kanpur: { en: "Kanpur", hi: "कानपुर", lat: 26.4652, lon: 80.3498, tz: "Asia/Kolkata" },
+    nagpur: { en: "Nagpur", hi: "नागपुर", lat: 21.1463, lon: 79.0849, tz: "Asia/Kolkata" },
+    indore: { en: "Indore", hi: "इन्दौर", lat: 22.7179, lon: 75.8333, tz: "Asia/Kolkata" },
+    bhopal: { en: "Bhopal", hi: "भोपाल", lat: 23.2547, lon: 77.4029, tz: "Asia/Kolkata" },
+    visakhapatnam: { en: "Visakhapatnam", hi: "विशाखापट्टनम", lat: 17.6801, lon: 83.2016, tz: "Asia/Kolkata" },
+    vadodara: { en: "Vadodara", hi: "वडोदरा", lat: 22.2994, lon: 73.2081, tz: "Asia/Kolkata" },
+    coimbatore: { en: "Coimbatore", hi: "कोयम्बटूर", lat: 11.0055, lon: 76.9661, tz: "Asia/Kolkata" },
+    kochi: { en: "Kochi", hi: "कोच्चि", lat: 9.9399, lon: 76.2602, tz: "Asia/Kolkata" },
+    thiruvananthapuram: { en: "Thiruvananthapuram", hi: "तिरुवनन्तपुरम", lat: 8.4855, lon: 76.9492, tz: "Asia/Kolkata" },
+    ludhiana: { en: "Ludhiana", hi: "लुधियाना", lat: 30.912, lon: 75.8538, tz: "Asia/Kolkata" },
+    agra: { en: "Agra", hi: "आगरा", lat: 27.1833, lon: 78.0167, tz: "Asia/Kolkata" },
+    nashik: { en: "Nashik", hi: "नासिक", lat: 19.9973, lon: 73.791, tz: "Asia/Kolkata" },
+    vijayawada: { en: "Vijayawada", hi: "विजयवाड़ा", lat: 16.5074, lon: 80.6466, tz: "Asia/Kolkata" },
+    madurai: { en: "Madurai", hi: "मदुरै", lat: 9.919, lon: 78.1195, tz: "Asia/Kolkata" },
+    meerut: { en: "Meerut", hi: "मेरठ", lat: 28.98, lon: 77.7064, tz: "Asia/Kolkata" },
+    rajkot: { en: "Rajkot", hi: "राजकोट", lat: 22.2916, lon: 70.7932, tz: "Asia/Kolkata" },
+    jamshedpur: { en: "Jamshedpur", hi: "जमशेदपुर", lat: 22.8028, lon: 86.1855, tz: "Asia/Kolkata" },
+    srinagar: { en: "Srinagar", hi: "श्रीनगर", lat: 34.0857, lon: 74.8055, tz: "Asia/Kolkata" },
+    jabalpur: { en: "Jabalpur", hi: "जबलपुर", lat: 23.167, lon: 79.9501, tz: "Asia/Kolkata" },
+    prayagraj: { en: "Prayagraj", hi: "प्रयागराज", lat: 25.4448, lon: 81.8432, tz: "Asia/Kolkata" },
+    dhanbad: { en: "Dhanbad", hi: "धनबाद", lat: 23.7976, lon: 86.4299, tz: "Asia/Kolkata" },
+    aurangabad: { en: "Chhatrapati Sambhajinagar", hi: "छत्रपति सम्भाजीनगर", lat: 19.8776, lon: 75.3423, tz: "Asia/Kolkata" },
+    jodhpur: { en: "Jodhpur", hi: "जोधपुर", lat: 26.2684, lon: 73.0059, tz: "Asia/Kolkata" },
+    ranchi: { en: "Ranchi", hi: "राँची", lat: 23.3432, lon: 85.3094, tz: "Asia/Kolkata" },
+    raipur: { en: "Raipur", hi: "रायपुर", lat: 21.2333, lon: 81.6333, tz: "Asia/Kolkata" },
+    gwalior: { en: "Gwalior", hi: "ग्वालियर", lat: 26.2298, lon: 78.1734, tz: "Asia/Kolkata" },
+    chandigarh: { en: "Chandigarh", hi: "चण्डीगढ़", lat: 30.7363, lon: 76.7884, tz: "Asia/Kolkata" },
+    kota: { en: "Kota", hi: "कोटा", lat: 25.1825, lon: 75.8391, tz: "Asia/Kolkata" },
+    guwahati: { en: "Guwahati", hi: "गुवाहाटी", lat: 26.1844, lon: 91.7458, tz: "Asia/Kolkata" },
+    bhubaneswar: { en: "Bhubaneswar", hi: "भुवनेश्वर", lat: 20.2724, lon: 85.8338, tz: "Asia/Kolkata" },
+    dehradun: { en: "Dehradun", hi: "देहरादून", lat: 30.3244, lon: 78.0339, tz: "Asia/Kolkata" },
+    mysuru: { en: "Mysuru", hi: "मैसूरु", lat: 12.2979, lon: 76.6393, tz: "Asia/Kolkata" },
+    ujjain: { en: "Ujjain", hi: "उज्जैन", lat: 23.1824, lon: 75.7764, tz: "Asia/Kolkata" },
+    haridwar: { en: "Haridwar", hi: "हरिद्वार", lat: 29.9479, lon: 78.1603, tz: "Asia/Kolkata" },
+    mathura: { en: "Mathura", hi: "मथुरा", lat: 27.5035, lon: 77.6722, tz: "Asia/Kolkata" },
+    ayodhya: { en: "Ayodhya", hi: "अयोध्या", lat: 26.7991, lon: 82.2047, tz: "Asia/Kolkata" },
+    puri: { en: "Puri", hi: "पुरी", lat: 19.7982, lon: 85.8249, tz: "Asia/Kolkata" },
+    tirupati: { en: "Tirupati", hi: "तिरुपति", lat: 13.6355, lon: 79.4199, tz: "Asia/Kolkata" },
     london: { en: "London", hi: "लन्दन", lat: 51.5074, lon: -0.1278, tz: "Europe/London" },
     newyork: { en: "New York", hi: "न्यूयॉर्क", lat: 40.7128, lon: -74.006, tz: "America/New_York" },
     toronto: { en: "Toronto", hi: "टोरण्टो", lat: 43.6532, lon: -79.3832, tz: "America/Toronto" },
     dubai: { en: "Dubai", hi: "दुबई", lat: 25.2048, lon: 55.2708, tz: "Asia/Dubai" },
     singapore: { en: "Singapore", hi: "सिंगापुर", lat: 1.3521, lon: 103.8198, tz: "Asia/Singapore" },
-    sydney: { en: "Sydney", hi: "सिडनी", lat: -33.8688, lon: 151.2093, tz: "Australia/Sydney" }
+    sydney: { en: "Sydney", hi: "सिडनी", lat: -33.8688, lon: 151.2093, tz: "Australia/Sydney" },
+    leicester: { en: "Leicester", hi: "लेस्टर", lat: 52.6386, lon: -1.1317, tz: "Europe/London" },
+    birmingham: { en: "Birmingham", hi: "बर्मिंघम", lat: 52.4814, lon: -1.8998, tz: "Europe/London" },
+    sanjose: { en: "San Jose", hi: "सैन होज़े", lat: 37.3394, lon: -121.895, tz: "America/Los_Angeles" },
+    losangeles: { en: "Los Angeles", hi: "लॉस एंजेलिस", lat: 34.0522, lon: -118.2437, tz: "America/Los_Angeles" },
+    chicago: { en: "Chicago", hi: "शिकागो", lat: 41.85, lon: -87.65, tz: "America/Chicago" },
+    houston: { en: "Houston", hi: "ह्यूस्टन", lat: 29.7633, lon: -95.3633, tz: "America/Chicago" },
+    dallas: { en: "Dallas", hi: "डैलस", lat: 32.7831, lon: -96.8067, tz: "America/Chicago" },
+    washington: { en: "Washington", hi: "वॉशिंगटन", lat: 38.8951, lon: -77.0364, tz: "America/New_York" },
+    edison: { en: "Edison, New Jersey", hi: "एडिसन, न्यू जर्सी", lat: 40.5187, lon: -74.4121, tz: "America/New_York" },
+    atlanta: { en: "Atlanta", hi: "अटलांटा", lat: 33.749, lon: -84.388, tz: "America/New_York" },
+    vancouver: { en: "Vancouver", hi: "वैंकूवर", lat: 49.2497, lon: -123.1193, tz: "America/Vancouver" },
+    melbourne: { en: "Melbourne", hi: "मेलबर्न", lat: -37.814, lon: 144.9633, tz: "Australia/Melbourne" },
+    perth: { en: "Perth", hi: "पर्थ", lat: -31.9522, lon: 115.8614, tz: "Australia/Perth" },
+    auckland: { en: "Auckland", hi: "ऑकलैंड", lat: -36.8485, lon: 174.7635, tz: "Pacific/Auckland" },
+    kualalumpur: { en: "Kuala Lumpur", hi: "क्वालालम्पुर", lat: 3.1412, lon: 101.6865, tz: "Asia/Kuala_Lumpur" },
+    abudhabi: { en: "Abu Dhabi", hi: "अबू धाबी", lat: 24.4512, lon: 54.397, tz: "Asia/Dubai" },
+    doha: { en: "Doha", hi: "दोहा", lat: 25.2855, lon: 51.531, tz: "Asia/Qatar" },
+    muscat: { en: "Muscat", hi: "मस्कट", lat: 23.5841, lon: 58.4078, tz: "Asia/Muscat" },
+    nairobi: { en: "Nairobi", hi: "नैरोबी", lat: -1.2833, lon: 36.8167, tz: "Africa/Nairobi" },
+    durban: { en: "Durban", hi: "डरबन", lat: -29.8579, lon: 31.0292, tz: "Africa/Johannesburg" },
+    portlouis: { en: "Port Louis", hi: "पोर्ट लुई", lat: -20.1619, lon: 57.4989, tz: "Indian/Mauritius" },
+    suva: { en: "Suva", hi: "सुवा", lat: -18.1368, lon: 178.4253, tz: "Pacific/Fiji" },
+    portofspain: { en: "Port of Spain", hi: "पोर्ट ऑफ़ स्पेन", lat: 10.6667, lon: -61.5189, tz: "America/Port_of_Spain" },
+    kathmandu: { en: "Kathmandu", hi: "काठमाण्डू", lat: 27.7017, lon: 85.3206, tz: "Asia/Kathmandu" }
   };
 
   /* ---------- time zone helpers ---------- */
-  const fmtCache = {};
+  const fmtCache = {}, offCache = {};
+  // (cached per UTC day when the offset is the same at both ends of that day, i.e. on every day without a clock change)
   function offsetMin(tz, ms) {
+    const q = Math.floor(ms / MS), k = tz + "|" + q;
+    let v = offCache[k];
+    if (v === undefined) { const a = offsetRaw(tz, q * MS), b = offsetRaw(tz, q * MS + MS - 1000); v = offCache[k] = a === b ? a : null; }
+    return v === null ? offsetRaw(tz, ms) : v;
+  }
+  function offsetRaw(tz, ms) {
     const f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
     const p = {}; for (const x of f.formatToParts(new Date(ms))) p[x.type] = x.value;
     const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
@@ -82,7 +155,15 @@
   /* ---------- Moon and Sun ---------- */
   const elong = (ms) => A().MoonPhase(new Date(ms));                       // Moon minus Sun, 0..360
   const tithiAt = (ms) => Math.floor(elong(ms) / 12) + 1;                   // 1..30
-  const phaseAfter = (deg, fromMs, days) => { const r = A().SearchMoonPhase(deg % 360, new Date(fromMs), days); return r ? r.date.getTime() : null; };
+  // (results are kept, since the same searches repeat for every place; the store is emptied if it grows large)
+  let phaseMemo = {}, phaseN = 0;
+  const phaseAfter = (deg, fromMs, days) => {
+    const k = deg + "|" + fromMs + "|" + days;
+    if (k in phaseMemo) return phaseMemo[k];
+    if (++phaseN > 50000) { phaseMemo = {}; phaseN = 0; }
+    const r = A().SearchMoonPhase(deg % 360, new Date(fromMs), days);
+    return (phaseMemo[k] = r ? r.date.getTime() : null);
+  };
   const sunSid = (ms) => G.Kundli.sidereal("Su", T(ms));
   const moonSid = (ms) => G.Kundli.sidereal("Mo", T(ms));
   // start and end of the tithi that holds at an instant
@@ -261,7 +342,9 @@
     const sp = tithiSpan(ms), td = tithiName(sp.n), nk = Math.floor(moonSid(ms) / (360 / 27));
     const mo = months(ms, ms).find((M) => ms >= M.s && ms < M.e);
     let masa = mo ? mo.idx : null, adhika = mo ? mo.adhika : false;
-    if (mo && td.p === "K") { const nx = months(ms, ms + 40 * MS).find((M) => M.s === mo.e); if (nx) { masa = nx.idx; adhika = nx.adhika; } }
+    // Krishna paksha: named by the next month (purnimanta), but adhika only if this amanta month is the adhika one (Drik Panchang,
+    // 10 May 2026: "Jyeshtha" for the Krishna paksha before Adhika Jyeshtha; this used to say Adhika Jyeshtha)
+    if (mo && td.p === "K") { const nx = months(ms, ms + 40 * MS).find((M) => M.s === mo.e); if (nx) { masa = nx.idx; adhika = mo.adhika; } }
     return { tithi: sp.n, p: td.p, k: td.k, tithiEn: td.en, tithiHi: td.hi, start: sp.start, end: sp.end, nak: nk, nakEn: NAKSHATRA[nk][0], nakHi: NAKSHATRA[nk][1], masa, adhika };
   }
 
@@ -338,7 +421,20 @@
     catch (e) { return null; }
   }
   // The civil day's own moonrise (local midnight to midnight), used by the moonrise rule for Sankashti Chaturthi.
-  const moonriseOf = (pl, y, m, d) => { const n = addDays(y, m, d, 1); return moonEvent(pl, +1, localMidnight(pl, y, m, d), localMidnight(pl, n.y, n.m, n.d)); };
+  const mrCache = {};
+  const moonriseOf = (pl, y, m, d) => {
+    const k = pl.lat + "," + pl.lon + "," + pl.tz + "," + y + "-" + m + "-" + d;
+    if (k in mrCache) return mrCache[k];
+    const n = addDays(y, m, d, 1); return (mrCache[k] = moonEvent(pl, +1, localMidnight(pl, y, m, d), localMidnight(pl, n.y, n.m, n.d)));
+  };
+  // the 30 tithi boundaries of an amanta month (apparent elongation), shared by every place: [M.s ~ start of 1, end of 1, ..., end of 30]
+  const boundMemo = {};
+  function tithiBounds(M) {
+    if (boundMemo[M.s]) return boundMemo[M.s];
+    const b = [reach(elongApp, 0, M.s, RATE.tithi)];
+    for (let n = 1; n <= 30; n++) b.push(reach(elongApp, (n * 12) % 360, n === 30 ? M.e : b[n - 1] + (12 / RATE.tithi) * MS, RATE.tithi));
+    return (boundMemo[M.s] = b);
+  }
 
   /* ---------- names used by day() ---------- */
   const RITU = [["Vasanta", "वसन्त"], ["Grishma", "ग्रीष्म"], ["Varsha", "वर्षा"], ["Sharad", "शरद्"], ["Hemanta", "हेमन्त"], ["Shishira", "शिशिर"]];
@@ -454,7 +550,7 @@
     const ev = events(pl, localMidnight(pl, y, m, d), localMidnight(pl, n1.y, n1.m, n1.d) - 1).filter((e) => e.y === y && e.m === m && e.d === d);
     return (dayCache[key] = {
       y, m, d, wd, place: { en: pl.en || "", hi: pl.hi || "", lat: pl.lat, lon: pl.lon, tz: pl.tz },
-      sunrise: a.sr, sunset: a.ss, nextSunrise: b.sr,
+      sunrise: a.sr, sunset: a.ss, nextSunrise: b.sr, from: s0, to: s1,
       moonrise: moonEvent(pl, +1, s0, s1), moonset: moonEvent(pl, -1, s0, s1),
       tithi, nakshatra, yoga, karana,
       vara: nm(VARA[wd]),
@@ -596,8 +692,8 @@
     for (let i = 0; i + 1 < list.length; i++) {
       const M = list[i], N = list[i + 1];
       if (M.e < fromMs - 3 * MS || M.s > toMs + 3 * MS) continue;
-      // tithi n of this month: found with MoonPhase(), then refined to the apparent elongation
-      const span = (n) => ({ n, start: reach(elongApp, (n - 1) * 12, phaseAfter((n - 1) * 12, M.s, 31), RATE.tithi), end: reach(elongApp, (n * 12) % 360, n === 30 ? M.e : phaseAfter(n * 12, M.s, 31), RATE.tithi) });
+      // tithi n of this month (apparent elongation)
+      const TB = tithiBounds(M), span = (n) => ({ n, start: TB[n - 1], end: TB[n] });
       const pm = (n) => (n <= 15 ? { i: M.idx, adhika: M.adhika } : { i: N.idx, adhika: M.adhika });   // purnimanta month of tithi n
       const base = (sp) => ({ tithi: sp.n, p: sp.n <= 15 ? "S" : "K", start: sp.start, end: sp.end, masa: masaObj(pm(sp.n)) });
       for (const n of [11, 26]) {
