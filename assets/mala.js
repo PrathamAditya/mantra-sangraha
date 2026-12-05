@@ -241,11 +241,12 @@
 </div>
 <div class="ml-colA">
 <div class="ml-stage" data-ml="stage">
-  <button type="button" class="ml-tap" data-ml="tap" aria-label="${esc(T("Count a bead", "एक मनका गिनें"))}" aria-describedby="${this.uid}-how">
+  <button type="button" class="ml-tap" data-ml="tap" aria-label="${esc(T("Count a bead", "एक मनका गिनें"))}" aria-describedby="${this.uid}-now ${this.uid}-how">
     <span class="ml-art" data-ml="art"></span>
     <span class="ml-mid" aria-hidden="true"><span class="ml-cm" data-ml="cmala"></span><span class="ml-cn" data-ml="cn">0</span><span class="ml-co">${Lh("of 108", "१०८ में से")}</span></span>
   </button>
   <p class="ml-msg" data-ml="msg" aria-hidden="true"></p>
+  <p class="ml-vh" id="${this.uid}-now" data-ml="now"></p>
   <p class="ml-vh" id="${this.uid}-how">${Lh("Space, Enter, Right arrow or Page Down also count. Left arrow, Page Up or Backspace undo.", "स्पेस, एण्टर, दायाँ तीर या पेज-डाउन से भी गिनती होती है। बायाँ तीर, पेज-अप या बैकस्पेस से पिछली गिनती हटती है।")}</p>
 </div>
 <div class="ml-ctl">
@@ -279,8 +280,8 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
   ${canVibrate ? "" : `<p class="small muted">${Lh("This device or browser cannot vibrate. Your count is kept all the same.", "यह डिवाइस या ब्राउज़र कम्पन नहीं कर सकता। आपकी गिनती फिर भी रखी जाती है।")}</p>`}
   <p class="ml-reset"><button type="button" class="ml-link" data-ml="reset">${Lh("Start this mantra’s count from zero", "इस मन्त्र की गिनती शून्य से शुरू करें")}</button></p>
   <p class="ml-resetq" data-ml="resetq" hidden><span data-ml="resettxt"></span> <button type="button" class="btn" data-ml="resetyes">${Lh("Yes, start again", "हाँ, फिर से शुरू करें")}</button> <button type="button" class="btn ghost" data-ml="resetno">${Lh("Keep it", "रहने दें")}</button></p>
-  ${dlg ? `<p class="small"><a href="/japa/" data-ml="japapage">${Lh("Japa page: your log and how japa is done", "जप पृष्ठ: आपका हिसाब और जप की विधि")}</a></p>` : ""}
 </div>
+${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa page: your log and how japa is done", "जप पृष्ठ: आपका हिसाब और जप की विधि")}</a></p>` : ""}
 <p class="ml-vh" aria-live="polite" data-ml="live"></p>`;
   };
 
@@ -461,7 +462,7 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
     } else if (k === 0) {
       buzz(PAT.mala); bell(1);
       const mm = this.n / MALA;
-      this.say(T(`Mala ${N(mm)} complete. Turn at the sumeru and count back.`, `माला ${N(mm)} पूरी हुई। सुमेरु पर माला पलटें और उलटी दिशा में गिनें।`), 7000);
+      this.say(T(`Mala ${N(mm)} complete. Turn the mala and count back.`, `माला ${N(mm)} पूरी हुई। माला पलटकर उलटी दिशा में गिनें।`), 7000);
       this.announce(T(`Mala ${mm} complete. Turn the mala.`, `माला ${devNum(mm)} पूरी हुई। माला पलटें।`));
       this.flash("mala");
     } else if (k % 27 === 0) {
@@ -533,6 +534,8 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
   P.text = function (S0) {
     S0 = S0 || this.state();
     this.q("cn").textContent = N(S0.k);
+    this.q("now").textContent = T(`Bead ${S0.k} of 108, mala ${S0.malas + (S0.k === MALA ? 0 : 1)}.`, `माला ${devNum(S0.malas + (S0.k === MALA ? 0 : 1))}, १०८ में से ${devNum(S0.k)} मनके।`);
+    this.q("undo").disabled = S0.n <= 0;
     this.q("cmala").textContent = T(`mala ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`, `माला ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`);
     const tt = todayOf(this.id), ta = todayAll();
     this.q("today").innerHTML = `<b>${N(ta)}</b><small>${tt !== ta ? esc(T(`${N(tt)} of this mantra`, `इस मन्त्र के ${N(tt)}`)) : esc(T(ta === 1 ? "repetition" : "repetitions", "जप"))}</small>`;
@@ -555,7 +558,7 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
     if (!s || s.id !== this.id) { el.innerHTML = `<b>${fmtTime(0)}</b><small></small>`; return; }
     const ms = sitTime(s), beads = Math.max(0, this.n - s.n0);
     let pace = "";
-    if (beads >= 27 && ms > 0) {
+    if (beads >= 27 && ms >= 30000) {
       const per = (ms / beads) * MALA, min = per / 60000;
       pace = min >= 1 ? T(`about ${N(Math.round(min))} min a mala`, `एक माला लगभग ${N(Math.round(min))} मिनट`) : T(`about ${N(Math.round(per / 1000))} s a mala`, `एक माला लगभग ${N(Math.round(per / 1000))} सेकण्ड`);
     }
@@ -658,6 +661,12 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
     const inst = new Inst(d.querySelector(".ml-dlg-body"), { mode: "dialog" });
     inst.dlg = d;
     d.querySelector("[data-ml-close]").addEventListener("click", () => closeDialog());
+    d.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank") return;
+      e.preventDefault(); const href = a.href;
+      closeDialog(true); try { history.replaceState(null, "", location.href); } catch (er) { /* ignore */ }
+      location.assign(href);
+    });
     d.addEventListener("cancel", (e) => { e.preventDefault(); if (!inst.q("pick").hidden) inst.togglePick(false); else closeDialog(); });
     d.addEventListener("close", () => {
       root.classList.remove("ml-lock"); wake.off(inst.uid); inst.clock(false);
@@ -743,7 +752,7 @@ ${dlg ? `<button type="button" class="ml-link ml-settoggle" data-ml="settoggle" 
 <section class="ml-hcard"><h3>${Lh("Last 7 days", "पिछले ७ दिन")}</h3><div class="ml-bars" role="list">${bars}</div>
 <p class="small muted">${esc(T(`${N(sum7)} repetitions · ${ms(sum7)}`, `${N(sum7)} जप · ${ms(sum7)}`))}</p></section>
 <section class="ml-hcard"><h3>${Lh("Last 30 days", "पिछले ३० दिन")}</h3><div class="ml-cells" role="list">${cells}</div>
-<p class="ml-key small muted" aria-hidden="true"><span class="ml-cell l0"></span>${Lh("none", "कोई नहीं")} <span class="ml-cell l1"></span>${Lh("under 1 mala", "१ माला से कम")} <span class="ml-cell l2"></span>${Lh("1–2", "१–२")} <span class="ml-cell l3"></span>${Lh("3–10", "३–१०")} <span class="ml-cell l4"></span>${Lh("11 or more", "११ या अधिक")}</p>
+<p class="ml-key small muted" aria-hidden="true">${[["l0", "none", "कोई नहीं"], ["l1", "under 1 mala", "१ माला से कम"], ["l2", "1–2 malas", "१–२ माला"], ["l3", "3–10", "३–१०"], ["l4", "11 or more", "११ या अधिक"]].map(([c, en, hi]) => `<span><i class="ml-cell ${c}"></i>${Lh(en, hi)}</span>`).join("")}</p>
 <p class="small muted">${esc(T(`${N(sum30)} repetitions on ${N(days30)} ${days30 === 1 ? "day" : "days"}`, `${N(days30)} दिनों में ${N(sum30)} जप`))}</p></section>
 <section class="ml-hcard"><h3>${Lh("By mantra, last 30 days", "मन्त्र के अनुसार, पिछले ३० दिन")}</h3>${rows.length ? `<table class="ml-tbl"><tbody>${rows.map(([id, v]) => `<tr><th scope="row">${name(id)}</th><td>${N(v)}</td><td class="muted">${esc(ms(v))}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">${Lh("Nothing counted yet.", "अभी कुछ नहीं गिना गया।")}</p>`}</section>
 <section class="ml-hcard"><h3>${Lh("Running counts", "कुल गिनती")}</h3>${counts.length ? `<table class="ml-tbl"><tbody>${counts.map(([id, v]) => `<tr><th scope="row">${name(id)}</th><td>${N(v)}</td><td class="muted">${esc(ms(v))}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">${Lh("Nothing counted yet.", "अभी कुछ नहीं गिना गया।")}</p>`}</section>

@@ -92,7 +92,7 @@ export default function (H) {
     body: `
 <div class="wrap">
 ${crumbs([[null, { en: "Japa mala", hi: "जप माला" }]])}
-<header class="page-head"><h1>${L("Japa mala", "जप माला")}</h1><p>${L("Choose a mantra and count one bead for each repetition: tap the mala, or press Space. 108 beads make one mala. Every count is saved on this device at once.", "मन्त्र चुनें और हर जप पर एक मनका गिनें: माला पर टैप करें या स्पेस दबाएँ। १०८ मनकों की एक माला होती है। हर गिनती इसी डिवाइस पर तुरन्त सहेजी जाती है।")}</p></header>
+<header class="page-head"><h1>${L("Japa mala", "जप माला")}</h1><p>${L("Count one bead for each repetition of a mantra. 108 beads make a mala. Your count is saved on this device as you go.", "मन्त्र के हर जप पर एक मनका गिनें। १०८ मनकों की एक माला होती है। गिनती साथ-साथ इसी डिवाइस पर सहेजी जाती है।")}</p></header>
 <div data-mala-page><noscript><p class="ml-noscript">${L("The japa mala needs JavaScript. Everything else on this page can be read without it.", "जप माला के लिए जावास्क्रिप्ट चाहिए। इस पृष्ठ का बाकी भाग उसके बिना भी पढ़ा जा सकता है।")}</p></noscript></div>
 ${ways}
 ${csec("Your japa log", "आपका जप-हिसाब", "जपसंख्या")}
