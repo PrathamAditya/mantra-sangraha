@@ -23,11 +23,13 @@ export default function (H) {
   const spots = (p) => p.ll ? [{ ll: p.ll, n: p.n, where: p.where }] : (p.alt || []).filter((a) => a.ll).map((a) => ({ ll: a.ll, n: a.n, where: a.where }));
 
   /* ---------- verses ---------- */
+  // keep dandas and verse numbers on the line they close
+  const keep = (x) => x.replace(/ ॥ ([०-९]+) ॥/g, "\u00a0॥\u00a0$1\u00a0॥").replace(/ ([।॥])/g, "\u00a0$1");
   function verses(t, { title = true, id } = {}) {
     if (!t) return "";
     return `<section class="tr-text"${id ? ` id="${id}"` : ""}>
   ${title ? `<h3 class="tr-text-h">${Lo(t.t)}</h3>` : ""}
-  <ol class="tr-verses">${t.v.map((v) => `<li><p class="sa" lang="sa">${nl(v.x)}</p><p class="rom">${nl(translit(v.x, "sa"))}</p><p class="tr-tr">${Lo(v.tr)}${v.n ? ` <span class="tr-vn">(${num(v.n)})</span>` : ""}</p></li>`).join("")}</ol>
+  <ol class="tr-verses">${t.v.map((v) => `<li><p class="sa" lang="sa">${nl(keep(v.x))}</p><p class="rom">${nl(translit(v.x, "sa"))}</p><p class="tr-tr">${Lo(v.tr)}${v.n ? ` <span class="tr-vn">(${num(v.n)})</span>` : ""}</p></li>`).join("")}</ol>
   ${srcLine(t.src, t.url)}${t.note ? `<p class="tr-note">${Lo(t.note)}</p>` : ""}
 </section>`;
   }
@@ -161,6 +163,7 @@ export default function (H) {
   {
     const REG = [["n", { en: "North", hi: "उत्तर" }], ["c", { en: "Central", hi: "मध्य" }], ["w", { en: "West", hi: "पश्चिम" }], ["e", { en: "East and North-east", hi: "पूर्व और पूर्वोत्तर" }], ["s", { en: "South", hi: "दक्षिण" }], ["x", { en: "Outside India", hi: "भारत के बाहर" }], ["u", { en: "Site not identified", hi: "स्थल अनिश्चित" }]];
     const all = [...new Set(SETS.flatMap((s) => s.places))];
+    const short = (w) => ({ en: w.en.split(/\. | \(|: /)[0], hi: w.hi.split(/। | \(|: /)[0] });
     // one dot per distinct spot; a spot lists every circuit it belongs to
     const spotMap = new Map();
     for (const pid of all) for (const s of spots(P[pid])) {
@@ -173,8 +176,8 @@ export default function (H) {
     const filters = `<div class="tr-filter" role="group" aria-label="Show a circuit" hidden><button type="button" class="chip" data-tr-set="all" aria-pressed="true">${L("All", "सभी")}</button>${SETS.map((s) => `<button type="button" class="chip" data-tr-set="${s.id}" aria-pressed="false">${Lo(s.t)}</button>`).join("")}</div>`;
     const regions = REG.map(([r, t]) => { const ids = all.filter((pid) => P[pid].region === r); if (!ids.length) return "";
       return `<section class="tr-region"><h3>${Lo(t)}</h3><ul>${ids.map((pid) => { const p = P[pid], ss = setsOf(pid).filter(([, q]) => q === pid), sp = spots(p);
-        return `<li><a href="/tirtha/${ss[0][0].id}/#${pid}"><b>${Lo(p.n)}</b></a> <span class="muted">${Lo(p.ll ? p.where : p.alt ? { en: "disputed location", hi: "विवादित स्थान" } : { en: "site not identified", hi: "स्थल अनिश्चित" })}</span>
-          <span class="tr-in">${ss.map(([s]) => Lo(s.t)).join(" · ")}${sp.length === 1 ? ` · ${ext(osm(sp[0].ll), L("OpenStreetMap", "ओपनस्ट्रीटमैप"))}` : ""}</span></li>`; }).join("")}</ul></section>`; }).join("");
+        return `<li><a href="/tirtha/${ss[0][0].id}/#${pid}"><b>${Lo(p.n)}</b></a> <span class="muted">${Lo(p.ll ? short(p.where) : p.alt ? { en: "disputed location", hi: "विवादित स्थान" } : { en: "site not identified", hi: "स्थल अनिश्चित" })}</span>
+          <span class="tr-in">${ss.map(([s]) => Lo(s.t)).join(" · ")}${p.ll ? ` · ${ext(osm(p.ll), L("OpenStreetMap", "ओपनस्ट्रीटमैप"))}` : ""}</span></li>`; }).join("")}</ul></section>`; }).join("");
     const T = (id) => TX[id];
     page({ path: "/tirtha/", title: { en: "Tirtha: pilgrimage", hi: "तीर्थ और तीर्थयात्रा" }, desc: "The great Hindu pilgrimage circuits: the twelve Jyotirlingas, Char Dham, Sapta Puri, the Shakti Peethas, Ashtavinayak and the Kumbh Mela, with the verses that list them, scriptural sources and what to recite.", active: "/tirtha/", bodyClass: "tirtha-page", scripts: ["/assets/tirtha.js"], body: `
 <div class="wrap">

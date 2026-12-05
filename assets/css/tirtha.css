@@ -33,10 +33,12 @@
 /* layout: places beside a sticky map on wide screens */
 .tr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
 .tr-layout.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tr-layout.wide > .tr-map { position: sticky; top: 84px; }
 .tr-side { position: sticky; top: 84px; margin-top: 52px; }
 @media (max-width: 900px) {
   .tr-layout, .tr-layout.wide { grid-template-columns: minmax(0, 1fr); }
-  .tr-side { position: static; margin-top: 18px; order: -1; }
+  .tr-side, .tr-layout.wide > .tr-map { position: static; margin-top: 18px; }
+  .tr-side { order: -1; }
 }
 
 /* the dot plot */
