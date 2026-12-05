@@ -4,7 +4,15 @@
 // so nobody can be followed across days, and the hashes are deleted after two days. IPs are never stored.
 // Private dashboard: /stats?key=STATS_KEY   (JSON: /stats.json?key=STATS_KEY)
 // Accounts, saved kundlis and the place search live under /api/ (worker/api.js).
+// Calendar feed /cal/<place>.ics (worker/cal.js) and opt-in push reminders /api/push/* (worker/push.js) run the site's own
+// panchang engine inside the Worker (worker/engine.js).
 import { api, apiCleanup } from "./api.js";
+// loaded on first use, so page views do not pay for starting the engine (esbuild keeps these modules lazy)
+const cal = (...a) => import("./cal.js").then((m) => m.cal(...a));
+const pushApi = (...a) => import("./push.js").then((m) => m.pushApi(...a));
+const pushCron = (...a) => import("./push.js").then((m) => m.pushCron(...a));
+
+const CLEANUP_CRON = "30 0 * * *";   // daily, 06:00 IST; the other cron (every 15 minutes) sends push reminders
 
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|headless|lighthouse|pagespeed|monitor|uptime|pingdom|curl|wget|python|httpclient|go-http|java\/|okhttp|axios|node-fetch|scrapy/i;
 const TZ = "Asia/Kolkata";
@@ -120,7 +128,9 @@ async function audio(req, env) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname.startsWith("/api/push/")) return pushApi(req, env, ctx, url);
     if (url.pathname.startsWith("/api/")) return api(req, env, ctx, url);
+    if (url.pathname.startsWith("/cal/")) return cal(req, env, ctx, url);
     if (url.pathname === "/stats" || url.pathname === "/stats/" || url.pathname === "/stats.json") return stats(env, url);
     if (url.pathname.startsWith("/audio/")) return audio(req, env);
     const res = await env.ASSETS.fetch(req);
@@ -128,9 +138,13 @@ export default {
       ctx.waitUntil(record(req, env, url).catch((e) => console.error("count failed", e)));
     return res;
   },
-  // daily clean-up: forget visitor hashes older than two days (aggregates are kept)
-  async scheduled(_event, env, ctx) {
-    ctx.waitUntil(env.DB.prepare("DELETE FROM seen WHERE day < ?1").bind(dayOf(Date.now() - 2 * 864e5)).run());
-    ctx.waitUntil(apiCleanup(env));
+  async scheduled(event, env, ctx) {
+    if (event.cron === CLEANUP_CRON) {
+      // daily clean-up: forget visitor hashes older than two days (aggregates are kept)
+      ctx.waitUntil(env.DB.prepare("DELETE FROM seen WHERE day < ?1").bind(dayOf(Date.now() - 2 * 864e5)).run());
+      ctx.waitUntil(apiCleanup(env));
+    } else {
+      ctx.waitUntil(pushCron(env, event.scheduledTime || Date.now()).catch((e) => console.error("push cron failed", e && e.message)));
+    }
   }
 };

@@ -12,3 +12,10 @@ CREATE TABLE IF NOT EXISTS kundlis (id TEXT NOT NULL, user_id INTEGER NOT NULL, 
 CREATE TABLE IF NOT EXISTS user_state (user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS auth_fail (k TEXT NOT NULL, t INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS auth_fail_k ON auth_fail(k, t);
+
+-- Push reminders (opt-in, worker/push.js). One row per browser that turned notifications on. id = base64url SHA-256 of the
+-- push endpoint. Place: a key of Panchang.PLACES (pk) or coordinates rounded to 0.1 degree. prefs = JSON choices.
+-- No email, IP address, user agent or encryption keys (pushes carry no payload). Deleted on unsubscribe and on 404/410.
+CREATE TABLE IF NOT EXISTS push_subs (id TEXT PRIMARY KEY, endpoint TEXT NOT NULL, pk TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL,
+  tz TEXT NOT NULL, prefs TEXT NOT NULL, next_at INTEGER NOT NULL, msg TEXT, fails INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS push_subs_next ON push_subs(next_at);
