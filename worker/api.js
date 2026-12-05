@@ -222,11 +222,17 @@ export async function api(req, env, ctx, url) {
       const r = await db.prepare("SELECT data, updated FROM user_state WHERE user_id = ?1").bind(u.id).first();
       return json(r ? { data: JSON.parse(r.data), updated: r.updated } : { data: null, updated: 0 });
     }
+    // the synced localStorage keys (SYNC_KEYS in app.js): favs, paath, goals, japalog, bookmarks, and from Dec 2026 sadhana
+    // (practice tracker), japadays (japa count per date and mantra, up to about 20 kB) and reminders (notification choices).
+    // Any key name is accepted, so new keys need no Worker change; the blob as a whole is capped (200 000 characters,
+    // raised from 100 000 for the sadhana log and japadays).
     if (path === "/api/state" && method === "PUT") {
-      const b = await body(req, 110000);
-      if (!b.data || typeof b.data !== "object") return err("data");
+      const b = await body(req, 210000);
+      if (!b.data || typeof b.data !== "object" || Array.isArray(b.data)) return err("data");
+      const keys = Object.keys(b.data);
+      if (keys.length > 32 || keys.some((k) => !/^[A-Za-z][A-Za-z0-9:_-]{0,31}$/.test(k))) return err("data");
       const data = JSON.stringify(b.data), now = Date.now();
-      if (data.length > 100000) return err("size");
+      if (data.length > 200000) return err("size");
       await db.prepare("INSERT INTO user_state(user_id, data, updated) VALUES (?1, ?2, ?3) ON CONFLICT(user_id) DO UPDATE SET data = ?2, updated = ?3").bind(u.id, data, now).run();
       return json({ ok: true, updated: now });
     }

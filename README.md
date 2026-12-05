@@ -93,3 +93,49 @@ and synced progress — favs, paath, goals, japalog — (`user_state`). Tables a
 (apply with `wrangler d1 execute mantra-sangraha-stats --remote --file worker/schema.sql`; all CREATE IF NOT EXISTS).
 Local test: `wrangler dev --local --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y` (the local runtime
 is older than the deployed compatibility date). Don't rebuild while `wrangler dev` runs: the build wipes public/.
+
+## Calendar files and reminders (/reminders/, Dec 2026)
+The Worker runs no astronomy. Calendar files are built by `node build.mjs`, and each browser works out its own notices.
+
+**Calendar files** (`pages/reminders.mjs` + `assets/reminders-cal.js`): `public/cal/<place>-<lang>-<variant>.ics` for every key
+of `Panchang.PLACES` (read at build time), `en` and `hi`, and 11 variants: `main` (festivals, Ekadashi, Purnima, Amavasya),
+`all` (nine kinds), and one per kind (`festivals ekadashi purnima amavasya pradosh sankashti chaturthi shivratri sankranti`).
+With 18 cities: 396 files, 12.4 MB (about 22 files and 0.7 MB per city; Cloudflare compresses them on the way out). They cover
+one month back to **24 months after the build**, so the site must be **redeployed at least every 12 months** or calendars
+start to run dry. RFC 5545, all-day events; UIDs depend only on kind, date, city and language, so a rebuilt file updates
+events in place. The build day (00:00 UTC) is the reference, so builds on the same day write identical files. Served as static
+assets (`text/calendar; charset=utf-8`, with ETag; `/cal/*` skips the Worker). A place found by search uses the nearest city's
+files (the page says so). Building them takes about 0.65 s per city.
+- `assets/reminders-cal.js` holds the event list: `Panchang.events` when it exists (the `SOURCE` line), otherwise festivals()
+  plus the VRATA rules (identical to nextVrata), the event texts, the .ics writer and the notification schedule.
+- `assets/reminders-names.js` (festival names for the browser) is written by the build from `src/library.js`.
+
+**Notifications** (Web Push, opt-in; `worker/push.js`, `assets/sw.js`, `assets/reminders.js`, `assets/reminders-sync.js`):
+- On subscribe, the browser works out the next 12 months of notices for its exact place and choices (`RemCal.schedule`) and
+  posts them as `[sendAtUtcMs, {title, body, url, tag}]` pairs, already in the chosen language. A last notice, two weeks before
+  the year runs out, asks the visitor to open the site. The daily practice reminder is a repeating time on the subscription.
+- The browser renews the list when it is older than 30 days (`localStorage rm:refresh`): on /reminders/, and on any page where
+  app.js loads `assets/reminders-sync.js` (it loads the engine only then).
+- Tables: `push_subs` (push address, time zone, language, daily time; no place, email, IP, user agent or keys), `push_due`
+  (the notices; deleted two days after they were due), `push_jwt` (VAPID JWTs per push service, about 12 hours).
+- Cron `*/15 * * * *` sends what is due, at most `PUSH_BATCH` (40) per run; pushes carry no payload and the service worker
+  fetches the words from `/api/push/msg`. Rows go on unsubscribe, on 404/410, or after 10 failed sends in a row.
+- Limits: 10 new subscriptions and 60 changes per network per day (salted IP hash, kept one day), 5 tests per subscription per
+  day, 600 notices per browser, 50 000 browsers.
+- CPU (Node, warm, D1 time excluded): subscribe with the largest list (265 notices) 2 to 5 ms, cron run with 40 notices about
+  3 ms, `/api/push/msg` 0.2 ms. Worker bundle 43 KB (13 KB gzipped).
+
+Deploy (owner only; these touch production):
+
+    node tools/vapid-keys.mjs                    # prints a new key pair (keep the private key secret, never commit it)
+    wrangler secret put VAPID_PUBLIC             # paste the public key
+    wrangler secret put VAPID_PRIVATE            # paste the private key
+    wrangler secret put VAPID_SUBJECT            # https://mantra.amoebax.in/ or a mailto: address
+    wrangler d1 execute mantra-sangraha-stats --remote --file worker/schema.sql   # adds push_subs, push_due, push_jwt
+    node build.mjs && wrangler deploy            # also rebuilds the calendar files; redeploy at least once a year
+
+Without the VAPID secrets the calendar files still work and the page says notifications are not set up. Never set `PUSH_DEV`
+in production: it allows local mock endpoints and the test route `/api/push/cron?now=<ms>`.
+Local test: `node tools/vapid-keys.mjs --dev-vars` (writes .dev.vars, add `PUSH_DEV=1`), apply the schema with `--local`,
+then `wrangler dev --local --port 8803 --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y`. Headless Chrome cannot
+register with FCM, so real delivery has to be checked in a normal browser after deploying.
