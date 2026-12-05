@@ -227,7 +227,7 @@ if __name__ == "__main__":
           "   Extra verse fields used by the reader if supported: n (number label: doha, or doha.chaupai), h (section heading),\n   m.en (Growse, per passage), lang (sa for the Sanskrit shlokas and colophon). */\n"
           "window.TEXTS.push(" + json.dumps(T, ensure_ascii=False, indent=0) + ");\n"
           "(function () { var b = (window.BOOKS || []).find(function (b) { return b.id === \"ramcharitmanas\"; });\n"
-          "  if (b && b.texts.indexOf(\"sundarkand\") < 0) b.texts.unshift(\"sundarkand\"); })();\n")
+          "  if (b) { b.texts = b.texts || []; if (b.texts.indexOf(\"sundarkand\") < 0) b.texts.unshift(\"sundarkand\"); } })();\n")
     open(out, "w", encoding="utf-8").write(js)
     kinds = {}
     for v in V: kinds[v["k"]] = kinds.get(v["k"], 0) + 1

@@ -2199,4 +2199,4 @@ window.TEXTS.push({
 ]
 });
 (function () { var b = (window.BOOKS || []).find(function (b) { return b.id === "ramcharitmanas"; });
-  if (b && b.texts.indexOf("sundarkand") < 0) b.texts.unshift("sundarkand"); })();
+  if (b) { b.texts = b.texts || []; if (b.texts.indexOf("sundarkand") < 0) b.texts.unshift("sundarkand"); } })();
