@@ -10,14 +10,14 @@
 .ml[data-mat="raktachandan"] { --ml-b0: #c4583f; --ml-b1: #8f2a1a; --ml-b2: #4d1008; }
 .ml[data-mat="kamalgatta"]   { --ml-b0: #918672; --ml-b1: #544838; --ml-b2: #231c14; }
 :root[data-theme="dark"] .ml { --ml-thread: #b9573e; --ml-tassel: #b8402a; --ml-cloth: color-mix(in srgb, var(--accent-soft) 60%, var(--bg)); }
-:root[data-theme="dark"] .ml[data-mat="rudraksha"] { --ml-b0: #c4844f; --ml-b1: #8c4a25; --ml-b2: #4c230d; }
+:root[data-theme="dark"] .ml[data-mat="rudraksha"] { --ml-b0: #bb8256; --ml-b1: #85492a; --ml-b2: #4a2512; }
 :root[data-theme="dark"] .ml[data-mat="sphatik"] { --ml-b0: #f3f7fa; --ml-b1: #b7c6d3; --ml-b2: #6c8196; }
-:root[data-theme="dark"] .ml[data-mat="kamalgatta"] { --ml-b0: #a39780; --ml-b1: #645747; --ml-b2: #2c241b; }
+:root[data-theme="dark"] .ml[data-mat="kamalgatta"] { --ml-b0: #b8ad95; --ml-b1: #7a6d5e; --ml-b2: #3d3329; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ml { --ml-thread: #b9573e; --ml-tassel: #b8402a; --ml-cloth: color-mix(in srgb, var(--accent-soft) 60%, var(--bg)); }
-  :root:not([data-theme="light"]) .ml[data-mat="rudraksha"] { --ml-b0: #c4844f; --ml-b1: #8c4a25; --ml-b2: #4c230d; }
+  :root:not([data-theme="light"]) .ml[data-mat="rudraksha"] { --ml-b0: #bb8256; --ml-b1: #85492a; --ml-b2: #4a2512; }
   :root:not([data-theme="light"]) .ml[data-mat="sphatik"] { --ml-b0: #f3f7fa; --ml-b1: #b7c6d3; --ml-b2: #6c8196; }
-  :root:not([data-theme="light"]) .ml[data-mat="kamalgatta"] { --ml-b0: #a39780; --ml-b1: #645747; --ml-b2: #2c241b; }
+  :root:not([data-theme="light"]) .ml[data-mat="kamalgatta"] { --ml-b0: #b8ad95; --ml-b1: #7a6d5e; --ml-b2: #3d3329; }
 }
 
 /* ---- the drawn mala ---- */
@@ -31,7 +31,7 @@
 .ml-s0 { stop-color: var(--ml-b0); } .ml-s1 { stop-color: var(--ml-b1); } .ml-s2 { stop-color: var(--ml-b2); }
 .ml-th { fill: none; stroke: var(--ml-thread); stroke-width: 1; opacity: .75; }
 .ml-b { transition: opacity .25s; }
-.ml-b.c { opacity: .5; }
+.ml-b.c { opacity: .58; }
 .ml[data-mat="rudraksha"] .ml-b, .ml[data-mat="rudraksha"] .ml-hb, .ml[data-mat="rudraksha"] .ml-sb { stroke: var(--ml-b2); stroke-width: .7; stroke-dasharray: .9 .75; }
 .ml[data-mat="sphatik"] .ml-b, .ml[data-mat="sphatik"] .ml-hb, .ml[data-mat="sphatik"] .ml-sb { stroke: var(--ml-b2); stroke-width: .35; }
 .ml-sb { stroke: var(--ml-b2); stroke-width: .5; }

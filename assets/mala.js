@@ -105,19 +105,31 @@
     .replace(/\s+/g, " ").trim();
 
   /* ---------- counts ---------- */
-  const countOf = (id) => +(obj(store.json("japacount", {}))[id] || 0);
+  // Each read checks the stored string, so a change by another tab or by the account sync is always seen; the parsed
+  // object is reused only while the string is unchanged (japadays grows by a line a day and is parsed once, not per bead).
+  const JC = {};
+  function jget(k) {
+    let s = null; try { s = localStorage.getItem(k); } catch (e) { /* blocked */ }
+    const c = JC[k]; if (c && c.s === s) return c.v;
+    let v; try { v = obj(JSON.parse(s)); } catch (e) { v = {}; }
+    JC[k] = { s, v }; return v;
+  }
+  function jset(k, v) { const s = JSON.stringify(v); raw.set(k, s); JC[k] = { s, v }; }
+  const countOf = (id) => +(jget("japacount")[id] || 0);
   function write(id, delta, day) {
-    const c = obj(store.json("japacount", {})); c[id] = Math.max(0, (+c[id] || 0) + delta); store.put("japacount", c);
-    const lg = obj(store.json("japalog", {})); lg[day] = Math.max(0, (+lg[day] || 0) + delta); store.put("japalog", lg);
-    const jd = obj(store.json("japadays", {})); const dd = obj(jd[day]); dd[id] = Math.max(0, (+dd[id] || 0) + delta);
-    if (!dd[id]) delete dd[id]; if (Object.keys(dd).length) jd[day] = dd; else delete jd[day]; store.put("japadays", jd);
+    const c = jget("japacount"); c[id] = Math.max(0, (+c[id] || 0) + delta); jset("japacount", c);
+    const jd = jget("japadays"); const dd = obj(jd[day]); dd[id] = Math.max(0, (+dd[id] || 0) + delta);
+    if (!dd[id]) delete dd[id]; if (Object.keys(dd).length) jd[day] = dd; else delete jd[day]; jset("japadays", jd);
+    // japalog last, through MS.store.put, which marks the synced state as changed (the push reads every synced key)
+    const lg = jget("japalog"); lg[day] = Math.max(0, (+lg[day] || 0) + delta);
+    if (MS && MS.store && MS.store.put) { MS.store.put("japalog", lg); JC.japalog = null; } else jset("japalog", lg);
     const total = c[id];
     try { doc.dispatchEvent(new CustomEvent("mala:count", { detail: { id, total, today: +lg[today()] || 0, delta } })); } catch (e) { /* old browsers */ }
     return total;
   }
-  function resetCount(id) { const c = obj(store.json("japacount", {})); c[id] = 0; store.put("japacount", c); }
-  const todayAll = () => +(obj(store.json("japalog", {}))[today()] || 0);
-  const todayOf = (id) => +(obj(obj(store.json("japadays", {}))[today()])[id] || 0);
+  function resetCount(id) { const c = jget("japacount"); c[id] = 0; jset("japacount", c); const lg = jget("japalog"); if (MS && MS.store && MS.store.put) { MS.store.put("japalog", lg); JC.japalog = null; } }
+  const todayAll = () => +(jget("japalog")[today()] || 0);
+  const todayOf = (id) => +(obj(jget("japadays")[today()])[id] || 0);
 
   /* ---------- the sitting (session) ---------- */
   const GAP = 90e3, NEWSIT = 3 * 3600e3;
@@ -515,20 +527,21 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
   P.paint = function (animate) {
     if (!this.ring) return;
     const S0 = this.state();
-    const instant = !animate || reduced();
-    this.el.classList.toggle("ml-still", instant);
+    const still = !animate && !reduced();   // jumps (a new mantra, a reset) are drawn at once; reduced motion has no transitions anyway
+    if (still) this.el.classList.add("ml-still");
     const theta = H - (S / 2 + S0.pos) * U;
     this.ring.style.transform = `rotate(${theta.toFixed(3)}deg)`;
     const held = S0.n === 0 ? null : S0.fwd ? H - U / 2 : H + U / 2;
     this.holdG.style.transform = `rotate(${(held == null ? H : held).toFixed(3)}deg)`;
     this.holdG.classList.toggle("off", held == null);
-    this.dirG.style.transform = S0.fwd ? "" : "scaleX(-1)";
+    // the arrow shows which way the next bead goes: at the end of a mala it has already turned
+    this.dirG.style.transform = (S0.k === MALA ? !S0.fwd : S0.fwd) ? "" : "scaleX(-1)";
     // beads already counted in this mala are a little quieter
     for (let i = 1; i <= MALA; i++) {
       const c = S0.fwd ? i <= S0.k : i > MALA - S0.k;
       if (this.counted[i] !== c) { this.counted[i] = c; this.beads[i - 1].classList.toggle("c", c); }
     }
-    if (instant) { void this.ring.getBoundingClientRect(); requestAnimationFrame(() => this.el.classList.remove("ml-still")); }
+    if (still) { void this.ring.getBoundingClientRect(); requestAnimationFrame(() => this.el.classList.remove("ml-still")); }
     this.text(S0);
   };
   P.text = function (S0) {
@@ -691,7 +704,8 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     const inst = dialogInst();
     inst.opener = doc.activeElement;
     const show = () => {
-      if (!inst.select(id, target) && !inst.m) inst.select("gayatri-mantra", target);
+      if (!inst.select(id, target) && !inst.m) { const last = store.get("japaMantra", ""); if (!inst.select(last, target) && DATA && DATA.list[0]) inst.select(DATA.list[0].id, target); }
+      if (!inst.m) { location.href = "/japa/"; return; }
       inst.q("pick").hidden = true; inst.q("mantra").classList.remove("picking");
       if (!inst.dlg.open) { inst.dlg.showModal(); root.classList.add("ml-lock"); inst.layer = pushLayer(() => closeDialog(true)); }
       inst.q("tap").focus({ preventScroll: true });
@@ -724,7 +738,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     return inst;
   }
   function recentIds() {
-    const jd = obj(store.json("japadays", {})), out = [];
+    const jd = jget("japadays"), out = [];
     Object.keys(jd).sort().reverse().slice(0, 60).forEach((d) => Object.entries(obj(jd[d])).sort((a, b) => b[1] - a[1]).forEach(([id]) => { if (!out.includes(id)) out.push(id); }));
     return out;
   }
@@ -733,7 +747,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
   const MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], hi: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"] };
   function renderHistory() {
     const box = $("[data-mala-hist]"); if (!box) return;
-    const log = obj(store.json("japalog", {})), jd = obj(store.json("japadays", {})), L = lang();
+    const log = jget("japalog"), jd = jget("japadays"), L = lang();
     const d7 = lastDays(7), v7 = d7.map((d) => +log[dkey(d)] || 0), max7 = Math.max(MALA, ...v7), sum7 = v7.reduce((a, b) => a + b, 0);
     const bars = d7.map((d, i) => { const v = v7[i], h = v ? Math.max(4, (v / max7) * 100) : 0, lab = `${WD[L][d.getDay()]} ${N(d.getDate())}`;
       return `<div class="ml-bc" role="listitem" aria-label="${esc(lab)}: ${esc(N(v))}"><span class="ml-bv" aria-hidden="true">${v ? N(v) : ""}</span><span class="ml-bw" aria-hidden="true"><i style="height:${h.toFixed(1)}%"></i></span><span class="ml-bl" aria-hidden="true">${esc(WD[L][d.getDay()])}</span></div>`; }).join("");
@@ -746,7 +760,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     d30.forEach((d) => { for (const [id, v] of Object.entries(obj(jd[dkey(d)]))) per[id] = (per[id] || 0) + (+v || 0); });
     const rows = Object.entries(per).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 8);
     const name = (id) => { const m = DATA && DATA.byId[id]; return m ? Lh(esc(m.en), esc(m.hi)) : esc(id); };
-    const counts = Object.entries(obj(store.json("japacount", {}))).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    const counts = Object.entries(jget("japacount")).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
     const ms = (v) => T(`${N(Math.floor(v / MALA))} ${Math.floor(v / MALA) === 1 ? "mala" : "malas"}`, `${N(Math.floor(v / MALA))} माला`);
     box.innerHTML = `<div class="ml-hgrid">
 <section class="ml-hcard"><h3>${Lh("Last 7 days", "पिछले ७ दिन")}</h3><div class="ml-bars" role="list">${bars}</div>
