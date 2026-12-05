@@ -68,9 +68,9 @@ test("IAST round trip: every Sanskrit reference case and 700 Gita verses come ba
 });
 
 /* ---------- 3. Hindi IAST ---------- */
-test("Hindi IAST drops the final inherent a where Hindi does, and only there", () => {
+test("Hindi IAST drops the final inherent a where Hindi does (not after a cluster ending in य र ल व ज्ञ)", () => {
   const H = [["जय हनुमान ज्ञान गुन सागर", "jay hanumān jñān gun sāgar"], ["राम नाम सत्य है", "rām nām satya hai"],
-    ["मन्त्र धर्म", "mantra dharma"], ["न व", "na va"], ["बरनउँ रघुबर", "baranaüm̐ raghubar"], ["पवन-कुमार", "pavan-kumār"],
+    ["मन्त्र धर्म अनन्त हनुमन्त", "mantra dharm anant hanumant"], ["सत्य शुक्ल विश्व यज्ञ", "satya śukla viśva yajña"], ["न व", "na va"], ["बरनउँ रघुबर", "baranaüm̐ raghubar"], ["पवन-कुमार", "pavan-kumār"],
     ["कलम़", "kalam"], ["दुःख", "duḥkh"], ["संगम", "saṃgam"]];
   for (const [d, want] of H) assert.equal(S.t(d, "iast", "hi"), want, d);
   assert.equal(S.t("राम नाम", "iast", "sa"), "rāma nāma", "Sanskrit keeps it");

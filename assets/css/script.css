@@ -34,6 +34,10 @@
 /* Tamil and Malayalam words are long: let them break between letters on a narrow screen rather than overflow */
 :root [lang$="-Taml"], :root [lang$="-Mlym"] { overflow-wrap: anywhere; }
 
+/* If the page's INIT script marks html[data-script-pending] before the first paint (proposed for build.mjs), the texts wait
+   for script.js instead of showing Devanagari for a moment; INIT clears the mark after 3 s in any case */
+:root[data-script-pending] :is(.vx, .sa, .vref, .speaker, .sa-name) { visibility: hidden; }
+
 /* Roman (IAST): the roman line under each verse and mantra shows IAST, in Hindi mode too (the reader chose it) */
 :root .rom.sc-r { font-family: "MS IAST", var(--serif); font-style: italic; font-size: 1rem; letter-spacing: .005em; }
 :root[data-lang="hi"]:not(.noroman) .rom.sc-r:not([hidden]) { display: block !important; }
@@ -55,9 +59,13 @@
 .sc-pm .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sc-pm select { max-width: 9em; background: transparent; }
 .pm-top > span:not(.pm-title) { display: inline-flex; align-items: center; flex: none; }
+.pm-top, .pm-title { min-width: 0; }   /* the bar must not grow wider than the screen now that it holds a select */
+@media (max-width: 420px) { .sc-pm select { max-width: 7.5em; } }
 /* the mantra list, the mala and the menu panel */
 .sc-row .sc-pick { gap: 10px; }
 .sc-row .sc-pick select { max-width: 16em; }
-.ml-mmore .sc-mala select { max-width: 10em; }
+.ml-mmore:has(.sc-mala) { flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.sc-mala .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ml-mmore .sc-mala select { max-width: 9.5em; padding: 3px 6px; }
 .menu-foot .sc-menu { flex-basis: 100%; padding-top: 4px; }
 .menu-foot .sc-menu select { max-width: none; flex: 1; }

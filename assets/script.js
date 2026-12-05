@@ -209,6 +209,7 @@
   const INK = { 0x915: "q", 0x916: "ḵh", 0x917: "ġ", 0x91c: "z", 0x921: "r̤", 0x922: "r̤h", 0x92b: "f", 0x92f: "ẏ" };
   const IO = { [ANUSVARA]: "ṃ", [CVIRAMA]: "ṃ", [CANDRA]: "m̐", [VISARGA]: "ḥ", [AVAGRAHA]: "'", [OM]: "oṃ", 0x964: "|", 0x965: "||", [UDATTA]: "̍", [ANUDATTA]: "̱", [ZWJ]: "", [ZWNJ]: "", [NUKTA]: "" };
 
+  const KEEP_A = new Set(D("यरलवञ"));
   function iast(tok, lang) {
     const o = new Array(tok.length);
     for (let i = 0; i < tok.length; i++) {
@@ -225,14 +226,15 @@
       }
     }
     if (lang === "hi") {
-      // Hindi: drop the inherent a at the end of a word of two or more syllables, except after a conjunct (मन्त्र, सत्य)
+      // Hindi: drop the inherent a at the end of a word of two or more syllables (राम rām, अनन्त anant), but keep it
+      // after a cluster ending in य र ल व or ज्ञ, which Hindi does not say without it (सत्य, मन्त्र, शुक्ल, विश्व, यज्ञ)
       for (let i = 0; i < tok.length; i++) {
         const t = tok[i];
         if (t.k !== 1 || t.v !== 0 || letterish(tok[i + 1])) continue;
         let syl = 0, j = i;
         while (j >= 0 && letterish(tok[j])) { if (tok[j].k === 2 || (tok[j].k === 1 && tok[j].v !== -1)) syl++; j--; }
         const p = tok[i - 1];
-        if (syl > 1 && !(p && p.k === 1 && p.v === -1)) o[i] = o[i].slice(0, -1);
+        if (syl > 1 && !(p && p.k === 1 && p.v === -1 && KEEP_A.has(t.c))) o[i] = o[i].slice(0, -1);
       }
     }
     return o.join("");
@@ -320,6 +322,7 @@
     pause();
     near.forEach(render); if (!later.length) roms.forEach(renderRom);
     resume();
+    root.removeAttribute("data-script-pending");   // set before first paint by INIT, if build.mjs does (see script.css)
     if (!later.length) return;
     let k = 0;
     const step = () => {
@@ -421,7 +424,7 @@
   function start() {
     root.setAttribute("data-script", cur);
     mountIn(doc.body);
-    if (cur !== "deva") applyAll();
+    if (cur !== "deva") applyAll(); else root.removeAttribute("data-script-pending");
     if ("MutationObserver" in G) { obs = new MutationObserver(onMut); resume(); }
     doc.addEventListener("langchange", relabel);
     // another tab changed the script
