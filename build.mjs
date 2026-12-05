@@ -18,6 +18,9 @@ const GITA_HI = W.GITA_HI || null, GITA_HI_SRC = W.GITA_HI_SRC || null;
 // optional: public-domain paintings of each deity (src/god-images.js, files in assets/gods/, made by tools/god_images.py)
 if (fs.existsSync(path.join(SRC, "god-images.js"))) vm.runInContext(fs.readFileSync(path.join(SRC, "god-images.js"), "utf8"), ctx, { filename: "god-images.js" });
 const GOD_IMG = W.GOD_IMG || {};
+// extra content files (src/*.js not loaded above) are loaded in name order; they may add to window.TEXTS, window.BOOKS etc.
+{ const KNOWN = new Set(["data.js", "texts.js", "gita.js", "veda.js", "gods.js", "library.js", "veda-more.js", "videos.js", "gita-hi.js", "god-images.js"]);
+  for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith(".js") && !KNOWN.has(f)).sort()) vm.runInContext(fs.readFileSync(path.join(SRC, f), "utf8"), ctx, { filename: f }); }
 const AUDIO = path.join(ROOT, "audio");
 const ANY_AUDIO_FN = () => GITA_TEXT.some((ch) => hasAudio(ch.n));
 const hasAudio = (ch) => fs.existsSync(path.join(AUDIO, "gita", `${ch}.mp3`)) && fs.existsSync(path.join(AUDIO, "gita", `${ch}.json`));
@@ -763,8 +766,19 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 </div></div>` });
 page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ नहीं मिला" }, body: `<div class="wrap narrow center" style="padding:60px 16px"><h1>${L("Page not found", "पृष्ठ नहीं मिला")}</h1><p><a class="linkbtn" href="/">${L("Home", "मुख्य पृष्ठ")}</a> · <a class="linkbtn" href="/search/">${L("Search", "खोजें")}</a></p></div>` });
 
+/* ---------------- page modules ----------------
+   Each pages/*.mjs exports default function (H) { ... } and makes its pages with H.page(...). H holds the shared helpers and data.
+   Modules own their own CSS (assets/css/<name>.css, appended to style.css) and scripts (assets/<name>.js, copied automatically). */
+const H = { page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION,
+  GODS, GOD_PROFILES, GOD_IMG, gpic, gcredit, godChip, TEXT, MANTRA, ALL, MANTRAS, TEXTS, KINDS, TEXT_KINDS, FESTIVALS, MONTHLY, BOOKS, WEEK, VIDHI,
+  GITA_TEXT, GITA_META, INDEX, PAGES, W, translit, textCard, mantraCard, versesHTML, readerTools, readerEnd, ytBlock, ROOT, OUT, ASSETS, fs, path };
+if (fs.existsSync(path.join(ROOT, "pages")))
+  for (const f of fs.readdirSync(path.join(ROOT, "pages")).filter((f) => f.endsWith(".mjs")).sort()) await (await import(path.join(ROOT, "pages", f))).default(H);
+
 /* ---------------- assets ---------------- */
-fs.copyFileSync(path.join(ASSETS, "style.css"), path.join(OUT, "assets", "style.css"));
+{ const CSS = path.join(ASSETS, "css"), extra = fs.existsSync(CSS) ? fs.readdirSync(CSS).filter((f) => f.endsWith(".css")).sort() : [];
+  fs.writeFileSync(path.join(OUT, "assets", "style.css"), [fs.readFileSync(path.join(ASSETS, "style.css"), "utf8"), ...extra.map((f) => `/* ---- css/${f} ---- */\n` + fs.readFileSync(path.join(CSS, f), "utf8"))].join("\n")); }
+for (const f of fs.readdirSync(ASSETS).filter((f) => f.endsWith(".js") && f !== "sw.js")) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"));
 for (const f of ["panchang.js", "panchang-ui.js", "kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
