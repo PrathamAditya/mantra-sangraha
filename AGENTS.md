@@ -202,3 +202,23 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
 - Known gaps: Vaishnava Ekadashi in events() differs from Drik on two dates (24 Aug 2026, 5 Mar 2027); Karva Chauth, Ahoi Ashtami,
   Hartalika Teej, Vat Savitri, Rishi Panchami are computed on /vrat/ but not yet in FEST (so not on /festivals/ or in the feeds).
 
+
+## Round 2, 6 Dec 2026 ("Hindi calendar, beej mantras, one of a kind for any Hindu around the world")
+- **Hindu calendar** (/calendar/, /calendar/<year>/, /calendar/<year>/<mm>/ for last, this and next year; pages/calendar.mjs,
+  assets/calendar.js): built for New Delhi, repainted in the browser for `Panchang.savedPlace()`. Reckoning in localStorage
+  `calendarMode` = purnimanta | amanta | tamil | malayalam | bengali | odia (also `?mode=`). Engine: `Panchang.solarMonths()`,
+  `solarDate()`, `SOLAR` (rules from Sewell & Dikshit 1896 art. 28/71). 30 new FEST ids (regional new years and harvest
+  festivals, Raksha Bandhan with its Bhadra window, the annual vrats, spans `pitru-paksha` and `durga-puja`), Mahadvadashi rules
+  for Vaishnava Ekadashi. `tools/panchang_fest_check.cjs` (137 dates vs Drik, all equal). Open: Bohag Bihu has no Drik reference
+  yet; Bengali/Odia/Assamese month starts only partly checked (Drik blocked the fetcher); Odia uses Sewell's rule.
+- **Festivals for every region** (src/festivals-more.js → window.FESTIVALS, with `region` and `src`) and 12 home-puja guides
+  (/festivals/<guide>/, pages/utsav.mjs, assets/utsav.js) with the muhurta computed per place; every rule cited (Dharmasindhu,
+  Nirnaya Sindhu, Bhavishya Purana Uttara Parva). `window.FESTIVAL_GUIDE` drives the "Puja guide" pills. Holi (Prahlada) and Diwali
+  (Rama's return) are labelled popular tradition, because the texts read give Dhundha and Bali's night.
+- **Beej mantras** (/beej/, pages/beej.mjs, src/beej.js): 21 syllables read from the Tantrasara, Varada Tantra (via Woodroffe 1922),
+  Devi Upanishad, Kularnava 15.19–21 (received from a guru); 9 new beej mantras (Navagraha, Chandra saum, Durga ashtakshara).
+  Three-seed Navagraha forms are popular practice (Kalyan 1968); two manuals disagree on two japa counts and both are shown.
+- **Read in your script** (assets/script.js, window.Script, localStorage `script`): Devanagari → Bengali, Gurmukhi, Gujarati, Odia,
+  Tamil (plain or with superscript marks), Telugu, Kannada, Malayalam, and IAST for the roman line. Applied to .vx .sa .vref
+  .speaker .sa-name; `data-sc-skip` opts an element out. Fonts self-hosted, loaded only when used. `node tools/script-test.mjs`.
+- Keep every Devanagari digit check by eye when fonts change (round 1: a Tiro subset drew ९ like ६).
