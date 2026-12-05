@@ -469,7 +469,8 @@
                hi: "बारह स्थान जहाँ, शिव पुराण के अनुसार, शिव ज्योतिर्लिंग रूप में विराजमान हैं। पुराण एक ही प्रसंग में इनकी सूची देता है और फिर हर एक की कथा के लिए एक या दो अध्याय।" },
       verse: "jl-shivapurana", texts: ["jl-stotram"],
       places: ["somnath", "mallikarjuna", "mahakaleshwar", "omkareshwar", "kedarnath", "bhimashankar", "vishwanath", "trimbakeshwar", "vaidyanath", "nageshwar", "rameswaram", "grishneshwar"],
-      recite: ["lingashtakam", "shiv-panchakshara-stotram", "rudrashtakam", "bilvashtakam", "shiva-mahimna-stotram", "shiv-chalisa", "om-jai-shiv-omkara"],
+      // the first three ids are texts another branch may add; ids the site does not have are skipped at build time
+      recite: ["dvadasha-jyotirlinga-stotram", "dwadasha-jyotirlinga-stotram", "jyotirlinga-stotram", "lingashtakam", "shiv-panchakshara-stotram", "rudrashtakam", "bilvashtakam", "shiva-mahimna-stotram", "shiv-chalisa", "om-jai-shiv-omkara"],
       notes: [
         { en: "The order above is that of the Shiva Purana list. The longer stotram gives a different order, and the popular recited version differs again; no order is prescribed for visiting them.",
           hi: "ऊपर का क्रम शिव पुराण की सूची का है। लम्बा स्तोत्र दूसरा क्रम देता है और प्रचलित पाठ फिर अलग; दर्शन के लिए कोई क्रम निर्धारित नहीं है।" },
@@ -497,7 +498,7 @@
       ],
       places: ["sp-lanka", "sp-kanchi", "sp-pradyumna", "sp-krauncha", "sp-alampur", "sp-srisailam", "sp-kolhapur", "sp-mahur", "sp-ujjain", "sp-pithapuram", "sp-odhya", "sp-draksharamam", "sp-kamakhya", "sp-prayag", "sp-jwala", "sp-gaya", "sp-varanasi", "sp-kashmir"],
       placesTitle: { en: "The 18 seats, in the order of the stotram", hi: "अठारह पीठ, स्तोत्र के क्रम से" },
-      recite: ["mahishasura-mardini", "devi-aparadha-kshamapana", "bhavani-ashtakam", "ya-devi-stuti", "durga-chalisa", "jai-ambe-gauri"],
+      recite: ["ashtadasha-shakti-peetha-stotram", "mahishasura-mardini", "devi-aparadha-kshamapana", "bhavani-ashtakam", "ya-devi-stuti", "durga-chalisa", "jai-ambe-gauri"],
       notes: [],
       sources: [
         { t: { en: "Devi Bhagavata Purana 7.30 (Devipitha-varnana), Sanskrit Wikisource", hi: "देवीभागवत पुराण ७.३० (देवीपीठ-वर्णन), संस्कृत विकिस्रोत" }, url: DB },
