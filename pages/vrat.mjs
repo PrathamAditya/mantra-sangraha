@@ -6,7 +6,7 @@ export default function (H) {
   if (!VR.length) return;
   const BY = Object.fromEntries(VR.map((v) => [v.id, v]));
   const FEST = Object.fromEntries(FESTIVALS.map((f) => [f.id, f]));
-  const SEARCH_KIND = "festival";   // search.json kind; app.js labels only the kinds it knows
+  const SEARCH_KIND = "vrat";   // search.json kind (app.js KIND has vrat)
   const MASA = [["Chaitra", "चैत्र"], ["Vaishakha", "वैशाख"], ["Jyeshtha", "ज्येष्ठ"], ["Ashadha", "आषाढ़"], ["Shravana", "श्रावण"], ["Bhadrapada", "भाद्रपद"],
     ["Ashvina", "आश्विन"], ["Kartika", "कार्तिक"], ["Margashirsha", "मार्गशीर्ष"], ["Pausha", "पौष"], ["Magha", "माघ"], ["Phalguna", "फाल्गुन"]];
   const VRAT = { en: "Vrat", hi: "व्रत" };

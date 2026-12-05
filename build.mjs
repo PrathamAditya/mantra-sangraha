@@ -636,6 +636,8 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
 <p class="note">${L("Dates are scholarly estimates; traditional reckonings are often much older.", "तिथियाँ विद्वानों के अनुमान हैं; पारम्परिक गणना प्रायः कहीं अधिक प्राचीन मानती है।")}</p></div>` });
 
 /* ---- festivals ---- */
+// festivals that have a guide on /vrat/ (ids from src/vrat.js and the Ekadashi table)
+const VRAT_GUIDE = {"maha-shivratri": "/vrat/maha-shivratri/", "sharad-navratri": "/vrat/navratri/", "chaitra-navratri": "/vrat/navratri/", "janmashtami": "/vrat/janmashtami/", "dev-uthani": "/vrat/ekadashi/#ek-prabodhini", "gita-jayanti": "/vrat/ekadashi/#ek-mokshada", "vaikuntha-ekadashi": "/vrat/ekadashi/#ek-mokshada", "shravan": "/vrat/#somvar", "chhath": "/vrat/#chhath", "guru-purnima": "/vrat/purnima/", "sharad-purnima": "/vrat/purnima/"};
 {
   const MONTHS = [["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]];
   const byMonth = MONTHS.map(([en, hi], i) => ({ en, hi, m: i + 1, fs: FESTIVALS.filter((f) => f.m[0] === i + 1) })).filter((x) => x.fs.length);
@@ -646,8 +648,8 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
 <div class="ftimeline"></div>
 <div class="months">${byMonth.map((mo) => `<section class="month" data-month="${mo.m}"><h2>${L(mo.en, mo.hi)}</h2>${mo.fs.map((f) => { const g = GOD_PROFILES[f.god];
   return `<article class="fest" id="${f.id}" style="--god:${g.color};--god2:${g.color2}" data-months="${f.m.join(" ")}"><div class="fest-dot"></div><div><h3>${Lo(f.t)} <span class="soon" hidden>${L("coming up", "आनेवाला")}</span></h3><p class="when">${Lo(f.when)}</p><p>${Lo(f.d)}</p>
-  <div class="pills static">${godChip(f.god)}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div></div></article>`; }).join("")}</section>`).join("")}</div>
-<section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x, i) => `<a class="fest-row" data-vrata="${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}" href="${url.god(x.god)}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
+  <div class="pills static">${godChip(f.god)}${VRAT_GUIDE[f.id] ? `<a class="pill" href="${VRAT_GUIDE[f.id]}">${L("Vrat guide", "व्रत विधि")}</a>` : ""}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div></div></article>`; }).join("")}</section>`).join("")}</div>
+<section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x, i) => `<a class="fest-row" data-vrata="${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}" href="/vrat/#${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
 <details class="fmethod"><summary>${L("How these dates are worked out", "ये तिथियाँ कैसे निकाली जाती हैं")}</summary>
 <ul>
 <li>${L("A tithi is each 12° the Moon gains on the Sun. The moments are found from the Sun’s and Moon’s positions (Astronomy Engine, the same one used for the kundli).", "तिथि चन्द्रमा का सूर्य से हर १२° आगे बढ़ना है। क्षण सूर्य और चन्द्र की स्थिति से निकाले जाते हैं (वही खगोल-गणना जो कुण्डली में प्रयुक्त है)।")}</li>

@@ -54,7 +54,8 @@
   const GITA = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]; // verses per chapter (src/gita.js)
   const VRAT = {
     ekadashi: ["Ekadashi", "एकादशी"], pradosh: ["Pradosh", "प्रदोष"], purnima: ["Purnima", "पूर्णिमा"], amavasya: ["Amavasya", "अमावस्या"],
-    sankashti: ["Sankashti Chaturthi", "संकष्टी चतुर्थी"], "vinayaka-chaturthi": ["Vinayaka Chaturthi", "विनायक चतुर्थी"], "masik-shivratri": ["Masik Shivratri", "मासिक शिवरात्रि"]
+    sankashti: ["Sankashti Chaturthi", "संकष्टी चतुर्थी"], "vinayaka-chaturthi": ["Vinayaka Chaturthi", "विनायक चतुर्थी"], "masik-shivratri": ["Masik Shivratri", "मासिक शिवरात्रि"],
+    "somvar": ["Somvar vrat (Monday)", "सोमवार व्रत"], "mangalvar": ["Mangalvar vrat (Tuesday)", "मंगलवार व्रत"], "budhvar": ["Budhvar vrat (Wednesday)", "बुधवार व्रत"], "guruvar": ["Guruvar vrat (Thursday)", "गुरुवार व्रत"], "shukravar": ["Shukravar vrat (Friday)", "शुक्रवार व्रत"], "shanivar": ["Shanivar vrat (Saturday)", "शनिवार व्रत"], "ravivar": ["Ravivar vrat (Sunday)", "रविवार व्रत"], "navratri": ["Navratri", "नवरात्र"], "maha-shivratri": ["Mahashivratri", "महाशिवरात्रि"], "janmashtami": ["Janmashtami", "जन्माष्टमी"], "karva-chauth": ["Karva Chauth", "करवा चौथ"], "hartalika-teej": ["Hartalika Teej", "हरतालिका तीज"], "vat-savitri": ["Vat Savitri", "वट सावित्री"], "ahoi-ashtami": ["Ahoi Ashtami", "अहोई अष्टमी"], "chhath": ["Chhath", "छठ"], "nirjala-ekadashi": ["Nirjala Ekadashi", "निर्जला एकादशी"], "rishi-panchami": ["Rishi Panchami", "ऋषि पंचमी"], "solah-somvar": ["Solah Somvar", "सोलह सोमवार"], "satyanarayan": ["Satyanarayan vrat", "सत्यनारायण व्रत"]
   };
   const PLAN = { "plan-18": ["The Gita in 18 days", "१८ दिन में गीता"], "plan-30": ["The Gita in 30 days", "३० दिन में गीता"], "plan-700": ["A verse a day (700 days)", "प्रतिदिन एक श्लोक (७०० दिन)"] };
 
