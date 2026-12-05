@@ -152,86 +152,8 @@
       toast((await copyText(txt + "\n\nMantra Sangraha")) ? T("Copied", "कॉपी हुआ") : "…");
     } else if (b.dataset.act === "share") {
       share(card.querySelector("h3 .l-" + lang()).textContent, card.querySelector(".sa").innerText, location.origin + "/mantra/#" + id);
-    } else if (b.dataset.act === "japa") openJapa(id);
+    }   // "japa" buttons are handled by assets/mala.js (window.Mala)
   });
-
-  /* ---------- japa mala ---------- */
-  function buildMala(svg) {
-    const cx = 130, cy = 130, r = 116; let h = `<circle cx="${cx}" cy="${cy}" r="${r}" class="thread"/>`;
-    for (let i = 0; i < 108; i++) { const a = -Math.PI / 2 + ((i + 1) / 109) * Math.PI * 2; h += `<circle class="bead" cx="${(cx + r * Math.cos(a)).toFixed(1)}" cy="${(cy + r * Math.sin(a)).toFixed(1)}" r="4.4"/>`; }
-    svg.innerHTML = h + `<circle class="sumeru" cx="${cx}" cy="${cy - r}" r="8"/>`;
-  }
-  $$(".mala-svg").forEach(buildMala);
-  const japa = { id: null, n: 0, scope: null };
-  function logJapa(delta) { const log = store.json("japalog", {}); log[today()] = Math.max(0, (log[today()] || 0) + delta); store.put("japalog", log); }
-  function japaRender() {
-    const sc = japa.scope; if (!sc) return;
-    const inRound = japa.n % 108, filled = japa.n > 0 && inRound === 0 ? 108 : inRound;
-    $("[data-japa-n]", sc).textContent = N(filled);
-    $("[data-japa-rounds]", sc).innerHTML = Lh(`Completed malas: ${Math.floor(japa.n / 108)}`, `पूर्ण माला: ${devNum(Math.floor(japa.n / 108))}`);
-    $$(".bead", sc).forEach((b, i) => { b.classList.toggle("on", i < filled); b.classList.toggle("cur", i === filled - 1); });
-    renderBars();
-  }
-  function bindJapa(sc) {
-    japa.scope = sc;
-    $("[data-japa-tap]", sc).onclick = () => { japa.n++; logJapa(1); if (navigator.vibrate) navigator.vibrate(japa.n % 108 === 0 ? [80, 60, 80] : 8); japaRender(); saveJapa(); };
-    $("[data-japa-undo]", sc).onclick = () => { if (japa.n > 0) { japa.n--; logJapa(-1); } japaRender(); saveJapa(); };
-    $("[data-japa-reset]", sc).onclick = () => { japa.n = 0; japaRender(); saveJapa(); };
-    const keep = $("[data-japa-awake]", sc);
-    if (keep) { keep.checked = store.get("japa:awake", "1") === "1"; keep.onchange = () => { store.set("japa:awake", keep.checked ? "1" : "0"); wake(); }; }
-    if (!japa.keys) {
-      japa.keys = true;
-      // Space or Enter counts a bead when nothing else has focus (page or open dialog)
-      document.addEventListener("keydown", (e) => {
-        if (e.key !== " " && e.key !== "Enter") return;
-        const t = e.target, tag = t && t.tagName;
-        if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA" || tag === "A" || (tag === "BUTTON" && !t.hasAttribute("data-japa-tap")) || !japa.scope) return;
-        const dlg = $("#japa"), onPage = $("main [data-japa-select]");
-        if (dlg && dlg.open && japa.scope === dlg || onPage && japa.scope !== dlg) { e.preventDefault(); $("[data-japa-tap]", japa.scope).click(); }
-      });
-    }
-    wake();
-  }
-  // keep the screen on while counting (Screen Wake Lock, where the browser has it)
-  let lock = null;
-  async function wake() {
-    const keep = $("[data-japa-awake]", japa.scope || document), on = !keep || keep.checked;
-    try {
-      if (lock && !on) { await lock.release(); lock = null; }
-      if (!lock && on && "wakeLock" in navigator && document.visibilityState === "visible") { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); }
-    } catch (e) { lock = null; }
-  }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && japa.scope) wake(); });
-  $("#japa") && $("#japa").addEventListener("close", async () => { try { if (lock) await lock.release(); } catch (e) { /* ignore */ } lock = null; });
-  function saveJapa() { if (japa.id) { const c = store.json("japacount", {}); c[japa.id] = japa.n; store.put("japacount", c); } }
-  function openJapa(id) {
-    const dlg = $("#japa"); if (!dlg || !pageData || !pageData.mantras) return;
-    const m = pageData.mantras[id]; japa.id = id; japa.n = store.json("japacount", {})[id] || 0;
-    $("#japa-title").textContent = T(m.en, m.hi); $("#japa-sa").innerHTML = nl(m.sa.split("\n")[0]);
-    bindJapa(dlg); japaRender(); dlg.showModal();
-  }
-  $("#japa") && $("#japa").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-  function renderBars() {
-    const bars = $("[data-japa-bars]"); if (!bars) return;
-    const log = store.json("japalog", {}), days = [];
-    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); days.push([d, log[k] || 0]); }
-    const max = Math.max(108, ...days.map((x) => x[1]));
-    const wd = lang() === "hi" ? ["र", "सो", "मं", "बु", "गु", "शु", "श"] : ["S", "M", "T", "W", "T", "F", "S"];
-    bars.innerHTML = days.map(([d, n]) => `<div class="barc"><div class="bar-v" style="height:${Math.max(3, (n / max) * 100)}%"></div><small>${wd[d.getDay()]}</small><span>${N(n)}</span></div>`).join("");
-    const total = days.reduce((a, x) => a + x[1], 0);
-    $("[data-japa-total]").innerHTML = Lh(`${total} repetitions this week · ${Math.floor(total / 108)} malas`, `इस सप्ताह ${devNum(total)} जप · ${devNum(Math.floor(total / 108))} माला`);
-  }
-  const jsel = $("[data-japa-select]");
-  if (jsel) {
-    const page = $("main");
-    jsel.value = store.get("japaMantra", jsel.value);
-    const pick = () => {
-      const id = jsel.value, m = pageData.mantras[id]; store.set("japaMantra", id);
-      japa.id = id; japa.n = store.json("japacount", {})[id] || 0;
-      $("[data-japa-text]").innerHTML = nl(m.sa); bindJapa(page); japaRender();
-    };
-    jsel.addEventListener("change", pick); pick();
-  }
 
   /* ---------- reader ---------- */
   const rw = $(".read-wrap");

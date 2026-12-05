@@ -667,32 +667,9 @@ body.listening .verse { cursor: pointer; }
 .nowtag { font: 600 .78rem/1 var(--sans); color: var(--kumkum); margin-left: 6px; }
 .slot-body { flex: 1; min-width: 0; }
 
-/* ---------- japa ---------- */
-.mala { position: relative; width: 260px; height: 260px; margin: 6px auto; }
-.mala.big { width: min(300px, 84vw); height: min(300px, 84vw); }
-.mala svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 62%; height: 62%; border-radius: 50%; border: 0; background: var(--kumkum); color: var(--accent-ink); display: grid; place-content: center; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.tap:active { background: color-mix(in srgb, var(--kumkum) 85%, #000); }
-.tap > span { font: 600 2.8rem/1 var(--serif); }
-.tap small { font-size: .84rem; opacity: .9; }
-.thread { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.bead { fill: color-mix(in srgb, #7a4a2a 16%, var(--card)); stroke: color-mix(in srgb, #7a4a2a 40%, transparent); stroke-width: .8; }
-.bead.on { fill: #8a4a1c; }
-.bead.cur { fill: var(--saffron); }
-.sumeru { fill: #9b2c1c; }
-.japa-actions { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
-.japa-pick { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 8px 0; font-weight: 600; }
-.japa-pick select { font: inherit; padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); max-width: 100%; }
-.japa-log { margin: 10px 0 40px; }
-.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 140px; align-items: end; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
-.barc { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 2px; font-size: .76rem; color: var(--muted); }
-.bar-v { width: 60%; border-radius: 3px 3px 0 0; background: var(--kumkum); min-height: 2px; }
-.japa-awake { margin: 4px 0 14px; font-size: .9rem; }
-.japa-awake label { font-weight: 600; margin-right: 6px; }
+/* ---------- dialogs ---------- */
 dialog { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); color: var(--ink); padding: 0; width: min(92vw, 400px); }
 dialog::backdrop { background: rgba(15, 12, 10, .5); }
-.japa-in { position: relative; padding: 20px; text-align: center; display: grid; gap: 8px; }
-.japa-in h2 { margin: 0 28px 0 0; font-size: 1.15rem; }
 .x { border: 0; background: transparent; font-size: 1.5rem; line-height: 1; color: var(--muted); }
 .x:hover { color: var(--accent); }
 .close { position: absolute; right: 10px; top: 8px; }

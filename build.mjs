@@ -489,16 +489,8 @@ function listing(kind, items, cardFn) {
   <div class="grid" data-list>${items.map(cardFn).join("\n")}</div>
   <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a></p>
 </div>
-${kind === "mantra" ? JAPA_DIALOG : ""}`, data: kind === "mantra" ? { mantras: Object.fromEntries(MANTRAS.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
+`, data: kind === "mantra" ? { mantras: Object.fromEntries(MANTRAS.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
 }
-const JAPA_DIALOG = `<dialog id="japa"><form method="dialog" class="japa-in">
-  <button class="x close" value="close" aria-label="Close">×</button>
-  <h2 id="japa-title"></h2><p id="japa-sa" class="sa"></p>
-  <div class="mala"><svg class="mala-svg" viewBox="0 0 260 260" aria-hidden="true"></svg><button type="button" class="tap" data-japa-tap aria-label="Count"><span data-japa-n>0</span><small>${L("of 108", "१०८ में से")}</small></button></div>
-  <p data-japa-rounds></p>
-  <div class="japa-actions"><button type="button" class="btn" data-japa-undo>${L("Undo", "पीछे")}</button><button type="button" class="btn" data-japa-reset>${L("Reset", "रीसेट")}</button></div>
-<p class="center japa-awake"><label><input type="checkbox" data-japa-awake checked> ${L("Keep the screen on while counting", "गिनते समय स्क्रीन चालू रखें")}</label> <span class="muted">${L("Space or Enter also counts a bead.", "स्पेस या एण्टर दबाने से भी एक मनका गिना जाता है।")}</span></p>
-</form></dialog>`;
 listing("mantra", MANTRAS, mantraCard);
 for (const k of TEXT_KINDS) listing(k, ALL.filter((t) => t.kind === k), (t) => textCard(t));
 
@@ -591,7 +583,7 @@ for (const t of ALL) {
   ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3><div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}
   ${fests.length ? `<section><h2 class="sec-title">${L("Festivals", "पर्व")}</h2><div class="fest-list">${fests.map((f) => `<a class="fest-row" href="/festivals/#${f.id}"><b>${Lo(f.t)}</b><span>${Lo(f.when)}</span></a>`).join("")}</div></section>` : ""}
 </div>
-${gm.length ? JAPA_DIALOG : ""}`, data: gm.length ? { mantras: Object.fromEntries(gm.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
+`, data: gm.length ? { mantras: Object.fromEntries(gm.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
   }
 }
 
@@ -703,19 +695,6 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
 </div>` });
   INDEX.push({ u: "/puja/", k: "tool", g: "", en: "Worship: puja, vrat, festivals, tirtha", hi: "पूजा: पूजा विधि, व्रत, पर्व, तीर्थ", x: "worship puja pooja vrat fast festival tirtha pilgrimage japa पूजा व्रत उपवास पर्व त्योहार तीर्थ जप" });
 }
-
-/* ---- japa ---- */
-page({ path: "/japa/", title: { en: "Japa Mala", hi: "जप माला" }, active: "/japa/", body: `
-<div class="wrap narrow">${crumbs([[null, { en: "Japa", hi: "जप" }]])}
-<header class="page-head center"><h1>${L("Japa Mala", "जप माला")}</h1><p>${L("Choose a mantra and tap the centre once for each repetition. 108 beads make one mala. Your daily count is kept on this device.", "मन्त्र चुनें और हर जप पर बीच में एक बार टैप करें। १०८ मनकों की एक माला होती है। आपकी दैनिक गिनती इसी डिवाइस पर रहती है।")}</p></header>
-<label class="japa-pick">${L("Mantra", "मन्त्र")} <select data-japa-select>${MANTRAS.map((m) => `<option value="${m.id}">${esc(m.t.en)} · ${esc(m.t.hi)}</option>`).join("")}</select></label>
-<p class="sa center" data-japa-text lang="sa"></p>
-<div class="mala big"><svg class="mala-svg" viewBox="0 0 260 260" aria-hidden="true"></svg><button type="button" class="tap" data-japa-tap aria-label="Count"><span data-japa-n>0</span><small>${L("of 108", "१०८ में से")}</small></button></div>
-<p class="center" data-japa-rounds></p>
-<div class="japa-actions"><button type="button" class="btn" data-japa-undo>${L("Undo", "पीछे")}</button><button type="button" class="btn" data-japa-reset>${L("Reset", "रीसेट")}</button></div>
-<p class="center japa-awake"><label><input type="checkbox" data-japa-awake checked> ${L("Keep the screen on while counting", "गिनते समय स्क्रीन चालू रखें")}</label> <span class="muted">${L("Space or Enter also counts a bead.", "स्पेस या एण्टर दबाने से भी एक मनका गिना जाता है।")}</span></p>
-<section class="japa-log"><h2 class="sec-title">${L("Your last 7 days", "पिछले ७ दिन")}</h2><div class="bars" data-japa-bars></div><p class="meta center" data-japa-total></p></section>
-</div>`, bodyClass: "japa-page", data: { mantras: Object.fromEntries(MANTRAS.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } });
 
 /* ---- learn Devanagari ---- */
 {
