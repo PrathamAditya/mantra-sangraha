@@ -120,6 +120,11 @@ test("text counts: times a day, counts by hand and paath from the reader", () =>
   _.reconcile();
   st = _.norm(JSON.parse(mem.sadhana));
   assert.equal(_.count(st, it, "2026-12-05", cx(_)), 4);
+  // an account sync that brings in old totals is not today's reading
+  mem.paath = JSON.stringify({ "hanuman-chalisa": 144 });
+  _.reconcile();
+  st = _.norm(JSON.parse(mem.sadhana));
+  assert.equal(_.count(st, it, "2026-12-05", cx(_)), 4);
   _.addCount(st, it.id, "2026-12-05", 7);
   assert.equal(_.count(st, it, "2026-12-05", cx(_)), 11);
   assert.equal(_.done(st, it, "2026-12-05", cx(_)), true);
@@ -286,6 +291,15 @@ test("export and import: JSON round trip, and merge by id and newest time", () =
   at("2026-12-05T04:00:00Z");
   _.addItem(w, { kind: "free", en: "Japa" });
   assert.equal(Object.keys(_.merge(m1, w).items).length, 1, "items added after the erase survive");
+  // restoring a downloaded copy after an erase brings it back, and later edits still win
+  at("2026-12-06T04:00:00Z");
+  const erased = _.norm(null); erased.wiped = _.nowT();
+  at("2026-12-06T05:00:00Z");
+  const back = _.restore(erased, JSON.parse(JSON.stringify(m1)));
+  assert.equal(Object.keys(back.items).length, 2);
+  assert.equal(_.ent(back, "2026-12-02", "d" + it.id), 1);
+  assert.ok(Object.values(back.items).every((x) => x.t > erased.wiped), "restored entries are newer than the erase");
+  same(_.merge(back, erased), back, "and survive a sync with the erased copy");
   // junk is dropped on import
   const junk = _.norm({ v: 1, items: { "../x": { kind: "text" }, abcd: { kind: "evil" } }, days: { "not-a-date": {}, "2026-12-01": { "dzzzz": "x" } } });
   same(junk.items, {}); same(junk.days, {});

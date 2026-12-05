@@ -133,6 +133,18 @@
     return out;
   }
 
+  // restoring a downloaded copy adds it to what is here. It is a deliberate act, so it also undoes an earlier erase:
+  // entries from the file that are older than the erase count as made just after it (the file's own erase is ignored)
+  function restore(local, file) {
+    local = norm(local); const inn = norm(file), w = local.wiped;
+    inn.wiped = w;
+    if (w) {
+      for (const f of ["items", "vows"]) for (const x of Object.values(inn[f])) if (x.t <= w) x.t = w + 1;
+      for (const e of Object.values(inn.days)) for (const x of Object.values(e)) if (x[1] <= w) x[1] = w + 1;
+    }
+    return merge(local, inn);
+  }
+
   /* ---------- storage ---------- */
   const ls = {
     get(k) { try { return G.localStorage.getItem(k); } catch (e) { return null; } },
@@ -414,7 +426,8 @@
       for (const [id, n] of Object.entries(paath)) {
         const k = "p" + h4(id), logged = ent(s, td, k) || 0;
         const extra = num(n) - num(seen.p[id]) - (logged - num(obj(seen.l)[id]));
-        if (extra > 0 && extra < 1000) { setEnt(s, td, k, logged + extra); changed = true; }
+        // a few readings since the last look are readings; a big jump at once is an account sync bringing in old totals
+        if (extra > 0 && extra <= 3) { setEnt(s, td, k, logged + extra); changed = true; }
       }
     }
     // seal days that are older than the detail window (at most once a day)
@@ -678,10 +691,10 @@
     // for other pages
     add, mountToday, read, onChange: (f) => listeners.push(f), upcoming,
     // for the /sadhana/ page and tests
-    _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, write, wipe, ls, ext,
+    _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, restore, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,
       ent, setEnt, reconcile, placeKey, japaUrl, japaLink, siteJapa, poll, whenEngine, markVrat, specOf, findItem, loadIndex,
-      Lh, Ng, esc, dateL, relDay, kindL, titleL, targetL, daysL, portionL, portionUrl, vowLine, vowTitle, ctxNow }
+      ordHi, Lh, Ng, esc, dateL, relDay, kindL, titleL, targetL, daysL, portionL, portionUrl, vowLine, vowTitle, ctxNow }
   };
   G.Sadhana = api;
   if (typeof document !== "undefined" && G.MS) {
