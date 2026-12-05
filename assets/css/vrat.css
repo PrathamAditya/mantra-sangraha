@@ -149,3 +149,4 @@
 .vr-dot { color: var(--muted); }
 .vr-card .vr-rule { font-size: .88rem; }
 .vr-alt-l { margin: 6px 0 -4px; font-size: .82rem; color: var(--muted); }
+.vr-table td:first-child, .vr-table th:first-child { width: 7em; }

@@ -227,10 +227,10 @@
     }
     return cache[k];
   }
-  function festDates(id, days) {
-    const k = "f" + days;
+  function festDates(ids, days) {
+    const k = "f" + days, want = [].concat(ids);
     if (!cache[k]) cache[k] = P.festivals(KEY, Date.now(), Date.now() + days * DAY);
-    return cache[k].filter((x) => x.id === id).map((x) => ({ y: x.y, m: x.m, d: x.d, wd: C.wd(x), end: x.end }));
+    return cache[k].filter((x) => want.includes(x.id)).map((x) => ({ y: x.y, m: x.m, d: x.d, wd: C.wd(x), fest: x.id }));
   }
   // dated occurrences of a vrat over the next `days` days
   function dates(id, days) {
@@ -247,6 +247,7 @@
   // the name shown for one occurrence (Ekadashi names, weekday pradosh, Angaraki etc.)
   function sub(id, o) {
     if (id === "ekadashi") { const n = ekName(o); return n ? Lh(`${esc(n.en)} Ekadashi`, `${esc(n.hi)} एकादशी`) : ""; }
+    if (o.fest && BY[id] && BY[id].calc.fest.length > 1 && DATA.fest && DATA.fest[o.fest]) return Lh(esc(DATA.fest[o.fest].en), esc(DATA.fest[o.fest].hi));
     if (id === "pradosh") { const w = C.wd(o); return w === 1 ? Lh("Soma pradosh", "सोम प्रदोष") : w === 2 ? Lh("Bhauma pradosh", "भौम प्रदोष") : w === 6 ? Lh("Shani pradosh", "शनि प्रदोष") : ""; }
     return "";
   }
@@ -277,7 +278,7 @@
     const list = dates(id, days).slice(0, n);
     if (!list.length) { el.innerHTML = v.calc && (v.calc.fest || v.calc.mas !== undefined || v.calc.ekName) ? `<p class="small muted">${Lh("No date in the next two years.", "अगले दो वर्षों में कोई तिथि नहीं।")}</p>` : ""; return; }
     if (el.dataset.full) { el.innerHTML = `<ol class="vr-dates">${list.map((o) => fullRow(id, o)).join("")}</ol>`; return; }
-    el.innerHTML = `<p class="vr-when-next"><span>${Lh("Next", "अगली तिथि")}</span> ${list.map((o) => { const s = sub(id, o); return `<b>${dateL(o, v.group === "annual")}</b>${s ? ` <small>(${s})</small>` : ""}`; }).join(Lh(", ", ", "))}</p>`;
+    el.innerHTML = `<p class="vr-when-next"><span class="vr-nx">${Lh("Next", "अगली तिथि")}</span> ${list.map((o) => { const s = sub(id, o); return `<b>${dateL(o, v.group === "annual")}</b>${s ? ` <small>(${s})</small>` : ""}`; }).join(Lh(", ", ", "))}</p>`;
   }
   // one row in the full list on a vrat's own page: date, tithi window, and for Ekadashi the name, Vaishnava day and parana
   function fullRow(id, o) {
@@ -288,7 +289,8 @@
     if (id === "ekadashi" && o.parana) {
       const pr = o.parana;
       h += `<br><small>${Lh("Parana (breaking the fast): ", "पारण: ")}${dateL(pr)}, `;
-      h += pr.to ? `${timeL(pr.from)}${Lh(" to ", " से ")}${timeL(pr.to)}${Lh("", " तक")}${pr.to < pr.dvEnd ? Lh(" (Dvadashi lasts till ", " (द्वादशी ") + dtL(pr.dvEnd) + Lh(")", " तक है)") : ""}`
+      const onDay = (ms) => { const l = P.local(place(), ms); return l.y === pr.y && l.m === pr.m && l.d === pr.d; };
+      h += pr.to ? `${timeL(pr.from)}${Lh(" to ", " से ")}${onDay(pr.to) ? timeL(pr.to) : dtL(pr.to)}${Lh("", " तक")}${pr.to < pr.dvEnd ? Lh(" (Dvadashi lasts till ", " (द्वादशी ") + dtL(pr.dvEnd) + Lh(")", " तक है)") : ""}`
         : `${Lh("after ", "")}${timeL(pr.from)}${Lh("", " के बाद")}${Lh(" (Dvadashi ended at ", " (द्वादशी ") + dtL(pr.dvEnd) + Lh(")", " पर समाप्त)")}`;
       h += `</small>`;
       if (o.vDiff) h += `<br><small class="vr-vaish">${o.viddha ? Lh("Dashami runs at arunodaya on this day, so Vaishnavas fast the next day, ", "इस दिन अरुणोदय में दशमी है, इसलिए वैष्णव अगले दिन व्रत रखते हैं, ") : Lh("Ekadashi also holds at the next sunrise; Vaishnavas and ascetics fast the next day, ", "एकादशी अगले सूर्योदय पर भी है; वैष्णव और संन्यासी अगले दिन व्रत रखते हैं, ")}${dateL(o.vaishnava)}${Lh(".", "।")}</small>`;
