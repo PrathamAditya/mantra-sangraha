@@ -35,24 +35,26 @@ export default function (H) {
   }
 
   /* ---------- the dot plot ---------- */
-  // equirectangular, x shrunk by cos(mid-latitude) so shapes are not stretched; the frame fits the page's points, on a 5° grid
+  // equirectangular, x shrunk by cos(mid-latitude) so shapes are not stretched; the frame fits the page's points, on a 5° (or 1°) grid
   function frame(pts) {
     const la = pts.map((p) => p.ll[0]), lo = pts.map((p) => p.ll[1]);
-    let lat0 = Math.min(...la) - 1.5, lat1 = Math.max(...la) + 1.5, lon0 = Math.min(...lo) - 1.5, lon1 = Math.max(...lo) + 1.5;
+    const span = Math.max(Math.max(...la) - Math.min(...la), Math.max(...lo) - Math.min(...lo)), pad = Math.min(1.5, Math.max(0.3, span * 0.12));
+    let lat0 = Math.min(...la) - pad, lat1 = Math.max(...la) + pad, lon0 = Math.min(...lo) - pad, lon1 = Math.max(...lo) + pad;
     const grow = (a, b, min) => (b - a < min ? [(a + b) / 2 - min / 2, (a + b) / 2 + min / 2] : [a, b]);
-    [lat0, lat1] = grow(lat0, lat1, 10); [lon0, lon1] = grow(lon0, lon1, 10);
-    const cx = Math.cos(((lat0 + lat1) / 2) * Math.PI / 180), PAD = 34, WIDTH = 480;
+    [lat0, lat1] = grow(lat0, lat1, 1.6); [lon0, lon1] = grow(lon0, lon1, 1.6);
+    const big = Math.max(lat1 - lat0, lon1 - lon0), step = big <= 3 ? 0.5 : big <= 8 ? 1 : 5;   // finer grid for a small region such as the Himalayan shrines
+    const cx = Math.cos(((lat0 + lat1) / 2) * Math.PI / 180), PAD = 40, WIDTH = 480;
     const K = WIDTH / ((lon1 - lon0) * cx);
     const X = (lon) => PAD + (lon - lon0) * K * cx, Y = (lat) => 10 + (lat1 - lat) * K;
-    return { lat0, lat1, lon0, lon1, X, Y, PAD, W: Math.round(X(lon1) + 10), H: Math.round(Y(lat0) + 26) };
+    return { lat0, lat1, lon0, lon1, step, X, Y, PAD, W: Math.round(X(lon1) + 10), H: Math.round(Y(lat0) + 26) };
   }
   function grid(F) {
-    const { X, Y, PAD, W, H, lat0, lat1, lon0, lon1 } = F, top = 10, bot = Y(lat0), right = X(lon1);
+    const { X, Y, PAD, W, H, lat0, lat1, lon0, lon1, step } = F, top = 10, bot = Y(lat0), right = X(lon1);
     let g = `<rect x="${PAD}" y="${top}" width="${(right - PAD).toFixed(1)}" height="${(bot - top).toFixed(1)}" class="tr-frame"/>`, en = "", hi = "";
-    for (let lon = Math.ceil(lon0 / 5) * 5; lon < lon1; lon += 5) { const x = X(lon).toFixed(1); g += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bot.toFixed(1)}"/>`;
-      en += `<text x="${x}" y="${H - 8}" text-anchor="middle">${lon}°E</text>`; hi += `<text x="${x}" y="${H - 8}" text-anchor="middle">${devNum(lon)}° पू</text>`; }
-    for (let lat = Math.ceil(lat0 / 5) * 5; lat < lat1; lat += 5) { const y = Y(lat).toFixed(1); g += `<line x1="${PAD}" y1="${y}" x2="${right.toFixed(1)}" y2="${y}"/>`;
-      en += `<text x="${PAD - 4}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${lat}°N</text>`; hi += `<text x="${PAD - 4}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${devNum(lat)}° उ</text>`; }
+    for (let lon = Math.ceil(lon0 / step) * step; lon < lon1; lon += step) { const x = X(lon).toFixed(1); g += `<line x1="${x}" y1="${top}" x2="${x}" y2="${bot.toFixed(1)}"/>`;
+      const v = +lon.toFixed(1); en += `<text x="${x}" y="${H - 8}" text-anchor="middle">${v}°E</text>`; hi += `<text x="${x}" y="${H - 8}" text-anchor="middle">${devNum(v)}° पू</text>`; }
+    for (let lat = Math.ceil(lat0 / step) * step; lat < lat1; lat += step) { const y = Y(lat).toFixed(1); g += `<line x1="${PAD}" y1="${y}" x2="${right.toFixed(1)}" y2="${y}"/>`;
+      const v = +lat.toFixed(1); en += `<text x="${PAD - 4}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${v}°N</text>`; hi += `<text x="${PAD - 4}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${devNum(v)}° उ</text>`; }
     return `<g class="tr-grid">${g}</g><g class="tr-axis l-en">${en}</g><g class="tr-axis l-hi" lang="hi">${hi}</g>`;
   }
   // numbered labels: try right, left, above, below; skip a side that overlaps a label already placed or a dot
