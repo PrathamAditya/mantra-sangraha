@@ -1,0 +1,4568 @@
+{
+"source":"Drik Panchang (drikpanchang.com), pages fetched 5 Dec 2026: day panchang for 5 places, and the 2026 and 2027 vrat lists and sankranti list for New Delhi (geoname 1261481). Times are local, as printed (to the minute).",
+"days":[
+{
+"place":"chennai",
+"geonameid":1264527,
+"date":"2026-12-07",
+"lat":13.08778,
+"lon":80.27833,
+"elevation":"14 m",
+"sunrise":"2026-12-07 06:19",
+"sunset":"2026-12-07 17:42",
+"moonrise":"2026-12-08 05:38",
+"moonset":"2026-12-07 16:13",
+"tithi":[
+{
+"name":"Chaturdashi",
+"end":"2026-12-08 04:12"
+},
+{
+"name":"Amavasya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Vishakha",
+"end":"2026-12-07 15:48"
+},
+{
+"name":"Anuradha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Atiganda",
+"end":"2026-12-07 07:47"
+},
+{
+"name":"Sukarma",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Vishti",
+"end":"2026-12-07 15:14"
+},
+{
+"name":"Shakuni",
+"end":"2026-12-08 04:12"
+},
+{
+"name":"Chatushpada",
+"end":null
+}
+],
+"weekday":"Somawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Margashirsha",
+"amanta":"Kartika",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Tula upto 09:14 AM",
+"Vrishchika"
+],
+"sunsign":"Vrishchika",
+"vedicRitu":"Sharad",
+"drikRitu":"Hemant",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"11 Hours 23 Mins 12 Secs",
+"ratrimana":"12 Hours 37 Mins 21 Secs",
+"brahma":[
+"2026-12-07 04:38",
+"2026-12-07 05:28"
+],
+"abhijit":[
+"2026-12-07 11:38",
+"2026-12-07 12:23"
+],
+"vijaya":[
+"2026-12-07 13:54",
+"2026-12-07 14:40"
+],
+"godhuli":[
+"2026-12-07 17:40",
+"2026-12-07 18:05"
+],
+"nishita":[
+"2026-12-07 23:35",
+"2026-12-08 00:26"
+],
+"rahu":[
+"2026-12-07 07:44",
+"2026-12-07 09:10"
+],
+"yamaganda":[
+"2026-12-07 10:35",
+"2026-12-07 12:00"
+],
+"gulika":[
+"2026-12-07 13:26",
+"2026-12-07 14:51"
+],
+"pratahSandhya":[
+"2026-12-07 05:03",
+"2026-12-07 06:19"
+],
+"sayahnaSandhya":[
+"2026-12-07 17:42",
+"2026-12-07 18:58"
+]
+},
+{
+"place":"chennai",
+"geonameid":1264527,
+"date":"2027-02-10",
+"lat":13.08778,
+"lon":80.27833,
+"elevation":"14 m",
+"sunrise":"2027-02-10 06:33",
+"sunset":"2027-02-10 18:13",
+"moonrise":"2027-02-10 08:45",
+"moonset":"2027-02-10 21:08",
+"tithi":[
+{
+"name":"Chaturthi",
+"end":"2027-02-11 03:04"
+},
+{
+"name":"Panchami",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Bhadrapada",
+"end":"2027-02-11 04:56"
+},
+{
+"name":"Revati",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Siddha",
+"end":"2027-02-10 21:13"
+},
+{
+"name":"Sadhya",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Vanija",
+"end":"2027-02-10 14:45"
+},
+{
+"name":"Vishti",
+"end":"2027-02-11 03:04"
+},
+{
+"name":"Bava",
+"end":null
+}
+],
+"weekday":"Budhawara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Magha",
+"amanta":"Magha",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Meena"
+],
+"sunsign":"Makara",
+"vedicRitu":"Shishir",
+"drikRitu":"Shishir",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"11 Hours 39 Mins 42 Secs",
+"ratrimana":"12 Hours 19 Mins 59 Secs",
+"brahma":[
+"2027-02-10 04:55",
+"2027-02-10 05:44"
+],
+"abhijit":"None",
+"vijaya":[
+"2027-02-10 14:20",
+"2027-02-10 15:06"
+],
+"godhuli":[
+"2027-02-10 18:11",
+"2027-02-10 18:36"
+],
+"nishita":[
+"2027-02-10 23:58",
+"2027-02-11 00:48"
+],
+"rahu":[
+"2027-02-10 12:23",
+"2027-02-10 13:51"
+],
+"yamaganda":[
+"2027-02-10 08:01",
+"2027-02-10 09:28"
+],
+"gulika":[
+"2027-02-10 10:56",
+"2027-02-10 12:23"
+],
+"pratahSandhya":[
+"2027-02-10 05:19",
+"2027-02-10 06:33"
+],
+"sayahnaSandhya":[
+"2027-02-10 18:13",
+"2027-02-10 19:27"
+]
+},
+{
+"place":"chennai",
+"geonameid":1264527,
+"date":"2027-08-15",
+"lat":13.08778,
+"lon":80.27833,
+"elevation":"14 m",
+"sunrise":"2027-08-15 05:56",
+"sunset":"2027-08-15 18:30",
+"moonrise":"2027-08-15 17:19",
+"moonset":"2027-08-16 04:54",
+"tithi":[
+{
+"name":"Trayodashi",
+"end":"2027-08-15 07:53"
+},
+{
+"name":"Chaturdashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Ashadha",
+"end":"2027-08-15 20:27"
+},
+{
+"name":"Shravana",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Ayushmana",
+"end":"2027-08-15 23:36"
+},
+{
+"name":"Saubhagya",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Taitila",
+"end":"2027-08-15 07:53"
+},
+{
+"name":"Garaja",
+"end":"2027-08-15 21:11"
+},
+{
+"name":"Vanija",
+"end":null
+}
+],
+"weekday":"Raviwara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Shravana",
+"amanta":"Shravana",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Makara"
+],
+"sunsign":"Karka",
+"vedicRitu":"Varsha",
+"drikRitu":"Varsha",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"12 Hours 33 Mins 44 Secs",
+"ratrimana":"11 Hours 26 Mins 22 Secs",
+"brahma":[
+"2027-08-15 04:25",
+"2027-08-15 05:11"
+],
+"abhijit":[
+"2027-08-15 11:48",
+"2027-08-15 12:38"
+],
+"vijaya":[
+"2027-08-15 14:19",
+"2027-08-15 15:09"
+],
+"godhuli":[
+"2027-08-15 18:30",
+"2027-08-15 18:53"
+],
+"nishita":[
+"2027-08-15 23:51",
+"2027-08-16 00:36"
+],
+"rahu":[
+"2027-08-15 16:56",
+"2027-08-15 18:30"
+],
+"yamaganda":[
+"2027-08-15 12:13",
+"2027-08-15 13:48"
+],
+"gulika":[
+"2027-08-15 15:22",
+"2027-08-15 16:56"
+],
+"pratahSandhya":[
+"2027-08-15 04:48",
+"2027-08-15 05:56"
+],
+"sayahnaSandhya":[
+"2027-08-15 18:30",
+"2027-08-15 19:39"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2026-05-10",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2026-05-10 05:34",
+"sunset":"2026-05-10 19:02",
+"moonrise":"2026-05-11 01:50",
+"moonset":"2026-05-10 12:20",
+"tithi":[
+{
+"name":"Ashtami",
+"end":"2026-05-10 15:06"
+},
+{
+"name":"Navami",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Dhanishtha",
+"end":"2026-05-11 00:50"
+},
+{
+"name":"Shatabhisha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Brahma",
+"end":"2026-05-11 02:09"
+},
+{
+"name":"Indra",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Kaulava",
+"end":"2026-05-10 15:06"
+},
+{
+"name":"Taitila",
+"end":"2026-05-11 03:21"
+},
+{
+"name":"Garaja",
+"end":null
+}
+],
+"weekday":"Raviwara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Jyeshtha",
+"amanta":"Vaishakha",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Makara upto 12:12 PM",
+"Kumbha"
+],
+"sunsign":"Mesha",
+"vedicRitu":"Vasant",
+"drikRitu":"Grishma",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"13 Hours 28 Mins 04 Secs",
+"ratrimana":"10 Hours 31 Mins 14 Secs",
+"brahma":[
+"2026-05-10 04:09",
+"2026-05-10 04:51"
+],
+"abhijit":[
+"2026-05-10 11:51",
+"2026-05-10 12:45"
+],
+"vijaya":[
+"2026-05-10 14:32",
+"2026-05-10 15:26"
+],
+"godhuli":[
+"2026-05-10 19:00",
+"2026-05-10 19:22"
+],
+"nishita":[
+"2026-05-10 23:56",
+"2026-05-11 00:38"
+],
+"rahu":[
+"2026-05-10 17:21",
+"2026-05-10 19:02"
+],
+"yamaganda":[
+"2026-05-10 12:18",
+"2026-05-10 13:59"
+],
+"gulika":[
+"2026-05-10 15:40",
+"2026-05-10 17:21"
+],
+"pratahSandhya":[
+"2026-05-10 04:30",
+"2026-05-10 05:34"
+],
+"sayahnaSandhya":[
+"2026-05-10 19:02",
+"2026-05-10 20:05"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2026-06-10",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2026-06-10 05:23",
+"sunset":"2026-06-10 19:19",
+"moonrise":"2026-06-11 01:53",
+"moonset":"2026-06-10 14:05",
+"tithi":[
+{
+"name":"Dashami",
+"end":"2026-06-11 00:57"
+},
+{
+"name":"Ekadashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Bhadrapada",
+"end":"2026-06-10 09:21"
+},
+{
+"name":"Revati",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Ayushmana",
+"end":"2026-06-10 06:30"
+},
+{
+"name":"Saubhagya",
+"end":"2026-06-11 04:03"
+},
+{
+"name":"Shobhana",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Vanija",
+"end":"2026-06-10 13:52"
+},
+{
+"name":"Vishti",
+"end":"2026-06-11 00:57"
+},
+{
+"name":"Bava",
+"end":null
+}
+],
+"weekday":"Budhawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Jyeshtha (Adhik)",
+"amanta":"Jyeshtha (Adhik)",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Meena"
+],
+"sunsign":"Vrishabha",
+"vedicRitu":"Grishma",
+"drikRitu":"Grishma",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"13 Hours 55 Mins 54 Secs",
+"ratrimana":"10 Hours 04 Mins 05 Secs",
+"brahma":[
+"2026-06-10 04:02",
+"2026-06-10 04:42"
+],
+"abhijit":"None",
+"vijaya":[
+"2026-06-10 14:40",
+"2026-06-10 15:36"
+],
+"godhuli":[
+"2026-06-10 19:17",
+"2026-06-10 19:37"
+],
+"nishita":[
+"2026-06-11 00:01",
+"2026-06-11 00:41"
+],
+"rahu":[
+"2026-06-10 12:21",
+"2026-06-10 14:05"
+],
+"yamaganda":[
+"2026-06-10 07:07",
+"2026-06-10 08:52"
+],
+"gulika":[
+"2026-06-10 10:36",
+"2026-06-10 12:21"
+],
+"pratahSandhya":[
+"2026-06-10 04:22",
+"2026-06-10 05:23"
+],
+"sayahnaSandhya":[
+"2026-06-10 19:19",
+"2026-06-10 20:19"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2026-12-05",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2026-12-05 06:59",
+"sunset":"2026-12-05 17:24",
+"moonrise":"2026-12-06 04:33",
+"moonset":"2026-12-05 14:36",
+"tithi":[
+{
+"name":"Dwadashi",
+"end":"2026-12-06 00:51"
+},
+{
+"name":"Trayodashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Chitra",
+"end":"2026-12-05 11:48"
+},
+{
+"name":"Swati",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Saubhagya",
+"end":"2026-12-05 07:53"
+},
+{
+"name":"Shobhana",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Kaulava",
+"end":"2026-12-05 12:15"
+},
+{
+"name":"Taitila",
+"end":"2026-12-06 00:51"
+},
+{
+"name":"Garaja",
+"end":null
+}
+],
+"weekday":"Shaniwara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Margashirsha",
+"amanta":"Kartika",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Tula"
+],
+"sunsign":"Vrishchika",
+"vedicRitu":"Sharad",
+"drikRitu":"Hemant",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"10 Hours 24 Mins 41 Secs",
+"ratrimana":"13 Hours 36 Mins 02 Secs",
+"brahma":[
+"2026-12-05 05:11",
+"2026-12-05 06:05"
+],
+"abhijit":[
+"2026-12-05 11:51",
+"2026-12-05 12:32"
+],
+"vijaya":[
+"2026-12-05 13:56",
+"2026-12-05 14:37"
+],
+"godhuli":[
+"2026-12-05 17:21",
+"2026-12-05 17:49"
+],
+"nishita":[
+"2026-12-05 23:45",
+"2026-12-06 00:39"
+],
+"rahu":[
+"2026-12-05 09:35",
+"2026-12-05 10:54"
+],
+"yamaganda":[
+"2026-12-05 13:30",
+"2026-12-05 14:48"
+],
+"gulika":[
+"2026-12-05 06:59",
+"2026-12-05 08:17"
+],
+"pratahSandhya":[
+"2026-12-05 05:38",
+"2026-12-05 06:59"
+],
+"sayahnaSandhya":[
+"2026-12-05 17:24",
+"2026-12-05 18:46"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2027-01-15",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2027-01-15 07:15",
+"sunset":"2027-01-15 17:46",
+"moonrise":"2027-01-15 11:21",
+"moonset":"2027-01-16 00:32",
+"tithi":[
+{
+"name":"Saptami",
+"end":"2027-01-15 14:13"
+},
+{
+"name":"Ashtami",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Revati",
+"end":"2027-01-15 23:51"
+},
+{
+"name":"Ashwini",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Shiva",
+"end":"2027-01-15 16:18"
+},
+{
+"name":"Siddha",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Vanija",
+"end":"2027-01-15 14:13"
+},
+{
+"name":"Vishti",
+"end":"2027-01-16 02:03"
+},
+{
+"name":"Bava",
+"end":null
+}
+],
+"weekday":"Shukrawara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Pausha",
+"amanta":"Pausha",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Meena upto 11:51 PM",
+"Mesha"
+],
+"sunsign":"Makara",
+"vedicRitu":"Hemant",
+"drikRitu":"Shishir",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"10 Hours 30 Mins 55 Secs",
+"ratrimana":"13 Hours 28 Mins 57 Secs",
+"brahma":[
+"2027-01-15 05:27",
+"2027-01-15 06:21"
+],
+"abhijit":[
+"2027-01-15 12:09",
+"2027-01-15 12:52"
+],
+"vijaya":[
+"2027-01-15 14:16",
+"2027-01-15 14:58"
+],
+"godhuli":[
+"2027-01-15 17:43",
+"2027-01-15 18:10"
+],
+"nishita":[
+"2027-01-16 00:03",
+"2027-01-16 00:57"
+],
+"rahu":[
+"2027-01-15 11:12",
+"2027-01-15 12:31"
+],
+"yamaganda":[
+"2027-01-15 15:08",
+"2027-01-15 16:27"
+],
+"gulika":[
+"2027-01-15 08:34",
+"2027-01-15 09:53"
+],
+"pratahSandhya":[
+"2027-01-15 05:54",
+"2027-01-15 07:15"
+],
+"sayahnaSandhya":[
+"2027-01-15 17:46",
+"2027-01-15 19:07"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2027-03-21",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2027-03-21 06:24",
+"sunset":"2027-03-21 18:33",
+"moonrise":"2027-03-21 17:38",
+"moonset":"2027-03-22 05:56",
+"tithi":[
+{
+"name":"Chaturdashi",
+"end":"2027-03-21 18:21"
+},
+{
+"name":"Purnima",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Purva Phalguni",
+"end":"2027-03-21 22:06"
+},
+{
+"name":"Uttara Phalguni",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Shula",
+"end":"2027-03-21 16:58"
+},
+{
+"name":"Ganda",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2027-03-21 07:31"
+},
+{
+"name":"Vanija",
+"end":"2027-03-21 18:21"
+},
+{
+"name":"Vishti",
+"end":"2027-03-22 05:14"
+},
+{
+"name":"Bava",
+"end":null
+}
+],
+"weekday":"Raviwara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Phalguna",
+"amanta":"Phalguna",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Simha upto 03:44 AM , Mar 22",
+"Kanya"
+],
+"sunsign":"Meena",
+"vedicRitu":"Shishir",
+"drikRitu":"Vasant",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"12 Hours 08 Mins 12 Secs",
+"ratrimana":"11 Hours 50 Mins 38 Secs",
+"brahma":[
+"2027-03-21 04:49",
+"2027-03-21 05:37"
+],
+"abhijit":[
+"2027-03-21 12:04",
+"2027-03-21 12:53"
+],
+"vijaya":[
+"2027-03-21 14:30",
+"2027-03-21 15:18"
+],
+"godhuli":[
+"2027-03-21 18:31",
+"2027-03-21 18:55"
+],
+"nishita":[
+"2027-03-22 00:04",
+"2027-03-22 00:52"
+],
+"rahu":[
+"2027-03-21 17:02",
+"2027-03-21 18:33"
+],
+"yamaganda":[
+"2027-03-21 12:29",
+"2027-03-21 14:00"
+],
+"gulika":[
+"2027-03-21 15:31",
+"2027-03-21 17:02"
+],
+"pratahSandhya":[
+"2027-03-21 05:13",
+"2027-03-21 06:24"
+],
+"sayahnaSandhya":[
+"2027-03-21 18:33",
+"2027-03-21 19:44"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2027-06-21",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2027-06-21 05:24",
+"sunset":"2027-06-21 19:22",
+"moonrise":"2027-06-21 21:22",
+"moonset":"2027-06-21 07:01",
+"tithi":[
+{
+"name":"Dwitiya",
+"end":"2027-06-21 10:35"
+},
+{
+"name":"Tritiya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Ashadha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Brahma",
+"end":"2027-06-21 07:51"
+},
+{
+"name":"Indra",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2027-06-21 10:35"
+},
+{
+"name":"Vanija",
+"end":"2027-06-21 23:50"
+},
+{
+"name":"Vishti",
+"end":null
+}
+],
+"weekday":"Somawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Ashadha",
+"amanta":"Jyeshtha",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Dhanu upto 11:49 AM",
+"Makara"
+],
+"sunsign":"Mithuna",
+"vedicRitu":"Grishma",
+"drikRitu":"Grishma",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"13 Hours 58 Mins 11 Secs",
+"ratrimana":"10 Hours 02 Mins 01 Sec",
+"brahma":[
+"2027-06-21 04:04",
+"2027-06-21 04:44"
+],
+"abhijit":[
+"2027-06-21 11:55",
+"2027-06-21 12:51"
+],
+"vijaya":[
+"2027-06-21 14:43",
+"2027-06-21 15:38"
+],
+"godhuli":[
+"2027-06-21 19:21",
+"2027-06-21 19:41"
+],
+"nishita":[
+"2027-06-22 00:03",
+"2027-06-22 00:43"
+],
+"rahu":[
+"2027-06-21 07:09",
+"2027-06-21 08:53"
+],
+"yamaganda":[
+"2027-06-21 10:38",
+"2027-06-21 12:23"
+],
+"gulika":[
+"2027-06-21 14:08",
+"2027-06-21 15:52"
+],
+"pratahSandhya":[
+"2027-06-21 04:24",
+"2027-06-21 05:24"
+],
+"sayahnaSandhya":[
+"2027-06-21 19:22",
+"2027-06-21 20:22"
+]
+},
+{
+"place":"delhi",
+"geonameid":1261481,
+"date":"2027-09-10",
+"lat":28.63556,
+"lon":77.22444,
+"elevation":"212 m",
+"sunrise":"2027-09-10 06:03",
+"sunset":"2027-09-10 18:33",
+"moonrise":"2027-09-10 15:20",
+"moonset":"2027-09-11 01:39",
+"tithi":[
+{
+"name":"Dashami",
+"end":"2027-09-10 17:00"
+},
+{
+"name":"Ekadashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Purva Ashadha",
+"end":"2027-09-10 23:50"
+},
+{
+"name":"Uttara Ashadha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Saubhagya",
+"end":"2027-09-11 05:38"
+},
+{
+"name":"Shobhana",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2027-09-10 17:00"
+},
+{
+"name":"Vanija",
+"end":null
+}
+],
+"weekday":"Shukrawara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Bhadrapada",
+"amanta":"Bhadrapada",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Dhanu"
+],
+"sunsign":"Simha",
+"vedicRitu":"Varsha",
+"drikRitu":"Sharad",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"12 Hours 29 Mins 19 Secs",
+"ratrimana":"11 Hours 31 Mins 09 Secs",
+"brahma":[
+"2027-09-10 04:31",
+"2027-09-10 05:17"
+],
+"abhijit":[
+"2027-09-10 11:53",
+"2027-09-10 12:43"
+],
+"vijaya":[
+"2027-09-10 14:23",
+"2027-09-10 15:13"
+],
+"godhuli":[
+"2027-09-10 18:33",
+"2027-09-10 18:56"
+],
+"nishita":[
+"2027-09-10 23:55",
+"2027-09-11 00:41"
+],
+"rahu":[
+"2027-09-10 10:44",
+"2027-09-10 12:18"
+],
+"yamaganda":[
+"2027-09-10 15:25",
+"2027-09-10 16:59"
+],
+"gulika":[
+"2027-09-10 07:37",
+"2027-09-10 09:11"
+],
+"pratahSandhya":[
+"2027-09-10 04:54",
+"2027-09-10 06:03"
+],
+"sayahnaSandhya":[
+"2027-09-10 18:33",
+"2027-09-10 19:42"
+]
+},
+{
+"place":"london",
+"geonameid":2643743,
+"date":"2026-12-08",
+"lat":51.50833,
+"lon":-0.12556,
+"elevation":"25 m",
+"sunrise":"2026-12-08 07:53",
+"sunset":"2026-12-08 15:52",
+"moonrise":"2026-12-08 08:00",
+"moonset":"2026-12-08 14:42",
+"tithi":[
+{
+"name":"Amavasya",
+"end":"2026-12-09 00:51"
+},
+{
+"name":"Pratipada",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Anuradha",
+"end":"2026-12-08 12:46"
+},
+{
+"name":"Jyeshtha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Dhriti",
+"end":"2026-12-09 03:10"
+},
+{
+"name":"Shula",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Chatushpada",
+"end":"2026-12-08 11:44"
+},
+{
+"name":"Nagava",
+"end":"2026-12-09 00:51"
+},
+{
+"name":"Kinstughna",
+"end":null
+}
+],
+"weekday":"Mangalawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Margashirsha",
+"amanta":"Kartika",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Vrishchika"
+],
+"sunsign":"Vrishchika",
+"vedicRitu":"Sharad",
+"drikRitu":"Hemant",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"07 Hours 59 Mins 12 Secs",
+"ratrimana":"16 Hours 01 Min 54 Secs",
+"brahma":[
+"2026-12-08 05:45",
+"2026-12-08 06:49"
+],
+"abhijit":[
+"2026-12-08 11:36",
+"2026-12-08 12:08"
+],
+"vijaya":[
+"2026-12-08 13:12",
+"2026-12-08 13:44"
+],
+"godhuli":[
+"2026-12-08 15:48",
+"2026-12-08 16:20"
+],
+"nishita":[
+"2026-12-08 23:21",
+"2026-12-09 00:25"
+],
+"rahu":[
+"2026-12-08 13:52",
+"2026-12-08 14:52"
+],
+"yamaganda":[
+"2026-12-08 09:52",
+"2026-12-08 10:52"
+],
+"gulika":[
+"2026-12-08 11:52",
+"2026-12-08 12:52"
+],
+"pratahSandhya":[
+"2026-12-08 06:17",
+"2026-12-08 07:53"
+],
+"sayahnaSandhya":[
+"2026-12-08 15:52",
+"2026-12-08 17:28"
+]
+},
+{
+"place":"london",
+"geonameid":2643743,
+"date":"2027-06-21",
+"lat":51.50833,
+"lon":-0.12556,
+"elevation":"25 m",
+"sunrise":"2027-06-21 04:43",
+"sunset":"2027-06-21 21:22",
+"moonrise":"2027-06-21 23:19",
+"moonset":"2027-06-21 06:32",
+"tithi":[
+{
+"name":"Dwitiya",
+"end":"2027-06-21 06:05"
+},
+{
+"name":"Tritiya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Ashadha",
+"end":"2027-06-22 03:38"
+},
+{
+"name":"Shravana",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Indra",
+"end":"2027-06-22 04:25"
+},
+{
+"name":"Vaidhriti",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2027-06-21 06:05"
+},
+{
+"name":"Vanija",
+"end":"2027-06-21 19:20"
+},
+{
+"name":"Vishti",
+"end":null
+}
+],
+"weekday":"Somawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Ashadha",
+"amanta":"Jyeshtha",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Dhanu upto 07:19 AM",
+"Makara"
+],
+"sunsign":"Mithuna",
+"vedicRitu":"Grishma",
+"drikRitu":"Grishma",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"16 Hours 38 Mins 28 Secs",
+"ratrimana":"07 Hours 21 Mins 44 Secs",
+"brahma":[
+"2027-06-21 03:44",
+"2027-06-21 04:14"
+],
+"abhijit":[
+"2027-06-21 12:29",
+"2027-06-21 13:36"
+],
+"vijaya":[
+"2027-06-21 15:49",
+"2027-06-21 16:55"
+],
+"godhuli":[
+"2027-06-21 21:19",
+"2027-06-21 21:34"
+],
+"nishita":[
+"2027-06-22 00:48",
+"2027-06-22 01:17"
+],
+"rahu":[
+"2027-06-21 06:48",
+"2027-06-21 08:53"
+],
+"yamaganda":[
+"2027-06-21 10:57",
+"2027-06-21 13:02"
+],
+"gulika":[
+"2027-06-21 15:07",
+"2027-06-21 17:12"
+],
+"pratahSandhya":[
+"2027-06-21 03:59",
+"2027-06-21 04:43"
+],
+"sayahnaSandhya":[
+"2027-06-21 21:22",
+"2027-06-21 22:06"
+]
+},
+{
+"place":"london",
+"geonameid":2643743,
+"date":"2027-10-05",
+"lat":51.50833,
+"lon":-0.12556,
+"elevation":"25 m",
+"sunrise":"2027-10-05 07:07",
+"sunset":"2027-10-05 18:30",
+"moonrise":"2027-10-05 14:09",
+"moonset":"2027-10-05 20:48",
+"tithi":[
+{
+"name":"Shashthi",
+"end":"2027-10-05 22:02"
+},
+{
+"name":"Saptami",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Jyeshtha",
+"end":"2027-10-05 21:45"
+},
+{
+"name":"Mula",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Ayushmana",
+"end":"2027-10-05 07:13"
+},
+{
+"name":"Saubhagya",
+"end":"2027-10-06 07:08"
+},
+{
+"name":"Shobhana",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Kaulava",
+"end":"2027-10-05 09:28"
+},
+{
+"name":"Taitila",
+"end":"2027-10-05 22:02"
+},
+{
+"name":"Garaja",
+"end":null
+}
+],
+"weekday":"Mangalawara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Ashwina",
+"amanta":"Ashwina",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Vrishchika upto 09:45 PM",
+"Dhanu"
+],
+"sunsign":"Kanya",
+"vedicRitu":"Sharad",
+"drikRitu":"Sharad",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"11 Hours 22 Mins 38 Secs",
+"ratrimana":"12 Hours 39 Mins 00 Secs",
+"brahma":[
+"2027-10-05 05:27",
+"2027-10-05 06:17"
+],
+"abhijit":[
+"2027-10-05 12:26",
+"2027-10-05 13:11"
+],
+"vijaya":[
+"2027-10-05 14:42",
+"2027-10-05 15:28"
+],
+"godhuli":[
+"2027-10-05 18:30",
+"2027-10-05 18:55"
+],
+"nishita":[
+"2027-10-06 00:24",
+"2027-10-06 01:15"
+],
+"rahu":[
+"2027-10-05 15:39",
+"2027-10-05 17:05"
+],
+"yamaganda":[
+"2027-10-05 09:58",
+"2027-10-05 11:23"
+],
+"gulika":[
+"2027-10-05 12:49",
+"2027-10-05 14:14"
+],
+"pratahSandhya":[
+"2027-10-05 05:52",
+"2027-10-05 07:07"
+],
+"sayahnaSandhya":[
+"2027-10-05 18:30",
+"2027-10-05 19:46"
+]
+},
+{
+"place":"mumbai",
+"geonameid":1275339,
+"date":"2026-12-06",
+"lat":19.07278,
+"lon":72.8825,
+"elevation":"8 m",
+"sunrise":"2026-12-06 06:58",
+"sunset":"2026-12-06 18:00",
+"moonrise":"2026-12-07 05:28",
+"moonset":"2026-12-06 15:48",
+"tithi":[
+{
+"name":"Trayodashi",
+"end":"2026-12-07 02:22"
+},
+{
+"name":"Chaturdashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Swati",
+"end":"2026-12-06 13:38"
+},
+{
+"name":"Vishakha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Shobhana",
+"end":"2026-12-06 07:42"
+},
+{
+"name":"Atiganda",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2026-12-06 13:34"
+},
+{
+"name":"Vanija",
+"end":"2026-12-07 02:22"
+},
+{
+"name":"Vishti",
+"end":null
+}
+],
+"weekday":"Raviwara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Margashirsha",
+"amanta":"Kartika",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Tula"
+],
+"sunsign":"Vrishchika",
+"vedicRitu":"Sharad",
+"drikRitu":"Hemant",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"11 Hours 02 Mins 02 Secs",
+"ratrimana":"12 Hours 58 Mins 34 Secs",
+"brahma":[
+"2026-12-06 05:15",
+"2026-12-06 06:07"
+],
+"abhijit":[
+"2026-12-06 12:07",
+"2026-12-06 12:52"
+],
+"vijaya":[
+"2026-12-06 14:20",
+"2026-12-06 15:04"
+],
+"godhuli":[
+"2026-12-06 17:58",
+"2026-12-06 18:24"
+],
+"nishita":[
+"2026-12-07 00:04",
+"2026-12-07 00:56"
+],
+"rahu":[
+"2026-12-06 16:38",
+"2026-12-06 18:00"
+],
+"yamaganda":[
+"2026-12-06 12:29",
+"2026-12-06 13:52"
+],
+"gulika":[
+"2026-12-06 15:15",
+"2026-12-06 16:38"
+],
+"pratahSandhya":[
+"2026-12-06 05:41",
+"2026-12-06 06:58"
+],
+"sayahnaSandhya":[
+"2026-12-06 18:00",
+"2026-12-06 19:18"
+]
+},
+{
+"place":"mumbai",
+"geonameid":1275339,
+"date":"2027-04-10",
+"lat":19.07278,
+"lon":72.8825,
+"elevation":"8 m",
+"sunrise":"2027-04-10 06:25",
+"sunset":"2027-04-10 18:54",
+"moonrise":"2027-04-10 08:40",
+"moonset":"2027-04-10 22:19",
+"tithi":[
+{
+"name":"Chaturthi",
+"end":"2027-04-10 23:39"
+},
+{
+"name":"Panchami",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Krittika",
+"end":"2027-04-10 16:07"
+},
+{
+"name":"Rohini",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Ayushmana",
+"end":"2027-04-10 22:21"
+},
+{
+"name":"Saubhagya",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Vanija",
+"end":"2027-04-10 12:37"
+},
+{
+"name":"Vishti",
+"end":"2027-04-10 23:39"
+},
+{
+"name":"Bava",
+"end":null
+}
+],
+"weekday":"Shaniwara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Chaitra",
+"amanta":"Chaitra",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Vrishabha"
+],
+"sunsign":"Meena",
+"vedicRitu":"Vasant",
+"drikRitu":"Vasant",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"12 Hours 28 Mins 58 Secs",
+"ratrimana":"11 Hours 30 Mins 13 Secs",
+"brahma":[
+"2027-04-10 04:53",
+"2027-04-10 05:39"
+],
+"abhijit":[
+"2027-04-10 12:15",
+"2027-04-10 13:05"
+],
+"vijaya":[
+"2027-04-10 14:45",
+"2027-04-10 15:35"
+],
+"godhuli":[
+"2027-04-10 18:53",
+"2027-04-10 19:16"
+],
+"nishita":[
+"2027-04-11 00:17",
+"2027-04-11 01:03"
+],
+"rahu":[
+"2027-04-10 09:33",
+"2027-04-10 11:06"
+],
+"yamaganda":[
+"2027-04-10 14:14",
+"2027-04-10 15:47"
+],
+"gulika":[
+"2027-04-10 06:25",
+"2027-04-10 07:59"
+],
+"pratahSandhya":[
+"2027-04-10 05:16",
+"2027-04-10 06:25"
+],
+"sayahnaSandhya":[
+"2027-04-10 18:54",
+"2027-04-10 20:03"
+]
+},
+{
+"place":"mumbai",
+"geonameid":1275339,
+"date":"2027-07-20",
+"lat":19.07278,
+"lon":72.8825,
+"elevation":"8 m",
+"sunrise":"2027-07-20 06:11",
+"sunset":"2027-07-20 19:19",
+"moonrise":"2027-07-20 20:35",
+"moonset":"2027-07-20 07:20",
+"tithi":[
+{
+"name":"Dwitiya",
+"end":"2027-07-21 02:20"
+},
+{
+"name":"Tritiya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Shravana",
+"end":"2027-07-20 17:31"
+},
+{
+"name":"Dhanishtha",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Priti",
+"end":"2027-07-20 17:32"
+},
+{
+"name":"Ayushmana",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Taitila",
+"end":"2027-07-20 13:04"
+},
+{
+"name":"Garaja",
+"end":"2027-07-21 02:20"
+},
+{
+"name":"Vanija",
+"end":null
+}
+],
+"weekday":"Mangalawara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Shravana",
+"amanta":"Ashadha",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Makara"
+],
+"sunsign":"Karka",
+"vedicRitu":"Grishma",
+"drikRitu":"Varsha",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"13 Hours 07 Mins 38 Secs",
+"ratrimana":"10 Hours 52 Mins 43 Secs",
+"brahma":[
+"2027-07-20 04:44",
+"2027-07-20 05:27"
+],
+"abhijit":[
+"2027-07-20 12:19",
+"2027-07-20 13:11"
+],
+"vijaya":[
+"2027-07-20 14:56",
+"2027-07-20 15:49"
+],
+"godhuli":[
+"2027-07-20 19:17",
+"2027-07-20 19:39"
+],
+"nishita":[
+"2027-07-21 00:23",
+"2027-07-21 01:07"
+],
+"rahu":[
+"2027-07-20 16:02",
+"2027-07-20 17:40"
+],
+"yamaganda":[
+"2027-07-20 09:28",
+"2027-07-20 11:06"
+],
+"gulika":[
+"2027-07-20 12:45",
+"2027-07-20 14:23"
+],
+"pratahSandhya":[
+"2027-07-20 05:06",
+"2027-07-20 06:11"
+],
+"sayahnaSandhya":[
+"2027-07-20 19:19",
+"2027-07-20 20:24"
+]
+},
+{
+"place":"newyork",
+"geonameid":5128581,
+"date":"2026-12-09",
+"lat":40.71417,
+"lon":-74.00583,
+"elevation":"57 m",
+"sunrise":"2026-12-09 07:08",
+"sunset":"2026-12-09 16:28",
+"moonrise":"2026-12-09 08:04",
+"moonset":"2026-12-09 16:36",
+"tithi":[
+{
+"name":"Pratipada",
+"end":"2026-12-09 22:15"
+},
+{
+"name":"Dwitiya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Jyeshtha",
+"end":"2026-12-09 10:30"
+},
+{
+"name":"Mula",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Shula",
+"end":"2026-12-09 22:54"
+},
+{
+"name":"Ganda",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Kinstughna",
+"end":"2026-12-09 09:01"
+},
+{
+"name":"Bava",
+"end":"2026-12-09 22:15"
+},
+{
+"name":"Balava",
+"end":null
+}
+],
+"weekday":"Budhawara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Margashirsha",
+"amanta":"Margashirsha",
+"vikram":2083,
+"shaka":1948,
+"moonsign":[
+"Vrishchika upto 10:30 AM",
+"Dhanu"
+],
+"sunsign":"Vrishchika",
+"vedicRitu":"Hemant",
+"drikRitu":"Hemant",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"09 Hours 20 Mins 11 Secs",
+"ratrimana":"14 Hours 40 Mins 38 Secs",
+"brahma":[
+"2026-12-09 05:11",
+"2026-12-09 06:10"
+],
+"abhijit":"None",
+"vijaya":[
+"2026-12-09 13:22",
+"2026-12-09 13:59"
+],
+"godhuli":[
+"2026-12-09 16:25",
+"2026-12-09 16:55"
+],
+"nishita":[
+"2026-12-09 23:19",
+"2026-12-10 00:18"
+],
+"rahu":[
+"2026-12-09 11:48",
+"2026-12-09 12:58"
+],
+"yamaganda":[
+"2026-12-09 08:18",
+"2026-12-09 09:28"
+],
+"gulika":[
+"2026-12-09 10:38",
+"2026-12-09 11:48"
+],
+"pratahSandhya":[
+"2026-12-09 05:40",
+"2026-12-09 07:08"
+],
+"sayahnaSandhya":[
+"2026-12-09 16:28",
+"2026-12-09 17:56"
+]
+},
+{
+"place":"newyork",
+"geonameid":5128581,
+"date":"2027-05-15",
+"lat":40.71417,
+"lon":-74.00583,
+"elevation":"57 m",
+"sunrise":"2027-05-15 05:39",
+"sunset":"2027-05-15 20:06",
+"moonrise":"2027-05-15 15:24",
+"moonset":"2027-05-16 03:09",
+"tithi":[
+{
+"name":"Dashami",
+"end":"2027-05-15 08:47"
+},
+{
+"name":"Ekadashi",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Uttara Phalguni",
+"end":"2027-05-16 02:05"
+},
+{
+"name":"Hasta",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Harshana",
+"end":"2027-05-15 19:01"
+},
+{
+"name":"Vajra",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Garaja",
+"end":"2027-05-15 08:47"
+},
+{
+"name":"Vanija",
+"end":"2027-05-15 20:13"
+},
+{
+"name":"Vishti",
+"end":null
+}
+],
+"weekday":"Shaniwara",
+"paksha":"Shukla Paksha",
+"purnimanta":"Vaishakha",
+"amanta":"Vaishakha",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Simha upto 08:22 AM",
+"Kanya"
+],
+"sunsign":"Vrishabha",
+"vedicRitu":"Vasant",
+"drikRitu":"Grishma",
+"vedicAyana":"Uttarayana",
+"drikAyana":"Uttarayana",
+"dinamana":"14 Hours 27 Mins 04 Secs",
+"ratrimana":"09 Hours 31 Mins 58 Secs",
+"brahma":[
+"2027-05-15 04:23",
+"2027-05-15 05:01"
+],
+"abhijit":[
+"2027-05-15 12:24",
+"2027-05-15 13:22"
+],
+"vijaya":[
+"2027-05-15 15:17",
+"2027-05-15 16:15"
+],
+"godhuli":[
+"2027-05-15 20:05",
+"2027-05-15 20:24"
+],
+"nishita":[
+"2027-05-16 00:33",
+"2027-05-16 01:11"
+],
+"rahu":[
+"2027-05-15 09:16",
+"2027-05-15 11:04"
+],
+"yamaganda":[
+"2027-05-15 14:41",
+"2027-05-15 16:29"
+],
+"gulika":[
+"2027-05-15 05:39",
+"2027-05-15 07:28"
+],
+"pratahSandhya":[
+"2027-05-15 04:42",
+"2027-05-15 05:39"
+],
+"sayahnaSandhya":[
+"2027-05-15 20:06",
+"2027-05-15 21:03"
+]
+},
+{
+"place":"newyork",
+"geonameid":5128581,
+"date":"2027-08-01",
+"lat":40.71417,
+"lon":-74.00583,
+"elevation":"57 m",
+"sunrise":"2027-08-01 05:53",
+"sunset":"2027-08-01 20:12",
+"moonrise":null,
+"moonset":"2027-08-01 19:46",
+"tithi":[
+{
+"name":"Chaturdashi",
+"end":"2027-08-01 09:49"
+},
+{
+"name":"Amavasya",
+"end":null
+}
+],
+"nakshatra":[
+{
+"name":"Punarvasu",
+"end":"2027-08-01 10:34"
+},
+{
+"name":"Pushya",
+"end":null
+}
+],
+"yoga":[
+{
+"name":"Vajra",
+"end":"2027-08-01 13:13"
+},
+{
+"name":"Siddhi",
+"end":null
+}
+],
+"karana":[
+{
+"name":"Shakuni",
+"end":"2027-08-01 09:49"
+},
+{
+"name":"Chatushpada",
+"end":"2027-08-01 19:57"
+},
+{
+"name":"Nagava",
+"end":null
+}
+],
+"weekday":"Raviwara",
+"paksha":"Krishna Paksha",
+"purnimanta":"Shravana",
+"amanta":"Ashadha",
+"vikram":2084,
+"shaka":1949,
+"moonsign":[
+"Karka"
+],
+"sunsign":"Karka",
+"vedicRitu":"Grishma",
+"drikRitu":"Varsha",
+"vedicAyana":"Dakshinayana",
+"drikAyana":"Dakshinayana",
+"dinamana":"14 Hours 19 Mins 03 Secs",
+"ratrimana":"09 Hours 41 Mins 54 Secs",
+"brahma":[
+"2027-08-01 04:35",
+"2027-08-01 05:14"
+],
+"abhijit":[
+"2027-08-01 12:33",
+"2027-08-01 13:31"
+],
+"vijaya":[
+"2027-08-01 15:25",
+"2027-08-01 16:23"
+],
+"godhuli":[
+"2027-08-01 20:12",
+"2027-08-01 20:31"
+],
+"nishita":[
+"2027-08-02 00:43",
+"2027-08-02 01:22"
+],
+"rahu":[
+"2027-08-01 18:24",
+"2027-08-01 20:12"
+],
+"yamaganda":[
+"2027-08-01 13:02",
+"2027-08-01 14:49"
+],
+"gulika":[
+"2027-08-01 16:37",
+"2027-08-01 18:24"
+],
+"pratahSandhya":[
+"2027-08-01 04:55",
+"2027-08-01 05:53"
+],
+"sayahnaSandhya":[
+"2027-08-01 20:12",
+"2027-08-01 21:10"
+]
+}
+],
+"lists":{
+"amavasya":{
+"2026":[
+{
+"date":"2026-01-18",
+"names":[
+"Darsha Amavasya",
+"Magha Amavasya"
+],
+"lunar":"Magha, Krishna Amavasya",
+"begins":"01-18 00:03",
+"ends":"01-19 01:21"
+},
+{
+"date":"2026-02-17",
+"names":[
+"Darsha Amavasya",
+"Phalguna Amavasya"
+],
+"lunar":"Phalguna, Krishna Amavasya",
+"begins":"02-16 17:34",
+"ends":"02-17 17:30"
+},
+{
+"date":"2026-03-18",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Chaitra, Krishna Amavasya",
+"begins":"03-18 08:25",
+"ends":"03-19 06:52"
+},
+{
+"date":"2026-03-19",
+"names":[
+"Chaitra Amavasya"
+],
+"lunar":"Chaitra, Krishna Amavasya",
+"begins":"03-18 08:25",
+"ends":"03-19 06:52"
+},
+{
+"date":"2026-04-17",
+"names":[
+"Darsha Amavasya",
+"Vaishakha Amavasya"
+],
+"lunar":"Vaishakha, Krishna Amavasya",
+"begins":"04-16 20:11",
+"ends":"04-17 17:21"
+},
+{
+"date":"2026-05-16",
+"names":[
+"Darsha Amavasya",
+"Jyeshtha Amavasya"
+],
+"lunar":"Jyeshtha, Krishna Amavasya",
+"begins":"05-16 05:11",
+"ends":"05-17 01:30"
+},
+{
+"date":"2026-06-14",
+"names":[
+"Adhika Darsha Amavasya"
+],
+"lunar":"Jyeshtha, Krishna Amavasya",
+"begins":"06-14 12:19",
+"ends":"06-15 08:23"
+},
+{
+"date":"2026-06-15",
+"names":[
+"Jyeshtha Adhika Amavasya"
+],
+"lunar":"Jyeshtha, Krishna Amavasya",
+"begins":"06-14 12:19",
+"ends":"06-15 08:23"
+},
+{
+"date":"2026-07-14",
+"names":[
+"Darsha Amavasya",
+"Ashadha Amavasya"
+],
+"lunar":"Ashadha, Krishna Amavasya",
+"begins":"07-13 18:49",
+"ends":"07-14 15:12"
+},
+{
+"date":"2026-08-12",
+"names":[
+"Darsha Amavasya",
+"Shravana Amavasya"
+],
+"lunar":"Shravana, Krishna Amavasya",
+"begins":"08-12 01:52",
+"ends":"08-12 23:06"
+},
+{
+"date":"2026-09-10",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Bhadrapada, Krishna Amavasya",
+"begins":"09-10 10:33",
+"ends":"09-11 08:56"
+},
+{
+"date":"2026-09-11",
+"names":[
+"Bhadrapada Amavasya"
+],
+"lunar":"Bhadrapada, Krishna Amavasya",
+"begins":"09-10 10:33",
+"ends":"09-11 08:56"
+},
+{
+"date":"2026-10-10",
+"names":[
+"Darsha Amavasya",
+"Ashwina Amavasya"
+],
+"begins":"10-09 21:35",
+"ends":"10-10 21:19"
+},
+{
+"date":"2026-11-08",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Kartika, Krishna Amavasya",
+"begins":"11-08 11:27",
+"ends":"11-09 12:31"
+},
+{
+"date":"2026-11-09",
+"names":[
+"Kartika Amavasya"
+],
+"lunar":"Kartika, Krishna Amavasya",
+"begins":"11-08 11:27",
+"ends":"11-09 12:31"
+},
+{
+"date":"2026-12-08",
+"names":[
+"Darsha Amavasya",
+"Margashirsha Amavasya"
+],
+"lunar":"Margashirsha, Krishna Amavasya",
+"begins":"12-08 04:12",
+"ends":"12-09 06:21"
+}
+],
+"2027":[
+{
+"date":"2027-01-07",
+"names":[
+"Darsha Amavasya",
+"Pausha Amavasya"
+],
+"lunar":"Pausha, Krishna Amavasya",
+"begins":"01-06 23:13",
+"ends":"01-08 01:53"
+},
+{
+"date":"2027-02-06",
+"names":[
+"Darsha Amavasya",
+"Magha Amavasya"
+],
+"lunar":"Magha, Krishna Amavasya",
+"begins":"02-05 19:05",
+"ends":"02-06 21:25"
+},
+{
+"date":"2027-03-07",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Phalguna, Krishna Amavasya",
+"begins":"03-07 13:46",
+"ends":"03-08 14:58"
+},
+{
+"date":"2027-03-08",
+"names":[
+"Phalguna Amavasya"
+],
+"lunar":"Phalguna, Krishna Amavasya",
+"begins":"03-07 13:46",
+"ends":"03-08 14:58"
+},
+{
+"date":"2027-04-06",
+"names":[
+"Chaitra Amavasya",
+"Darsha Amavasya"
+],
+"lunar":"Chaitra, Krishna Amavasya",
+"begins":"04-06 05:40",
+"ends":"04-07 05:20"
+},
+{
+"date":"2027-05-06",
+"names":[
+"Darsha Amavasya",
+"Vaishakha Amavasya"
+],
+"lunar":"Vaishakha, Krishna Amavasya",
+"begins":"05-05 18:16",
+"ends":"05-06 16:27"
+},
+{
+"date":"2027-06-04",
+"names":[
+"Darsha Amavasya",
+"Jyeshtha Amavasya"
+],
+"lunar":"Jyeshtha, Krishna Amavasya",
+"begins":"06-04 04:05",
+"ends":"06-05 01:09"
+},
+{
+"date":"2027-07-03",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Ashadha, Krishna Amavasya",
+"begins":"07-03 12:05",
+"ends":"07-04 08:31"
+},
+{
+"date":"2027-07-04",
+"names":[
+"Ashadha Amavasya"
+],
+"lunar":"Ashadha, Krishna Amavasya",
+"begins":"07-03 12:05",
+"ends":"07-04 08:31"
+},
+{
+"date":"2027-08-02",
+"names":[
+"Darsha Amavasya",
+"Shravana Amavasya"
+],
+"lunar":"Shravana, Krishna Amavasya",
+"begins":"08-01 19:19",
+"ends":"08-02 15:34"
+},
+{
+"date":"2027-08-31",
+"names":[
+"Darsha Amavasya",
+"Bhadrapada Amavasya"
+],
+"lunar":"Bhadrapada, Krishna Amavasya",
+"begins":"08-31 02:40",
+"ends":"08-31 23:10"
+},
+{
+"date":"2027-09-29",
+"names":[
+"Darsha Amavasya"
+],
+"begins":"09-29 10:54",
+"ends":"09-30 08:05"
+},
+{
+"date":"2027-09-30",
+"names":[
+"Ashwina Amavasya"
+],
+"begins":"09-29 10:54",
+"ends":"09-30 08:05"
+},
+{
+"date":"2027-10-29",
+"names":[
+"Darsha Amavasya",
+"Kartika Amavasya"
+],
+"lunar":"Kartika, Krishna Amavasya",
+"begins":"10-28 20:47",
+"ends":"10-29 19:05"
+},
+{
+"date":"2027-11-27",
+"names":[
+"Darsha Amavasya"
+],
+"lunar":"Margashirsha, Krishna Amavasya",
+"begins":"11-27 09:07",
+"ends":"11-28 08:53"
+},
+{
+"date":"2027-11-28",
+"names":[
+"Margashirsha Amavasya"
+],
+"lunar":"Margashirsha, Krishna Amavasya",
+"begins":"11-27 09:07",
+"ends":"11-28 08:53"
+},
+{
+"date":"2027-12-27",
+"names":[
+"Darsha Amavasya",
+"Pausha Amavasya"
+],
+"lunar":"Pausha, Krishna Amavasya",
+"begins":"12-27 00:22",
+"ends":"12-28 01:41"
+}
+]
+},
+"ekadashi":{
+"2026":[
+{
+"date":"2026-01-14",
+"names":[
+"Shattila Ekadashi"
+],
+"lunar":"Magha, Krishna Ekadashi",
+"begins":"01-13 15:17",
+"ends":"01-14 17:52"
+},
+{
+"date":"2026-01-29",
+"names":[
+"Jaya Ekadashi"
+],
+"lunar":"Magha, Shukla Ekadashi",
+"begins":"01-28 16:35",
+"ends":"01-29 13:55"
+},
+{
+"date":"2026-02-13",
+"names":[
+"Vijaya Ekadashi"
+],
+"lunar":"Phalguna, Krishna Ekadashi",
+"begins":"02-12 12:22",
+"ends":"02-13 14:25"
+},
+{
+"date":"2026-02-27",
+"names":[
+"Amalaki Ekadashi"
+],
+"lunar":"Phalguna, Shukla Ekadashi",
+"begins":"02-27 00:33",
+"ends":"02-27 22:32"
+},
+{
+"date":"2026-03-15",
+"names":[
+"Papamochani Ekadashi",
+"Vishnushrinkhala Yoga Dwadashi"
+],
+"lunar":"Chaitra, Krishna Ekadashi",
+"begins":"03-14 08:10",
+"ends":"03-15 09:16"
+},
+{
+"date":"2026-03-29",
+"names":[
+"Kamada Ekadashi"
+],
+"lunar":"Chaitra, Shukla Ekadashi",
+"begins":"03-28 08:45",
+"ends":"03-29 07:46"
+},
+{
+"date":"2026-04-13",
+"names":[
+"Varuthini Ekadashi"
+],
+"lunar":"Vaishakha, Krishna Ekadashi",
+"begins":"04-13 01:16",
+"ends":"04-14 01:08"
+},
+{
+"date":"2026-04-27",
+"names":[
+"Mohini Ekadashi"
+],
+"lunar":"Vaishakha, Shukla Ekadashi",
+"begins":"04-26 18:06",
+"ends":"04-27 18:15"
+},
+{
+"date":"2026-05-13",
+"names":[
+"Apara Ekadashi"
+],
+"lunar":"Jyeshtha, Krishna Ekadashi",
+"begins":"05-12 14:52",
+"ends":"05-13 13:29"
+},
+{
+"date":"2026-05-27",
+"names":[
+"Padmini Ekadashi",
+"Unmilini Mahadwadashi"
+],
+"lunar":"Jyeshtha, Shukla Ekadashi",
+"begins":"05-26 05:10",
+"ends":"05-27 06:21"
+},
+{
+"date":"2026-06-11",
+"names":[
+"Parama Ekadashi"
+],
+"lunar":"Jyeshtha, Krishna Ekadashi",
+"begins":"06-11 00:57",
+"ends":"06-11 22:36"
+},
+{
+"date":"2026-06-25",
+"names":[
+"Nirjala Ekadashi"
+],
+"lunar":"Jyeshtha, Shukla Ekadashi",
+"begins":"06-24 18:12",
+"ends":"06-25 20:09"
+},
+{
+"date":"2026-07-10",
+"names":[
+"Yogini Ekadashi"
+]
+},
+{
+"date":"2026-07-11",
+"names":[
+"Gauna Yogini Ekadashi",
+"Vaishnava Yogini Ekadashi"
+],
+"lunar":"Ashadha, Krishna Ekadashi",
+"begins":"07-10 08:16",
+"ends":"07-11 05:22"
+},
+{
+"date":"2026-07-25",
+"names":[
+"Devshayani Ekadashi"
+],
+"lunar":"Ashadha, Shukla Ekadashi",
+"begins":"07-24 09:12",
+"ends":"07-25 11:34"
+},
+{
+"date":"2026-08-09",
+"names":[
+"Kamika Ekadashi"
+],
+"lunar":"Shravana, Krishna Ekadashi",
+"begins":"08-08 13:59",
+"ends":"08-09 11:04"
+},
+{
+"date":"2026-08-23",
+"names":[
+"Shravana Putrada Ekadashi"
+]
+},
+{
+"date":"2026-08-24",
+"names":[
+"Vaishnava Shravana Putrada Ekadashi",
+"Vanjuli Mahadwadashi"
+],
+"lunar":"Shravana, Shukla Ekadashi",
+"begins":"08-23 02:00",
+"ends":"08-24 04:18"
+},
+{
+"date":"2026-09-07",
+"names":[
+"Aja Ekadashi"
+],
+"lunar":"Bhadrapada, Krishna Ekadashi",
+"begins":"09-06 19:29",
+"ends":"09-07 17:03"
+},
+{
+"date":"2026-09-22",
+"names":[
+"Parsva Ekadashi",
+"Vishnushrinkhala Yoga Dwadashi"
+],
+"lunar":"Bhadrapada, Shukla Ekadashi",
+"begins":"09-21 20:00",
+"ends":"09-22 21:43"
+},
+{
+"date":"2026-10-06",
+"names":[
+"Indira Ekadashi"
+],
+"begins":"10-06 02:07",
+"ends":"10-07 00:34"
+},
+{
+"date":"2026-10-22",
+"names":[
+"Papankusha Ekadashi"
+],
+"begins":"10-21 14:11",
+"ends":"10-22 14:47"
+},
+{
+"date":"2026-11-05",
+"names":[
+"Rama Ekadashi"
+],
+"lunar":"Kartika, Krishna Ekadashi",
+"begins":"11-04 11:03",
+"ends":"11-05 10:35"
+},
+{
+"date":"2026-11-20",
+"names":[
+"Devutthana Ekadashi"
+]
+},
+{
+"date":"2026-11-21",
+"names":[
+"Gauna Devutthana Ekadashi",
+"Vaishnava Devutthana Ekadashi",
+"Guruvayur Ekadashi"
+],
+"lunar":"Kartika, Shukla Ekadashi",
+"begins":"11-20 07:15",
+"ends":"11-21 06:31"
+},
+{
+"date":"2026-12-04",
+"names":[
+"Utpanna Ekadashi"
+],
+"lunar":"Margashirsha, Krishna Ekadashi",
+"begins":"12-03 23:03",
+"ends":"12-04 23:44"
+},
+{
+"date":"2026-12-20",
+"names":[
+"Mokshada Ekadashi",
+"Vaikuntha Ekadashi"
+],
+"lunar":"Margashirsha, Shukla Ekadashi",
+"begins":"12-19 22:09",
+"ends":"12-20 20:14"
+}
+],
+"2027":[
+{
+"date":"2027-01-03",
+"names":[
+"Saphala Ekadashi"
+],
+"lunar":"Pausha, Krishna Ekadashi",
+"begins":"01-02 14:24",
+"ends":"01-03 16:08"
+},
+{
+"date":"2027-01-18",
+"names":[
+"Pausha Putrada Ekadashi"
+]
+},
+{
+"date":"2027-01-19",
+"names":[
+"Gauna Pausha Putrada Ekadashi",
+"Vaishnava Pausha Putrada Ekadashi",
+"Trisparsha Mahadwadashi"
+],
+"lunar":"Pausha, Shukla Ekadashi",
+"begins":"01-18 10:26",
+"ends":"01-19 07:49"
+},
+{
+"date":"2027-02-02",
+"names":[
+"Shattila Ekadashi"
+],
+"lunar":"Magha, Krishna Ekadashi",
+"begins":"02-01 08:41",
+"ends":"02-02 11:10"
+},
+{
+"date":"2027-02-17",
+"names":[
+"Jaya Ekadashi"
+],
+"lunar":"Magha, Shukla Ekadashi",
+"begins":"02-16 20:19",
+"ends":"02-17 17:31"
+},
+{
+"date":"2027-03-04",
+"names":[
+"Vijaya Ekadashi"
+]
+},
+{
+"date":"2027-03-05",
+"names":[
+"Unmilini Mahadwadashi",
+"Shravana Yoga Dwadashi"
+],
+"lunar":"Phalguna, Krishna Ekadashi",
+"begins":"03-03 04:44",
+"ends":"03-04 07:24"
+},
+{
+"date":"2027-03-18",
+"names":[
+"Amalaki Ekadashi"
+],
+"lunar":"Phalguna, Shukla Ekadashi",
+"begins":"03-18 04:21",
+"ends":"03-19 01:51"
+},
+{
+"date":"2027-04-02",
+"names":[
+"Papamochani Ekadashi",
+"Ekadashi Shravana Yoga Dwadashi"
+],
+"lunar":"Chaitra, Krishna Ekadashi",
+"begins":"04-02 00:45",
+"ends":"04-03 02:51"
+},
+{
+"date":"2027-04-17",
+"names":[
+"Kamada Ekadashi"
+],
+"lunar":"Chaitra, Shukla Ekadashi",
+"begins":"04-16 11:21",
+"ends":"04-17 09:27"
+},
+{
+"date":"2027-05-02",
+"names":[
+"Varuthini Ekadashi"
+],
+"lunar":"Vaishakha, Krishna Ekadashi",
+"begins":"05-01 18:53",
+"ends":"05-02 19:51"
+},
+{
+"date":"2027-05-16",
+"names":[
+"Mohini Ekadashi"
+],
+"lunar":"Vaishakha, Shukla Ekadashi",
+"begins":"05-15 18:17",
+"ends":"05-16 17:13"
+},
+{
+"date":"2027-06-01",
+"names":[
+"Apara Ekadashi"
+],
+"lunar":"Jyeshtha, Krishna Ekadashi",
+"begins":"05-31 10:02",
+"ends":"06-01 09:39"
+},
+{
+"date":"2027-06-14",
+"names":[
+"Nirjala Ekadashi"
+]
+},
+{
+"date":"2027-06-15",
+"names":[
+"Pakshavarddhini Mahadwadashi"
+],
+"lunar":"Jyeshtha, Shukla Ekadashi",
+"begins":"06-14 02:11",
+"ends":"06-15 02:07"
+},
+{
+"date":"2027-06-30",
+"names":[
+"Yogini Ekadashi"
+],
+"lunar":"Ashadha, Krishna Ekadashi",
+"begins":"06-29 22:03",
+"ends":"06-30 20:30"
+},
+{
+"date":"2027-07-14",
+"names":[
+"Devshayani Ekadashi"
+],
+"lunar":"Ashadha, Shukla Ekadashi",
+"begins":"07-13 12:08",
+"ends":"07-14 13:10"
+},
+{
+"date":"2027-07-29",
+"names":[
+"Kamika Ekadashi"
+]
+},
+{
+"date":"2027-07-30",
+"names":[
+"Gauna Kamika Ekadashi",
+"Vaishnava Kamika Ekadashi"
+],
+"lunar":"Shravana, Krishna Ekadashi",
+"begins":"07-29 07:33",
+"ends":"07-30 05:12"
+},
+{
+"date":"2027-08-12",
+"names":[
+"Shravana Putrada Ekadashi"
+],
+"lunar":"Shravana, Shukla Ekadashi",
+"begins":"08-12 00:58",
+"ends":"08-13 02:59"
+},
+{
+"date":"2027-08-28",
+"names":[
+"Aja Ekadashi"
+],
+"lunar":"Bhadrapada, Krishna Ekadashi",
+"begins":"08-27 15:25",
+"ends":"08-28 12:42"
+},
+{
+"date":"2027-09-11",
+"names":[
+"Parsva Ekadashi"
+]
+},
+{
+"date":"2027-09-12",
+"names":[
+"Vijaya Mahadwadashi"
+],
+"lunar":"Bhadrapada, Shukla Ekadashi",
+"begins":"09-10 17:00",
+"ends":"09-11 19:35"
+},
+{
+"date":"2027-09-26",
+"names":[
+"Indira Ekadashi"
+],
+"begins":"09-25 22:30",
+"ends":"09-26 19:49"
+},
+{
+"date":"2027-10-11",
+"names":[
+"Papankusha Ekadashi",
+"Ekadashi Shravana Yoga Dwadashi"
+],
+"begins":"10-10 11:40",
+"ends":"10-11 14:08"
+},
+{
+"date":"2027-10-25",
+"names":[
+"Rama Ekadashi"
+]
+},
+{
+"date":"2027-10-26",
+"names":[
+"Vaishnava Rama Ekadashi"
+],
+"lunar":"Kartika, Krishna Ekadashi",
+"begins":"10-25 05:40",
+"ends":"10-26 03:22"
+},
+{
+"date":"2027-11-10",
+"names":[
+"Devutthana Ekadashi"
+],
+"lunar":"Kartika, Shukla Ekadashi",
+"begins":"11-09 07:34",
+"ends":"11-10 09:11"
+},
+{
+"date":"2027-11-24",
+"names":[
+"Utpanna Ekadashi"
+],
+"lunar":"Margashirsha, Krishna Ekadashi",
+"begins":"11-23 13:44",
+"ends":"11-24 12:11"
+},
+{
+"date":"2027-12-09",
+"names":[
+"Mokshada Ekadashi",
+"Guruvayur Ekadashi"
+],
+"lunar":"Margashirsha, Shukla Ekadashi",
+"begins":"12-09 02:58",
+"ends":"12-10 03:19"
+},
+{
+"date":"2027-12-23",
+"names":[
+"Saphala Ekadashi"
+],
+"lunar":"Pausha, Krishna Ekadashi",
+"begins":"12-22 23:40",
+"ends":"12-23 23:11"
+}
+]
+},
+"pradosh":{
+"2026":[
+{
+"date":"2026-01-01",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Pausha, Shukla Trayodashi",
+"begins":"01-01 01:47",
+"ends":"01-01 22:22"
+},
+{
+"date":"2026-01-16",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"lunar":"Magha, Krishna Trayodashi",
+"begins":"01-15 20:16",
+"ends":"01-16 22:21"
+},
+{
+"date":"2026-01-30",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"lunar":"Magha, Shukla Trayodashi",
+"begins":"01-30 11:09",
+"ends":"01-31 08:25"
+},
+{
+"date":"2026-02-14",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Phalguna, Krishna Trayodashi",
+"begins":"02-14 16:01",
+"ends":"02-15 17:04"
+},
+{
+"date":"2026-03-01",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Phalguna, Shukla Trayodashi",
+"begins":"02-28 20:43",
+"ends":"03-01 19:09"
+},
+{
+"date":"2026-03-16",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Chaitra, Krishna Trayodashi",
+"begins":"03-16 09:40",
+"ends":"03-17 09:23"
+},
+{
+"date":"2026-03-30",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Chaitra, Shukla Trayodashi",
+"begins":"03-30 07:09",
+"ends":"03-31 06:55"
+},
+{
+"date":"2026-04-15",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Vaishakha, Krishna Trayodashi",
+"begins":"04-15 00:12",
+"ends":"04-15 22:31"
+},
+{
+"date":"2026-04-28",
+"names":[
+"Bhauma Pradosh Vrat"
+],
+"lunar":"Vaishakha, Shukla Trayodashi",
+"begins":"04-28 18:51",
+"ends":"04-29 19:51"
+},
+{
+"date":"2026-05-14",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Krishna Trayodashi",
+"begins":"05-14 11:20",
+"ends":"05-15 08:31"
+},
+{
+"date":"2026-05-28",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Shukla Trayodashi",
+"begins":"05-28 07:56",
+"ends":"05-29 09:50"
+},
+{
+"date":"2026-06-12",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Krishna Trayodashi",
+"begins":"06-12 19:36",
+"ends":"06-13 16:07"
+},
+{
+"date":"2026-06-27",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Shukla Trayodashi",
+"begins":"06-26 22:22",
+"ends":"06-28 00:43"
+},
+{
+"date":"2026-07-12",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Ashadha, Krishna Trayodashi",
+"begins":"07-12 02:04",
+"ends":"07-12 22:29"
+},
+{
+"date":"2026-07-26",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Ashadha, Shukla Trayodashi",
+"begins":"07-26 13:57",
+"ends":"07-27 16:14"
+},
+{
+"date":"2026-08-10",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Shravana, Krishna Trayodashi",
+"begins":"08-10 08:00",
+"ends":"08-11 04:54"
+},
+{
+"date":"2026-08-25",
+"names":[
+"Bhauma Pradosh Vrat"
+],
+"lunar":"Shravana, Shukla Trayodashi",
+"begins":"08-25 06:20",
+"ends":"08-26 07:59"
+},
+{
+"date":"2026-09-08",
+"names":[
+"Bhauma Pradosh Vrat"
+],
+"lunar":"Bhadrapada, Krishna Trayodashi",
+"begins":"09-08 14:42",
+"ends":"09-09 12:30"
+},
+{
+"date":"2026-09-24",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Bhadrapada, Shukla Trayodashi",
+"begins":"09-23 22:50",
+"ends":"09-24 23:18"
+},
+{
+"date":"2026-10-08",
+"names":[
+"Guru Pradosh Vrat"
+],
+"begins":"10-07 23:16",
+"ends":"10-08 22:15"
+},
+{
+"date":"2026-10-23",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"begins":"10-23 14:35",
+"ends":"10-24 13:36"
+},
+{
+"date":"2026-11-06",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"lunar":"Kartika, Krishna Trayodashi",
+"begins":"11-06 10:30",
+"ends":"11-07 10:47"
+},
+{
+"date":"2026-11-22",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Kartika, Shukla Trayodashi",
+"begins":"11-22 04:56",
+"ends":"11-23 02:36"
+},
+{
+"date":"2026-12-06",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Margashirsha, Krishna Trayodashi",
+"begins":"12-06 00:51",
+"ends":"12-07 02:22"
+},
+{
+"date":"2026-12-21",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Margashirsha, Shukla Trayodashi",
+"begins":"12-21 17:36",
+"ends":"12-22 14:23"
+}
+],
+"2027":[
+{
+"date":"2027-01-05",
+"names":[
+"Bhauma Pradosh Vrat"
+],
+"lunar":"Pausha, Krishna Trayodashi",
+"begins":"01-04 18:15",
+"ends":"01-05 20:39"
+},
+{
+"date":"2027-01-20",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Pausha, Shukla Trayodashi",
+"begins":"01-20 04:41",
+"ends":"01-21 01:11"
+},
+{
+"date":"2027-02-03",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Magha, Krishna Trayodashi",
+"begins":"02-03 13:50",
+"ends":"02-04 16:31"
+},
+{
+"date":"2027-02-18",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Magha, Shukla Trayodashi",
+"begins":"02-18 14:27",
+"ends":"02-19 11:14"
+},
+{
+"date":"2027-03-05",
+"names":[
+"Shukra Pradosh Vrat"
+],
+"lunar":"Phalguna, Krishna Trayodashi",
+"begins":"03-05 09:53",
+"ends":"03-06 12:03"
+},
+{
+"date":"2027-03-20",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Phalguna, Shukla Trayodashi",
+"begins":"03-19 23:17",
+"ends":"03-20 20:45"
+},
+{
+"date":"2027-04-04",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Chaitra, Krishna Trayodashi",
+"begins":"04-04 04:26",
+"ends":"04-05 05:23"
+},
+{
+"date":"2027-04-18",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Chaitra, Shukla Trayodashi",
+"begins":"04-18 07:42",
+"ends":"04-19 06:08"
+},
+{
+"date":"2027-05-03",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Vaishakha, Krishna Trayodashi",
+"begins":"05-03 20:03",
+"ends":"05-04 19:30"
+},
+{
+"date":"2027-05-17",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Vaishakha, Shukla Trayodashi",
+"begins":"05-17 16:28",
+"ends":"05-18 16:03"
+},
+{
+"date":"2027-06-02",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Krishna Trayodashi",
+"begins":"06-02 08:28",
+"ends":"06-03 06:34"
+},
+{
+"date":"2027-06-16",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Jyeshtha, Shukla Trayodashi",
+"begins":"06-16 02:30",
+"ends":"06-17 03:20"
+},
+{
+"date":"2027-07-01",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Ashadha, Krishna Trayodashi",
+"begins":"07-01 18:14",
+"ends":"07-02 15:23"
+},
+{
+"date":"2027-07-15",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Ashadha, Shukla Trayodashi",
+"begins":"07-15 14:40",
+"ends":"07-16 16:34"
+},
+{
+"date":"2027-07-31",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Shravana, Krishna Trayodashi",
+"begins":"07-31 02:18",
+"ends":"07-31 22:57"
+},
+{
+"date":"2027-08-14",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Shravana, Shukla Trayodashi",
+"begins":"08-14 05:21",
+"ends":"08-15 07:53"
+},
+{
+"date":"2027-08-29",
+"names":[
+"Ravi Pradosh Vrat"
+],
+"lunar":"Bhadrapada, Krishna Trayodashi",
+"begins":"08-29 09:35",
+"ends":"08-30 06:12"
+},
+{
+"date":"2027-09-13",
+"names":[
+"Soma Pradosh Vrat"
+],
+"lunar":"Bhadrapada, Shukla Trayodashi",
+"begins":"09-12 22:12",
+"ends":"09-14 00:39"
+},
+{
+"date":"2027-09-27",
+"names":[
+"Soma Pradosh Vrat"
+],
+"begins":"09-27 16:55",
+"ends":"09-28 13:54"
+},
+{
+"date":"2027-10-12",
+"names":[
+"Bhauma Pradosh Vrat"
+],
+"begins":"10-12 16:13",
+"ends":"10-13 17:48"
+},
+{
+"date":"2027-10-27",
+"names":[
+"Budha Pradosh Vrat"
+],
+"lunar":"Kartika, Krishna Trayodashi",
+"begins":"10-27 01:03",
+"ends":"10-27 22:49"
+},
+{
+"date":"2027-11-11",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Kartika, Shukla Trayodashi",
+"begins":"11-11 10:07",
+"ends":"11-12 10:20"
+},
+{
+"date":"2027-11-25",
+"names":[
+"Guru Pradosh Vrat"
+],
+"lunar":"Margashirsha, Krishna Trayodashi",
+"begins":"11-25 10:50",
+"ends":"11-26 09:47"
+},
+{
+"date":"2027-12-11",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Margashirsha, Shukla Trayodashi",
+"begins":"12-11 02:53",
+"ends":"12-12 01:42"
+},
+{
+"date":"2027-12-25",
+"names":[
+"Shani Pradosh Vrat"
+],
+"lunar":"Pausha, Krishna Trayodashi",
+"begins":"12-24 23:08",
+"ends":"12-25 23:31"
+}
+]
+},
+"purnima":{
+"2026":[
+{
+"date":"2026-01-03",
+"names":[
+"Pausha Purnima Vrat",
+"Pausha Purnima"
+],
+"lunar":"Pausha, Shukla Purnima",
+"begins":"01-02 18:53",
+"ends":"01-03 15:32"
+},
+{
+"date":"2026-02-01",
+"names":[
+"Magha Purnima Vrat",
+"Magha Purnima"
+],
+"lunar":"Magha, Shukla Purnima",
+"begins":"02-01 05:52",
+"ends":"02-02 03:38"
+},
+{
+"date":"2026-03-03",
+"names":[
+"Phalguna Purnima Vrat",
+"Phalguna Purnima"
+],
+"lunar":"Phalguna, Shukla Purnima",
+"begins":"03-02 17:55",
+"ends":"03-03 17:07"
+},
+{
+"date":"2026-04-01",
+"names":[
+"Chaitra Purnima Vrat"
+],
+"lunar":"Chaitra, Shukla Purnima",
+"begins":"04-01 07:06",
+"ends":"04-02 07:41"
+},
+{
+"date":"2026-04-02",
+"names":[
+"Chaitra Purnima"
+],
+"lunar":"Chaitra, Shukla Purnima",
+"begins":"04-01 07:06",
+"ends":"04-02 07:41"
+},
+{
+"date":"2026-05-01",
+"names":[
+"Vaishakha Purnima Vrat",
+"Vaishakha Purnima"
+],
+"lunar":"Vaishakha, Shukla Purnima",
+"begins":"04-30 21:12",
+"ends":"05-01 22:52"
+},
+{
+"date":"2026-05-30",
+"names":[
+"Adhika Purnima Vrat"
+],
+"lunar":"Jyeshtha, Shukla Purnima",
+"begins":"05-30 11:57",
+"ends":"05-31 14:14"
+},
+{
+"date":"2026-05-31",
+"names":[
+"Jyeshtha Adhika Purnima"
+],
+"lunar":"Jyeshtha, Shukla Purnima",
+"begins":"05-30 11:57",
+"ends":"05-31 14:14"
+},
+{
+"date":"2026-06-29",
+"names":[
+"Jyeshtha Purnima Vrat",
+"Jyeshtha Purnima"
+],
+"lunar":"Jyeshtha, Shukla Purnima",
+"begins":"06-29 03:06",
+"ends":"06-30 05:26"
+},
+{
+"date":"2026-07-29",
+"names":[
+"Ashadha Purnima Vrat",
+"Ashadha Purnima"
+],
+"lunar":"Ashadha, Shukla Purnima",
+"begins":"07-28 18:18",
+"ends":"07-29 20:05"
+},
+{
+"date":"2026-08-27",
+"names":[
+"Shravana Purnima Vrat"
+],
+"lunar":"Shravana, Shukla Purnima",
+"begins":"08-27 09:08",
+"ends":"08-28 09:48"
+},
+{
+"date":"2026-08-28",
+"names":[
+"Shravana Purnima"
+],
+"lunar":"Shravana, Shukla Purnima",
+"begins":"08-27 09:08",
+"ends":"08-28 09:48"
+},
+{
+"date":"2026-09-26",
+"names":[
+"Bhadrapada Purnima Vrat",
+"Bhadrapada Purnima"
+],
+"lunar":"Bhadrapada, Shukla Purnima",
+"begins":"09-25 23:06",
+"ends":"09-26 22:18"
+},
+{
+"date":"2026-10-25",
+"names":[
+"Ashwina Purnima Vrat"
+],
+"begins":"10-25 11:55",
+"ends":"10-26 09:41"
+},
+{
+"date":"2026-10-26",
+"names":[
+"Ashwina Purnima"
+],
+"begins":"10-25 11:55",
+"ends":"10-26 09:41"
+},
+{
+"date":"2026-11-24",
+"names":[
+"Kartika Purnima Vrat",
+"Kartika Purnima"
+],
+"lunar":"Kartika, Shukla Purnima",
+"begins":"11-23 23:42",
+"ends":"11-24 20:23"
+},
+{
+"date":"2026-12-23",
+"names":[
+"Margashirsha Purnima Vrat",
+"Margashirsha Purnima"
+],
+"lunar":"Margashirsha, Shukla Purnima",
+"begins":"12-23 10:47",
+"ends":"12-24 06:57"
+}
+],
+"2027":[
+{
+"date":"2027-01-22",
+"names":[
+"Pausha Purnima Vrat",
+"Pausha Purnima"
+],
+"lunar":"Pausha, Shukla Purnima",
+"begins":"01-21 21:29",
+"ends":"01-22 17:46"
+},
+{
+"date":"2027-02-20",
+"names":[
+"Magha Purnima Vrat",
+"Magha Purnima"
+],
+"lunar":"Magha, Shukla Purnima",
+"begins":"02-20 07:59",
+"ends":"02-21 04:52"
+},
+{
+"date":"2027-03-22",
+"names":[
+"Phalguna Purnima Vrat",
+"Phalguna Purnima"
+],
+"lunar":"Phalguna, Shukla Purnima",
+"begins":"03-21 18:21",
+"ends":"03-22 16:13"
+},
+{
+"date":"2027-04-20",
+"names":[
+"Chaitra Purnima Vrat",
+"Chaitra Purnima"
+],
+"lunar":"Chaitra, Shukla Purnima",
+"begins":"04-20 04:51",
+"ends":"04-21 03:56"
+},
+{
+"date":"2027-05-20",
+"names":[
+"Vaishakha Purnima Vrat",
+"Vaishakha Purnima"
+],
+"lunar":"Vaishakha, Shukla Purnima",
+"begins":"05-19 16:02",
+"ends":"05-20 16:28"
+},
+{
+"date":"2027-06-18",
+"names":[
+"Jyeshtha Purnima Vrat",
+"Jyeshtha Purnima"
+],
+"lunar":"Jyeshtha, Shukla Purnima",
+"begins":"06-18 04:34",
+"ends":"06-19 06:13"
+},
+{
+"date":"2027-07-18",
+"names":[
+"Ashadha Purnima Vrat",
+"Ashadha Purnima"
+],
+"lunar":"Ashadha, Shukla Purnima",
+"begins":"07-17 18:48",
+"ends":"07-18 21:14"
+},
+{
+"date":"2027-08-16",
+"names":[
+"Shravana Purnima Vrat"
+],
+"lunar":"Shravana, Shukla Purnima",
+"begins":"08-16 10:28",
+"ends":"08-17 12:58"
+},
+{
+"date":"2027-08-17",
+"names":[
+"Shravana Purnima"
+],
+"lunar":"Shravana, Shukla Purnima",
+"begins":"08-16 10:28",
+"ends":"08-17 12:58"
+},
+{
+"date":"2027-09-15",
+"names":[
+"Bhadrapada Purnima Vrat",
+"Bhadrapada Purnima"
+],
+"lunar":"Bhadrapada, Shukla Purnima",
+"begins":"09-15 02:48",
+"ends":"09-16 04:32"
+},
+{
+"date":"2027-10-15",
+"names":[
+"Ashwina Purnima Vrat",
+"Ashwina Purnima"
+],
+"begins":"10-14 18:49",
+"ends":"10-15 19:16"
+},
+{
+"date":"2027-11-13",
+"names":[
+"Kartika Purnima Vrat"
+],
+"lunar":"Kartika, Shukla Purnima",
+"begins":"11-13 09:55",
+"ends":"11-14 08:55"
+},
+{
+"date":"2027-11-14",
+"names":[
+"Kartika Purnima"
+],
+"lunar":"Kartika, Shukla Purnima",
+"begins":"11-13 09:55",
+"ends":"11-14 08:55"
+},
+{
+"date":"2027-12-13",
+"names":[
+"Margashirsha Purnima Vrat",
+"Margashirsha Purnima"
+],
+"lunar":"Margashirsha, Shukla Purnima",
+"begins":"12-12 23:54",
+"ends":"12-13 21:38"
+}
+]
+},
+"sankashti":{
+"2026":[
+{
+"date":"2026-01-06",
+"names":[
+"Sakat Chauth",
+"Lambodara Sankashti"
+],
+"lunar":"Magha, Krishna Chaturthi",
+"begins":"01-06 08:01",
+"ends":"01-07 06:52"
+},
+{
+"date":"2026-02-05",
+"names":[
+"Dwijapriya Sankashti"
+],
+"lunar":"Phalguna, Krishna Chaturthi",
+"begins":"02-05 00:09",
+"ends":"02-06 00:22"
+},
+{
+"date":"2026-03-06",
+"names":[
+"Bhalachandra Sankashti"
+],
+"lunar":"Chaitra, Krishna Chaturthi",
+"begins":"03-06 17:53",
+"ends":"03-07 19:17"
+},
+{
+"date":"2026-04-05",
+"names":[
+"Vikata Sankashti"
+],
+"lunar":"Vaishakha, Krishna Chaturthi",
+"begins":"04-05 11:59",
+"ends":"04-06 14:10"
+},
+{
+"date":"2026-05-05",
+"names":[
+"Ekadanta Sankashti"
+],
+"lunar":"Jyeshtha, Krishna Chaturthi",
+"begins":"05-05 05:24",
+"ends":"05-06 07:51"
+},
+{
+"date":"2026-06-03",
+"names":[
+"Vibhuvana Sankashti"
+],
+"lunar":"Jyeshtha, Krishna Chaturthi",
+"begins":"06-03 21:21",
+"ends":"06-04 23:30"
+},
+{
+"date":"2026-07-03",
+"names":[
+"Krishnapingala Sankashti"
+],
+"lunar":"Ashadha, Krishna Chaturthi",
+"begins":"07-03 11:20",
+"ends":"07-04 12:39"
+},
+{
+"date":"2026-08-02",
+"names":[
+"Gajanana Sankashti"
+],
+"lunar":"Shravana, Krishna Chaturthi",
+"begins":"08-01 23:07",
+"ends":"08-02 23:15"
+},
+{
+"date":"2026-08-31",
+"names":[
+"Bahula Chaturthi",
+"Heramba Sankashti"
+],
+"lunar":"Bhadrapada, Krishna Chaturthi",
+"begins":"08-31 08:50",
+"ends":"09-01 07:41"
+},
+{
+"date":"2026-09-29",
+"names":[
+"Vighnaraja Sankashti"
+],
+"begins":"09-29 17:09",
+"ends":"09-30 14:55"
+},
+{
+"date":"2026-10-29",
+"names":[
+"Karwa Chauth",
+"Vakratunda Sankashti"
+],
+"lunar":"Kartika, Krishna Chaturthi",
+"begins":"10-29 01:06",
+"ends":"10-29 22:09"
+},
+{
+"date":"2026-11-27",
+"names":[
+"Ganadhipa Sankashti"
+],
+"lunar":"Margashirsha, Krishna Chaturthi",
+"begins":"11-27 09:48",
+"ends":"11-28 06:39"
+},
+{
+"date":"2026-12-26",
+"names":[
+"Akhuratha Sankashti"
+],
+"lunar":"Pausha, Krishna Chaturthi",
+"begins":"12-26 20:04",
+"ends":"12-27 17:12"
+}
+],
+"2027":[
+{
+"date":"2027-01-25",
+"names":[
+"Sakat Chauth",
+"Lambodara Sankashti"
+],
+"lunar":"Magha, Krishna Chaturthi",
+"begins":"01-25 08:10",
+"ends":"01-26 06:00"
+},
+{
+"date":"2027-02-24",
+"names":[
+"Dwijapriya Sankashti"
+],
+"lunar":"Phalguna, Krishna Chaturthi",
+"begins":"02-23 21:48",
+"ends":"02-24 20:39"
+},
+{
+"date":"2027-03-25",
+"names":[
+"Bhalachandra Sankashti"
+],
+"lunar":"Chaitra, Krishna Chaturthi",
+"begins":"03-25 12:37",
+"ends":"03-26 12:43"
+},
+{
+"date":"2027-04-24",
+"names":[
+"Vikata Sankashti"
+],
+"lunar":"Vaishakha, Krishna Chaturthi",
+"begins":"04-24 04:20",
+"ends":"04-25 05:41"
+},
+{
+"date":"2027-05-23",
+"names":[
+"Ekadanta Sankashti"
+],
+"lunar":"Jyeshtha, Krishna Chaturthi",
+"begins":"05-23 20:41",
+"ends":"05-24 22:58"
+},
+{
+"date":"2027-06-22",
+"names":[
+"Krishnapingala Sankashti"
+],
+"lunar":"Ashadha, Krishna Chaturthi",
+"begins":"06-22 13:07",
+"ends":"06-23 15:42"
+},
+{
+"date":"2027-07-22",
+"names":[
+"Gajanana Sankashti"
+],
+"lunar":"Shravana, Krishna Chaturthi",
+"begins":"07-22 04:46",
+"ends":"07-23 06:56"
+},
+{
+"date":"2027-08-20",
+"names":[
+"Bahula Chaturthi",
+"Heramba Sankashti"
+],
+"lunar":"Bhadrapada, Krishna Chaturthi",
+"begins":"08-20 18:53",
+"ends":"08-21 20:04"
+},
+{
+"date":"2027-09-19",
+"names":[
+"Vighnaraja Sankashti"
+],
+"begins":"09-19 07:08",
+"ends":"09-20 07:08"
+},
+{
+"date":"2027-10-18",
+"names":[
+"Karwa Chauth",
+"Vakratunda Sankashti"
+],
+"lunar":"Kartika, Krishna Chaturthi",
+"begins":"10-18 17:51",
+"ends":"10-19 16:42"
+},
+{
+"date":"2027-11-17",
+"names":[
+"Ganadhipa Sankashti"
+],
+"lunar":"Margashirsha, Krishna Chaturthi",
+"begins":"11-17 03:41",
+"ends":"11-18 01:35"
+},
+{
+"date":"2027-12-16",
+"names":[
+"Akhuratha Sankashti"
+],
+"lunar":"Pausha, Krishna Chaturthi",
+"begins":"12-16 13:21",
+"ends":"12-17 10:34"
+}
+]
+},
+"shivaratri":{
+"2026":[
+{
+"date":"2026-01-16",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Magha, Krishna Chaturdashi",
+"begins":"01-16 22:21",
+"ends":"01-18 00:03"
+},
+{
+"date":"2026-02-15",
+"names":[
+"Maha Shivaratri",
+"Masik Shivaratri"
+],
+"lunar":"Phalguna, Krishna Chaturdashi",
+"begins":"02-15 17:04",
+"ends":"02-16 17:34"
+},
+{
+"date":"2026-03-17",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Chaitra, Krishna Chaturdashi",
+"begins":"03-17 09:23",
+"ends":"03-18 08:25"
+},
+{
+"date":"2026-04-15",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Vaishakha, Krishna Chaturdashi",
+"begins":"04-15 22:31",
+"ends":"04-16 20:11"
+},
+{
+"date":"2026-05-15",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Jyeshtha, Krishna Chaturdashi",
+"begins":"05-15 08:31",
+"ends":"05-16 05:11"
+},
+{
+"date":"2026-06-13",
+"names":[
+"Adhika Masik Shivaratri"
+],
+"lunar":"Jyeshtha, Krishna Chaturdashi",
+"begins":"06-13 16:07",
+"ends":"06-14 12:19"
+},
+{
+"date":"2026-07-12",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Ashadha, Krishna Chaturdashi",
+"begins":"07-12 22:29",
+"ends":"07-13 18:49"
+},
+{
+"date":"2026-08-11",
+"names":[
+"Sawan Shivaratri",
+"Masik Shivaratri"
+],
+"lunar":"Shravana, Krishna Chaturdashi",
+"begins":"08-11 04:54",
+"ends":"08-12 01:52"
+},
+{
+"date":"2026-09-09",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Bhadrapada, Krishna Chaturdashi",
+"begins":"09-09 12:30",
+"ends":"09-10 10:33"
+},
+{
+"date":"2026-10-08",
+"names":[
+"Masik Shivaratri"
+],
+"begins":"10-08 22:15",
+"ends":"10-09 21:35"
+},
+{
+"date":"2026-11-07",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Kartika, Krishna Chaturdashi",
+"begins":"11-07 10:47",
+"ends":"11-08 11:27"
+},
+{
+"date":"2026-12-07",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Margashirsha, Krishna Chaturdashi",
+"begins":"12-07 02:22",
+"ends":"12-08 04:12"
+}
+],
+"2027":[
+{
+"date":"2027-01-05",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Pausha, Krishna Chaturdashi",
+"begins":"01-05 20:39",
+"ends":"01-06 23:13"
+},
+{
+"date":"2027-02-04",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Magha, Krishna Chaturdashi",
+"begins":"02-04 16:31",
+"ends":"02-05 19:05"
+},
+{
+"date":"2027-03-06",
+"names":[
+"Maha Shivaratri",
+"Masik Shivaratri"
+],
+"lunar":"Phalguna, Krishna Chaturdashi",
+"begins":"03-06 12:03",
+"ends":"03-07 13:46"
+},
+{
+"date":"2027-04-05",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Chaitra, Krishna Chaturdashi",
+"begins":"04-05 05:23",
+"ends":"04-06 05:40"
+},
+{
+"date":"2027-05-04",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Vaishakha, Krishna Chaturdashi",
+"begins":"05-04 19:30",
+"ends":"05-05 18:16"
+},
+{
+"date":"2027-06-03",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Jyeshtha, Krishna Chaturdashi",
+"begins":"06-03 06:34",
+"ends":"06-04 04:05"
+},
+{
+"date":"2027-07-02",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Ashadha, Krishna Chaturdashi",
+"begins":"07-02 15:23",
+"ends":"07-03 12:05"
+},
+{
+"date":"2027-07-31",
+"names":[
+"Sawan Shivaratri",
+"Masik Shivaratri"
+],
+"lunar":"Shravana, Krishna Chaturdashi",
+"begins":"07-31 22:57",
+"ends":"08-01 19:19"
+},
+{
+"date":"2027-08-30",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Bhadrapada, Krishna Chaturdashi",
+"begins":"08-30 06:12",
+"ends":"08-31 02:40"
+},
+{
+"date":"2027-09-28",
+"names":[
+"Masik Shivaratri"
+],
+"begins":"09-28 13:54",
+"ends":"09-29 10:54"
+},
+{
+"date":"2027-10-27",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Kartika, Krishna Chaturdashi",
+"begins":"10-27 22:49",
+"ends":"10-28 20:47"
+},
+{
+"date":"2027-11-26",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Margashirsha, Krishna Chaturdashi",
+"begins":"11-26 09:47",
+"ends":"11-27 09:07"
+},
+{
+"date":"2027-12-25",
+"names":[
+"Masik Shivaratri"
+],
+"lunar":"Pausha, Krishna Chaturdashi",
+"begins":"12-25 23:31",
+"ends":"12-27 00:22"
+}
+]
+},
+"vinayaka":{
+"2026":[
+{
+"date":"2026-01-22",
+"names":[
+"Ganesha Jayanti",
+"Gauriganesha Chaturthi"
+],
+"lunar":"Magha, Shukla Chaturthi",
+"begins":"01-22 02:47",
+"ends":"01-23 02:28"
+},
+{
+"date":"2026-02-21",
+"names":[
+"Dhundhiraja Chaturthi"
+],
+"lunar":"Phalguna, Shukla Chaturthi",
+"begins":"02-20 14:38",
+"ends":"02-21 13:00"
+},
+{
+"date":"2026-03-22",
+"names":[
+"Vasudeva Chaturthi"
+],
+"lunar":"Chaitra, Shukla Chaturthi",
+"begins":"03-21 23:56",
+"ends":"03-22 21:16"
+},
+{
+"date":"2026-04-20",
+"names":[
+"Sankarshana Chaturthi"
+],
+"lunar":"Vaishakha, Shukla Chaturthi",
+"begins":"04-20 07:27",
+"ends":"04-21 04:14"
+},
+{
+"date":"2026-05-20",
+"names":[
+"Varada Chaturthi"
+],
+"lunar":"Jyeshtha, Shukla Chaturthi",
+"begins":"05-19 14:18",
+"ends":"05-20 11:06"
+},
+{
+"date":"2026-06-18",
+"names":[
+"Pradyumna Chaturthi"
+],
+"lunar":"Jyeshtha, Shukla Chaturthi",
+"begins":"06-17 21:38",
+"ends":"06-18 18:58"
+},
+{
+"date":"2026-07-17",
+"names":[
+"Aniruddha Chaturthi"
+],
+"lunar":"Ashadha, Shukla Chaturthi",
+"begins":"07-17 06:27",
+"ends":"07-18 04:42"
+},
+{
+"date":"2026-08-16",
+"names":[
+"Durva Ganapati Chaturthi"
+],
+"lunar":"Shravana, Shukla Chaturthi",
+"begins":"08-15 17:28",
+"ends":"08-16 16:52"
+},
+{
+"date":"2026-09-14",
+"names":[
+"Ganesh Chaturthi",
+"Siddhivinayaka Chaturthi"
+],
+"lunar":"Bhadrapada, Shukla Chaturthi",
+"begins":"09-14 07:06",
+"ends":"09-15 07:44"
+},
+{
+"date":"2026-10-14",
+"names":[
+"Kapardisha Chaturthi"
+],
+"begins":"10-13 23:27",
+"ends":"10-15 01:13"
+},
+{
+"date":"2026-11-13",
+"names":[
+"Labh Chaturthi"
+],
+"lunar":"Kartika, Shukla Chaturthi",
+"begins":"11-12 18:09",
+"ends":"11-13 20:42"
+},
+{
+"date":"2026-12-13",
+"names":[
+"Krichchhra Chaturthi"
+],
+"lunar":"Margashirsha, Shukla Chaturthi",
+"begins":"12-12 14:06",
+"ends":"12-13 16:47"
+}
+],
+"2027":[
+{
+"date":"2027-01-11",
+"names":[
+"Vighneshvara Chaturthi"
+],
+"lunar":"Pausha, Shukla Chaturthi",
+"begins":"01-11 09:28",
+"ends":"01-12 11:29"
+},
+{
+"date":"2027-02-10",
+"names":[
+"Ganesha Jayanti",
+"Gauriganesha Chaturthi"
+],
+"lunar":"Magha, Shukla Chaturthi",
+"begins":"02-10 02:19",
+"ends":"02-11 03:04"
+},
+{
+"date":"2027-03-12",
+"names":[
+"Dhundhiraja Chaturthi"
+],
+"lunar":"Phalguna, Shukla Chaturthi",
+"begins":"03-11 15:37",
+"ends":"03-12 14:57"
+},
+{
+"date":"2027-04-10",
+"names":[
+"Vasudeva Chaturthi"
+],
+"lunar":"Chaitra, Shukla Chaturthi",
+"begins":"04-10 01:31",
+"ends":"04-10 23:39"
+},
+{
+"date":"2027-05-09",
+"names":[
+"Sankarshana Chaturthi"
+],
+"lunar":"Vaishakha, Shukla Chaturthi",
+"begins":"05-09 09:03",
+"ends":"05-10 06:22"
+},
+{
+"date":"2027-06-08",
+"names":[
+"Pradyumna Chaturthi"
+],
+"lunar":"Jyeshtha, Shukla Chaturthi",
+"begins":"06-07 15:25",
+"ends":"06-08 12:21"
+},
+{
+"date":"2027-07-07",
+"names":[
+"Aniruddha Chaturthi"
+],
+"lunar":"Ashadha, Shukla Chaturthi",
+"begins":"07-06 21:48",
+"ends":"07-07 18:43"
+},
+{
+"date":"2027-08-05",
+"names":[
+"Durva Ganapati Chaturthi"
+],
+"lunar":"Shravana, Shukla Chaturthi",
+"begins":"08-05 05:08",
+"ends":"08-06 02:27"
+},
+{
+"date":"2027-09-04",
+"names":[
+"Ganesh Chaturthi",
+"Siddhivinayaka Chaturthi"
+],
+"lunar":"Bhadrapada, Shukla Chaturthi",
+"begins":"09-03 14:18",
+"ends":"09-04 12:25"
+},
+{
+"date":"2027-10-03",
+"names":[
+"Kapardisha Chaturthi"
+],
+"begins":"10-03 02:08",
+"ends":"10-04 01:28"
+},
+{
+"date":"2027-11-02",
+"names":[
+"Labh Chaturthi"
+],
+"lunar":"Kartika, Shukla Chaturthi",
+"begins":"11-01 17:15",
+"ends":"11-02 18:01"
+},
+{
+"date":"2027-12-02",
+"names":[
+"Krichchhra Chaturthi"
+],
+"lunar":"Margashirsha, Shukla Chaturthi",
+"begins":"12-01 11:39",
+"ends":"12-02 13:43"
+},
+{
+"date":"2027-12-31",
+"names":[
+"Vighneshvara Chaturthi"
+],
+"lunar":"Pausha, Shukla Chaturthi",
+"begins":"12-31 08:11",
+"ends":"01-01 10:55"
+}
+]
+}
+},
+"sankranti":[
+{
+"date":"2026-01-14",
+"rashi":"Makara",
+"time":"15:13",
+"nextDay":null
+},
+{
+"date":"2026-02-13",
+"rashi":"Kumbha",
+"time":"04:14",
+"nextDay":null
+},
+{
+"date":"2026-03-15",
+"rashi":"Meena",
+"time":"01:08",
+"nextDay":null
+},
+{
+"date":"2026-04-14",
+"rashi":"Mesha",
+"time":"09:38",
+"nextDay":null
+},
+{
+"date":"2026-05-15",
+"rashi":"Vrishabha",
+"time":"06:28",
+"nextDay":null
+},
+{
+"date":"2026-06-15",
+"rashi":"Mithuna",
+"time":"12:59",
+"nextDay":null
+},
+{
+"date":"2026-07-16",
+"rashi":"Karka",
+"time":"23:45",
+"nextDay":null
+},
+{
+"date":"2026-08-17",
+"rashi":"Simha",
+"time":"08:04",
+"nextDay":null
+},
+{
+"date":"2026-09-17",
+"rashi":"Kanya",
+"time":"07:58",
+"nextDay":null
+},
+{
+"date":"2026-10-17",
+"rashi":"Tula",
+"time":"19:57",
+"nextDay":null
+},
+{
+"date":"2026-11-16",
+"rashi":"Vrishchika",
+"time":"19:48",
+"nextDay":null
+},
+{
+"date":"2026-12-16",
+"rashi":"Dhanu",
+"time":"10:29",
+"nextDay":null
+},
+{
+"date":"2027-01-15",
+"rashi":"Makara",
+"time":"21:14",
+"nextDay":"Jan 14"
+},
+{
+"date":"2027-02-13",
+"rashi":"Kumbha",
+"time":"10:13",
+"nextDay":null
+},
+{
+"date":"2027-03-15",
+"rashi":"Meena",
+"time":"07:04",
+"nextDay":null
+},
+{
+"date":"2027-04-14",
+"rashi":"Mesha",
+"time":"15:33",
+"nextDay":null
+},
+{
+"date":"2027-05-15",
+"rashi":"Vrishabha",
+"time":"12:24",
+"nextDay":null
+},
+{
+"date":"2027-06-15",
+"rashi":"Mithuna",
+"time":"19:00",
+"nextDay":null
+},
+{
+"date":"2027-07-17",
+"rashi":"Karka",
+"time":"05:52",
+"nextDay":null
+},
+{
+"date":"2027-08-17",
+"rashi":"Simha",
+"time":"14:16",
+"nextDay":null
+},
+{
+"date":"2027-09-17",
+"rashi":"Kanya",
+"time":"14:14",
+"nextDay":null
+},
+{
+"date":"2027-10-18",
+"rashi":"Tula",
+"time":"02:12",
+"nextDay":null
+},
+{
+"date":"2027-11-17",
+"rashi":"Vrishchika",
+"time":"02:02",
+"nextDay":null
+},
+{
+"date":"2027-12-16",
+"rashi":"Dhanu",
+"time":"16:42",
+"nextDay":null
+}
+]
+}
