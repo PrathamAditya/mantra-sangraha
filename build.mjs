@@ -126,7 +126,7 @@ const NAV = [
   ["/puja/", { en: "Worship", hi: "पूजा" }], ["/panchang/", { en: "Panchang", hi: "पंचांग" }], ["/kundli/", { en: "Kundli", hi: "कुण्डली" }], ["/sadhana/", { en: "My Sadhana", hi: "साधना" }]
 ];
 // which header item lights up for pages that are not in NAV
-const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/",
+const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/", "/calendar/": "/panchang/",
   "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
 // every page on the site, in groups: used by the menu panel and the footer
@@ -134,6 +134,7 @@ const GROUPS = [
   { id: "daily", t: { en: "Daily", hi: "नित्य" }, items: [
     ["/", { en: "Today", hi: "आज" }, { en: "Panchang, what to recite now, the day’s deity", hi: "पंचांग, अभी का पाठ, आज के देवता" }],
     ["/panchang/", { en: "Panchang", hi: "पंचांग" }, { en: "Tithi, nakshatra and timings for each day", hi: "हर दिन की तिथि, नक्षत्र और समय" }],
+    ["/calendar/", { en: "Hindu calendar", hi: "हिन्दू कैलेंडर" }, { en: "The year and each month: tithis, festivals, regional calendars", hi: "पूरा वर्ष और हर महीना: तिथि, पर्व, क्षेत्रीय पंचांग" }],
     ["/sadhana/", { en: "My sadhana", hi: "मेरी साधना" }, { en: "Keep a record of your daily practice", hi: "अपनी दैनिक साधना का लेखा रखें" }],
     ["/japa/", { en: "Japa counter", hi: "जप माला" }, { en: "Count 108 on a mala, keep a daily log", hi: "माला पर १०८ गिनें, रोज़ का हिसाब" }],
     ["/reminders/", { en: "Reminders", hi: "स्मरण" }, { en: "Be reminded of vrats and festivals", hi: "व्रत और पर्व की याद दिलाने के लिए" }]] },
@@ -464,7 +465,7 @@ q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').
     <section class="votd" id="votd" aria-label="Verse of the day"></section>
   </div>
   <section class="coming" aria-labelledby="coming-h">
-    <div class="sec-row"><h2 class="sec-title" id="coming-h">${L("Vrats and festivals ahead", "आनेवाले व्रत और पर्व")}</h2><p class="sec-links"><a href="/vrat/">${L("All vrats", "सभी व्रत")}</a> <a href="/festivals/">${L("All festivals", "सभी पर्व")}</a></p></div>
+    <div class="sec-row"><h2 class="sec-title" id="coming-h">${L("Vrats and festivals ahead", "आनेवाले व्रत और पर्व")}</h2><p class="sec-links"><a href="/vrat/">${L("All vrats", "सभी व्रत")}</a> <a href="/festivals/">${L("All festivals", "सभी पर्व")}</a> <a href="/calendar/">${L("Hindu calendar", "हिन्दू कैलेंडर")}</a></p></div>
     <ol class="coming-list" data-coming></ol>
   </section>
   <section class="library" aria-labelledby="lib-h">
@@ -647,6 +648,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
   page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेण्डर" }, active: "/festivals/", body: `
 <div class="wrap">${crumbs([[null, { en: "Festivals", hi: "पर्व" }]])}
 <header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेण्डर")}</h1><p>${L("Most Hindu festivals follow the lunar calendar, and the regional new years and harvest festivals the solar one, so their dates move every year. The dates below are worked out in your browser from the positions of the Sun and Moon, for the place you choose. What to read is listed with each festival.", "अधिकतर हिन्दू पर्व चान्द्र पंचांग से, और क्षेत्रीय नववर्ष व फ़सल-पर्व सौर पंचांग से चलते हैं, इसलिए उनकी तिथियाँ हर वर्ष बदलती हैं। नीचे की तिथियाँ आपके ब्राउज़र में सूर्य और चन्द्रमा की स्थिति से, आपके चुने स्थान के लिए निकाली गई हैं। हर पर्व के साथ पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
+<p class="small"><a href="/calendar/">${L("The whole year as a Hindu calendar, with Tamil, Malayalam, Bengali and Odia months", "पूरा वर्ष हिन्दू कैलेंडर के रूप में, तमिल, मलयालम, बांग्ला और ओड़िया महीनों सहित")} →</a></p>
 <div class="ftools" data-panchang="festivals"><label>${L("Dates for", "तिथियाँ किस स्थान के लिए")} <select data-place aria-label="Place"></select></label><p class="fnow" data-pnow></p></div>
 <div class="ftimeline"></div>
 <div class="months">${byMonth.map((mo) => `<section class="month" data-month="${mo.m}"><h2>${L(mo.en, mo.hi)}</h2>${mo.fs.map((f) => { const g = GOD_PROFILES[f.god];

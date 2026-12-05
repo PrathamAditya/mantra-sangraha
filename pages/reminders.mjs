@@ -41,7 +41,7 @@ export default function (H) {
     const t0 = performance.now(), now = new Date(), Y = now.getUTCFullYear(), Mo = now.getUTCMonth() + 1, month = now.toISOString().slice(0, 7);
     const hash = crypto.createHash("sha256");
     for (const f of ["vendor/astronomy.min.js", "kundli.js", "panchang.js", "reminders-cal.js"]) hash.update(fs.readFileSync(path.join(ASSETS, f)));
-    hash.update(fs.readFileSync(path.join(ROOT, "src", "library.js"))); hash.update(fs.readFileSync(fileURLToPath(import.meta.url))); hash.update(month);
+    hash.update(fs.readFileSync(path.join(ROOT, "src", "library.js"))); for (const f of ["festivals-more.js"]) if (fs.existsSync(path.join(ROOT, "src", f))) hash.update(fs.readFileSync(path.join(ROOT, "src", f))); hash.update(fs.readFileSync(fileURLToPath(import.meta.url))); hash.update(month);
     const v = hash.digest("hex").slice(0, 12), CACHE = path.join(ROOT, ".cache", "cal"), dir = path.join(CACHE, v);
     const cached = fs.existsSync(path.join(dir, "names.json"));
     if (!cached) {

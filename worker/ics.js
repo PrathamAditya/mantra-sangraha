@@ -78,7 +78,7 @@ function details(e, city, N, hi) {
   const masa = e.masa == null ? "" : (e.adhika ? (hi ? "अधिक " : "Adhika ") : "") + N.masa[e.masa][hi ? 1 : 0];
   if (e.ms != null) {
     const r = N.rashi[e.sign] || ["", ""];
-    if (e.group === "festivals")             // Makar Sankranti: panchang.js moves it to the next day when the Sun enters after sunset
+    if (e.group === "festivals" && ["makar-sankranti", "pongal", "puthandu", "baisakhi"].includes(e.id))   // these move to the next day when the Sun enters after sunset (panchang.js)
       L.push(hi ? `सूर्य का ${r[1]} राशि (निरयण) में प्रवेश: ${fmtDT(e.dn, e.ms, true)} (${tz})। सूर्यास्त के बाद हो तो पर्व अगले दिन होता है।`
         : `The Sun enters sidereal ${r[0]} on ${fmtDT(e.dn, e.ms, false)} (${tz}). If that is after sunset, the festival is kept the next day.`);
     else L.push(hi ? `सूर्य का ${r[1]} राशि (निरयण) में प्रवेश: ${fmtDT(e.dn, e.ms, true)} (${tz})।` : `The Sun enters sidereal ${r[0]} on ${fmtDT(e.dn, e.ms, false)} (${tz}).`);

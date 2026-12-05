@@ -86,9 +86,19 @@
         let h = "";
         if (e.monthSpan) h = `${Lh("The month runs from ", "यह मास ")}${dateL(D(e.y, e.m, e.d))}${Lh(" to ", " से ")}${dateL(D(e.end.y, e.end.m, e.end.d))}${Lh(". Mondays fall within it.", " तक चलता है। सोमवार इसी में पड़ते हैं।")}`;
         else if (e.sankranti) h = `${Lh("The Sun enters Capricorn on ", "सूर्य का मकर में प्रवेश: ")}${dtL(e.ms)} ${tzL()}${Lh(". If this is after sunset, the festival moves to the next day.", "। यदि यह सूर्यास्त के बाद हो, तो पर्व अगले दिन होता है।")}`;
+        else if (e.span) h = `${Lh("From ", "")}${dateL(D(e.y, e.m, e.d))}${Lh(" to ", " से ")}${dateL(D(e.end.y, e.end.m, e.end.d))}${Lh(".", " तक।")}`;
+        else if (e.nak) h = `${Lh(`${e.nak.en} nakshatra in the solar month ${e.solar.en}, from `, `सौर मास ${e.solar.hi} में ${e.nak.hi} नक्षत्र, `)}${dtL(e.nak.start)}${Lh(" to ", " से ")}${dtL(e.nak.end)} ${tzL()}${Lh(".", " तक।")}`;
+        else if (e.solar) {
+          const r = P.RASHI[e.solar.rashi] || ["", ""], sk = `${Lh(`the Sun enters sidereal ${r[0]} on `, `सूर्य का निरयण ${r[1]} राशि में प्रवेश `)}${dtL(e.solar.ms)} ${tzL()}`;
+          if (e.id === "lohri") h = `${Lh("The day before Makar Sankranti; ", "मकर संक्रान्ति से एक दिन पहले; ")}${sk}${Lh(".", " को।")}`;
+          else if (e.solar.dawn) h = `${Lh("At the first sunrise after ", "")}${sk}${Lh(".", " के बाद पहले सूर्योदय पर।")}`;
+          else if (e.solar.system === "sidereal") h = `${Lh("The day of the Mesha sankranti: ", "मेष संक्रान्ति का दिन: ")}${sk}${Lh(".", " को।")}`;
+          else h = `${Lh(`The first day of ${e.solar.en} in the regional solar calendar; `, `क्षेत्रीय सौर पंचांग में ${e.solar.hi} का पहला दिन; `)}${sk}${Lh(".", " को।")}`;
+        }
         else {
           h = `${masaL(e.masa)} ${pakshaL(e.p)} ${tithiL(e.p === "S" ? e.t : 15 + e.t)}${Lh(", from ", ", ")}${dtL(e.start)}${Lh(" to ", " से ")}${dtL(e.endMs)} ${tzL()}`;
           if (e.dahan) h += `<br>${Lh("Holika Dahan the evening before, ", "होलिका दहन एक दिन पहले, ")}${dateL(e.dahan)}${Lh(".", "।")}`;
+          if (e.rakhi && e.rakhi.window) h += `<br>${Lh("Rakhi after Bhadra, ", "भद्रा के बाद राखी, ")}${dtL(e.rakhi.window[0])}${Lh(" to ", " से ")}${dtL(e.rakhi.window[1])}${e.rakhi.rule === "night" ? Lh(" (Bhadra lasts past the evening, so after it ends, at night).", " तक (भद्रा सन्ध्या के बाद तक है, इसलिए उसके समाप्त होने पर, रात में)।") : Lh(".", " तक।")}`;
           if (e.alt) h += `<br>${Lh("Bhadra lasts past midnight, so some panchangs give Holika Dahan on ", "भद्रा मध्यरात्रि के बाद तक रहती है, इसलिए कुछ पंचांगों में होलिका दहन ")}${dateL(e.alt.dahan)}${Lh(" and Holi on ", " को और होली ")}${dateL(e.alt.holi)}${Lh(".", " को है।")}`;
         }
         calc.innerHTML = h;

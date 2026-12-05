@@ -199,7 +199,9 @@ ${D.sunrise && D.sunset ? strip(D) : ""}
   /* ---------- month view ---------- */
   function monthView() {
     const days = P.month(S.pl, S.y, S.m), first = days[0].wd, t = today();
-    const masas = []; for (const x of days) { const k = x.masa ? (x.masa.adhika ? "a" : "") + x.masa.i : ""; if (k && !masas.some((m) => m.k === k)) masas.push({ k, m: x.masa }); }
+    // the reckoning chosen on /calendar/ (localStorage calendarMode): amanta names the dark half by the month that is ending
+    const am = store.get("calendarMode", "") === "amanta", mOf = (x) => (am ? x.amanta : x.masa);
+    const masas = []; for (const x of days) { const mm = mOf(x), k = mm ? (mm.adhika ? "a" : "") + mm.i : ""; if (k && !masas.some((m) => m.k === k)) masas.push({ k, m: mm }); }
     const vik = P.samvat(Date.UTC(S.y, S.m - 1, 15)).vikram;
     let cells = "", prevMasa = null;
     for (let i = 0; i < first; i++) cells += `<td class="pc-empty" aria-hidden="true"></td>`;
@@ -208,14 +210,14 @@ ${D.sunrise && D.sunset ? strip(D) : ""}
       const tt = x.tithi, k = tt.k, atSr = k === 15;
       const isP = x.events.some((e) => e.id === "purnima" && !e.fast), isA = x.events.some((e) => e.id === "amavasya" && !e.darsha);
       const tl = atSr ? (tt.p === "S" ? Lh("Purnima", "पूर्णिमा") : Lh("Amavasya", "अमावस्या")) : Lh(`${tt.p === "S" ? "Shukla" : "Krishna"} ${k}`, `${tt.p === "S" ? "शुक्ल" : "कृष्ण"} ${k}`);
-      const mk = x.masa ? (x.masa.adhika ? "a" : "") + x.masa.i : "", newMasa = i > 0 && mk !== prevMasa; prevMasa = mk;
+      const mm = mOf(x), mk = mm ? (mm.adhika ? "a" : "") + mm.i : "", newMasa = i > 0 && mk !== prevMasa; prevMasa = mk;
       const isToday = t.y === S.y && t.m === S.m && t.d === x.d;
       // the cell already says Purnima / Amavasya when that is the tithi at sunrise
       const evs = x.events.filter((e) => !(atSr && ((e.id === "purnima" && !e.fast) || (e.id === "amavasya" && !e.darsha))));
       cells += `<td class="pc-cell${isToday ? " pc-today" : ""}${tt.p === "K" ? " pc-k" : ""}${x.wd === 0 ? " pc-sun" : ""}"><a href="?d=${ymd(S.y, S.m, x.d)}" data-pc-go="${ymd(S.y, S.m, x.d)}" aria-label="${esc(`${x.d} ${MON[S.m - 1][0]}`)}">
 <span class="pc-dn">${Lh(x.d, x.d)}</span><span class="pc-wdn">${Lh(WDS[x.wd][0], WDS[x.wd][1])}</span>${isP ? `<span class="pc-moon full" title="Purnima"></span>` : isA ? `<span class="pc-moon new" title="Amavasya"></span>` : ""}
 <span class="pc-tt">${tl}</span>${x.skip ? `<span class="pc-skip">+ ${nm(x.skip)}</span>` : ""}
-${newMasa && x.masa ? `<span class="pc-mtag">${masaL(x.masa)}</span>` : ""}
+${newMasa && mm ? `<span class="pc-mtag">${masaL(mm)}</span>` : ""}
 ${evs.length ? `<span class="pc-cev">${evs.slice(0, 3).map((e) => `<span class="pc-ev-${kindCls(e)}">${Lh(esc(e.en), esc(e.hi))}</span>`).join("")}${evs.length > 3 ? `<span class="pc-more">${Lh(`+${evs.length - 3} more`, `+${evs.length - 3} और`)}</span>` : ""}</span>` : ""}
 </a></td>`;
       if ((first + i) % 7 === 6 && i < days.length - 1) cells += "</tr><tr>";
@@ -225,7 +227,7 @@ ${evs.length ? `<span class="pc-cev">${evs.slice(0, 3).map((e) => `<span class="
     const list = all.length ? `<section class="pc-card pc-mlist-sec"><h3>${Lh("Vrats and festivals this month", "इस महीने के व्रत और पर्व")}</h3><ul class="pc-elist">${all.map(({ d, wd, e }) => `<li class="pc-ev-${kindCls(e)}"><span class="pc-ed">${Lh(`${d} ${MON[S.m - 1][0].slice(0, 3)}, ${WDS[wd][0]}`, `${d} ${MON[S.m - 1][1]}, ${WDS[wd][1]}`)}</span>${evL(e)}</li>`).join("")}</ul></section>` : "";
     out.innerHTML = `<div class="pc-month pc-print">
 <div class="pc-mhead"><h2>${Lh(`${MON[S.m - 1][0]} ${S.y}`, `${MON[S.m - 1][1]} ${S.y}`)}</h2>
-<p class="pc-hindu">${masas.map((x) => masaL(x.m)).join(" – ")}${Lh(`, Vikram Samvat ${vik}`, `, विक्रम संवत् ${vik}`)}</p>
+<p class="pc-hindu">${masas.map((x) => masaL(x.m)).join(" – ")} <small class="pc-src">${am ? Lh("amanta", "अमान्त") : Lh("purnimanta", "पूर्णिमान्त")} · <a href="/calendar/">${Lh("change", "बदलें")}</a></small>${Lh(`, Vikram Samvat ${vik}`, `, विक्रम संवत् ${vik}`)}</p>
 <p class="pc-where">${placeName()} <span class="muted">· ${tzL()}</span></p>
 <p class="noprint pc-mtools"><button type="button" class="btn ghost" data-pc-print>${Lh("Print this month", "यह महीना छापें")}</button></p></div>
 <table class="pc-cal"><caption class="pc-cap">${Lh("Tithi at sunrise for each day; Shukla days are light, Krishna days shaded. Click a day for its full panchang.", "हर दिन सूर्योदय के समय की तिथि; शुक्ल पक्ष के दिन हल्के, कृष्ण पक्ष के दिन गहरे। पूरा पंचांग देखने के लिए दिन पर क्लिक करें।")}</caption>
