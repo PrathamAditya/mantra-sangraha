@@ -95,20 +95,22 @@ Local test: `wrangler dev --local --compatibility-date 2026-10-19 --var SALT:x -
 is older than the deployed compatibility date). Don't rebuild while `wrangler dev` runs: the build wipes public/.
 
 ## Calendar files and reminders (/reminders/, Dec 2026)
-The Worker runs no astronomy. Calendar files are built by `node build.mjs`, and each browser works out its own notices.
+The Worker runs no astronomy. The build works out every city's events once a month; the Worker only formats calendar files
+from that data, and each browser works out its own notices.
 
-**Calendar files** (`pages/reminders.mjs` + `assets/reminders-cal.js`): `public/cal/<place>-<lang>-<variant>.ics` for every key
-of `Panchang.PLACES` (read at build time), `en` and `hi`, and 11 variants: `main` (festivals, Ekadashi, Purnima, Amavasya),
-`all` (nine kinds), and one per kind (`festivals ekadashi purnima amavasya pradosh sankashti chaturthi shivratri sankranti`).
-With 18 cities: 396 files, 12.4 MB (about 22 files and 0.7 MB per city; Cloudflare compresses them on the way out). They cover
-one month back to **24 months after the build**, so the site must be **redeployed at least every 12 months** or calendars
-start to run dry. RFC 5545, all-day events; UIDs depend only on kind, date, city and language, so a rebuilt file updates
-events in place. The build day (00:00 UTC) is the reference, so builds on the same day write identical files. Served as static
-assets (`text/calendar; charset=utf-8`, with ETag; `/cal/*` skips the Worker). A place found by search uses the nearest city's
-files (the page says so). Building them takes about 0.65 s per city.
-- `assets/reminders-cal.js` holds the event list: `Panchang.events` when it exists (the `SOURCE` line), otherwise festivals()
-  plus the VRATA rules (identical to nextVrata), the event texts, the .ics writer and the notification schedule.
-- `assets/reminders-names.js` (festival names for the browser) is written by the build from `src/library.js`.
+**Calendar data** (`pages/reminders.mjs` + `assets/reminders-cal.js`): `public/cal/data/<city>.json` for every key of
+`Panchang.PLACES` (read at build time) plus `public/cal/data/names.json` (names shared by all cities). All nine kinds, from the
+1st of last month to the end of the month 24 months on, so the data is the same all month and calendars run out about two years
+after the build: **redeploy at least every 12 months**. Times are stored as minutes after local midnight at the city, so the
+Worker needs no time-zone code. 82 cities: 83 files, about 850 KB (10 to 11 KB per city). The work is cached in `.cache/cal/<v>/`
+(gitignored), v = hash of astronomy.min.js, kundli.js, panchang.js, reminders-cal.js, src/library.js, pages/reminders.mjs and
+the build month: the first build of a month takes about 22 s, later builds reuse it (0 s). Format: top of `worker/ics.js`.
+
+**Calendar files** (`worker/ics.js`): `/cal/<city>-<lang>-<set>.ics` (set = `main`, `all` or one kind) and
+`/cal/<city>.ics?lang=en|hi&ev=kind,kind` (any combination). RFC 5545, all-day events. UIDs depend only on kind, date, city and
+language; DTSTAMP is the build month, so a URL gives byte-identical output all month. Cached with the Cache API for 12 hours
+(one entry per city, language and set of kinds), ETag and 304 for calendar apps. `/cal/data/*` is static and skips the Worker.
+Cost of a cache miss: about 3.5 ms of formatting for the largest calendar (all kinds, Hindi, 358 events), 3 ms for the main days.
 
 **Notifications** (Web Push, opt-in; `worker/push.js`, `assets/sw.js`, `assets/reminders.js`, `assets/reminders-sync.js`):
 - On subscribe, the browser works out the next 12 months of notices for its exact place and choices (`RemCal.schedule`) and
@@ -123,7 +125,7 @@ files (the page says so). Building them takes about 0.65 s per city.
 - Limits: 10 new subscriptions and 60 changes per network per day (salted IP hash, kept one day), 5 tests per subscription per
   day, 600 notices per browser, 50 000 browsers.
 - CPU (Node, warm, D1 time excluded): subscribe with the largest list (265 notices) 2 to 5 ms, cron run with 40 notices about
-  3 ms, `/api/push/msg` 0.2 ms. Worker bundle 43 KB (13 KB gzipped).
+  3 ms, `/api/push/msg` 0.2 ms.
 
 Deploy (owner only; these touch production):
 
@@ -134,7 +136,7 @@ Deploy (owner only; these touch production):
     wrangler d1 execute mantra-sangraha-stats --remote --file worker/schema.sql   # adds push_subs, push_due, push_jwt
     node build.mjs && wrangler deploy            # also rebuilds the calendar files; redeploy at least once a year
 
-Without the VAPID secrets the calendar files still work and the page says notifications are not set up. Never set `PUSH_DEV`
+Without the VAPID secrets the calendars still work and the page says notifications are not set up. Never set `PUSH_DEV`
 in production: it allows local mock endpoints and the test route `/api/push/cron?now=<ms>`.
 Local test: `node tools/vapid-keys.mjs --dev-vars` (writes .dev.vars, add `PUSH_DEV=1`), apply the schema with `--local`,
 then `wrangler dev --local --port 8803 --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y`. Headless Chrome cannot
