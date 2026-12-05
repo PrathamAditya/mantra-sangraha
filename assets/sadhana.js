@@ -43,9 +43,13 @@
    entries up to it are dropped; acc by the later upTo; nothing with t <= the later `wiped` survives, and the arc/acc of a
    side wiped earlier are dropped. A device-local helper key "sadhana:local" holds a paath snapshot and a vrat-date cache;
    it is never synced.
+   Read, never written here: `paath` {textId: total}, `japalog` {date: total}, `japadays` {date: {mantraId: count}} (the
+   japa mala writes it on every bead). Japa for a mantra on a day comes from japadays; for a day japadays does not have,
+   from our own "j" log, and japa nobody attributed to a mantra (japalog minus those) is shared among the day's japa items.
 */
 (function (G) {
   "use strict";
+  if (G.Sadhana) return;            // loaded twice (site-wide and by the page): keep the first
   const EPOCH = Date.UTC(2026, 0, 1), DETAIL = 120, DAY = 864e5;
   const GITA = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]; // verses per chapter (src/gita.js)
   const VRAT = {
@@ -137,14 +141,26 @@
     json(k, d) { try { const v = JSON.parse(G.localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   };
   const listeners = [];
+  const notify = (s) => listeners.forEach((f) => { try { f(s); } catch (e) { if (G.console) console.error(e); } });
   function read() { return norm(ls.json("sadhana", null)); }
   function write(s) {
     if (G.MS && G.MS.store) G.MS.store.put("sadhana", s); else ls.set("sadhana", JSON.stringify(s));
-    listeners.forEach((f) => { try { f(s); } catch (e) { /* a broken view must not stop the others */ } });
+    watched = snap(); notify(s);
+  }
+  // views refresh when practice is counted elsewhere (the japa mala, the reader, another tab) or a new day begins
+  const WATCH = ["japadays", "japalog", "paath", "sadhana"];
+  const snap = () => { const o = { day: today() }; for (const k of WATCH) o[k] = ls.get(k); return o; };
+  let watched = {};
+  function poll() {
+    const n = snap(); if (!WATCH.concat("day").some((k) => n[k] !== watched[k])) return;
+    const paathMoved = n.paath !== watched.paath || n.day !== watched.day;
+    watched = n;
+    if (paathMoved) { try { reconcile(); } catch (e) { /* keep going */ } }
+    watched = snap(); notify(read());
   }
   const local = () => obj(ls.json("sadhana:local", {}));
   const setLocal = (o) => ls.set("sadhana:local", JSON.stringify(o));
-  const ext = () => ({ japalog: obj(ls.json("japalog", {})), paath: obj(ls.json("paath", {})) });
+  const ext = () => ({ japalog: obj(ls.json("japalog", {})), japadays: obj(ls.json("japadays", {})), paath: obj(ls.json("paath", {})) });
 
   /* ---------- day entries ---------- */
   const ent = (s, d, k) => { const e = s.days[d]; return e && e[k] ? e[k][0] : undefined; };
@@ -174,7 +190,7 @@
 
   // per-state memo (each write makes a new state object, so the memo goes with it)
   const memo = new WeakMap();
-  const M = (s) => { let m = memo.get(s); if (!m) memo.set(s, (m = { pos: {}, share: {} })); return m; };
+  const M = (s) => { let m = memo.get(s); if (!m) memo.set(s, (m = { pos: {}, share: {}, sj: {} })); return m; };
 
   // how many plan portions were read before day d
   function planPos(s, it, d, cx) {
@@ -210,24 +226,32 @@
   }
 
   // japa logged on the site without a known mantra goes to the japa items of the day, in order, up to their target
+  // site japa per mantra on day d: the mala's own per-day log (japadays) where it has the day, else what we logged
+  function siteJapa(s, d, cx) {
+    const jd = cx && cx.japadays && cx.japadays[d];
+    if (jd && typeof jd === "object") { const out = {}; for (const [id, n] of Object.entries(jd)) out[h4(id)] = Math.max(0, num(n)); return out; }
+    const e = s.days[d] || {}, out = {};
+    for (const k in e) if (k[0] === "j") out[k.slice(1)] = Math.max(0, e[k][0]);
+    return out;
+  }
   function shares(s, d, cx) {
     const m = M(s);
     if (m.share[d]) return m.share[d];
-    const e = s.days[d] || {}; let logged = 0;
-    for (const k in e) if (k[0] === "j") logged += Math.max(0, e[k][0]);
+    const sj = (m.sj[d] = siteJapa(s, d, cx));
+    let logged = 0; for (const k in sj) logged += sj[k];
     let pool = Math.max(0, num(((cx && cx.japalog) || {})[d]) - logged);
     const items = live(s).filter((it) => it.kind === "japa" && due(s, it, d, cx)), out = {};
-    for (const it of items) { const g = Math.min(pool, Math.max(0, target(it) - own(s, it, d))); out[it.id] = g; pool -= g; }
+    for (const it of items) { const g = Math.min(pool, Math.max(0, target(it) - own(s, it, d, cx))); out[it.id] = g; pool -= g; }
     if (pool > 0 && items.length) { const v = items.find((it) => Object.values(s.vows).some((w) => !w.del && w.item === it.id && w.kind === "count" && w.st === "a")); out[(v || items[0]).id] += pool; }
     return (m.share[d] = out);
   }
-  function own(s, it, d) {
+  function own(s, it, d, cx) {
     const c = ent(s, d, "c" + it.id) || 0;
     if (it.kind === "text") return c + (ent(s, d, "p" + h4(it.ref)) || 0);
-    if (it.kind === "japa") return c + (it.ref ? ent(s, d, "j" + h4(it.ref)) || 0 : 0);
+    if (it.kind === "japa") { if (!it.ref) return c; const m = M(s), sj = m.sj[d] || (m.sj[d] = siteJapa(s, d, cx)); return c + (sj[h4(it.ref)] || 0); }
     return c;
   }
-  function count(s, it, d, cx) { return it.kind === "japa" ? own(s, it, d) + (shares(s, d, cx)[it.id] || 0) : own(s, it, d); }
+  function count(s, it, d, cx) { return it.kind === "japa" ? own(s, it, d, cx) + (shares(s, d, cx)[it.id] || 0) : own(s, it, d, cx); }
   function done(s, it, d, cx) {
     const tk = ent(s, d, "d" + it.id);
     if (it.kind === "gita") return planDone(s, it, d, planPos(s, it, d, cx));
@@ -394,7 +418,7 @@
       }
     }
     // seal days that are older than the detail window (at most once a day)
-    if (loc.sealed !== td) { if (seal(s, { td, japalog: ext().japalog })) changed = true; loc.sealed = td; }
+    if (loc.sealed !== td) { const e = ext(); if (seal(s, { td, japalog: e.japalog, japadays: e.japadays })) changed = true; loc.sealed = td; }
     if (changed) write(s);
     const l = {}; for (const id in paath) { const v = ent(s, td, "p" + h4(id)); if (v) l[id] = v; }
     loc.seen = { d: td, p: paath, l }; setLocal(loc);
@@ -411,7 +435,8 @@
       if (!e.target.closest || !e.target.closest('[data-r="done"]')) return;
       const rw = document.querySelector(".read-wrap"); if (rw && rw.dataset.text) setTimeout(() => logged("p", rw.dataset.text, 1), 0);
     });
-    // japa beads, on /japa/ and in the japa dialog of mantra cards: app.js adds to japalog, we note which mantra it was
+    // japa beads, on /japa/ and in the japa dialog of mantra cards: app.js adds to japalog, we note which mantra it was.
+    // Not needed once the mala keeps japadays itself (then this logs nothing).
     let base = { d: today(), n: num(obj(ls.json("japalog", {}))[today()]) }, dlgMantra = "";
     const jnow = () => num(obj(ls.json("japalog", {}))[today()]);
     G.addEventListener && G.addEventListener("storage", (e) => { if (e.key === "japalog") base = { d: today(), n: jnow() }; });
@@ -423,7 +448,7 @@
       const td = today(), n = jnow(), delta = n - (base.d === td ? base.n : 0); base = { d: td, n };
       const sel = document.querySelector("main [data-japa-select]");
       const id = b.closest("#japa") ? dlgMantra : sel ? sel.value : "";
-      if (delta) logged("j", id, delta);
+      if (delta && ls.get("japadays") === null) logged("j", id, delta);
     });
   }
 
@@ -541,8 +566,17 @@
     return name + Lh(": ", ": ") + Ng(v.target) + unit + (v.dur ? Lh(` in ${v.dur} days`, `, ${v.dur} दिन में`) : "");
   }
 
+  /* ---------- japa items open the mala ---------- */
+  const japaUrl = (it) => (it.ref ? `/japa/?m=${encodeURIComponent(it.ref)}&target=${it.n}` : "/japa/");
+  function openJapa(e) {
+    const a = e.target.closest && e.target.closest("a[data-sd-japa]"); if (!a) return;
+    const id = a.dataset.sdJapa, n = +a.dataset.sdTarget || 1;
+    if (id && G.Mala && typeof G.Mala.open === "function") { e.preventDefault(); try { G.Mala.open({ id, target: n }); } catch (er) { location.href = a.href; } }
+  }
+  const japaLink = (it, label) => `<a class="sd-open" href="${japaUrl(it)}"${it.ref ? ` data-sd-japa="${esc(it.ref)}" data-sd-target="${it.n}"` : ""}>${label}</a>`;
+
   /* ---------- the home widget ---------- */
-  function ctxNow(vr) { const e = ext(); return { td: today(), japalog: e.japalog, vrat: vr || null }; }
+  function ctxNow(vr) { const e = ext(); return { td: today(), japalog: e.japalog, japadays: e.japadays, vrat: vr || null }; }
   function mountToday(el) {
     if (!el || typeof document === "undefined") return;
     let vr = null;
@@ -558,7 +592,8 @@
       const rows = list.map((it) => {
         const ok = done(s, it, td, cx), c = count(s, it, td, cx), tg = target(it);
         const prog = (it.kind === "text" && tg > 1) || it.kind === "japa" ? `<small>${Ng(c)} / ${Ng(tg)}</small>` : it.kind === "gita" ? `<small>${portionL(it.ref, planPos(s, it, td, cx))}</small>` : "";
-        return `<li class="sd-w-row${ok ? " is-done" : ""}"><input type="checkbox" id="sdw-${it.id}" data-sdw-tick="${it.id}"${ok ? " checked" : ""}><label for="sdw-${it.id}">${titleL(it)}${prog}</label></li>`;
+        const go = it.kind === "japa" ? japaLink(it, Lh("Count", "गिनें")) : it.u && it.kind !== "free" ? `<a class="sd-open" href="${esc(it.kind === "gita" ? portionUrl(it.ref, planPos(s, it, td, cx)) : it.u)}">${it.kind === "vrat" ? Lh("About", "विवरण") : Lh("Read", "पढ़ें")}</a>` : "";
+        return `<li class="sd-w-row${ok ? " is-done" : ""}"><input type="checkbox" id="sdw-${it.id}" data-sdw-tick="${it.id}"${ok ? " checked" : ""}><label for="sdw-${it.id}">${titleL(it)}${prog}</label>${go}</li>`;
       }).join("");
       const vows = Object.values(s.vows).filter((v) => !v.del && v.st === "a" && s.items[v.item]).slice(0, 2)
         .map((v) => `<p class="sd-w-vow"><b>${Lh("Sankalp", "संकल्प")}</b> ${vowTitle(s, v)}: ${vowLine(s, v, cx).text}</p>`).join("");
@@ -583,9 +618,6 @@
       vr = { list }; vr.has = (id) => set.has(id);
       const s = read(); if (markVrat(s, set)) write(s); else paint();
     }, 50));
-    // a new day while the page stays open
-    let day = today();
-    setInterval(() => { if (today() !== day) { day = today(); paint(); } }, 60000);
   }
 
   /* ---------- add-to-practice buttons ---------- */
@@ -648,12 +680,17 @@
     // for the /sadhana/ page and tests
     _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,
-      ent, setEnt, reconcile, placeKey, whenEngine, markVrat, specOf, findItem, loadIndex,
+      ent, setEnt, reconcile, placeKey, japaUrl, japaLink, siteJapa, poll, whenEngine, markVrat, specOf, findItem, loadIndex,
       Lh, Ng, esc, dateL, relDay, kindL, titleL, targetL, daysL, portionL, portionUrl, vowLine, vowTitle, ctxNow }
   };
   G.Sadhana = api;
   if (typeof document !== "undefined" && G.MS) {
     try { reconcile(); } catch (e) { if (G.console) console.error(e); }
+    watched = snap();
+    setInterval(() => { if (document.visibilityState === "visible") poll(); }, 2000);
+    document.addEventListener("visibilitychange", poll);
+    G.addEventListener("storage", (e) => { if (!e.key || WATCH.includes(e.key)) poll(); });
+    document.addEventListener("click", openJapa);
     listen();
     bindAdd();
     document.querySelectorAll("[data-sadhana-today]").forEach(mountToday);

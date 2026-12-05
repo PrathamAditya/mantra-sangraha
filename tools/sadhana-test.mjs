@@ -23,7 +23,7 @@ const test = (name, f) => { try { f(); passed++; console.log("ok  ", name); } ca
 // objects from the vm context have their own prototypes: compare plain JSON copies
 const plain = (x) => JSON.parse(JSON.stringify(x));
 const same = (a, b, msg) => assert.deepEqual(plain(a), plain(b), msg);
-const cx = (_, extra = {}) => ({ td: _.today(), japalog: JSON.parse(_.ls.get("japalog") || "{}"), ...extra });
+const cx = (_, extra = {}) => ({ td: _.today(), japalog: JSON.parse(_.ls.get("japalog") || "{}"), japadays: JSON.parse(_.ls.get("japadays") || "{}"), ...extra });
 
 test("dates: local day keys, adding days, weekdays", () => {
   const { _ } = fresh();
@@ -149,6 +149,25 @@ test("japa: per-mantra log, unknown japa shared in order, malas by hand", () => 
   const c2 = cx(_);
   assert.equal(_.count(s, o, "2026-12-05", c2), 50 + 108 + 26);
   assert.equal(_.done(s, o, "2026-12-05", c2), true);
+});
+
+test("japa: japadays (per mantra, written by the mala) wins over our own log; japalog fills the rest", () => {
+  const { _, mem } = fresh();
+  at("2026-12-05T03:00:00Z");
+  const s = _.norm(null);
+  const g = _.addItem(s, { kind: "japa", ref: "gayatri-mantra", en: "Gayatri Mantra", n: 1 });
+  const o = _.addItem(s, { kind: "japa", ref: "shiva-om-namah-shivaya", en: "Om Namah Shivaya", n: 1 });
+  _.setEnt(s, "2026-12-05", "j" + _.h4("gayatri-mantra"), 999);           // an old-style log, ignored on a day japadays has
+  _.setEnt(s, "2026-12-04", "j" + _.h4("gayatri-mantra"), 54);            // used on a day japadays does not have
+  mem.japadays = JSON.stringify({ "2026-12-05": { "gayatri-mantra": 216, "vishnu-gayatri": 10 } });
+  mem.japalog = JSON.stringify({ "2026-12-05": 226 + 30, "2026-12-04": 54 });   // 30 beads from before the mala kept japadays
+  const c = cx(_, { japadays: JSON.parse(mem.japadays) });
+  assert.equal(_.count(s, g, "2026-12-05", c), 216);
+  assert.equal(_.count(s, o, "2026-12-05", c), 30, "the 30 unattributed beads go to the item still short of its target");
+  assert.equal(_.count(s, g, "2026-12-04", c), 54);
+  // an anushthan sums the mantra's own days
+  const v = _.addVow(s, { item: g.id, kind: "count", target: 125000, start: "2026-12-04" });
+  assert.equal(_.vowInfo(s, v, c).n, 216 + 54);
 });
 
 test("sankalp, days: day 12 of 40, kept days, pause, expected end", () => {
