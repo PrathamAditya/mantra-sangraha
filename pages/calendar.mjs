@@ -87,7 +87,7 @@ ${li("Odia: the month begins on the day of the sankranti. The Vilayati year begi
   const monthLink = (y, m, cls) => `<a class="${cls}" href="${url.month(y, m)}">${L(`${MON[m - 1][0]} ${y}`, `${MON[m - 1][1]} ${y}`)}</a>`;
   function monthPage(y, m) {
     const D = MD(y, m), [[py, pm], [ny, nm]] = neighbours(y, m), t = monthTitle(y, m), fest = topFest(D, 6);
-    const desc = `Hindu calendar for ${MON[m - 1][0]} ${y} with the tithi of every day, Purnima, Amavasya, Ekadashi and festivals${fest.length ? ": " + fest.join(", ") : ""}. ${spansPlain(D)}, Vikram Samvat ${D.sv[0]}${D.sv[1] !== D.sv[0] ? "–" + D.sv[1] : ""}. Sunrise and sunset for New Delhi, or your own city.`;
+    const desc = `Hindu calendar for ${MON[m - 1][0]} ${y} with the tithi of every day, Purnima, Amavasya, Ekadashi and festivals${fest.length ? ": " + fest.join(", ") : ""}. ${spansPlain(D)}, Vikram Samvat ${D.sv[0]}${D.sv[1] !== D.sv[0] ? "–" + D.sv[1] : ""}. Sunrise and sunset for New Delhi, or your own city. ${t.hi}: हर दिन की तिथि, एकादशी, पूर्णिमा, अमावस्या और व्रत-त्योहार।`;
     const pager = `<nav class="cl-pager noprint" aria-label="Months">${have(py, pm) ? monthLink(py, pm, "cl-prev") : "<span></span>"}<a href="${url.year(y)}">${L(`All of ${y}`, `पूरा ${y}`)}</a>${have(ny, nm) ? monthLink(ny, nm, "cl-next") : "<span></span>"}</nav>`;
     page({
       path: url.month(y, m), title: t, desc, active: "/panchang/", bodyClass: "cl-page cl-page-month", scripts,
@@ -130,7 +130,7 @@ ${method}
     const sv = [Ds[0].sv[0], Ds[11].sv[1], Ds[0].sv[2], Ds[11].sv[3]];
     const svL = L(`Vikram Samvat ${sv[0]}–${sv[1]} · Shaka ${sv[2]}–${sv[3]}`, `विक्रम संवत् ${sv[0]}–${sv[1]} · शक ${sv[2]}–${sv[3]}`);
     const yrs = `<p class="cl-years noprint">${YEARS.map((z) => (z === y ? `<b>${L(z, z)}</b>` : `<a href="${url.year(z)}">${L(z, z)}</a>`)).join(" · ")}</p>`;
-    const desc = `Hindu calendar ${y} (Hindi calendar) with every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. Vikram Samvat ${sv[0]}–${sv[1]}, Shaka ${sv[2]}–${sv[3]}. For New Delhi, or your own city.`;
+    const desc = `Hindu calendar ${y} (Hindi calendar) with every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. Vikram Samvat ${sv[0]}–${sv[1]}, Shaka ${sv[2]}–${sv[3]}. For New Delhi, or your own city. ${t.hi}: पूरे वर्ष के व्रत-त्योहार, हिन्दू मास, तिथियाँ और क्षेत्रीय पंचांग।`;
     const months = Ds.map((D, i) => `<div class="cl-minibox" data-cl-mini="${i + 1}">${CV.miniMonth(D, N)}</div>`).join("");
     const isIndex = at === "/calendar/";
     page({
