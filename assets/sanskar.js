@@ -180,7 +180,8 @@
       const k = m.k, groups = monthsNamed(5, fromMs - 60 * DAY, fromMs + (count + 1) * 366 * DAY), fromKey = key(dayOf(pl, fromMs)), out = [];
       // tithis to show: the tithi itself; for Chaturdashi or Purnima deaths, Dvadashi and Amavasya instead (DS)
       const special = (m.tithi === 15 || m.k === 14) ? "dvadashi-amavasya" : null;   // Purnima, or Chaturdashi of either paksha
-      const want = special ? [27, 30] : [m.tithi === 30 ? 30 : 15 + k];
+      // (for a Purnima death, also Bhadrapada Purnima itself, the day of the Proshthapadi shraddha, DS 2: "भाद्रपदपौर्णमास्यां ... श्राद्धं कार्यम्")
+      const want = special ? (m.tithi === 15 ? [15, 27, 30] : [27, 30]) : [m.tithi === 30 ? 30 : 15 + k];
       for (const g of groups) {
         const M = g.nija; if (!M) continue;
         const days = want.map((t) => { const sp = span(M, t); return sp ? { t, ...parvanaDay(pl, sp).day } : null; }).filter(Boolean);
@@ -416,11 +417,12 @@
       };
       const annual = r.list.map((x) => `<li><span class="sk-d">${fdate(x)}</span>${note(x)}</li>`).join("");
       const pitru = r.pitru.map((x) => {
-        const days = x.days.map((dd) => `<span class="sk-d">${fdate(dd)}</span> <small>${Lh(esc(tithiTxt(dd.t)[0]), esc(tithiTxt(dd.t)[1]))}</small>`).join("<br>");
+        const lab = (t) => (t === 15 ? [`Bhadrapada Purnima (Proshthapadi shraddha)`, `भाद्रपद पूर्णिमा (प्रौष्ठपदी श्राद्ध)`] : tithiTxt(t));
+        const days = x.days.map((dd) => `<span class="sk-d">${fdate(dd)}</span> <small>${Lh(esc(lab(dd.t)[0]), esc(lab(dd.t)[1]))}</small>`).join("<br>");
         return `<li>${days}${x.firstYear ? `<small>${Lh("Within a year of the death: the Dharmasindhu says the Mahalaya in the first year may be done or left (कृताकृतः).", "मृत्यु के एक वर्ष के भीतर: धर्मसिन्धु के अनुसार पहले वर्ष का महालय किया भी जा सकता है और छोड़ा भी (कृताकृतः)।")}</small>` : ""}</li>`;
       }).join("");
       const ppRange = r.pitru[0] && r.pitru[0].pp ? `<p class="small muted">${Lh(`Pitru Paksha ${r.pitru[0].days[0].y}: ${fdateShort(r.pitru[0].pp.from)} to ${fdateShort(r.pitru[0].pp.to)} (Pratipada to Amavasya).`, `पितृपक्ष ${r.pitru[0].days[0].y}: ${fdateShort(r.pitru[0].pp.from)} से ${fdateShort(r.pitru[0].pp.to)} तक (प्रतिपदा से अमावस्या)।`)}</p>` : "";
-      const special = r.pitru[0] && r.pitru[0].special ? `<p class="sk-n">${Lh("For a death on Chaturdashi or Purnima the Dharmasindhu says the Mahalaya is done not on that tithi but on Dvadashi, Amavasya or a similar day; both are shown. Chaturdashi of the Pitru Paksha is kept for those who died by weapons, accidents and the like.", "चतुर्दशी या पूर्णिमा को मृत्यु होने पर धर्मसिन्धु कहता है कि महालय उस तिथि को नहीं, द्वादशी, अमावस्या या ऐसे दिन होता है; दोनों दिखाए हैं। पितृपक्ष की चतुर्दशी शस्त्र, दुर्घटना आदि से मरे लोगों के लिए है।")}</p>` : "";
+      const special = r.pitru[0] && r.pitru[0].special ? `<p class="sk-n">${Lh("For a death on Chaturdashi or Purnima the Dharmasindhu says the Mahalaya is done not on that tithi but on Dvadashi, Amavasya or a similar day; both are shown. Chaturdashi of the Pitru Paksha is kept for those who died by weapons, accidents and the like. For a Purnima death the day of Bhadrapada Purnima is also shown: the Dharmasindhu has the Proshthapadi shraddha on it, and almanacs list the Purnima shraddha there (popular practice).", "चतुर्दशी या पूर्णिमा को मृत्यु होने पर धर्मसिन्धु कहता है कि महालय उस तिथि को नहीं, द्वादशी, अमावस्या या ऐसे दिन होता है; दोनों दिखाए हैं। पितृपक्ष की चतुर्दशी शस्त्र, दुर्घटना आदि से मरे लोगों के लिए है। पूर्णिमा को मृत्यु होने पर भाद्रपद पूर्णिमा का दिन भी दिखाया है: धर्मसिन्धु उस दिन प्रौष्ठपदी श्राद्ध बताता है, और पंचांग पूर्णिमा श्राद्ध वहीं देते हैं (लोक-प्रचलित)।")}</p>` : "";
       const nm = d.name ? `: ${d.name}` : "";
       lastEvents = () => { const ev = [];
       for (const x of r.list) ev.push({ kind: "shraddha", y: x.y, m: x.m, d: x.d, title: T(`Annual shraddha${nm} (${plainLunar(m, "en")})`, `वार्षिक श्राद्ध${nm} (${plainLunar(m, "hi")})`), desc: T(`Tithi of death: ${plainLunar(m, "en")}. Dates for ${A.name[0]}, by the afternoon (aparahna) rule. Confirm with your family priest. https://mantra.amoebax.in/sanskar/shraddha/`, `मृत्यु-तिथि: ${plainLunar(m, "hi")}। ${A.name[1]} के लिए, अपराह्न नियम से। कुल-पुरोहित से पुष्टि कर लें। https://mantra.amoebax.in/sanskar/shraddha/`) });
