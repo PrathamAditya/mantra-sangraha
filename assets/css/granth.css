@@ -1,0 +1,15 @@
+/* granth: long texts (Sundarkand and others). Section headings inside a text and the list of sections above it.
+   Markup (build.mjs reader): <nav class="gr-toc"> before <ol class="verses">; <li class="gr-sec"><h2> before the first verse of a section. */
+.gr-toc { margin: 0 0 18px; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.gr-toc h2 { margin: 0 0 8px; font: 600 .82rem/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.gr-toc ol { margin: 0; padding: 0 0 0 1.6em; columns: 2 16rem; column-gap: 28px; }
+.gr-toc li { break-inside: avoid; padding: 3px 0; font-size: .95rem; line-height: 1.4; }
+.gr-toc li::marker { color: var(--muted); font-size: .85em; }
+.gr-toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line2); }
+.gr-toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.verses .gr-sec { list-style: none; text-align: center; padding: 26px 8px 6px; scroll-margin-top: 150px; }
+.verses .gr-sec:first-child { padding-top: 8px; }
+.verses .gr-sec h2 { margin: 0; font: 600 1.12rem/1.35 var(--serif); color: var(--accent); }
+.verses .gr-sec h2::before, .verses .gr-sec h2::after { content: "॥"; color: var(--gold); margin: 0 .5em; font-weight: 400; }
+html[data-lang="hi"] .gr-toc h2 { text-transform: none; letter-spacing: 0; }
+@media (max-width: 560px) { .gr-toc { padding: 12px 14px; } .gr-toc ol { columns: 1; } .verses .gr-sec h2 { font-size: 1.04rem; } }
