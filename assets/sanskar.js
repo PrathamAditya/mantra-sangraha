@@ -460,7 +460,7 @@ ${actions(true)}${priest}`;
 <div><dt>${Lh("Birth star", "जन्म-नक्षत्र")}</dt><dd><b>${Lh(esc(P.NAKSHATRA[m.nak][0]), esc(P.NAKSHATRA[m.nak][1]))}</b><small>${Lh(`pada ${m.pada}`, `${m.pada} चरण`)}</small></dd></div>
 <div><dt>${Lh("Moon sign", "राशि")}</dt><dd><b>${Lh(esc(P.RASHI[Math.floor(m.lon / 30)][0]), esc(P.RASHI[Math.floor(m.lon / 30)][1]))}</b></dd></div></dl></div>
 <section class="sk-block"><h2 class="sk-h">${Lh("Hindu birthday, the next ten years", "जन्म-तिथि, अगले दस वर्ष")}</h2>
-<p class="small muted">${Lh(`Dates for ${esc(A.name[0])}, by the rule of the Dharmasindhu.`, `${esc(A.name[1])} के लिए, धर्मसिन्धु के नियम से।`)}</p>
+<p class="small muted">${Lh(`Dates for ${esc(A.name[0])}, by the rule of the Dharmasindhu.`, `${esc(A.name[1])} के लिए, धर्मसिन्धु के नियम से।`)}</p>${now - ms < 365.25 * 86400000 ? `<p class="sk-n">${Lh("In the first year the Dharmasindhu has the birthday rite done every month on the tithi of birth; the yearly dates begin after that.", "पहले वर्ष में धर्मसिन्धु के अनुसार जन्मदिन की विधि हर मास जन्म-तिथि को होती है; वार्षिक तिथियाँ उसके बाद आरम्भ होती हैं।")}</p>` : ""}
 <ol class="sk-dates">${items}</ol></section>
 <p class="noprint"><a class="linkbtn" href="${namaLink}">${Lh("Name syllables for this birth star", "इस जन्म-नक्षत्र के नाम-अक्षर")} →</a></p>
 ${actions(true)}${priest}`;
