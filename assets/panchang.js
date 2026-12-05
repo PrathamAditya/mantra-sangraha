@@ -259,11 +259,11 @@
     "vat-savitri": { mas: 2, p: "K", t: 15, rule: "aparahna", vrat: true },
     "vat-purnima": { mas: 2, p: "S", t: 15, rule: "madhyahna", vrat: true },
     "rath-yatra": { mas: 3, p: "S", t: 2, rule: "sunrise" },
-    "nag-panchami": { mas: 4, p: "S", t: 5, rule: "sunrise" },
+    "nag-panchami": { mas: 4, p: "S", t: 5, rule: "nagPanchami" },
     "raksha-bandhan": { mas: 4, p: "S", t: 15, rule: "sunrise", rakhi: true },
     "hartalika-teej": { mas: 5, p: "S", t: 3, rule: "sunrise", vrat: true },
     "rishi-panchami": { mas: 5, p: "S", t: 5, rule: "madhyahna", vrat: true },
-    "anant-chaturdashi": { mas: 5, p: "S", t: 14, rule: "sunrise" },
+    "anant-chaturdashi": { mas: 5, p: "S", t: 14, rule: "anant" },
     "pitru-paksha": { span: [{ mas: 5, p: "S", t: 15, rule: "aparahna" }, { mas: 6, p: "K", t: 15, rule: "aparahna" }] },
     "durga-puja": { span: [{ mas: 6, p: "S", t: 6, rule: "lastSunrise" }, { mas: 6, p: "S", t: 10, rule: "sunrise" }] },
     "karva-chauth": { mas: 7, p: "K", t: 4, rule: "moonrise", vrat: true },
@@ -748,7 +748,10 @@
         continue;
       }
       if (x.dahan) add(x.dahan, { id: x.id, kind: "festival", en: "Holika Dahan", hi: "होलिका दहन", href: festHref(x.id), ...tw });
-      add(x, { id: x.id, kind: "festival", en: nmF[0], hi: nmF[1], href: festHref(x.id), ms: x.ms, ...more, ...tw });
+      // a solar festival carries its sankranti (ms, sign), a nakshatra festival the nakshatra's span (start, end), as the tithi festivals
+      // carry their tithi; there is no tithi window on either
+      const own = x.nak ? { start: x.nak.start, end: x.nak.end } : x.solar ? { ms: x.solar.ms, sign: x.solar.rashi } : { ms: x.ms };
+      add(x, { id: x.id, kind: "festival", en: nmF[0], hi: nmF[1], href: festHref(x.id), ...own, ...more, ...tw });
     }
 
     // monthly observances, from each amanta month that overlaps the range
@@ -1013,7 +1016,7 @@
   }
 
   /* ---------- the rules of the round-2 festivals ---------- */
-  const NEW_RULE = { lastSunrise: 1, dawnMoonrise: 1, yamaDvitiya: 1 };
+  const NEW_RULE = { lastSunrise: 1, dawnMoonrise: 1, yamaDvitiya: 1, nagPanchami: 1, anant: 1 };
   // the tithi at sunrise of a day, for callers that expect a tithi window on every festival (not the festival's rule)
   function tithiOfDay(pl, x) {
     const a = sun(pl, x.y, x.m, x.d), t = a.sr || localMidnight(pl, x.y, x.m, x.d) + 6 * 3600000, sp = tithiSpan(t), td = tithiName(sp.n), lm = lunarMonth(t);
@@ -1042,6 +1045,30 @@
       }
       for (const x of days) { const a = sun(pl, x.y, x.m, x.d); if (a.sr && a.sr - 96 * 60000 >= sp.start && a.sr - 96 * 60000 < sp.end) return x; }
       return sunriseDay(pl, sp);
+    }
+    if (rule === "anant" || rule === "nagPanchami") {
+      // a muhurta is a fifteenth of the daytime; srIn: the days whose sunrise falls in the tithi
+      const mu = (x) => { const a = sun(pl, x.y, x.m, x.d); return a.sr && a.ss ? (a.ss - a.sr) / 15 : 3600000; };
+      const srIn = days.filter((x) => { const sr = sun(pl, x.y, x.m, x.d).sr; return sr && sr >= sp.start && sr < sp.end; });
+      if (!srIn.length) return s;
+      if (rule === "anant") {
+        // Anant Chaturdashi, Dharmasindhu 2 (Bhadrapada Shukla Chaturdashi): "तत्रोदये त्रिमुहूर्तव्यापिनी चतुर्दशी ग्राह्येति मुख्यः पक्षस्तदभावे
+        // द्विमुहूर्ता ग्राह्येत्यनुकल्पः। द्विमुहूर्तन्यूना तु पूर्वैव ग्राह्या। दिनद्वये सूर्योदयव्यापित्वे सम्पूर्णत्वात्पूर्वैव।" The day it holds at sunrise for two
+        // muhurtas or more (three is best); the first when it holds at two sunrises; with less than two muhurtas, the day before.
+        const x = srIn[0];
+        if (srIn.length > 1 || sp.end - sun(pl, x.y, x.m, x.d).sr >= 2 * mu(x)) return x;
+        return addDays(x.y, x.m, x.d, -1);
+      }
+      // Nag Panchami, Dharmasindhu 2 (Shravana Shukla Panchami): "इयमुदये त्रिमुहूर्तव्यापिनी परविद्धा ग्राह्या। परेद्युस्त्रिमुहूर्तन्यूना पञ्चमी पूर्वेद्यु-
+      // स्त्रिमुहूर्तन्यूनचतुर्थ्या विद्धा तदा पूर्वैव। त्रिमुहूर्ताधिकचतुर्थीवेधे द्विमुहूर्तापि परैव। मुहूर्तमात्रा तु न ग्राह्येति मम प्रतिभाति।" (also Nirnaya Sindhu
+      // 1: "पञ्चमी नागपूजायां कार्या षष्ठीसमन्विता"): the later day, the one joined with Shashthi, when Panchami lasts three muhurtas after its
+      // sunrise; with less, the day before if Chaturthi lasted less than three muhurtas after that day's sunrise; else the later day if
+      // Panchami lasts two muhurtas, but not one.
+      const x = srIn[srIn.length - 1], rem = sp.end - sun(pl, x.y, x.m, x.d).sr;
+      if (rem >= 3 * mu(x)) return x;
+      const p = addDays(x.y, x.m, x.d, -1), srp = sun(pl, p.y, p.m, p.d).sr, chat = srp ? Math.max(0, sp.start - srp) : 0;
+      if (chat < 3 * mu(p)) return p;
+      return rem >= 2 * mu(x) ? x : p;
     }
     if (rule === "yamaDvitiya") {
       // Bhai Dooj (Yama Dvitiya), Dharmasindhu 2 (Kartika Shukla Dvitiya): "इयं पूर्वेद्युरेवापराह्णव्याप्तौ पूर्वा उभयत्र व्याप्त्यव्याप्त्यादिपक्षान्तरेषु परैव":
@@ -1098,7 +1125,8 @@
         const x = addDays(s.y, s.m, s.d, j);
         if (dkey(x) < dkey(m0) || dkey(x) >= dkey(m1)) continue;
         const sr = sun(pl, x.y, x.m, x.d), n = addDays(x.y, x.m, x.d, 1), sr2 = sun(pl, n.y, n.m, n.d).sr;
-        if (at === "sunrise") { if (sr.sr && sr.sr >= sp.start && sr.sr < sp.end) { best = x; break; } continue; }
+        if (at === "sunrise" && sr.sr && sr.sr >= sp.start && sr.sr < sp.end) { best = x; most = Infinity; break; }
+        // (sunrise: when the nakshatra touches no sunrise in the month, the Hindu day that holds most of it)
         const w = at === "night" ? [sr.ss, sr2] : [sr.sr, sr2];
         if (!w[0] || !w[1]) continue;
         const ov = Math.min(w[1], sp.end) - Math.max(w[0], sp.start);
@@ -1126,7 +1154,7 @@
       const months = solarMonths(pl, fromMs - 35 * MS, toMs + 35 * MS, r.solar);
       months.forEach((M, k) => {
         if (M.i !== r.month) return;
-        const info = { system: r.solar, i: M.i, en: M.en, hi: M.hi, ms: M.ms, year: M.year };
+        const info = { system: r.solar, i: M.i, en: M.en, hi: M.hi, ms: M.ms, rashi: M.rashi, year: M.year, ...(r.dawn ? { dawn: true } : {}) };
         if (r.nak !== undefined) {
           const N = months[k + 1]; if (!N) return;
           const hits = nakDay(pl, r.nak, r.at, M.start, N.start);

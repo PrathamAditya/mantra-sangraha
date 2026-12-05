@@ -1,0 +1,255 @@
+/* The Hindu calendar pages (pages/calendar.mjs, assets/calendar.js). Classes are prefixed cl-; colours come from the shared tokens.
+   The reckoning is html-free: .cl[data-mode] shows the .cl-only-<mode> pieces; .cl[data-view] chooses months or Hindu months. */
+.cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 6px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.cl-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.cl-ml { font-size: .8rem; color: var(--muted); }
+.cl-seg { flex-wrap: wrap; }
+.cl-seg button, .cl-views button { padding: 5px 11px; font-size: .86rem; }
+.cl-tools { margin-left: auto; }
+.cl-place { margin: 0 0 14px; padding: 9px 12px; border-left: 3px solid var(--gold); background: var(--card); font-size: .92rem; }
+.cl-place .btn { margin: 4px 8px 0 4px; padding: 3px 10px; font-size: .84rem; }
+.cl-years { margin: 0 0 12px; font-size: .95rem; }
+.cl-svhead { margin-top: 6px; font-family: var(--serif); color: var(--sa); }
+:root[data-lang="hi"] .cl-svhead { font-family: var(--dev); }
+
+/* ---------- what each reckoning shows ---------- */
+.cl-only { display: none; }
+.cl[data-mode="purnimanta"] .cl-only-purnimanta, .cl[data-mode="amanta"] .cl-only-amanta,
+.cl[data-mode="tamil"] .cl-only-tamil, .cl[data-mode="malayalam"] .cl-only-malayalam, .cl[data-mode="bengali"] .cl-only-bengali, .cl[data-mode="odia"] .cl-only-odia { display: inline; }
+.cl[data-mode] .cl-mt.cl-only, .cl[data-mode] .cl-rg.cl-only { display: none; }
+.cl[data-mode="purnimanta"] .cl-mt.cl-only-purnimanta, .cl[data-mode="amanta"] .cl-mt.cl-only-amanta,
+.cl[data-mode="tamil"] .cl-rg.cl-only-tamil, .cl[data-mode="malayalam"] .cl-rg.cl-only-malayalam, .cl[data-mode="bengali"] .cl-rg.cl-only-bengali, .cl[data-mode="odia"] .cl-rg.cl-only-odia { display: block; }
+/* the solar modes show the lunar month of the purnimanta reckoning in the Hindu-month view */
+.cl-la { display: none; }
+.cl[data-mode="amanta"] .cl-la { display: block; }
+.cl[data-mode="amanta"] .cl-lp { display: none; }
+.cl[data-view="glance"] .cl-lunar, .cl[data-view="lunar"] .cl-glance, .cl[data-view="lunar"] .cl-glance-key { display: none; }
+
+/* ---------- month: head ---------- */
+.cl-mhead, .cl-yhead { margin-bottom: 12px; }
+.cl-mhead h2, .cl-yhead h2 { margin: 2px 0 4px; font-size: clamp(1.45rem, 3.4vw, 1.95rem); line-height: 1.2; }
+.cl-spans, .cl-sv { margin: 0 0 2px; font-family: var(--serif); font-size: 1.08rem; color: var(--sa); }
+:root[data-lang="hi"] .cl-spans, :root[data-lang="hi"] .cl-sv { font-family: var(--dev); }
+.cl-spans small { font-size: .8rem; color: var(--muted); }
+.cl-where { margin: 0; }
+
+/* ---------- month: the grid ---------- */
+.cl-grid { width: 100%; border-collapse: collapse; table-layout: fixed; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.cl-cap { caption-side: bottom; text-align: left; padding-top: 8px; font-size: .82rem; color: var(--muted); }
+.cl-grid th { padding: 8px 4px; font-size: .82rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+.cl-grid th:first-child { color: var(--accent); }
+.cl-grid td { border: 1px solid var(--line2); vertical-align: top; padding: 0; height: 128px; }
+.cl-grid td.cl-k { background: color-mix(in srgb, var(--bg2) 75%, var(--card)); }
+.cl-in { position: relative; display: flex; flex-direction: column; gap: 1px; height: 100%; min-height: 128px; padding: 6px 7px 7px; }
+.cl-dn { align-self: flex-start; font: 600 1.45rem/1.1 var(--serif); color: var(--ink); text-decoration: none; }
+.cl-dn:hover { color: var(--accent); }
+:root[data-lang="hi"] .cl-dn { font-family: var(--dev); font-size: 1.3rem; }
+.cl-su .cl-dn { color: var(--accent); }
+.cl-wd { display: none; }
+.cl-today { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cl-tt { font-size: .78rem; color: var(--muted); }
+.cl-sk { font-size: .72rem; }
+.cl-mt { align-self: flex-start; font-size: .7rem; font-weight: 600; color: var(--sa); border: 1px solid color-mix(in srgb, var(--sa) 35%, var(--line)); border-radius: 4px; padding: 0 5px; }
+.cl-rg { font-size: .76rem; color: var(--sa); }
+.cl-rg1 { font-weight: 700; }
+.cl-ev { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 0; padding: 0; list-style: none; font-size: .74rem; line-height: 1.25; }
+.cl-ev a { text-decoration: none; }
+.cl-ev a:hover { text-decoration: underline; }
+.cl-more { color: var(--muted); }
+.cl-sun { margin-top: auto; padding-top: 3px; font-size: .68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cl-e-f, .cl-e-f a { color: var(--accent); font-weight: 600; }
+.cl-e-a, .cl-e-a a { color: var(--ink); font-weight: 600; }
+.cl-e-e, .cl-e-e a { color: var(--gold); }
+.cl-e-v, .cl-e-v a { color: var(--ink); }
+.cl-e-p, .cl-e-p a, .cl-e-s, .cl-e-s a { color: var(--muted); }
+.cl-moon { position: absolute; top: 9px; right: 8px; width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.cl-moon.new { background: var(--ink); }
+:root[data-theme="dark"] .cl-moon.full { background: var(--ink); }
+:root[data-theme="dark"] .cl-moon.new { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cl-moon.full { background: var(--ink); }
+  :root:not([data-theme="light"]) .cl-moon.new { background: transparent; }
+}
+.cl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: .84rem; }
+.cl-legend .cl-moon { position: relative; top: 2px; right: auto; display: inline-block; }
+.cl-msec .sec-title, .cl-ysec .sec-title { margin-top: 36px; }
+
+/* ---------- lists ---------- */
+.cl-list { margin: 0; padding: 0; list-style: none; columns: 2 300px; column-gap: 28px; }
+.cl-list li { break-inside: avoid; padding: 4px 0; border-bottom: 1px solid var(--line2); }
+.cl-list a { text-decoration: none; }
+.cl-ld { display: inline-block; min-width: 8.5em; color: var(--muted); font-size: .88rem; }
+.cl-list li.cl-gh { border: 0; padding: 14px 0 2px; break-after: avoid; }
+.cl-list li.cl-gh h3 { margin: 0; font-size: 1.08rem; color: var(--sa); }
+.cl-list li.cl-gh h3 small { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.cl-pager { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 0; flex-wrap: wrap; }
+.cl-pager .cl-prev::before { content: "‹ "; }
+.cl-pager .cl-next::after { content: " ›"; }
+.cl-monthlinks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 24px 0 0; }
+
+/* ---------- year: twelve small months ---------- */
+.cl-glance { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 16px; }
+.cl-mini { height: 100%; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 12px 12px 10px; }
+.cl-mini h3 { margin: 0 0 2px; font-size: 1.12rem; }
+.cl-mini h3 a { color: var(--ink); text-decoration: none; }
+.cl-mini h3 a:hover { color: var(--accent); }
+.cl-mini-h { margin: 0 0 6px; font-size: .8rem; color: var(--sa); min-height: 1.2em; }
+.cl-mini-h small { color: var(--muted); }
+.cl-mini table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cl-mini th { font-size: .68rem; font-weight: 600; color: var(--muted); padding: 2px 0; }
+.cl-mini th:first-child { color: var(--accent); }
+.cl-mini td { padding: 1px; text-align: center; }
+.cl-m a { position: relative; display: block; padding: 3px 0 6px; border-radius: 4px; color: var(--ink); text-decoration: none; line-height: 1.05; }
+.cl-m a:hover { background: var(--accent-soft); }
+.cl-m b { display: block; font: 600 .92rem/1.15 var(--serif); }
+:root[data-lang="hi"] .cl-m b { font-family: var(--dev); font-size: .88rem; }
+.cl-m i { font-style: normal; font-size: .62rem; color: var(--muted); }
+.cl-m i.cl-rg1 { color: var(--sa); font-weight: 700; }
+.cl-m.cl-k a { background: color-mix(in srgb, var(--bg2) 75%, var(--card)); }
+.cl-m.cl-k a:hover { background: var(--accent-soft); }
+.cl-m.cl-su b { color: var(--accent); }
+.cl-m.cl-full a::before, .cl-m.cl-new a::before { content: ""; position: absolute; top: 2px; right: 3px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--ink); }
+.cl-m.cl-new a::before { background: var(--ink); }
+.cl-m.cl-hf a::after, .cl-m.cl-he a::after { content: ""; position: absolute; bottom: 1px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.cl-m.cl-he a::after { background: var(--gold); }
+.cl-m.cl-hf.cl-he a::after { background: var(--accent); box-shadow: 6px 0 0 var(--gold); left: calc(50% - 5px); }
+.cl-m.cl-today a { outline: 2px solid var(--accent); outline-offset: -1px; }
+.cl-mini-f { margin: 6px 0 0; padding: 6px 0 0; list-style: none; border-top: 1px solid var(--line2); font-size: .76rem; line-height: 1.35; }
+.cl-mini-f li { display: inline; }
+.cl-mini-f li + li::before { content: " · "; color: var(--muted); }
+.cl-mini-f a { text-decoration: none; }
+.cl-key { font-size: .82rem; color: var(--muted); margin: 10px 0 0; }
+
+/* the small months' numbers are CSS counters set on each cell (miniMonth in assets/calendar.js), drawn in the language's digits */
+.cl-m b::before { content: counter(e); }
+.cl-m i { display: block; min-height: .8em; }
+.cl[data-mode="purnimanta"] .cl-m i::before, .cl[data-mode="amanta"] .cl-m i::before { content: counter(t); }
+.cl[data-mode="tamil"] .cl-m i::before { content: counter(ta); }
+.cl[data-mode="malayalam"] .cl-m i::before { content: counter(ma); }
+.cl[data-mode="bengali"] .cl-m i::before { content: counter(be); }
+.cl[data-mode="odia"] .cl-m i::before { content: counter(od); }
+:root[data-lang="hi"] .cl-m b::before { content: counter(e, devanagari); }
+:root[data-lang="hi"] .cl[data-mode="purnimanta"] .cl-m i::before, :root[data-lang="hi"] .cl[data-mode="amanta"] .cl-m i::before { content: counter(t, devanagari); }
+:root[data-lang="hi"] .cl[data-mode="tamil"] .cl-m i::before { content: counter(ta, devanagari); }
+:root[data-lang="hi"] .cl[data-mode="malayalam"] .cl-m i::before { content: counter(ma, devanagari); }
+:root[data-lang="hi"] .cl[data-mode="bengali"] .cl-m i::before { content: counter(be, devanagari); }
+:root[data-lang="hi"] .cl[data-mode="odia"] .cl-m i::before { content: counter(od, devanagari); }
+:root .cl[data-mode="purnimanta"] .cl-m.cl-nt i::before, :root .cl[data-mode="amanta"] .cl-m.cl-nt i::before,
+:root[data-lang="hi"] .cl[data-mode="purnimanta"] .cl-m.cl-nt i::before, :root[data-lang="hi"] .cl[data-mode="amanta"] .cl-m.cl-nt i::before { content: ""; }
+.cl[data-mode="tamil"] .r1-ta i, .cl[data-mode="malayalam"] .r1-ma i, .cl[data-mode="bengali"] .r1-be i, .cl[data-mode="odia"] .r1-od i { color: var(--sa); font-weight: 700; }
+
+/* ---------- year: by Hindu month ---------- */
+.cl-lunar-m { margin: 0 0 20px; }
+.cl-lunar-m h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--sa); }
+.cl-lunar-m h3 small { font-size: .8rem; color: var(--muted); font-weight: 400; }
+.cl-scroll { overflow-x: auto; }
+.cl-lunar-t { width: 100%; min-width: 760px; border-collapse: collapse; table-layout: fixed; background: var(--card); border: 1px solid var(--line); }
+.cl-lunar-t th, .cl-lunar-t td { border: 1px solid var(--line2); padding: 3px 2px; text-align: center; font-size: .74rem; }
+.cl-lunar-t thead th { color: var(--muted); font-weight: 600; }
+.cl-lunar-t tbody th { width: 64px; text-align: left; padding-left: 6px; color: var(--muted); font-weight: 600; }
+.cl-lunar-t td a { display: block; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.cl-lunar-t td a + a { border-top: 1px dotted var(--line); }
+.cl-lunar-t td a.cl-hf { color: var(--accent); font-weight: 700; }
+.cl-lunar-t td a.cl-he { color: var(--gold); font-weight: 700; }
+.cl-lunar-ev { margin: 6px 0 0; padding: 0; list-style: none; columns: 2 300px; column-gap: 28px; font-size: .86rem; }
+.cl-lunar-ev li { break-inside: avoid; padding: 2px 0; }
+.cl-lunar-ev a { text-decoration: none; }
+
+/* ---------- method ---------- */
+.cl-how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 0 32px; }
+.cl-how h3 { font-size: 1.08rem; margin: 18px 0 6px; }
+.cl-how p, .cl-how li { font-size: .93rem; }
+.cl-how ul { margin: 0 0 10px; padding-left: 20px; }
+.cl-how li { margin: 0 0 7px; }
+.cl-note { margin-top: 22px; }
+
+/* ---------- phones: the month as a list ---------- */
+@media (max-width: 640px) {
+  .cl-bar { padding: 10px; }
+  .cl-tools { margin-left: 0; }
+  .cl-grid, .cl-grid tbody, .cl-grid tr, .cl-grid td { display: block; width: 100%; height: auto; }
+  .cl-grid { border: 0; background: transparent; }
+  .cl-grid caption { display: block; }
+  .cl-grid thead, .cl-grid td.cl-x { display: none; }
+  .cl-grid td { border: 0; border-bottom: 1px solid var(--line); }
+  .cl-in { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 0; padding: 9px 34px 9px 6px; }
+  .cl-dn { min-width: 1.6em; align-self: baseline; }
+  .cl-wd { display: inline; font-size: .82rem; color: var(--muted); min-width: 2.6em; }
+  .cl-tt { font-size: .86rem; }
+  .cl-mt, .cl[data-mode] .cl-rg.cl-only { align-self: baseline; }
+  .cl-ev { flex-basis: 100%; padding-left: calc(1.6em + 2.6em + 20px); font-size: .84rem; }
+  .cl-sun { flex-basis: 100%; margin: 0; padding-left: calc(1.6em + 2.6em + 20px); }
+  .cl-moon { top: 12px; }
+}
+
+/* ---------- print: one month on an A4 sheet, or the year on one sheet, in black and red ---------- */
+@page clmonth { size: A4 landscape; margin: 9mm; }
+@page clyear { size: A4 portrait; margin: 8mm; }
+@media print {
+  .cl-page .sky, .cl-page .cl-how, .cl-page .cl-bar, .cl-page .cl-ysec, .cl-page .cl-lunar, .cl-page .cl-glance-key, .cl-page .cl-years { display: none !important; }
+  /* the whole document on the named page, so the sheet starts on the first page */
+  body.cl-page-month { page: clmonth; }
+  body.cl-page-year { page: clyear; }
+  .cl-page .cl-month, .cl-page .cl-year { color: #000; }
+  .cl-page main, .cl-page .wrap { padding-top: 0; margin-top: 0; }
+  .cl-page .cl-spans, .cl-page .cl-sv, .cl-page .cl-mt, .cl-page .cl-rg, .cl-page .cl-e-f, .cl-page .cl-e-f a, .cl-page .cl-su .cl-dn, .cl-page .cl-grid th:first-child,
+  .cl-page .cl-mini-h, .cl-page .cl-m.cl-su b, .cl-page .cl-mini th:first-child { color: #b3001b !important; }
+  .cl-page .cl-mt { border-color: #b3001b; }
+  .cl-page .cl-grid { border: 1px solid #000; background: #fff; }
+  .cl-page .cl-grid th { color: #000; border-bottom: 1px solid #000; padding: 3px; }
+  .cl-page .cl-grid td { border: 1px solid #000; height: 62px; background: #fff !important; }
+  .cl-page .cl-in { min-height: 62px; padding: 2px 4px; }
+  .cl-page .cl-dn { font-size: 1.05rem; }
+  :root[data-lang="hi"] .cl-page .cl-grid td { height: 46px; }
+  :root[data-lang="hi"] .cl-page .cl-in { min-height: 46px; gap: 0; padding-top: 1px; padding-bottom: 1px; }
+  :root[data-lang="hi"] .cl-page .cl-list li { line-height: 1.25; }
+  :root[data-lang="hi"] .cl-page .cl-legend { margin-top: 2px; }
+  :root[data-lang="hi"] .cl-page .cl-dn { font-size: .95rem; }
+  :root[data-lang="hi"] .cl-page .cl-list { font-size: .58rem; }
+  :root[data-lang="hi"] .cl-page .cl-msec .sec-title { margin: 2px 0; font-size: .85rem; }
+  .cl-page .cl-tt { font-size: .66rem; }
+  .cl-page .cl-mhead { margin-bottom: 4px; }
+  .cl-page .cl-mhead h2 { font-size: 1.3rem; margin: 0; }
+  .cl-page .cl-spans, .cl-page .cl-sv { font-size: .82rem; display: inline; margin-right: 12px; }
+  .cl-page .cl-where { font-size: .7rem; }
+  .cl-page .cl-moon { width: 9px; height: 9px; top: 4px; right: 4px; }
+  .cl-page .cl-tt, .cl-page .cl-sun, .cl-page .cl-more, .cl-page .cl-e-a, .cl-page .cl-e-a a, .cl-page .cl-e-v, .cl-page .cl-e-v a, .cl-page .cl-e-e, .cl-page .cl-e-e a,
+  .cl-page .cl-e-p, .cl-page .cl-e-p a, .cl-page .cl-e-s, .cl-page .cl-e-s a, .cl-page .cl-dn, .cl-page .cl-ld, .cl-page .cl-where, .cl-page .cl-m b, .cl-page .cl-m i { color: #000 !important; }
+  .cl-page .cl-ev { font-size: .6rem; line-height: 1.15; }
+  .cl-page .cl-sun { font-size: .54rem; padding-top: 1px; }
+  .cl-page .cl-moon { border-color: #000 !important; background: #fff !important; }
+  .cl-page .cl-moon.new { background: #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cl-page .cl-today, .cl-page .cl-m.cl-today a { outline: 0; }
+  .cl-page .cl-cap { display: none; }
+  .cl-page .cl-msec { margin-top: 6px; break-before: avoid; }
+  .cl-page .cl-msec .sec-title { font-size: .95rem; margin: 6px 0 4px; }
+  .cl-page .cl-list { columns: 4; font-size: .64rem; }
+  .cl-page .cl-list li { border-color: #999; padding: 0; }
+  .cl-page .cl-ld { min-width: 6.5em; font-size: .62rem; }
+  .cl-page .cl-list a { color: inherit; }
+  /* on the sheet the list keeps festivals, annual vrats and Ekadashis; the grid has the rest */
+  .cl-page .cl-msec li.cl-e-v, .cl-page .cl-msec li.cl-e-p, .cl-page .cl-msec li.cl-e-s { display: none; }
+  .cl-page .cl-legend { font-size: .72rem; margin-top: 4px; }
+  .cl-page .cl-glance { grid-template-columns: repeat(3, 1fr); gap: 4px 6px; }
+  .cl-page .cl-mini { border: 1px solid #000; border-radius: 3px; padding: 3px 5px 4px; break-inside: avoid; background: #fff; }
+  .cl-page .cl-mini h3 { font-size: .82rem; margin: 0; }
+  .cl-page .cl-mini th { font-size: .5rem; padding: 0; }
+  .cl-page .cl-mini td { padding: 0; }
+  .cl-page .cl-mini h3 a { color: #000; }
+  .cl-page .cl-mini-h { font-size: .52rem; margin-bottom: 1px; min-height: 0; }
+  .cl-page .cl-m a { padding: 0 0 3px; background: #fff !important; }
+  .cl-page .cl-m b { font-size: .64rem; line-height: 1.05; }
+  .cl-page .cl-m i { font-size: .44rem; min-height: .6em; line-height: 1; }
+  .cl-page .cl-m.cl-full a::before, .cl-page .cl-m.cl-new a::before { width: 4px; height: 4px; top: 1px; right: 1px; }
+  .cl-page .cl-m.cl-hf a::after, .cl-page .cl-m.cl-he a::after { width: 3px; height: 3px; bottom: 0; }
+  .cl-page .cl-m.cl-hf a::after { background: #b3001b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cl-page .cl-m.cl-he a::after { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cl-page .cl-m.cl-full a::before { border-color: #000; }
+  .cl-page .cl-m.cl-new a::before { background: #000; border-color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cl-page .cl-mini-f { font-size: .5rem; line-height: 1.2; border-color: #999; padding-top: 1px; margin-top: 1px; }
+  .cl-page .cl-mini-f a { color: #b3001b; }
+  .cl-page .cl-yhead { margin-bottom: 4px; }
+  .cl-page .cl-yhead h2 { font-size: 1.2rem; margin: 0; display: inline; margin-right: 12px; }
+  .cl-page .cl-yhead p { font-size: .72rem; display: inline; margin-right: 12px; }
+  .cl-page .cl-key { display: none; }
+}
