@@ -116,8 +116,10 @@
         // preferred time is the first three muhurtas of the day, a fifth of the daylight (Dharmasindhu 1, p. 19)
         const parana = (day) => {
           const pd = shift(day, 1), s = sun(pl, pd), from = Math.max(s.sr || 0, hv), pratah = s.sr && s.ss ? s.sr + (s.ss - s.sr) / 5 : null;
-          const to = dv.end <= from ? null : pratah && from < pratah ? Math.min(dv.end, pratah) : dv.end;
-          return { y: pd.y, m: pd.m, d: pd.d, wd: wd(pd), sunrise: s.sr, hariVasaraEnd: hv, dvEnd: dv.end, from, to };
+          let f = from, to = dv.end <= from ? null : pratah && from < pratah ? Math.min(dv.end, pratah) : dv.end;
+          // Hari-vasara still running when the three muhurtas end: not at midday but in the afternoon (Dharmasindhu 1, "aparahna eva iti kecit")
+          if (to && pratah && from >= pratah && s.ss) { const a0 = s.sr + 0.6 * (s.ss - s.sr), a1 = s.sr + 0.8 * (s.ss - s.sr); if (dv.end > a0) { f = Math.max(from, a0); to = Math.min(a1, dv.end); } }
+          return { y: pd.y, m: pd.m, d: pd.d, wd: wd(pd), sunrise: s.sr, hariVasaraEnd: hv, dvEnd: dv.end, from: f, to };
         };
         const vDiff = key(va) !== key(sm);
         out.push({ y: sm.y, m: sm.m, d: sm.d, wd: wd(sm), n, p: n === 11 ? "S" : "K", start: sp.start, end: sp.end, masa, adhika, dv,
@@ -207,23 +209,47 @@
   const EK = {}; (DATA.ekadashi || []).forEach((x) => { EK[(x.adhika ? "A" : x.masa) + x.p] = x; });
   const ekName = (e) => EK[(e.adhika ? "A" : e.masa) + e.p] || null;
   let cache = {};
-  // events from the panchang engine when it provides them (keeps every page on the site in step)
+  // events from the panchang engine when it provides them (keeps every page on the site in step). The engine may list two days
+  // for one tithi: the Vaishnava Ekadashi (skipped here; computed below), and for Purnima/Amavasya both the sunrise day and the
+  // fast (Purnima vrat) or Darsha (shraddha) day; the fast/Darsha day is the vrat day.
   function fromEvents(id, fromMs, days) {
     if (typeof P.events !== "function") return null;
     try {
       if (!cache.ev) cache.ev = P.events(KEY, fromMs, fromMs + 400 * DAY) || [];
-      const today = C.key(C.todayOf(place(), fromMs));
-      const l = cache.ev.filter((e) => e.id === id && C.key(e) >= today && C.key(e) <= fromMs + days * DAY);
-      return l.length ? l.map((e) => ({ y: e.y, m: e.m, d: e.d, wd: C.wd(e) })) : null;
+      const today = C.key(C.todayOf(place(), fromMs)), flag = id === "purnima" ? "fast" : id === "amavasya" ? "darsha" : null;
+      let l = cache.ev.filter((e) => e.id === id && !e.vaishnava && C.key(e) >= today && C.key(e) <= fromMs + days * DAY);
+      if (flag) l = l.filter((e) => e[flag] || !l.some((o) => o !== e && o[flag] && o.start === e.start));
+      return l.length ? l.map((e) => ({ y: e.y, m: e.m, d: e.d, wd: C.wd(e), n: e.tithi, p: e.p, start: e.start, end: e.end })) : null;
+    } catch (e) { return null; }
+  }
+  // Ekadashis with name, Vaishnava day and parana: from the engine's events when it has them, else from VratCalc
+  function ekFromEvents(days) {
+    if (typeof P.events !== "function") return null;
+    try {
+      if (!cache.ev) cache.ev = P.events(KEY, Date.now(), Date.now() + 400 * DAY) || [];
+      const today = C.key(C.todayOf(place(), Date.now())), all = cache.ev.filter((e) => e.id === "ekadashi" && e.start);
+      const sm = all.filter((e) => !e.vaishnava && C.key(e) >= today - DAY && C.key(e) <= Date.now() + days * DAY);
+      if (!sm.length) return null;
+      return sm.map((e) => {
+        const v = all.find((x) => x.vaishnava && x.start === e.start), pr = e.parana;
+        const o = { y: e.y, m: e.m, d: e.d, wd: C.wd(e), n: e.tithi, p: e.p, start: e.start, end: e.end,
+          masa: e.masa ? e.masa.i : null, adhika: !!(e.masa && e.masa.adhika), vDiff: !!v, vaishnava: v ? { y: v.y, m: v.m, d: v.d, wd: C.wd(v) } : null };
+        if (pr) o.parana = { y: pr.y, m: pr.m, d: pr.d, wd: C.wd(pr), from: pr.start, to: pr.end > pr.start ? pr.end : null, dvEnd: pr.dvadashiEnd, sunrise: pr.start };
+        return o;
+      }).filter((o) => C.key(o) >= today || (o.vaishnava && C.key(o.vaishnava) >= today));
     } catch (e) { return null; }
   }
   function ekList(days) {
     const k = "ek" + days;
     if (!cache[k]) {
-      const list = C.ekadashi(place(), Date.now(), days), ev = fromEvents("ekadashi", Date.now(), days);
-      // if the engine dates an Ekadashi a day apart, follow the engine for the day and keep the name from the lunar month
-      if (ev) list.forEach((e) => { const m = ev.find((x) => Math.abs(C.key(x) - C.key(e)) <= DAY); if (m) { e.y = m.y; e.m = m.m; e.d = m.d; } });
-      cache[k] = list;
+      const ev = days <= 400 ? ekFromEvents(days) : null;
+      if (ev) cache[k] = ev;
+      else {
+        // beyond the engine's window (the Ekadashi table looks four years ahead), engine dates are used where they exist
+        const list = C.ekadashi(place(), Date.now(), days), e2 = ekFromEvents(400);
+        if (e2) list.forEach((e, i) => { const m = e2.find((x) => x.start && Math.abs(x.start - e.start) < 6 * 3600000); if (m) list[i] = m; });
+        cache[k] = list;
+      }
     }
     return cache[k];
   }
@@ -293,7 +319,7 @@
       h += pr.to ? `${timeL(pr.from)}${Lh(" to ", " से ")}${onDay(pr.to) ? timeL(pr.to) : dtL(pr.to)}${Lh("", " तक")}${pr.to < pr.dvEnd ? Lh(" (Dvadashi lasts till ", " (द्वादशी ") + dtL(pr.dvEnd) + Lh(")", " तक है)") : ""}`
         : `${Lh("after ", "")}${timeL(pr.from)}${Lh("", " के बाद")}${Lh(" (Dvadashi ended at ", " (द्वादशी ") + dtL(pr.dvEnd) + Lh(")", " पर समाप्त)")}`;
       h += `</small>`;
-      if (o.vDiff) h += `<br><small class="vr-vaish">${o.viddha ? Lh("Dashami runs at arunodaya on this day, so Vaishnavas fast the next day, ", "इस दिन अरुणोदय में दशमी है, इसलिए वैष्णव अगले दिन व्रत रखते हैं, ") : Lh("Ekadashi also holds at the next sunrise; Vaishnavas and ascetics fast the next day, ", "एकादशी अगले सूर्योदय पर भी है; वैष्णव और संन्यासी अगले दिन व्रत रखते हैं, ")}${dateL(o.vaishnava)}${Lh(".", "।")}</small>`;
+      if (o.vDiff && o.vaishnava) h += `<br><small class="vr-vaish">${Lh("Vaishnava fast: ", "वैष्णव व्रत: ")}${dateL(o.vaishnava)}${Lh(" (see the rules below)", " (नीचे नियम देखें)")}</small>`;
     }
     return h + `</div></li>`;
   }
@@ -304,7 +330,7 @@
     list.forEach((e) => { const n = ekName(e); if (n && !first[n.id]) first[n.id] = e; });
     $$("tr[data-ek]", tb).forEach((tr) => {
       const td = $("[data-ek-next]", tr), e = first[tr.dataset.ek];
-      td.innerHTML = e ? `${dateL(e, true)}${e.vDiff ? `<br><small>${Lh("Vaishnava: ", "वैष्णव: ")}${dateL(e.vaishnava)}</small>` : ""}` : Lh("not in the next four years", "अगले चार वर्षों में नहीं");
+      td.innerHTML = e ? `${dateL(e, true)}${e.vDiff && e.vaishnava ? `<br><small>${Lh("Vaishnava: ", "वैष्णव: ")}${dateL(e.vaishnava)}</small>` : ""}` : Lh("not in the next four years", "अगले चार वर्षों में नहीं");
       tr.classList.toggle("vr-soon", !!e && dayDiff(e) <= 20);
     });
   }
