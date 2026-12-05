@@ -191,7 +191,7 @@
       ${fact(Lh("Yoga", "योग"), nm(K.YOGAS[r.panchang.yoga]))}
       ${fact(Lh("Karana", "करण"), nm(K.KARANAS[r.panchang.karana]))}
       ${r.panchang.sunrise ? fact(Lh("Sunrise · sunset", "सूर्योदय · सूर्यास्त"), `${fTime(r.panchang.sunrise, off)} · ${r.panchang.sunset ? fTime(r.panchang.sunset, off) : "–"}`) : ""}
-      ${fact(Lh("Name syllable", "नामाक्षर"), Lh(esc(r.avakahada.aksharEn), esc(r.avakahada.akshar)))}
+      ${fact(Lh("Name syllable", "नामाक्षर"), `${Lh(esc(r.avakahada.aksharEn), esc(r.avakahada.akshar))} <a class="small noprint" href="/sanskar/namakshar/#s=${C.b64(JSON.stringify({ t: "n", nk: mo.nak, pd: mo.pada }))}">${Lh("all four syllables and their source", "चारों अक्षर और उनका स्रोत")}</a>`)}
       ${curMD ? fact(Lh("Current dasha", "वर्तमान दशा"), `${pName(curMD.lord)} – ${pName(curAD.lord)} ${Lh("until ", "")}${fDate(curAD.end, off)}${Lh("", " तक")}`) : ""}
       ${fact(Lh("Ayanamsa (Lahiri)", "अयनांश (लाहिड़ी)"), dms(r.ayanamsa))}
     </div></section>`;

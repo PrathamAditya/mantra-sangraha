@@ -64,14 +64,14 @@ export default function (H) {
   ${P(v.short, "vr-short")}${P(v.when, "vr-rule")}
   ${dates(v, n)}${v.alt && BY[v.alt.id] ? `<p class="vr-alt-l">${Lo(v.alt.t)}</p>${dates(BY[v.alt.id], n)}` : ""}
   ${miniRecite(reciteIds(v).slice(0, 3))}
-  <div class="vr-card-foot">${v.page ? `<a class="linkbtn" href="${href(v)}">${v.katha ? L("Full guide and katha", "पूरी विधि और कथा") : L("Full guide", "पूरी विधि")} →</a>` : v.href ? `<a class="linkbtn" href="${v.href}">${L("The puja and the katha", "पूजा और कथा")} →</a>` : ""}${festLinks(v) || relLinks(v) ? `<span class="pills static">${festLinks(v)}${relLinks(v)}</span>` : ""}${addBtn(v.id)}</div>
+  <div class="vr-card-foot">${v.page ? `<a class="linkbtn" href="${href(v)}">${v.katha ? L("Full guide and katha", "पूरी विधि और कथा") : L("Full guide", "पूरी विधि")} →</a>` : v.href ? `<a class="linkbtn" href="${v.href}">${L("The puja and the katha", "पूजा और कथा")} →</a>` : ""}${festLinks(v) || relLinks(v) || v.id === "amavasya" ? `<span class="pills static">${festLinks(v)}${relLinks(v)}${v.id === "amavasya" ? `<a class="pill" href="/sanskar/shraddha/">${L("Find the annual shraddha and Pitru Paksha day", "वार्षिक श्राद्ध और पितृपक्ष का दिन निकालें")}</a>` : ""}</span>` : ""}${addBtn(v.id)}</div>
   ${more(v)}
 </article>`;
   const weekRow = (v) => `<article class="vr-day" id="${v.id}" style="--god:${color(v)}">
   <div class="vr-day-head"><h3>${Lo(v.t)}</h3>${godChip(v)}</div>
   ${P(v.short, "vr-short")}${dates(v, 1)}
   ${miniRecite(reciteIds(v).slice(0, 3))}
-  <div class="vr-card-foot">${relLinks(v) || festLinks(v) ? `<span class="pills static">${festLinks(v)}${relLinks(v)}</span>` : ""}${addBtn(v.id)}</div>
+  <div class="vr-card-foot">${relLinks(v) || festLinks(v) || v.id === "amavasya" ? `<span class="pills static">${festLinks(v)}${relLinks(v)}${v.id === "amavasya" ? `<a class="pill" href="/sanskar/shraddha/">${L("Find the annual shraddha and Pitru Paksha day", "वार्षिक श्राद्ध और पितृपक्ष का दिन निकालें")}</a>` : ""}</span>` : ""}${addBtn(v.id)}</div>
   ${more(v)}
 </article>`;
 

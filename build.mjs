@@ -127,7 +127,7 @@ const NAV = [
 ];
 // which header item lights up for pages that are not in NAV
 const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/", "/calendar/": "/panchang/",
-  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
+  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/sanskar/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
 // every page on the site, in groups: used by the menu panel and the footer
 const GROUPS = [
@@ -152,6 +152,7 @@ const GROUPS = [
     ["/gods/", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Stories, festivals and offerings for 20 deities", hi: "२० देवताओं की कथाएँ, पर्व और भोग" }],
     ["/puja-vidhi/", { en: "Puja vidhi", hi: "पूजा विधि" }, { en: "Step-by-step daily puja, with what to say", hi: "दैनिक पूजा क्रम से, मन्त्रों सहित" }],
     ["/vrat/", { en: "Vrat", hi: "व्रत" }, { en: "Ekadashi, Pradosh and the other fasting days", hi: "एकादशी, प्रदोष और अन्य व्रत" }],
+    ["/sanskar/", { en: "Sanskar", hi: "संस्कार" }, { en: "The sixteen samskaras, shraddha date, Hindu birthday", hi: "सोलह संस्कार, श्राद्ध-तिथि, जन्म-तिथि" }],
     ["/festivals/", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "Dates for your place, and what to read", hi: "आपके स्थान की तिथियाँ, और क्या पढ़ें" }],
     ["/tirtha/", { en: "Tirtha", hi: "तीर्थ" }, { en: "Holy places and pilgrimages", hi: "तीर्थ स्थान और यात्राएँ" }]] },
   { id: "jyotish", t: { en: "Jyotish", hi: "ज्योतिष" }, items: [
@@ -653,7 +654,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 <div class="ftimeline"></div>
 <div class="months">${byMonth.map((mo) => `<section class="month" data-month="${mo.m}"><h2>${L(mo.en, mo.hi)}</h2>${mo.fs.map((f) => { const g = GOD_PROFILES[f.god];
   return `<article class="fest" id="${f.id}" style="--god:${g.color};--god2:${g.color2}" data-months="${f.m.join(" ")}"><div class="fest-dot"></div><div><h3>${Lo(f.t)} <span class="soon" hidden>${L("coming up", "आनेवाला")}</span></h3><p class="when">${Lo(f.when)}</p>${f.region ? `<p class="fregion small muted">${Lo(f.region)}</p>` : ""}<p>${Lo(f.d)}</p>
-  <div class="pills static">${godChip(f.god)}${FEST_GUIDE[f.id] ? `<a class="pill" href="${FEST_GUIDE[f.id]}">${L("Puja guide", "पूजा विधि")}</a>` : ""}${VRAT_GUIDE[f.id] ? `<a class="pill" href="${VRAT_GUIDE[f.id]}">${L("Vrat guide", "व्रत विधि")}</a>` : ""}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div>${f.src && f.src.length ? `<p class="fsrc small muted">${L("Sources: ", "स्रोत: ")}${f.src.map((x) => x.url ? `<a href="${esc(x.url)}" rel="noopener">${Lo(x)}</a>` : Lo(x)).join("; ")}</p>` : ""}</div></article>`; }).join("")}</section>`).join("")}</div>
+  <div class="pills static">${godChip(f.god)}${f.id === "pitru-paksha" ? `<a class="pill" href="/sanskar/shraddha/">${L("Find your shraddha day", "अपना श्राद्ध-दिन निकालें")}</a>` : ""}${FEST_GUIDE[f.id] ? `<a class="pill" href="${FEST_GUIDE[f.id]}">${L("Puja guide", "पूजा विधि")}</a>` : ""}${VRAT_GUIDE[f.id] ? `<a class="pill" href="${VRAT_GUIDE[f.id]}">${L("Vrat guide", "व्रत विधि")}</a>` : ""}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div>${f.src && f.src.length ? `<p class="fsrc small muted">${L("Sources: ", "स्रोत: ")}${f.src.map((x) => x.url ? `<a href="${esc(x.url)}" rel="noopener">${Lo(x)}</a>` : Lo(x)).join("; ")}</p>` : ""}</div></article>`; }).join("")}</section>`).join("")}</div>
 <section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x, i) => `<a class="fest-row" data-vrata="${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}" href="/vrat/#${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
 <details class="fmethod"><summary>${L("How these dates are worked out", "ये तिथियाँ कैसे निकाली जाती हैं")}</summary>
 <ul>
@@ -689,6 +690,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
     ["/vrat/", "व्रत", { en: "Vrat", hi: "व्रत" }, { en: "Ekadashi, Pradosh, Sankashti, Purnima and the other fasting days, with their dates.", hi: "एकादशी, प्रदोष, संकष्टी, पूर्णिमा और अन्य व्रत, तिथियों सहित।" }],
     ["/festivals/", "पर्व", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "The year’s festivals, dated for your place, with what to read on each.", hi: "वर्ष भर के पर्व, आपके स्थान की तिथियों के साथ, और हर पर्व पर क्या पढ़ें।" }],
     ["/tirtha/", "तीर्थ", { en: "Tirtha", hi: "तीर्थ" }, { en: "Holy places and pilgrimages.", hi: "तीर्थ स्थान और यात्राएँ।" }],
+    ["/sanskar/", "संस्कार", { en: "Sanskar", hi: "संस्कार" }, { en: "The sixteen samskaras, and the dates a family needs: shraddha, Hindu birthday, name syllables.", hi: "सोलह संस्कार, और परिवार की आवश्यक तिथियाँ: श्राद्ध, जन्म-तिथि, नामाक्षर।" }],
     ["/japa/", "जप", { en: "Japa", hi: "जप" }, { en: "Count a mantra 108 times on a mala and keep a daily record.", hi: "माला पर मन्त्र का १०८ बार जप गिनें और रोज़ का हिसाब रखें।" }],
     ["/gods/", "देवता", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Twenty deities: how they are shown, their days, offerings and stories.", hi: "बीस देवता: उनका स्वरूप, वार, भोग और कथाएँ।" }]
   ].map(([h, sa, t, d]) => `<a class="door" href="${h}"><span class="door-sa l-en" lang="hi" aria-hidden="true">${sa}</span><b>${Lo(t)}</b><small>${Lo(d)}</small></a>`).join("");
