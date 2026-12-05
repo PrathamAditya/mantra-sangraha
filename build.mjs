@@ -349,17 +349,18 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
     let lab = VK[k] || VK.shloka, labEn = lab.en, labHi = lab.hi, text = v.x;
     let num = gita ? i + 1 : null;
     if (!gita && NUMBERED[k]) { counters[k] = (counters[k] || 0) + 1; num = counters[k]; }
-    if (num) { text = text.replace(/ ॥$/, ` ॥ ${devNum(num)} ॥`); labEn = `${labEn} ${num}`; labHi = `${labHi} ${devNum(num)}`; }
+    if (!gita && v.n != null) num = String(v.n);   // explicit number, e.g. "12.3" = doha group 12, chaupai 3 (Ramcharitmanas)
+    if (num) { if (!/॥\s*[०-९0-9]+\s*॥$/.test(text)) text = text.replace(/ ॥$/, ` ॥ ${devNum(String(num).split(".").pop())} ॥`); labEn = `${labEn} ${num}`; labHi = `${labHi} ${devNum(num)}`; }
     if (gita) { labEn = `${gita}.${num}`; labHi = `${devNum(gita)}.${devNum(num)}`; }
     const famous = gita ? GITA_FAMOUS.find(([c, n]) => c === gita && n === num) : null;
     const ref = refrain && (k === "stanza") ? `<p class="vref" lang="hi">॥ ${esc(refrain)} ॥</p>` : "";
-    return `<li class="verse k-${k}${famous ? " famous" : ""}" id="v${i + 1}">
+    return `${v.h ? `<li class="gr-sec" id="s${i + 1}"><h2>${Lo(v.h)}</h2></li>` : ""}<li class="verse k-${k}${famous ? " famous" : ""}" id="v${i + 1}">
   ${labEn ? `<span class="vk">${L(esc(labEn), esc(labHi))}${famous ? ` <span class="star">${L("well-known verse", "प्रसिद्ध श्लोक")}</span>` : ""}</span>` : ""}
   ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
-  <p class="vx" lang="${lang}">${nl(text)}</p>
+  <p class="vx" lang="${v.lang || lang}">${nl(text)}</p>
   <button type="button" class="vmark" data-mark="${i}"></button>
-  <p class="rom vr">${nl(translit(text, lang))}</p>
-  ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${ref}
+  <p class="rom vr">${nl(translit(text, v.lang || lang))}</p>
+  ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${v.m ? `${v.m.en ? `<p class="vmeaning l-en">${esc(v.m.en)}</p>` : ""}${v.m.hi ? `<p class="vhi" lang="hi">${esc(v.m.hi)}</p>` : ""}` : ""}${ref}
 </li>`;
   }).join("\n");
 }
@@ -535,9 +536,10 @@ for (const t of ALL) {
     <p class="meta">${Lo(KINDS[t.kind])} · <a href="${url.god(t.god)}">${Lo(GODS[t.god])}</a> · ${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत:")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p>
   </header>
   <details class="r-about" open><summary>${L("About this text", "इस पाठ के बारे में")}</summary><p>${Lo(t.about)}</p>
-    <p class="r-src">${t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
+    <p class="r-src">${t.srcNote ? Lo(t.srcNote) : t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
   ${ytBlock(t.id, t.t.en + (t.kind === "aarti" && !/aarti/i.test(t.t.en) ? " aarti" : ""))}
   ${readerTools(t.id, t.kind === "aarti")}
+  ${t.v.some((v) => v.h) ? `<nav class="gr-toc" aria-label="Sections"><h2>${L("Sections", "प्रसंग")}</h2><ol>${t.v.map((v, i) => v.h ? `<li><a href="#s${i + 1}">${Lo(v.h)}</a></li>` : "").join("")}</ol></nav>` : ""}
   <ol class="verses">${versesHTML(t.v, t.lang, { refrain: t.refrain, kind: t.kind })}</ol>
   ${readerEnd(t.id)}
   <nav class="prevnext">${prev ? `<a href="${url.text(prev.id)}"><small>${L("← Previous", "← पिछला")}</small>${Lo(prev.t)}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.text(next.id)}"><small>${L("Next →", "अगला →")}</small>${Lo(next.t)}</a>` : ""}</nav>
@@ -572,6 +574,7 @@ for (const t of ALL) {
     ${p.day.en !== "—" ? `<div class="fact"><span>${L("Day", "वार")}</span><b>${Lo(p.day)}</b></div>` : ""}
     <div class="fact"><span>${L("Offerings", "भोग व अर्पण")}</span><b>${Lo(p.offerings)}</b></div>
     ${p.festivals.length ? `<div class="fact"><span>${L("Festivals", "पर्व")}</span><b>${p.festivals.map((f) => Lo(f)).join(" · ")}</b></div>` : ""}
+    ${(W.TIRTHA_SETS || []).filter((s) => s.god === id).length ? `<div class="fact"><span>${L("Tirtha", "तीर्थ")}</span><b>${(W.TIRTHA_SETS || []).filter((s) => s.god === id).map((s) => `<a href="/tirtha/${s.id}/">${Lo(s.t)}</a>`).join(" · ")}</b></div>` : ""}
   </div>
   ${playAllBtn([...TEXT_KINDS.flatMap((k) => gt.filter((t) => t.kind === k).map((t) => t.id)), ...gm.map((m) => m.id)], { en: `Play all for ${GODS[id].en}`, hi: `${GODS[id].hi}, सब चलाएँ` })}</div>
   </section>
@@ -625,7 +628,7 @@ page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्
 <div class="timeline-books">${BOOKS.map((b) => {
   const links = (b.texts || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")
     + (b.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita (all 18 chapters)", "भगवद्गीता (सभी १८ अध्याय)")}</a>` : "")
-    + (b.gods || []).map((g) => `<a class="pill" href="${url.god(g)}">${L("Stories of", "कथाएँ:")} ${Lo(GODS[g])}</a>`).join("")
+    + (b.gods || []).map((g) => `<a class="pill" href="${url.god(g)}"><span>${L("Stories of", "कथाएँ:")} ${Lo(GODS[g])}</span></a>`).join("")
     + (b.kinds || []).map((k) => `<a class="pill" href="${url.kind(k)}">${L("All", "सभी")} ${Lo(KINDS[k].pl)}</a>`).join("");
   return `<article class="book" id="${b.id}"><div class="book-spine" aria-hidden="true"></div><div class="book-body"><p class="era">${Lo(b.era)}</p><h2>${Lo(b.t)}</h2><p>${Lo(b.about)}</p><div class="pills static">${links}</div></div></article>`; }).join("")}</div>
 <p class="note">${L("Dates are scholarly estimates; traditional reckonings are often much older.", "तिथियाँ विद्वानों के अनुमान हैं; पारम्परिक गणना प्रायः कहीं अधिक प्राचीन मानती है।")}</p></div>` });

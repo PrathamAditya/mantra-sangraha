@@ -432,7 +432,8 @@
   }
 
   /* ---------- search page ---------- */
-  const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"] };
+  const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"], page: ["Page", "पृष्ठ"], vrat: ["Vrat", "व्रत"], tirtha: ["Tirtha", "तीर्थ"] };
+  const kindL = (k) => { const x = KIND[k] || ["Page", "पृष्ठ"]; return Lh(x[0], x[1]); };
   let indexP = null;
   const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()).then((rows) => { rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); }); return rows; }));
   let versesP = null;
@@ -470,7 +471,7 @@
       const total = res.length + verses.length;
       status.innerHTML = Lh(`${total} results`, `${devNum(total)} परिणाम`);
       const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
-      out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
+      out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
         + (verses.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + verses.slice(0, 30).map(vrow).join("") + (verses.length > 30 ? `<p class="empty">${Lh(`${verses.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(verses.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
         || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")}</p>`;
     };
@@ -484,13 +485,13 @@
     loadIndex().then((rows) => {
       const byU = Object.fromEntries(rows.map((r) => [r.u, r]));
       const find = (id) => byU["/read/" + id + "/"] || byU["/mantra/#" + id] || (id.startsWith("gita-") ? byU["/gita/" + id.slice(5) + "/"] : null);
-      const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
+      const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
       savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
       const ml = Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
       const me = $("[data-marklist]");
       if (me) {
         me.innerHTML = ml.map(([id, m]) => { const r = find(id); if (!r) return ""; const u = r.u.split("#")[0] + "#v" + (m.n + 1);
-          return `<a class="result" href="${u}"><span class="rk">${Lh(KIND[r.k][0], KIND[r.k][1])}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
+          return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
           || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
       }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
