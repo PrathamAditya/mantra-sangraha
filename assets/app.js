@@ -10,7 +10,7 @@
     json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
   };
-  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "bookmarks"];
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "bookmarks"];
   let syncSoon = () => {};
   const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
   const T = (en, hi) => (lang() === "hi" ? hi : en);
@@ -347,30 +347,91 @@
     paintEnd();
   }
 
-  /* ---------- home ---------- */
+  /* ---------- the sky of the moment (same thresholds as INIT in build.mjs) ---------- */
+  // html[data-sky] = dawn | day | dusk | night, from the sunrise and sunset cached in localStorage "sun" (written where the
+  // panchang engine runs), shifted to today; with nothing cached, from the clock. Re-checked every minute; a change cross-fades once.
+  const MIN = 60000, DAYMS = 864e5;
+  const forcedSky = (location.search.match(/[?&]sky=(dawn|day|dusk|night)\b/) || [])[1];
+  function sunToday(now = Date.now()) {
+    const c = store.json("sun", null);
+    if (c && c.sr && c.ss) { const j = Math.round((now - (c.sr + c.ss) / 2) / DAYMS); return { sr: c.sr + j * DAYMS, ss: c.ss + j * DAYMS, br: c.br ? c.br.map((x) => x + j * DAYMS) : null, real: true }; }
+    const z = new Date(now); return { sr: z.setHours(6, 30, 0, 0), ss: z.setHours(18, 0, 0, 0), br: null, real: false };
+  }
+  const skyPhase = (n, sr, ss) => (n < sr - 96 * MIN ? "night" : n < sr + 20 * MIN ? "dawn" : n < ss - 30 * MIN ? "day" : n < ss + 45 * MIN ? "dusk" : "night");
+  function setSky(k) {
+    const old = root.getAttribute("data-sky");
+    if (!k || old === k) return;
+    const fade = old && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ghosts = fade ? $$(".sky-bg").map((b) => { const g = b.cloneNode(false); g.classList.add("sky-ghost"); g.setAttribute("data-sky", old); b.after(g); return g; }) : [];
+    root.setAttribute("data-sky", k);
+    if (ghosts.length) { requestAnimationFrame(() => requestAnimationFrame(() => ghosts.forEach((g) => g.classList.add("out")))); setTimeout(() => ghosts.forEach((g) => g.remove()), 1800); }
+    document.dispatchEvent(new Event("skychange"));
+  }
+  function skyNow() { if (forcedSky) return; const s = sunToday(); setSky(skyPhase(Date.now(), s.sr, s.ss)); }
+  const sky = {
+    phase: skyPhase, sun: sunToday,
+    // called with today's sunrise and sunset (ms) at the visitor's place; br = [start, end] of Brahma muhurta if known
+    update(sr, ss, br) { if (sr && ss) store.set("sun", JSON.stringify({ sr, ss, br: br || null, t: Date.now() })); skyNow(); document.dispatchEvent(new Event("suntimes")); }
+  };
+  skyNow(); setInterval(skyNow, MIN);
+
+  /* ---------- home: Today ---------- */
   if (pageData && pageData.week) {
-    const d = new Date(), h = d.getHours();
-    const daySlot = () => { let cur = pageData.day[0]; for (const s of pageData.day) if (h >= s.from) cur = s; return h < 3 ? pageData.day[pageData.day.length - 1] : cur; };
-    const renderHome = () => {
-      const w = pageData.week[d.getDay()], s = daySlot();
-      $("#today").innerHTML = `<div class="today-main" style="--god:${w.color}">
-        <h2>${Lh(`Today is ${w.en}, ${w.gEn}’s day`, `आज ${w.hi} है, ${w.gHi} का दिन`)}</h2>
-        <p class="lbl2">${Lh("For today", "आज के लिए")}</p>
-        <div class="pills">${w.items.map((x) => `<a class="pill" href="${x.u}"><small>${Lh(x.kEn, x.kHi)}</small>${Lh(esc(x.en), esc(x.hi))}</a>`).join("")}</div>
-        <a class="linkbtn" href="/gods/${w.god}/">${Lh(`About ${w.gEn}`, `${w.gHi} के बारे में`)}</a></div>
-        <div class="today-now"><p class="lbl2"><span class="dot"></span>${Lh("Now", "अभी")} · ${Lh(esc(s.en), esc(s.hi))}</p>
-        <p class="sa small" lang="sa">${nl(s.sa)}</p><p class="rom">${nl(s.rom)}</p>
-        <a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas for the whole day", "दिन भर के श्लोक")}</a></div>`;
-      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / 864e5), v = pageData.votd[doy % pageData.votd.length];
-      $("#votd").innerHTML = `<p class="kicker">${Lh("Verse of the day", "आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`Chapter ${v.c}, verse ${v.n}`, `अध्याय ${devNum(v.c)}, श्लोक ${devNum(v.n)}`)}</a></p>
+    const H12 = (ms) => { const d = new Date(ms), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return Lh(`${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`, `${devNum(String(h).padStart(2, "0"))}:${devNum(m)}`); };
+    // the part of the day, from sunrise and sunset: Brahma muhurta, the two sandhyas, the three parts of daytime, night
+    function dayPart(n, s) {
+      const D = s.ss - s.sr, br = s.br || [s.sr - 96 * MIN, s.sr - 48 * MIN];
+      if (n >= br[0] && n < br[1]) return ["brahma", "Brahma muhurta", "ब्राह्म मुहूर्त"];
+      if (n >= br[1] && n < s.sr + 24 * MIN) return ["dawn", "Dawn (pratah sandhya)", "प्रातः सन्ध्या"];
+      if (n >= s.sr + 24 * MIN && n < s.sr + D / 3) return ["morning", "Morning", "पूर्वाह्न"];
+      if (n >= s.sr + D / 3 && n < s.sr + (2 * D) / 3) return ["midday", "Midday", "मध्याह्न"];
+      if (n >= s.sr + (2 * D) / 3 && n < s.ss - 24 * MIN) return ["afternoon", "Afternoon", "अपराह्न"];
+      if (n >= s.ss - 24 * MIN && n < s.ss + 48 * MIN) return ["dusk", "Dusk (sayam sandhya)", "सायं सन्ध्या"];
+      return ["night", "Night", "रात्रि"];
+    }
+    // which of the day's shlokas (puja vidhi, "Shlokas through the day") belongs to this moment
+    function slotFor(part) {
+      const D = pageData.day, by = (id) => D.find((x) => x.id === id), h = new Date().getHours();
+      if (part === "brahma" || part === "dawn") return by("wake") || D[0];
+      if (part === "dusk") return by("lamp") || D[D.length - 1];
+      let cur = D[0]; for (const x of D) if (h >= x.from) cur = x;
+      return h < 3 ? D[D.length - 1] : cur;
+    }
+    function renderNow() {
+      const now = Date.now(), s = sunToday(now), part = dayPart(now, s), slot = slotFor(part[0]);
+      $("#now").innerHTML = `<div class="now-when"><p class="eyebrow">${Lh("Now", "अभी")}</p><h2>${Lh(part[1], part[2])}</h2><p class="when">${H12(now)}${s.real ? "" : ` · ${Lh("approximate", "अनुमानित")}`}</p></div>
+        <div class="now-what"><h3>${Lh(esc(slot.en), esc(slot.hi))}</h3><p>${Lh(esc(slot.dEn), esc(slot.dHi))}</p>${slot.sa ? `<p class="sa" lang="sa">${nl(slot.sa)}</p><p class="rom">${nl(slot.rom)}</p>` : ""}
+        <a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas through the day", "दिन भर के श्लोक")}</a></div>`;
+    }
+    // the sun on its arc across the masthead, from sunrise (left) to sunset (right)
+    function placeSun() {
+      const el = $("[data-sky-body]"); if (!el || el.classList.contains("moon")) return;
+      const now = Date.now(), s = sunToday(now), t = (now - s.sr) / (s.ss - s.sr);
+      if (t < 0 || t > 1) { if (!el.classList.contains("moon")) el.hidden = true; return; }
+      el.className = "sky-body sun"; el.hidden = false; el.innerHTML = "";
+      el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 270 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";
+    }
+    function renderHome() {
+      const d = new Date(), w = pageData.week[d.getDay()];
+      const pic = w.img ? `<span class="gimg"><img src="/assets/gods/${w.god}-s.webp" srcset="/assets/gods/${w.god}-s.webp 240w, /assets/gods/${w.god}-m.webp 480w" sizes="116px" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
+        : `<span class="gimg gseal"><span lang="hi">${esc(w.glyph)}</span></span>`;
+      $("#dday").innerHTML = `<a class="dday-pic" href="/gods/${w.god}/" aria-hidden="true" tabindex="-1">${pic}</a><div>
+        <p class="eyebrow">${Lh("Today’s deity", "आज के देवता")}</p>
+        <h2>${Lh(`${esc(w.en)} is ${esc(w.gEn)}’s day`, `${esc(w.hi)}, ${esc(w.gHi)} का दिन`)}</h2>
+        <ul class="dlist">${w.items.map((x) => `<li><a href="${x.u}"><small>${Lh(x.kEn, x.kHi)}</small><b>${Lh(esc(x.en), esc(x.hi))}</b></a></li>`).join("")}</ul>
+        ${pageData.mala && w.items.find((x) => x.m) ? `<button type="button" class="btn" data-mala-open='${JSON.stringify({ id: w.items.find((x) => x.m).id, target: 1 })}'>${Lh("Japa of the day’s mantra", "आज के मन्त्र का जप")}</button> ` : ""}
+        <a class="linkbtn" href="/gods/${w.god}/">${Lh(`About ${esc(w.gEn)}`, `${esc(w.gHi)} के बारे में`)}</a></div>`;
+      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pageData.votd[doy % pageData.votd.length];
+      $("#votd").innerHTML = `<p class="eyebrow">${Lh("Gita, verse of the day", "गीता, आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`${v.c}.${v.n}`, `${devNum(v.c)}.${devNum(v.n)}`)}</a></p>
         <p class="sa" lang="sa">${nl(v.sa)}</p><p class="rom">${nl(v.rom)}</p><p class="vmeaning">${Lh(esc(v.en), esc(v.hi))}</p>`;
-      const m = d.getMonth() + 1, nm = (m % 12) + 1;
-      const next = pageData.fest.filter((f) => f.m.includes(m) || f.m.includes(nm)).sort((a, b) => ((a.m[0] - m + 12) % 12) - ((b.m[0] - m + 12) % 12)).slice(0, 5);
-      $("#fest-next").innerHTML = next.map((f) => `<a class="fest-row" href="/festivals/#${f.id}" style="--god:${f.color}"><b>${Lh(esc(f.en), esc(f.hi))}</b><span>${Lh(esc(f.wEn), esc(f.wHi))}</span></a>`).join("");
-      const rec = store.json("recent", []);
-      if (rec.length) { $("#recent").hidden = false; $(".recent-list").innerHTML = rec.map((r) => `<a class="pill" href="${r.u}">${Lh(esc(r.en), esc(r.hi))}</a>`).join(""); }
-    };
+      const rec = store.json("recent", []).slice(0, 4);
+      if (rec.length) { const r = $("#recent"); r.hidden = false; r.innerHTML = `<span>${Lh("Continue reading", "पढ़ना जारी रखें")}</span>` + rec.map((x) => `<a href="${x.u}">${Lh(esc(x.en), esc(x.hi))}</a>`).join(""); }
+      renderNow(); placeSun();
+    }
     renderHome();
+    document.addEventListener("suntimes", () => { renderNow(); placeSun(); });
+    document.addEventListener("skychange", () => { renderNow(); placeSun(); });
+    setInterval(() => { renderNow(); placeSun(); }, 5 * MIN);
   }
 
   /* ---------- search page ---------- */
@@ -526,10 +587,11 @@
   paintAcct();
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
-    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, bookmarks: { ...(b.bookmarks || {}) } };
+    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) } };
     for (const [k, v] of Object.entries(a.bookmarks || {})) if (!out.bookmarks[k] || (v.t || 0) >= (out.bookmarks[k].t || 0)) out.bookmarks[k] = v;
     for (const [k, v] of Object.entries(a.paath || {})) out.paath[k] = Math.max(v, out.paath[k] || 0);
     for (const [k, v] of Object.entries(a.japalog || {})) out.japalog[k] = Math.max(v, out.japalog[k] || 0);
+    for (const [k, v] of Object.entries(a.japacount || {})) out.japacount[k] = Math.max(v, out.japacount[k] || 0);
     return out;
   }
   function writeState(d) { for (const k of SYNC_KEYS) if (d[k]) store.set(k, JSON.stringify(d[k])); }
@@ -559,7 +621,7 @@
     const b = e.target.closest("[data-copy]"); if (!b) return;
     toast((await copyText(b.dataset.copy)) ? T("Copied", "कॉपी हुआ") : b.dataset.copy);
   });
-  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f) };
+  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky };
 
   /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
   if ($("[data-panchang]")) {

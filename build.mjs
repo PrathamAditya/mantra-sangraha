@@ -134,83 +134,91 @@ function mandala(c1, c2, seed = 7, cls = "mandala") {
 const seedOf = (id) => [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
 
 /* ---------------- page shell ---------------- */
-// the few sections shown in the header; everything else is one click away in the menu
+// the seven sections in the header, ordered by the practitioner's day; everything else is in the Menu panel
 const NAV = [
-  ["/gods/", { en: "Gods", hi: "देवता" }], ["/prayers/", { en: "Prayers", hi: "पाठ" }], ["/gita/", { en: "Gita", hi: "गीता" }],
-  ["/puja-vidhi/", { en: "Puja", hi: "पूजा" }], ["/festivals/", { en: "Festivals", hi: "पर्व" }], ["/kundli/", { en: "Kundli", hi: "कुण्डली" }], ["/listen/", { en: "Listen", hi: "सुनें" }]
+  ["/", { en: "Today", hi: "आज" }], ["/prayers/", { en: "Prayers", hi: "पाठ" }], ["/gita/", { en: "Gita", hi: "गीता" }],
+  ["/puja/", { en: "Worship", hi: "पूजा" }], ["/panchang/", { en: "Panchang", hi: "पंचांग" }], ["/kundli/", { en: "Kundli", hi: "कुण्डली" }], ["/sadhana/", { en: "My Sadhana", hi: "साधना" }]
 ];
 // which header item lights up for pages that are not in NAV
-const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/japa/": "/puja-vidhi/" };
+const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/",
+  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
-// every page on the site, in groups: used by the menu panel, the footer and the home page
+// every page on the site, in groups: used by the menu panel and the footer
 const GROUPS = [
-  { id: "pray", t: { en: "Prayers to recite", hi: "पाठ और प्रार्थना" }, items: [
+  { id: "daily", t: { en: "Daily", hi: "नित्य" }, items: [
+    ["/", { en: "Today", hi: "आज" }, { en: "Panchang, what to recite now, the day’s deity", hi: "पंचांग, अभी का पाठ, आज के देवता" }],
+    ["/panchang/", { en: "Panchang", hi: "पंचांग" }, { en: "Tithi, nakshatra and timings for each day", hi: "हर दिन की तिथि, नक्षत्र और समय" }],
+    ["/sadhana/", { en: "My sadhana", hi: "मेरी साधना" }, { en: "Keep a record of your daily practice", hi: "अपनी दैनिक साधना का लेखा रखें" }],
+    ["/japa/", { en: "Japa counter", hi: "जप माला" }, { en: "Count 108 on a mala, keep a daily log", hi: "माला पर १०८ गिनें, रोज़ का हिसाब" }],
+    ["/reminders/", { en: "Reminders", hi: "स्मरण" }, { en: "Be reminded of vrats and festivals", hi: "व्रत और पर्व की याद दिलाने के लिए" }]] },
+  { id: "pray", t: { en: "Prayers", hi: "पाठ" }, items: [
     ["/prayers/", { en: "All prayers, explained", hi: "सभी पाठ, परिचय सहित" }, { en: "What a chalisa, aarti or stotra is, and where to begin", hi: "चालीसा, आरती, स्तोत्र क्या हैं, और कहाँ से शुरू करें" }],
-    ...["mantra", "chalisa", "aarti", "stotra", "stuti", "paath", "bhajan"].map((k) => [`/${k}/`, KINDS[k].pl, { en: `${kindCount(k)} texts`, hi: `${devNum(kindCount(k))} पाठ` }])] },
+    ...["mantra", "chalisa", "aarti", "stotra", "stuti", "paath", "bhajan"].map((k) => [`/${k}/`, KINDS[k].pl, { en: `${kindCount(k)} texts`, hi: `${devNum(kindCount(k))} पाठ` }]),
+    ["/listen/", { en: "Listen", hi: "सुनें" }, { en: "Recordings and a playlist for each deity", hi: "रिकॉर्डिंग और हर देवता की प्लेलिस्ट" }]] },
   { id: "books", t: { en: "Scriptures", hi: "ग्रन्थ" }, items: [
     ["/gita/", { en: "Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, { en: "All 700 verses, chapter by chapter", hi: "सभी ७०० श्लोक, अध्याय के अनुसार" }],
     ["/veda/", KINDS.veda.pl, { en: "Hymns of the four Vedas and Upanishads", hi: "चारों वेदों के सूक्त और उपनिषद्" }],
     ["/granth/", { en: "Library", hi: "ग्रन्थ-सूची" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
-  { id: "worship", t: { en: "Worship at home", hi: "घर पर पूजा" }, items: [
+  { id: "worship", t: { en: "Worship", hi: "पूजा" }, items: [
+    ["/puja/", { en: "Worship, where to begin", hi: "पूजा, कहाँ से आरम्भ करें" }, { en: "Puja, vrat, festivals and tirtha on one page", hi: "पूजा, व्रत, पर्व और तीर्थ एक पृष्ठ पर" }],
     ["/gods/", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Stories, festivals and offerings for 20 deities", hi: "२० देवताओं की कथाएँ, पर्व और भोग" }],
-    ["/puja-vidhi/", { en: "Puja Vidhi", hi: "पूजा विधि" }, { en: "Step-by-step daily puja, with what to say", hi: "दैनिक पूजा क्रम से, मन्त्रों सहित" }],
-    ["/japa/", { en: "Japa counter", hi: "जप माला" }, { en: "Count 108 on a mala, keep a daily log", hi: "माला पर १०८ गिनें, रोज़ का हिसाब" }],
-    ["/festivals/", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "What to read on each festival", hi: "किस पर्व पर क्या पढ़ें" }],
-    ["/listen/", { en: "Listen", hi: "सुनें" }, { en: "Recordings and a playlist for each deity", hi: "रिकॉर्डिंग और हर देवता की प्लेलिस्ट" }]] },
+    ["/puja-vidhi/", { en: "Puja vidhi", hi: "पूजा विधि" }, { en: "Step-by-step daily puja, with what to say", hi: "दैनिक पूजा क्रम से, मन्त्रों सहित" }],
+    ["/vrat/", { en: "Vrat", hi: "व्रत" }, { en: "Ekadashi, Pradosh and the other fasting days", hi: "एकादशी, प्रदोष और अन्य व्रत" }],
+    ["/festivals/", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "Dates for your place, and what to read", hi: "आपके स्थान की तिथियाँ, और क्या पढ़ें" }],
+    ["/tirtha/", { en: "Tirtha", hi: "तीर्थ" }, { en: "Holy places and pilgrimages", hi: "तीर्थ स्थान और यात्राएँ" }]] },
   { id: "jyotish", t: { en: "Jyotish", hi: "ज्योतिष" }, items: [
     ["/kundli/", { en: "Make a kundli", hi: "कुण्डली बनाएँ" }, { en: "Birth chart, dasha and summary from BPHS", hi: "जन्म कुण्डली, दशा और सार, बृ.पा.हो. से" }],
     ["/kundli/match/", { en: "Kundli matching", hi: "कुण्डली मिलान" }, { en: "Guna milan out of 36, with doshas", hi: "३६ में से गुण मिलान, दोषों सहित" }],
     ["/kundli/method/", { en: "How it is calculated", hi: "गणना कैसे होती है" }, { en: "Sources and verses for every rule", hi: "हर नियम का स्रोत और श्लोक" }]] },
   { id: "help", t: { en: "Help", hi: "सहायता" }, items: [
     ["/search/", { en: "Search", hi: "खोजें" }, { en: "Any god, title or line", hi: "कोई देवता, नाम या पंक्ति" }],
-    ["/saved/", { en: "Saved", hi: "सहेजे गए" }, { en: "Your favourites and reading goals", hi: "आपके पसंदीदा और संकल्प" }],
+    ["/saved/", { en: "Saved", hi: "सहेजे गए" }, { en: "Your favourites, bookmarks and paath count", hi: "आपके पसंदीदा, पुस्तक-चिह्न और पाठ-गिनती" }],
     ["/learn/", { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }, { en: "Letters and how to say them", hi: "अक्षर और उनका उच्चारण" }],
-    ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }]] }
+    ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }],
+    ["/account/", { en: "Account", hi: "खाता" }, { en: "Keep your progress on every device", hi: "अपनी प्रगति हर डिवाइस पर रखें" }]] }
 ];
 const ICON = {
-  search: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg>`,
-  menu: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>`,
-  theme: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`,
-  star: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>`
+  search: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg>`,
+  menu: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/></svg>`,
+  theme: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`,
+  star: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>`,
+  paath: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 12h8M8 15h5"/></svg>`
 };
 // a small lotus, drawn in gold between sections
-const LOTUS = `<svg viewBox="0 0 48 26" width="44" height="24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M24 3c3.6 4.2 3.6 11.4 0 17.5c-3.6-6.1-3.6-13.3 0-17.5z"/><path d="M24 20.5c-1.2-5.4-5.6-9.4-11-10.2c.6 5.6 5 9.6 11 10.2z"/><path d="M24 20.5c1.2-5.4 5.6-9.4 11-10.2c-.6 5.6-5 9.6-11 10.2z"/><path d="M24 20.5c-4.4-2.6-10-3.4-15.5-1.6c4 3.2 10 3.6 15.5 1.6z"/><path d="M24 20.5c4.4-2.6 10-3.4 15.5-1.6c-4 3.2-10 3.6-15.5 1.6z"/><path d="M15 23.5h18" stroke-linecap="round"/></g></svg>`;
-// a marigold-and-mango-leaf toran (bandhanwar) for the top of the home sanctum, drawn as one repeating unit
-const TORAN = (() => {
-  const y = (x) => { const t = x / 132; return 6 * (1 - t) ** 2 + 80 * t * (1 - t) + 6 * t * t; };
-  const flower = (x, i) => { const c = i % 2 ? ["#f2b51f", "#f7cf55", "#c98a0e"] : ["#e8801a", "#f4a43a", "#b9520c"], cy = y(x) + 1;
-    return `<circle cx="${x}" cy="${cy.toFixed(1)}" r="6.6" fill="${c[0]}"/><circle cx="${x}" cy="${cy.toFixed(1)}" r="4.6" fill="none" stroke="${c[1]}" stroke-width="2.6" stroke-dasharray="1.6 1.2"/><circle cx="${x}" cy="${cy.toFixed(1)}" r="2.1" fill="${c[2]}"/>`; };
-  const leaf = (x, k) => { const y0 = y(x) + 2, g = k % 2 ? "#4c7a2c" : "#3a6424";
-    return `<path d="M${x} ${y0.toFixed(1)}c4.2 6 4.4 15.5 0 23.5c-4.4-8-4.2-17.5 0-23.5z" fill="${g}"/><path d="M${x} ${(y0 + 2).toFixed(1)}v19" stroke="#2c4d1a" stroke-width=".7"/>`; };
-  const unit = [0, 22, 44, 66, 88, 110, 132].map(flower).join("");
-  const leaves = [11, 33, 55, 77, 99, 121].map(leaf).join("");
-  return `<svg class="toran" width="100%" height="58" aria-hidden="true" focusable="false"><defs><pattern id="toranp" width="132" height="58" patternUnits="userSpaceOnUse" x="50%">
-<path d="M0 6Q66 40 132 6" fill="none" stroke="#d8ae5a" stroke-width="1.2"/>${leaves}${unit}</pattern></defs>
-<rect y="0" width="100%" height="2.4" fill="#d8ae5a" opacity=".8"/><rect width="100%" height="58" fill="url(#toranp)"/></svg>`;
-})();
-// a lit diya (oil lamp); the flame moves very slightly, and not at all with reduced motion
-const DIYA = `<svg class="diya" viewBox="0 0 120 92" width="104" height="80" aria-hidden="true" focusable="false"><defs>
-<radialGradient id="dglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".55" stop-color="#ffb347" stop-opacity=".18"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-<linearGradient id="dflame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9531a"/><stop offset=".45" stop-color="#f6a623"/><stop offset="1" stop-color="#fff4c4"/></linearGradient>
-<linearGradient id="dbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0ad4c"/><stop offset=".6" stop-color="#b3762a"/><stop offset="1" stop-color="#7d4c15"/></linearGradient></defs>
-<circle cx="60" cy="34" r="34" fill="url(#dglow)"/>
-<g class="flame"><path d="M60 9C67 21 69 31 60 46C51 31 53 21 60 9Z" fill="url(#dflame)"/><path d="M60 26C62.5 31 62.5 36 60 43C57.5 36 57.5 31 60 26Z" fill="#fff8de" opacity=".9"/></g>
-<path d="M60 45v6" stroke="#4a2c0c" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M12 50C34 55 86 55 108 50C102 72 82 84 60 84C38 84 18 72 12 50Z" fill="url(#dbody)"/>
-<path d="M12 50C34 56 86 56 108 50" fill="none" stroke="#f6d88c" stroke-width="1.6"/>
-<path d="M30 66c9 4 51 4 60 0" fill="none" stroke="#f0c46a" stroke-width="1" opacity=".55"/></svg>`;
+const LOTUS = `<svg viewBox="0 0 48 26" width="40" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M24 3c3.6 4.2 3.6 11.4 0 17.5c-3.6-6.1-3.6-13.3 0-17.5z"/><path d="M24 20.5c-1.2-5.4-5.6-9.4-11-10.2c.6 5.6 5 9.6 11 10.2z"/><path d="M24 20.5c1.2-5.4 5.6-9.4 11-10.2c-.6 5.6-5 9.6-11 10.2z"/><path d="M24 20.5c-4.4-2.6-10-3.4-15.5-1.6c4 3.2 10 3.6 15.5 1.6z"/><path d="M24 20.5c4.4-2.6 10-3.4 15.5-1.6c-4 3.2-10 3.6-15.5 1.6z"/><path d="M15 23.5h18" stroke-linecap="round"/></g></svg>`;
+// a lit diya (oil lamp), drawn flat; the flame is still
+const DIYA = `<svg class="diya" viewBox="0 0 120 80" width="96" height="64" aria-hidden="true" focusable="false">
+<path d="M60 6C66.5 17 68 26 60 39C52 26 53.5 17 60 6Z" fill="#e8892a"/><path d="M60 19C62.6 24 62.8 29 60 36C57.2 29 57.4 24 60 19Z" fill="#fde7a6"/>
+<path d="M60 38v6" stroke="#3a2410" stroke-width="2" stroke-linecap="round"/>
+<path d="M14 44C36 49 84 49 106 44C100 64 82 74 60 74C38 74 20 64 14 44Z" fill="#a8692a"/>
+<path d="M14 44C36 50 84 50 106 44" fill="none" stroke="#e7b864" stroke-width="2"/>
+<path d="M32 59c9 3.5 47 3.5 56 0" fill="none" stroke="#d39b4c" stroke-width="1.2"/></svg>`;
 const orn = `<div class="orn" aria-hidden="true">${LOTUS}</div>`;
 const csec = (en, hi, sa) => `<div class="csec">${orn}${sa ? `<p class="sa-kick" lang="sa">॥ ${sa} ॥</p>` : ""}<h2 class="sec-title c">${L(en, hi)}</h2></div>`;
 const groupLinks = (g, withDesc = true) => g.items.map(([h, o, d]) => `<a href="${h}"><b>${Lo(o)}</b>${withDesc && d ? `<small>${Lo(d)}</small>` : ""}</a>`).join("");
 const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div class="menu-in">
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
-  <form class="search" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
+  <form class="search" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
   <div class="menu-groups">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2><div class="menu-links">${groupLinks(g)}</div></section>`).join("")}</div>
-  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
+  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
 </div></dialog>`;
-const INIT = `(function(){var d=document.documentElement;try{var l=localStorage.getItem('lang');if(!l)l=/^hi/i.test(navigator.language||'')?'hi':'en';d.setAttribute('data-lang',l);d.lang=l;var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);if(localStorage.getItem('roman')==='0')d.classList.add('noroman');}catch(e){}})();`;
+/* Inline, before first paint: language, theme, and the phase of the sky (dawn, day, dusk, night) for the title bands.
+   The phase comes from the sunrise and sunset cached on the last visit (app.js writes them where the panchang engine runs),
+   shifted to today; with nothing cached, from the clock. ?sky=dawn|day|dusk|night forces a phase (for checking the design).
+   app.js uses the same thresholds (SKY in app.js): dawn = 96 min before sunrise to 20 min after; dusk = 30 min before sunset to 45 min after. */
+const INIT = `(function(){var d=document.documentElement,s=localStorage;try{var l=s.getItem('lang');if(!l)l=/^hi/i.test(navigator.language||'')?'hi':'en';d.setAttribute('data-lang',l);d.lang=l;var t=s.getItem('theme');if(t)d.setAttribute('data-theme',t);if(s.getItem('roman')==='0')d.classList.add('noroman');
+var k=(location.search.match(/[?&]sky=(dawn|day|dusk|night)\\b/)||[])[1];if(!k){var n=Date.now(),c=JSON.parse(s.getItem('sun')||'null'),r,e,D=864e5,M=6e4;
+if(c&&c.sr&&c.ss){var j=Math.round((n-(c.sr+c.ss)/2)/D);r=c.sr+j*D;e=c.ss+j*D}else{var z=new Date();r=z.setHours(6,30,0,0);e=z.setHours(18,0,0,0)}
+k=n<r-96*M?'night':n<r+20*M?'dawn':n<e-30*M?'day':n<e+45*M?'dusk':'night'}d.setAttribute('data-sky',k)}catch(x){d.setAttribute('data-sky','day')}})();`;
+// The title band: the breadcrumbs (when they come straight before it) and the first .page-head / .read-head of a page
+// are wrapped in <div class="sky">, whose background shows the sky of the moment (see INIT and .sky in style.css).
+const SKY_BG = `<div class="sky-bg" aria-hidden="true"></div>`;
+function skyWrap(body) {
+  const re = /(<nav class="crumbs"[^>]*>(?:(?!<\/nav>)[\s\S])*<\/nav>\s*)?(<header class="(?:page-head|read-head)\b[^"]*"[^>]*>[\s\S]*?<\/header>)/;
+  return body.includes('class="sky') ? body : body.replace(re, (m, c, h) => `<div class="sky">${SKY_BG}${c || ""}${h}</div>`);
+}
 function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, data, scripts = [] }) {
-  const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Mantras, Chalisa, Aarti, Gita";
+  const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Today’s panchang, prayers, Gita";
   const on = NAV_OF[active] || active;
   const nav = NAV.map(([h, o]) => `<a href="${h}"${on === h ? ' aria-current="page"' : ""}>${Lo(o)}</a>`).join("");
   const html = `<!doctype html>
@@ -219,39 +227,41 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t)}</title>
-<meta name="description" content="${esc(desc || "Mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies.")}">
+<meta name="description" content="${esc(desc || "Today’s panchang, mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies.")}">
 ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
-`}<meta name="theme-color" content="#c2410c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2410c'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='white'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+`}<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1119" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239a2a17'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23fbe7b4'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="/assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/tiro-deva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?${VERSION}">
 <script>${INIT}</script>
 </head>
 <body class="${bodyClass}"${theme ? ` style="--god:${theme[0]};--god2:${theme[1]}"` : ""}>
 <a class="skip" href="#main">${L("Skip to content", "मुख्य सामग्री पर जाएँ")}</a>
 <header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="Mantra Sangraha home"><span class="om" aria-hidden="true">ॐ</span><b>${L("Mantra Sangraha", "मन्त्र संग्रह")}</b></a>
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Mantra Sangraha, today"><span class="seal" aria-hidden="true">ॐ</span><b>${L("Mantra Sangraha", "मन्त्र संग्रह")}</b></a>
     <nav class="mainnav" aria-label="Main sections">${nav}</nav>
     <div class="tools">
       <a class="icon" href="/search/" aria-label="Search" title="Search">${ICON.search}</a>
-      <a class="icon wide-only" href="/saved/" aria-label="Saved" title="Saved">${ICON.star}</a>
-      <a class="acct wide-only" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a>
+      <a class="icon xwide-only" href="/saved/" aria-label="Saved" title="Saved">${ICON.star}</a>
+      <a class="acct xwide-only" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a>
       <div class="seg" role="group" aria-label="Language"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="hi" lang="hi">हिं</button></div>
-      <button id="theme" class="icon wide-only" type="button" aria-label="Light or dark" title="Light or dark">${ICON.theme}</button>
+      <button id="theme" class="icon xwide-only" type="button" aria-label="Light or dark" title="Light or dark">${ICON.theme}</button>
       <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="All sections">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
       <a class="givebtn" href="/about/#contribute">${L("Contribute", "सहयोग")}</a>
     </div>
   </div>
 </header>
 <main id="main">
-${body}
+${skyWrap(body)}
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="shanti">${orn}<p class="sa" lang="sa">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥</p><p class="rom">Sarve bhavantu sukhinah sarve santu niramayah, sarve bhadrani pashyantu ma kashchid duhkhabhag bhavet</p><p class="shanti-m">${L("May all be happy, may all be free from illness. May all see what is good, and may no one suffer.", "सब सुखी हों, सब निरोग हों। सब मंगल देखें, कोई भी दुःख का भागी न हो।")}</p></div>
-    <div class="foot-groups">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2>${groupLinks(g, false)}</section>`).join("")}</div>
-    <div class="foot-base"><p class="foot-brand"><span class="om small" aria-hidden="true">ॐ</span> ${L("Mantra Sangraha", "मन्त्र संग्रह")}</p>
+    <nav class="foot-groups" aria-label="All sections">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2>${groupLinks(g, false)}</section>`).join("")}</nav>
+    <div class="foot-base"><p class="foot-brand"><span class="seal sm" aria-hidden="true">ॐ</span> ${L("Mantra Sangraha", "मन्त्र संग्रह")}</p>
       <p><a href="/about/#feedback">${L("Feedback", "सुझाव")}</a> · <a href="/about/#contribute">${L("Contribute", "सहयोग")}</a></p>
       <p>${L("Free to use. No ads. No cookies unless you sign in. Visits are counted anonymously; see <a href=\"/about/\">About</a>.", "निःशुल्क। कोई विज्ञापन नहीं। साइन इन न करें तो कोई कुकी नहीं। विज़िट गुमनाम रूप से गिनी जाती हैं; <a href=\"/about/\">परिचय</a> देखें।")}</p></div>
   </div>
@@ -269,6 +279,8 @@ ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).
   PAGES.push(p);
 }
 const PAGES = [];
+// the mala (japa) component, when the mala work is merged: loaded on home, mantra listing, deity and reader pages
+const MALA_JS = fs.existsSync(path.join(ASSETS, "mala.js")) ? ["/assets/mala.js"] : [];
 const gpic = (id, sizes = "(max-width: 560px) 30vw, 130px") => GOD_IMG[id] ? `<span class="gimg"><img src="/assets/gods/${id}-s.webp" srcset="/assets/gods/${id}-s.webp 240w, /assets/gods/${id}-m.webp 480w" sizes="${sizes}" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
   : `<span class="gimg gseal"><span lang="hi">${GOD_PROFILES[id].glyph}</span></span>`;
 const gcredit = (g) => L(`<i>${esc(g.t.en)}</i>. ${esc(g.by.en)}, ${esc(g.date.en)}. ${esc(g.lic.en)}. <a href="${g.url}" rel="noopener">Wikimedia Commons</a>`, `<i>${esc(g.t.hi)}</i>। ${esc(g.by.hi)}, ${esc(g.date.hi)}। ${esc(g.lic.hi)}। <a href="${g.url}" rel="noopener">विकिमीडिया कॉमन्स</a>`);
@@ -394,53 +406,70 @@ for (const f of FESTIVALS) INDEX.push({ u: `/festivals/#${f.id}`, k: "festival",
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 
-/* ---- home ---- */
+/* ---- home: Today (आज), a leaf of the panchang for the visitor's day ---- */
 {
-  const godOrder = Object.keys(GOD_PROFILES);
-  const tiles = godOrder.map((id) => { const p = GOD_PROFILES[id];
-    return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}">${gpic(id)}<b>${Lo(GODS[id])}</b></a>`; }).join("");
-  const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color,
-    items: [...w.texts, ...w.mantras].map((id) => ({ u: itemUrl(id), en: itemTitle(id).en, hi: itemTitle(id).hi, kEn: KINDS[itemKind(id)].en, kHi: KINDS[itemKind(id)].hi })) }));
+  const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color, img: !!GOD_IMG[w.god], glyph: GOD_PROFILES[w.god].glyph,
+    items: [...w.texts, ...w.mantras].map((id) => ({ id, m: !TEXT[id], u: itemUrl(id), en: itemTitle(id).en, hi: itemTitle(id).hi, kEn: KINDS[itemKind(id)].en, kHi: KINDS[itemKind(id)].hi })) }));
   const day = VIDHI.day.map((s) => { const sa = s.sa || (s.link && MANTRA[s.link.id] ? MANTRA[s.link.id].sa : "");
-    return { id: s.id, from: s.from, en: s.t.en, hi: s.t.hi, sa, rom: translit(sa, "sa") }; });
+    return { id: s.id, from: s.from, en: s.t.en, hi: s.t.hi, dEn: s.d.en, dHi: s.d.hi, sa, rom: translit(sa, "sa") }; });
   const votd = GITA_FAMOUS.map(([c, n, m]) => { const v = GITA_TEXT[c - 1].v[n - 1]; return { c, n, sa: v.x, rom: translit(v.x, "sa"), en: m.en, hi: m.hi }; });
-  const fest = FESTIVALS.map((f) => ({ id: f.id, m: f.m, en: f.t.en, hi: f.t.hi, wEn: f.when.en, wHi: f.when.hi, color: GOD_PROFILES[f.god].color }));
-  const books = BOOKS.slice(0, 6).map((b) => `<a class="book-mini" href="/granth/#${b.id}"><b>${Lo(b.t)}</b><span>${Lo(b.era)}</span></a>`).join("");
+  const fest = FESTIVALS.map((f) => ({ id: f.id, en: f.t.en, hi: f.t.hi, color: GOD_PROFILES[f.god].color }));
+  // the monthly vratas, by the ids the vrat page uses as anchors
+  const vrata = Object.fromEntries(MONTHLY.map((x, i) => [["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i], { en: x.t.en, hi: x.t.hi }]));
   const popular = ["hanuman-chalisa", "gayatri-mantra", "om-jai-jagdish-hare", "shiv-chalisa", "shiva-mahamrityunjaya", "durga-chalisa"]
     .map((id) => `<a href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("");
+  const nTexts = MANTRAS.length + ALL.length;
   const doors = [
-    ["#today", "आज", { en: "Pray today", hi: "आज की पूजा" }, { en: "Today’s deity, the prayers for the day and a shloka for this hour.", hi: "आज के देवता, दिन के पाठ और इस समय का श्लोक।" }],
-    ["/gita/", "गी", { en: "Read the Gita", hi: "गीता पढ़ें" }, { en: "All 700 verses, with a short summary of every chapter.", hi: "सभी ७०० श्लोक, हर अध्याय के सार सहित।" }],
-    ["/puja-vidhi/", "दी", { en: "Do a puja at home", hi: "घर पर पूजा करें" }, { en: "Step by step, with what to offer and what to say.", hi: "क्रम से, क्या अर्पित करें और क्या बोलें।" }],
-    ["/kundli/", "ज्यो", { en: "Make a kundli", hi: "कुण्डली बनाएँ" }, { en: "Birth chart, dashas and a summary, worked out from BPHS.", hi: "जन्म कुण्डली, दशाएँ और सार, बृ.पा.हो. से।" }]
-  ].map(([h, g, t, d]) => `<a class="door" href="${h}"><span class="door-g" lang="hi" aria-hidden="true">${g}</span><span><b>${Lo(t)}</b><small>${Lo(d)}</small></span></a>`).join("");
-  const groupCards = GROUPS.filter((g) => g.id !== "help").map((g) => `<section class="hgroup"><h3>${Lo(g.t)}</h3><div class="hlinks">${groupLinks(g)}</div></section>`).join("");
-  page({ path: "/", bodyClass: "home", body: `
-<section class="hero-home sanctum">${TORAN}
-  <div class="hero-mandala" aria-hidden="true">${mandala("#e9be6a", "#f6d68c", 11, "mandala")}</div>
-  <div class="wrap hero-in">
+    ["/prayers/", "पाठ", { en: "Prayers", hi: "पाठ" }, { en: `${nTexts} mantras, chalisas, aartis, stotras and bhajans`, hi: `${devNum(nTexts)} मन्त्र, चालीसा, आरती, स्तोत्र और भजन` }],
+    ["/gita/", "ग्रन्थ", { en: "Scriptures", hi: "ग्रन्थ" }, { en: "The Gita, Vedic hymns, Upanishads and the books behind them", hi: "गीता, वैदिक सूक्त, उपनिषद् और उनके ग्रन्थ" }],
+    ["/gods/", "देवता", { en: "Gods", hi: "देवता" }, { en: "Twenty deities, with their stories and festivals", hi: "बीस देवता, उनकी कथाएँ और पर्व" }],
+    ["/puja/", "पूजा", { en: "Worship", hi: "पूजा" }, { en: "Puja at home, vrats, festivals and tirthas", hi: "घर पर पूजा, व्रत, पर्व और तीर्थ" }]
+  ].map(([h, sa, t, d]) => `<a class="door" href="${h}"><span class="door-sa l-en" lang="hi" aria-hidden="true">${sa}</span><b>${Lo(t)}</b><small>${Lo(d)}</small></a>`).join("");
+  const dash = `<span class="dash" aria-hidden="true">…</span>`;
+  const cell = (en, hi, key) => `<div class="leaf-c"><dt>${L(en, hi)}</dt><dd data-l="${key}">${dash}</dd></div>`;
+  // the weekday and date are written by a tiny inline script before first paint, so the masthead does not flash
+  const WDN = JSON.stringify([["Sunday", "रविवार"], ["Monday", "सोमवार"], ["Tuesday", "मंगलवार"], ["Wednesday", "बुधवार"], ["Thursday", "गुरुवार"], ["Friday", "शुक्रवार"], ["Saturday", "शनिवार"]]);
+  const MON = JSON.stringify([["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]]);
+  const FILL = `(function(){var W=${WDN},M=${MON},d=new Date(),v=function(n){return String(n).replace(/\\d/g,function(x){return"०१२३४५६७८९"[x]})},L=function(e,h){return'<span class="l-en">'+e+'</span><span class="l-hi" lang="hi">'+h+'</span>'},q=function(s){return document.querySelector(s)};
+q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()))})();`;
+  page({ path: "/", bodyClass: "home", scripts: [...(fs.existsSync(path.join(ASSETS, "sadhana.js")) ? ["/assets/sadhana.js"] : []), ...MALA_JS], body: `
+<section class="sky sky-home" aria-labelledby="home-h">${SKY_BG}
+  <div class="sky-dome" aria-hidden="true"><svg class="sky-arc" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"><path d="M0 300A500 270 0 0 1 1000 300" vector-effect="non-scaling-stroke"/></svg><span class="sky-body" data-sky-body hidden></span></div>
+  <div class="sky-in">
     <p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p>
-    <h1>${L("Hindu prayers, mantras and scriptures", "हिन्दू प्रार्थनाएँ, मन्त्र और ग्रन्थ")}</h1>
-    <p class="hero-sub">${L("Sanskrit and Hindi texts with their meaning, from trusted editions. Free to read, with no ads and no sign-up needed.", "संस्कृत और हिन्दी पाठ, अर्थ सहित, प्रामाणिक संस्करणों से। सबके लिए निःशुल्क, बिना विज्ञापन, बिना साइन-अप।")}</p>
-    <form class="search big" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
-    <p class="popular"><span>${L("Often read:", "अधिक पढ़े जाने वाले:")}</span>${popular}</p>
+    <h1 id="home-h" class="vh">${L("Mantra Sangraha: today’s panchang, prayers and scriptures", "मन्त्र संग्रह: आज का पंचांग, पाठ और ग्रन्थ")}</h1>
+    <p class="tday-wd" data-wd>${L("Mantra Sangraha", "मन्त्र संग्रह")}</p>
+    <p class="tday-lunar" data-lunar>${dash}</p>
+    <p class="tday-date"><span data-gdate></span><span class="tday-samvat" data-samvat></span></p>
   </div>
-  <div class="hero-diya">${DIYA}</div>
+  <div class="sky-diya">${DIYA}</div>
 </section>
-<div class="wrap">
-  <section id="recent" class="recent" hidden><h2 class="sec-title">${L("Continue reading", "पढ़ना जारी रखें")}</h2><div class="recent-list"></div></section>
-  <nav class="doors" aria-label="Start here">${doors}</nav>
-  <section id="today" class="today" aria-label="Today"></section>
-  <section class="votd" id="votd" aria-label="Verse of the day"></section>
-  ${csec("Pray to a deity", "देवता के अनुसार", "देवदर्शनम्")}
-  <div class="gtiles">${tiles}</div>
-  ${csec("Everything on the site", "साइट पर सब कुछ", "अनुक्रमणिका")}
-  <div class="hgroups">${groupCards}</div>
-  <div class="two">
-    <section><h2 class="sec-title">${L("Upcoming festivals", "आनेवाले पर्व")}</h2><div id="fest-next" class="fest-next" data-panchang="home"></div><a class="linkbtn" href="/festivals/">${L("All festivals", "सभी पर्व")} →</a></section>
-    <section><h2 class="sec-title">${L("Where the texts come from", "पाठ कहाँ से लिए गए")}</h2><div class="books-mini">${books}</div><a class="linkbtn" href="/granth/">${L("All books", "सभी ग्रन्थ")} →</a></section>
+<script>${FILL}</script>
+<div class="wrap home-wrap">
+  <section class="leaf" data-panchang="home" aria-labelledby="leaf-h">
+    <header class="leaf-h"><h2 id="leaf-h">${L("Panchang", "पंचांग")}</h2><p class="leaf-place"><span data-place-name></span> <a href="/panchang/">${L("Change place", "स्थान बदलें")}</a></p></header>
+    <dl class="leaf-grid">${cell("Tithi", "तिथि", "tithi")}${cell("Nakshatra", "नक्षत्र", "nak")}${cell("Sunrise", "सूर्योदय", "sun")}${cell("Rahu kaal", "राहुकाल", "rahu")}</dl>
+    <div class="leaf-obs" data-l="obs"><b>${L("Today", "आज")}</b> ${dash}</div>
+    <p class="leaf-more"><a href="/panchang/">${L("Full panchang for today", "आज का पूरा पंचांग")}</a><noscript> ${L("The panchang is worked out in your browser, so JavaScript must be on.", "पंचांग आपके ब्राउज़र में बनता है, इसलिए जावास्क्रिप्ट चालू होनी चाहिए।")}</noscript></p>
+  </section>
+  <section class="now" id="now" aria-label="Now"></section>
+  <p class="recent" id="recent" hidden></p>
+  <section data-sadhana-today hidden></section>
+  <div class="home-two">
+    <section class="dday" id="dday" aria-label="Today’s deity"></section>
+    <section class="votd" id="votd" aria-label="Verse of the day"></section>
   </div>
-</div>`, data: { week, day, votd, fest } });
+  <section class="coming" aria-labelledby="coming-h">
+    <div class="sec-row"><h2 class="sec-title" id="coming-h">${L("Vrats and festivals ahead", "आनेवाले व्रत और पर्व")}</h2><p class="sec-links"><a href="/vrat/">${L("All vrats", "सभी व्रत")}</a> <a href="/festivals/">${L("All festivals", "सभी पर्व")}</a></p></div>
+    <ol class="coming-list" data-coming></ol>
+  </section>
+  <section class="library" aria-labelledby="lib-h">
+    <div class="csec">${orn}<p class="sa-kick" lang="sa">॥ अनुक्रमणिका ॥</p><h2 class="sec-title c" id="lib-h">${L("The library", "ग्रन्थालय")}</h2></div>
+    <form class="search big" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
+    <nav class="doors" aria-label="The library">${doors}</nav>
+    <p class="popular"><span>${L("Often read", "अधिक पढ़े जाने वाले")}</span>${popular}</p>
+  </section>
+</div>`, data: { week, day, votd, fest, vrata, mala: MALA_JS.length > 0 } });
 }
 
 /* ---- section listing pages ---- */
