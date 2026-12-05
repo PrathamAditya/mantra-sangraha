@@ -1,0 +1,130 @@
+/* /beej/ guide to beej mantras. Shared tokens only (dark mode follows them); classes prefixed bj-. */
+
+.bj-intro p, .bj-read > p, .bj-recite > p, .bj-lead, .bj-gi, .bj-close p { max-width: 72ch; }
+.bj-k { display: inline-block; margin-right: 6px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+:root[data-lang="hi"] .bj-k { text-transform: none; letter-spacing: 0; font-size: .84rem; }
+.bj-cite { margin: 6px 0 0; font-size: .84rem; color: var(--muted); }
+.bj-cite a, .bj-sources a, .bj-guru a, .bj-notes a { color: var(--accent); }
+.bj-note { color: var(--muted); font-size: .92rem; }
+.bj-cite + p { margin-top: 16px; }
+:root[data-lang="hi"] .bj-points { list-style-type: devanagari; }
+
+/* received from a guru: a quiet bordered panel with the verses on a leaf */
+.bj-guru { margin: 28px 0 8px; padding: 18px 22px 16px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--kumkum); border-radius: var(--r-sm); }
+.bj-guru-h { margin: 0 0 8px; font-size: 1.3rem; }
+.bj-guru > p { max-width: 74ch; }
+.bj-strong { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--ink); }
+.bj-leaf { position: relative; margin: 14px 0; padding: 14px 46px 10px; background: var(--leaf, var(--card)); border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); border-radius: var(--r-sm); }
+.bj-leaf::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 16px; right: 16px; border-left: 4px double var(--rule, var(--accent)); border-right: 4px double var(--rule, var(--accent)); opacity: .5; pointer-events: none; }
+.bj-verses { list-style: none; margin: 0; padding: 0; }
+.bj-verses li { padding: 8px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.bj-verses li:last-of-type { border-bottom: 0; }
+.bj-verses .sa { margin: 0; font-size: 1.15rem; line-height: 1.8; }
+.bj-verses p { margin: 4px 0 0; }
+
+/* index of the syllables */
+.bj-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; margin: 30px 0 0; }
+.bj-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 82px; padding: 8px 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--ink); text-decoration: none; text-align: center; }
+.bj-tile:hover, .bj-tile:focus-visible { border-color: var(--accent); }
+.bj-tile:hover .bj-tg { color: var(--accent); }
+.bj-tg { font-family: var(--display); font-size: 1.9rem; line-height: 1.25; color: var(--sa); }
+.bj-tg-s { font-size: 1.25rem; }
+.bj-tile small { font-size: .74rem; line-height: 1.25; color: var(--muted); }
+.bj-tile-wide { grid-column: span 2; }
+
+/* ह्रीं taken apart */
+.bj-fig { margin: 18px 0 22px; padding: 16px 14px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.bj-fig-row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 8px; }
+.bj-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 1 150px; min-width: 112px; padding: 10px 8px; border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); border-radius: var(--r-sm); background: var(--leaf, var(--card)); text-align: center; }
+.bj-cell b { font-family: var(--display); font-weight: 400; font-size: 2.2rem; line-height: 1.2; color: var(--sa); }
+.bj-r1 { font-size: .9rem; }
+.bj-r2 { font-size: .82rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 4px; width: 100%; }
+.bj-sum { justify-content: center; border-color: var(--accent); }
+.bj-sum b { font-size: 2.6rem; }
+.bj-plus { align-self: center; font-size: 1.3rem; color: var(--muted); }
+.bj-fig figcaption { margin: 10px 0 0; font-size: .84rem; color: var(--muted); text-align: center; }
+.bj-key { display: inline-block; width: 18px; height: 0; margin: 0 6px 3px 10px; vertical-align: middle; border-top: 1px solid var(--ink); }
+.bj-key.bj-k2 { border-top: 1px dashed var(--muted); }
+
+/* tables */
+.bj-scroll { overflow-x: auto; }
+.bj-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+.bj-table th, .bj-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bj-table th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.bj-ts { font-family: var(--display); font-size: 1.35rem; color: var(--sa); white-space: nowrap; }
+.bj-w { font-size: .86rem; color: var(--muted); }
+.bj-gm { font-family: var(--display); font-size: 1.12rem; color: var(--sa); text-decoration: none; }
+.bj-gm:hover { text-decoration: underline; }
+.bj-gt .rom { display: block; font-size: .82rem; }
+.bj-n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bj-alt-n { display: block; font-size: .8rem; color: var(--muted); white-space: normal; }
+.bj-diff .bj-n { color: var(--accent); }
+.bj-notes { margin: 12px 0 0; padding-left: 20px; max-width: 74ch; color: var(--muted); font-size: .92rem; }
+.bj-notes li { margin: 6px 0; }
+
+/* the syllables */
+.bj-group { margin: 34px 0 0; scroll-margin-top: 90px; }
+.bj-gh { margin: 0 0 6px; font-size: 1.2rem; color: var(--accent); }
+.bj-gi { color: var(--muted); }
+.bj-list { display: grid; gap: 14px; margin-top: 12px; }
+.bj-card { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 18px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: var(--r); box-shadow: var(--shadow); scroll-margin-top: 90px; }
+.bj-card:target { border-color: var(--accent); }
+.bj-head { text-align: center; }
+.bj-glyph { margin: 0; font-family: var(--display); font-size: 3.4rem; line-height: 1.25; color: var(--sa); }
+.bj-alt { margin: 0; font-family: var(--display); font-size: 1.6rem; color: var(--muted); }
+.bj-head .rom { margin-top: 2px; font-size: .9rem; }
+.bj-body h3 { margin: 2px 0 6px; font-size: 1.25rem; }
+.bj-body > p { margin: 6px 0; }
+.bj-d { color: var(--ink); }
+.bj-parts { margin: 12px 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line)); border-radius: var(--r-sm); background: var(--leaf, var(--card)); }
+.bj-parts .bj-k { display: block; margin: 0 0 6px; }
+.bj-parts ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.bj-parts li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+.bj-parts li b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; color: var(--sa); }
+.bj-pn { margin: 8px 0 0; font-style: italic; }
+:root[data-lang="hi"] .bj-pn { font-style: normal; }
+.bj-none { color: var(--muted); font-size: .92rem; }
+.bj-x { list-style: none; margin: 10px 0; padding: 0; }
+.bj-x li { margin: 0 0 10px; padding-left: 14px; border-left: 2px solid var(--line); }
+.bj-x li p { margin: 0; }
+.bj-x .sa { margin: 6px 0 0; font-size: 1.08rem; line-height: 1.75; }
+.bj-say { padding-top: 8px; border-top: 1px dashed var(--line); }
+.bj-on { margin-top: 10px; }
+.bj-on .bj-k { display: block; margin-bottom: 6px; }
+
+/* the five element seeds: small cards side by side */
+.bj-five { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 12px; }
+.bj-small { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 14px 16px; }
+.bj-small .bj-glyph { font-size: 2.6rem; }
+.bj-small h3 { font-size: 1.05rem; }
+
+/* reciting */
+.bj-points { margin: 12px 0; padding-left: 22px; max-width: 74ch; }
+.bj-points li { margin: 0 0 10px; }
+.bj-points .sa { margin: 0; font-size: 1.08rem; }
+.bj-points p { margin: 2px 0 0; }
+
+.bj-close { margin: 40px 0 0; }
+.bj-sources { margin: 34px 0 50px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: .9rem; }
+.bj-sources summary { cursor: pointer; font-weight: 600; }
+.bj-sources ul { padding-left: 18px; }
+.bj-sources li { margin: 4px 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .bj-card { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px 16px; }
+  .bj-head { display: flex; align-items: baseline; gap: 12px; text-align: left; }
+  .bj-glyph { font-size: 2.8rem; }
+  .bj-small { grid-template-columns: 56px minmax(0, 1fr); }
+  .bj-small .bj-head { display: block; text-align: center; }
+  .bj-parts li { grid-template-columns: 58px minmax(0, 1fr); }
+  .bj-guru { padding: 14px 14px 12px; }
+  .bj-leaf { padding: 12px 22px 8px; margin-left: -4px; margin-right: -4px; }
+  .bj-leaf::before { left: 7px; right: 7px; }
+  .bj-index { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); }
+  .bj-tile { min-height: 70px; }
+  .bj-tg { font-size: 1.6rem; }
+  .bj-fig-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .bj-fig-row .bj-plus { display: none; }
+  .bj-cell { min-width: 0; }
+  .bj-sum { grid-column: 1 / -1; }
+}
