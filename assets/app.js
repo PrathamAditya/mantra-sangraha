@@ -623,6 +623,8 @@
     toast((await copyText(b.dataset.copy)) ? T("Copied", "कॉपी हुआ") : b.dataset.copy);
   });
   window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky };
+  /* ---------- reminders: renew this browser's notification schedule once a month (assets/reminders-sync.js; only if notifications are on) ---------- */
+  if (!$("[data-rm]") && Date.now() > +store.get("rm:refresh", "Infinity")) { const s = document.createElement("script"); s.src = "/assets/reminders-sync.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || ""); document.head.appendChild(s); }
 
   /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
   if ($("[data-panchang]")) {
