@@ -20,7 +20,7 @@
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
     return { k: PLACES[ZONE[tz]] ? ZONE[tz] : Object.keys(PLACES)[0] };
   }
-  const DEF = () => ({ place: guessPlace(), cal: { variant: "main", one: "ekadashi", lang: lang() },
+  const DEF = () => ({ place: guessPlace(), cal: { ev: ["festivals", "ekadashi", "purnima", "amavasya"], lang: lang() },
     push: { ev: { festivals: "d", ekadashi: "ed", purnima: "d", amavasya: "d" }, am: "06:00", pm: "19:00", daily: "", lang: lang() }, t: 0 });
   let S = (() => { const s = store.json("reminders", null), d = DEF(); return s && typeof s === "object" ? { ...d, ...s, cal: { ...d.cal, ...(s.cal || {}) }, push: { ...d.push, ...(s.push || {}) } } : d; })();
   if (!S.place || (S.place.lat == null && !PLACES[S.place.k])) S.place = guessPlace();
@@ -67,24 +67,30 @@
 
   /* ---------- calendar files ---------- */
   const near = () => custom() ? RC.nearest(S.place.lat, S.place.lon) : { key: S.place.k, km: 0 };
-  const variant = () => S.cal.variant === "one" ? S.cal.one : S.cal.variant;
+  const calGroups = () => $$("[data-rm-cal]").filter((c) => c.checked).map((c) => c.dataset.rmCal);
+  // /cal/<city>-<lang>-<set>.ics for a named set (main, all, a single kind), otherwise ?ev= with exactly the chosen kinds
+  function feedPath(key, lang, groups) {
+    const set = groups.join(",");
+    for (const [v, g] of Object.entries(RC.VARIANTS)) if (g.join(",") === set) return `/cal/${key}-${lang}-${v}.ics`;
+    return `/cal/${key}.ics?lang=${lang}&ev=${set}`;
+  }
   function paintCal() {
-    const n = near(), path = RC.feedPath(n.key, S.cal.lang, variant()), https = RC.SITE + path, webcal = https.replace(/^https:/, "webcal:");
+    const n = near(), groups = calGroups(), path = feedPath(n.key, S.cal.lang, groups), https = RC.SITE + path, webcal = https.replace(/^https:/, "webcal:");
     $("[data-rm-url]").value = https;
     $("[data-rm-google]").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
     $("[data-rm-webcal]").href = webcal;
     $("[data-rm-download]").href = path;                  // this origin, so the file comes from the site being viewed
+    ["[data-rm-google]", "[data-rm-webcal]", "[data-rm-download]", "[data-rm-copy]"].forEach((s) => $(s).classList.toggle("rm-off", !groups.length));
     const note = $("[data-rm-near]"), p = PLACES[n.key];
-    note.hidden = !custom();
-    if (custom()) note.innerHTML = Lh(`Calendar files are made for a fixed list of cities. Yours uses ${esc(p.en)}, about ${n.km} km away. Far from that city, dates can differ by a day. Notifications below use your exact place.`,
+    note.hidden = !custom() || n.km < 25;                 // a listed city (or its suburbs) needs no note
+    if (!note.hidden) note.innerHTML = Lh(`Calendar files are made for a fixed list of cities. Yours uses ${esc(p.en)}, about ${n.km} km away. Far from that city, dates can differ by a day. Notifications below use your exact place.`,
       `कैलेंडर फ़ाइलें कुछ तय शहरों के लिए बनती हैं। आपके लिए ${esc(p.hi)} की फ़ाइल है, लगभग ${devNum(n.km)} किलोमीटर दूर। उस शहर से दूर तिथि में एक दिन का अन्तर हो सकता है। नीचे की सूचनाएँ आपके ठीक स्थान से निकाली जाती हैं।`);
   }
-  $$("[data-rm-var]").forEach((r) => { r.checked = r.value === S.cal.variant; r.addEventListener("change", () => { if (r.checked) { S.cal.variant = r.value; save(); refresh(); } }); });
-  const one = $("[data-rm-one]");
-  one.value = S.cal.one;
-  one.addEventListener("change", () => { S.cal.one = one.value; S.cal.variant = "one"; $$("[data-rm-var]").forEach((r) => { r.checked = r.value === "one"; }); save(); refresh(); });
+  const savedKinds = Array.isArray(S.cal.ev) ? S.cal.ev : RC.VARIANTS[S.cal.variant] || RC.VARIANTS.main;
+  $$("[data-rm-cal]").forEach((c) => { c.checked = savedKinds.includes(c.dataset.rmCal); c.addEventListener("change", () => { S.cal.ev = calGroups(); save(); refresh(); }); });
   $$("[data-rm-cal-lang]").forEach((r) => { r.checked = r.value === S.cal.lang; r.addEventListener("change", () => { if (r.checked) { S.cal.lang = r.value; save(); paintCal(); } }); });
-  $("[data-rm-copy]").addEventListener("click", async () => { toast((await copyText($("[data-rm-url]").value)) ? Lh("Link copied", "लिंक कॉपी हुआ") : Lh("Could not copy", "कॉपी नहीं हो सका")); });
+  $("[data-rm-copy]").addEventListener("click", async () => { if (!calGroups().length) return; toast((await copyText($("[data-rm-url]").value)) ? Lh("Link copied", "लिंक कॉपी हुआ") : Lh("Could not copy", "कॉपी नहीं हो सका")); });
+  root.addEventListener("click", (e) => { if (e.target.closest(".rm-off")) { e.preventDefault(); toast(Lh("Choose at least one kind of day.", "कम से कम एक तरह का दिन चुनें।")); } });
 
   // the next few dates in the chosen calendar, worked out here (the same engine made the files)
   let pt;
@@ -93,7 +99,8 @@
     pt = setTimeout(() => {
       const box = $("[data-rm-preview]"), ol = $("[data-rm-next]");
       try {
-        const now = Date.now(), groups = RC.VARIANTS[variant()], key = near().key;
+        const now = Date.now(), groups = calGroups(), key = near().key;
+        if (!groups.length) { box.hidden = true; return; }
         const l = window.Panchang.local(window.Panchang.PLACES[key], now), today = Date.UTC(l.y, l.m - 1, l.d);
         const next = RC.events(key, now - 864e5, now + 75 * 864e5, groups).filter((e) => Date.UTC(e.y, e.m - 1, e.d) >= today).slice(0, 6);
         ol.innerHTML = next.map((e) => `<li><span class="rm-d">${Lh(RC.fmtDay(e.y, e.m, e.d, false), RC.fmtDay(e.y, e.m, e.d, true))}</span> <a href="${esc(e.href)}">${Lh(esc(RC.summary(e, false)), esc(RC.summary(e, true)))}</a></li>`).join("");
