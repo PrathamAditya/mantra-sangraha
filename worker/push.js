@@ -95,13 +95,14 @@ const genericMsg = (hi) => ({ title: hi ? "मन्त्र संग्रह
 // what to say at a slot: events today (morning time), events tomorrow (evening time), the daily practice time
 export function buildMsgs(row, prefs, slotMs, dayEvents) {
   const pl = { lat: row.lat, lon: row.lon, tz: row.tz }, l = P.local(pl, slotMs), hm = `${pad(l.h)}:${pad(l.mi)}`, hi = prefs.lang === "hi", out = [];
+  const want = (w) => Object.keys(prefs.ev).filter((g) => prefs.ev[g].includes(w));
   if (hm === prefs.am) {
-    const list = dayEvents(l.y, l.m, l.d).filter((e) => (prefs.ev[e.group] || "").includes("d"));
+    const list = dayEvents(l.y, l.m, l.d, want("d"));
     if (list.length) out.push(eventMsg(list, pl, hi, true, `${l.y}${pad(l.m)}${pad(l.d)}`));
   }
   if (hm === prefs.pm) {
     const n = new Date(Date.UTC(l.y, l.m - 1, l.d) + DAY), y = n.getUTCFullYear(), m = n.getUTCMonth() + 1, d = n.getUTCDate();
-    const list = dayEvents(y, m, d).filter((e) => (prefs.ev[e.group] || "").includes("e"));
+    const list = dayEvents(y, m, d, want("e"));
     if (list.length) out.push(eventMsg(list, pl, hi, false, `${y}${pad(m)}${pad(d)}`));
   }
   if (hm === prefs.daily) out.push(dailyMsg(hi));
@@ -234,20 +235,27 @@ export async function pushApi(req, env, ctx, url) {
 }
 
 /* ---------- events near a slot, per place ---------- */
-// festivals() needs a window of several weeks to see the lunar month it is in (with a window of a day or two it misses
-// festivals in the last month it looks at), so each place gets the events from the day before the slot to 40 days on,
-// kept in the isolate for six hours.
+// Only the kinds of day a subscriber chose are calculated, each once per place and day, kept in the isolate for six hours.
+// festivals() must see the whole lunar month it is in: with a window of a day or two it misses festivals in the last month
+// it looks at, so the window runs from the day before the slot to 20 days after (checked against the full-year feed).
 const near = new Map();
-function dayEvents(row, slotMs) {
+export function dayEvents(row, slotMs) {
   const pl = { lat: row.lat, lon: row.lon, tz: row.tz }, l = P.local(pl, slotMs), k = `${row.pk}|${l.y}-${l.m}-${l.d}`;
-  let hit = near.get(k);
-  if (!hit || Date.now() - hit.t > 6 * HOUR) {
-    const t0 = localMidnight(pl, l.y, l.m, l.d);
-    hit = { t: Date.now(), list: events(pl, t0 - DAY, t0 + 40 * DAY) };
-    if (near.size > 300) near.clear();
-    near.set(k, hit);
-  }
-  return (y, m, d) => hit.list.filter((e) => e.y === y && e.m === m && e.d === d);
+  return (y, m, d, groups) => {
+    let hit = near.get(k);
+    if (!hit || Date.now() - hit.t > 6 * HOUR) {
+      if (near.size > 300) near.clear();
+      near.set(k, (hit = { t: Date.now(), by: {} }));
+    }
+    const t0 = localMidnight(pl, l.y, l.m, l.d), out = [];
+    for (const g of Object.keys(GROUPS)) {
+      if (!groups.includes(g)) continue;
+      if (!hit.by[g]) hit.by[g] = events(pl, t0 - DAY, t0 + 20 * DAY, [g]);
+      out.push(...hit.by[g].filter((e) => e.y === y && e.m === m && e.d === d));
+    }
+    // Makar Sankranti is both a festival and a sankranti: keep the festival (as engine.js events() does)
+    return out.some((e) => e.id === "makar-sankranti") ? out.filter((e) => !(e.group === "sankranti" && e.sign === 9)) : out;
+  };
 }
 
 /* ---------- cron: send what is due ---------- */

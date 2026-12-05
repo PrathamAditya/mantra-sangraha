@@ -67,6 +67,13 @@ function normalize(pl, e) {
   const group = e.kind === "festival" ? "festivals" : e.kind === "sankranti" ? "sankranti" : GROUP_OF_ID[e.id];
   if (!group) return null;
   const x = { ...e, group, href: e.href || hrefOf(group, e.id) };
+  // sankrantis (and Makar Sankranti among the festivals): the moment the Sun enters the sign, and which sign
+  const fr = P.FEST[e.id];
+  if ((group === "sankranti" && (x.sign == null || x.ms == null)) || (fr && fr.sankranti !== undefined && x.ms == null)) {
+    const t = Date.UTC(e.y, e.m - 1, e.d), s = sankrantis(pl, t - 2 * DAY, t + DAY).find((z) => Math.abs(Date.UTC(z.y, z.m - 1, z.d) - t) < DAY);
+    if (s) { x.ms = s.ms; x.sign = s.sign; } else if (group === "sankranti") return null;
+    return x;
+  }
   if (group !== "sankranti" && (x.start == null || x.end == null)) {
     const n = group === "festivals" ? festTithi(e.id) : null, ts = n ? [n] : GROUPS[group].ts || [];
     const w = ts.length ? windowFor(pl, x, ts) : null;
