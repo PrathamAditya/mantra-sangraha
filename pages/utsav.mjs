@@ -38,7 +38,7 @@ ${g.samagriNote ? P(g.samagriNote, "small muted") : ""}<p class="ut-noprint"><bu
     const add = has(g.sadhana) ? `<button type="button" class="btn ghost ut-add" data-sadhana-add='${JSON.stringify({ kind: TEXT[g.sadhana] ? "text" : "mantra", id: g.sadhana })}'></button>` : "";
     const fests = g.fest.filter((id) => FEST[id]).map((id) => `<a class="pill" href="/festivals/#${id}">${Lo(FEST[id].t)}</a>`).join("");
     const related = (g.related || []).map(festLink).join("");
-    const data = { utsav: { id: g.id, calc: g.calc, fest: g.fest, t: g.nav || g.t, fallback: g.fallback || null, sandhi: !!g.sandhi } };
+    const data = { utsav: { id: g.id, calc: g.calc, fest: g.fest, t: g.nav || g.t, names: Object.fromEntries(g.fest.filter((id) => FEST[id]).map((id) => [id, FEST[id].t])), fallback: g.fallback || null, sandhi: !!g.sandhi } };
     page({ path: `/festivals/${g.id}/`, title: g.t, active: "/festivals/", scripts, data, theme: [color(g), color2(g)], bodyClass: "ut-page",
       desc: `${g.short.en} Dates and muhurta worked out for your place.`,
       body: `

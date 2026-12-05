@@ -130,7 +130,8 @@
   const dl = (rows) => `<dl class="ut-mu">${rows.join("")}</dl>`;
   const soon = (en, hi) => `<p class="ut-soon">${Lh(en || "Dates coming soon: the calendar does not list this festival yet.", hi || "तिथियाँ शीघ्र: पंचांग में यह पर्व अभी नहीं जुड़ा है।")}</p>`;
   const head = (o, name) => `<div class="ut-next">${badge(o)}<div><b>${name}</b><small>${dateL(o, true)} · ${relL(o)}</small></div></div>`;
-  const nameOf = (e) => (e && (e.en || e.hi) ? Lh(esc(e.en || ""), esc(e.hi || e.en || "")) : Lh(esc(DATA.t.en), esc(DATA.t.hi)));
+  // the engine's name for the event; a festival it does not name yet takes the site's name for that id
+  const nameOf = (e) => { const n = (DATA.names || {})[e && e.id]; return e && e.en && e.en !== e.id ? Lh(esc(e.en), esc(e.hi && e.hi !== e.id ? e.hi : e.en)) : n ? Lh(esc(n.en), esc(n.hi)) : Lh(esc(DATA.t.en), esc(DATA.t.hi)); };
   // a tithi with both its dates (it runs across two days)
   const tithiRow = (span, n) => (span ? row(tithiL(n), rangeL(span, null)) : "");
 
@@ -213,18 +214,31 @@
         mid ? row(Lh("At midnight", "मध्यरात्रि में"), `${holdsAt(ash, mid) ? Lh("Ashtami holds", "अष्टमी है") : Lh("Ashtami has ended", "अष्टमी समाप्त")}, ${roh.some((w) => holdsAt(w, mid)) ? Lh("Rohini holds", "रोहिणी है") : Lh("not Rohini", "रोहिणी नहीं")}`) : ""
       ]);
     },
-    // Shravana Purnima free of Bhadra, in the aparahna or pradosh (Dharmasindhu 2, p. 49)
+    // Shravana Purnima free of Bhadra, in the aparahna or pradosh (Dharmasindhu 2, p. 49): on the day the Purnima holds at sunrise for
+    // more than three muhurtas, the aparahna or pradosh of that day; if it holds for less, the day before, in pradosh or the aparahna,
+    // in Purnima and free of Bhadra
     rakhi(e) {
-      const o = e, d = dayOf(o), pu = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 15);
-      const bh = segs(o, "karana", (x) => x.i === 6).map((x) => [x.start, x.end]).filter((x) => cut(x, pu));
-      const ap = fifth(o, 4), pd = d && d.muhurta.pradosh, okA = minus(cut(ap, pu), bh), okP = minus(cut(pd, pu), bh);
-      return dl([
-        tithiRow(pu, 15, o),
-        row(Lh("Bhadra (Vishti karana)", "भद्रा (विष्टि करण)"), bh.length ? list(bh, o) : none("none on this day", "इस दिन नहीं")),
-        ap ? row(Lh("Aparahna (the fourth fifth of the day)", "अपराह्न (दिन का चौथा पंचमांश)"), rangeL(ap, o)) : "",
-        row(Lh("Rakhi in the aparahna, in Purnima, after Bhadra", "अपराह्न में राखी: पूर्णिमा में, भद्रा के बाद"), okA.length ? list(okA, o) : none("no time on this day", "इस दिन समय नहीं"), "ut-main"),
-        row(Lh("Rakhi in pradosh, in Purnima, after Bhadra", "प्रदोष में राखी: पूर्णिमा में, भद्रा के बाद"), okP.length ? list(okP, o) : none("no time on this day", "इस दिन समय नहीं"), okA.length ? "" : "ut-main")
-      ]);
+      const o = e, pu = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 15);
+      if (!pu) return "";
+      const bh = segs(o, "karana", (x) => x.i === 6, 2, 2).map((x) => [x.start, x.end]).filter((x) => cut(x, pu));
+      const days = [-1, 0, 1].map((k) => shift(o, k)).map((d) => {
+        const dd = dayOf(d); if (!dd || !dd.sunrise || !dd.sunset) return null;
+        if (!(pu[0] < dd.to && pu[1] > dd.from)) return null;
+        const muh = (dd.sunset - dd.sunrise) / 15, udaya = holdsAt(pu, dd.sunrise) && pu[1] - dd.sunrise > 3 * muh;
+        const ap = fifth(d, 4), pd = dd.muhurta.pradosh;
+        return { d, udaya, A: minus(udaya ? ap : cut(ap, pu), bh), P: minus(udaya ? pd : cut(pd, pu), bh) };
+      }).filter(Boolean);
+      const best = days.find((x) => x.udaya && (x.A.length || x.P.length)) || days.find((x) => x.A.length || x.P.length) || null;
+      const rows = [
+        tithiRow(pu, 15),
+        row(Lh("Bhadra (Vishti karana)", "भद्रा (विष्टि करण)"), bh.length ? list(bh, null) : none("none in this Purnima", "इस पूर्णिमा में नहीं"))
+      ];
+      if (best) {
+        rows.push(row(Lh("Day for the rakhi", "राखी का दिन"), dateL(best.d) + (best.udaya ? ` <small>${Lh("(Purnima holds at sunrise for more than three muhurtas)", "(सूर्योदय पर पूर्णिमा तीन मुहूर्त से अधिक)")}</small>` : "")));
+        rows.push(row(Lh("In the aparahna, after Bhadra", "अपराह्न में, भद्रा के बाद"), best.A.length ? list(best.A, best.d) : none("no time", "समय नहीं"), best.A.length ? "ut-main" : ""));
+        rows.push(row(Lh("In pradosh, after Bhadra", "प्रदोष में, भद्रा के बाद"), best.P.length ? list(best.P, best.d) : none("no time", "समय नहीं"), best.A.length ? "" : "ut-main"));
+      } else rows.push(row(Lh("Rakhi", "राखी"), none("Bhadra leaves no time in the aparahna or pradosh of these days; follow your family custom or local panchang.", "इन दिनों के अपराह्न या प्रदोष में भद्रा के कारण समय नहीं बचता; कुल-रीति या स्थानीय पंचांग देखें।"), "ut-main"));
+      return dl(rows);
     },
     // Kartika Krishna Chaturthi at moonrise (Dharmasindhu 2, p. 76)
     karva(e) {
