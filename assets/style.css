@@ -376,12 +376,10 @@ a.card:hover h3 { color: var(--accent); }
 .rprogress i { display: block; height: 100%; width: 0; background: var(--kumkum); }
 .read-wrap { max-width: 820px; padding-bottom: 60px; }
 .read-head h1 { font-size: clamp(2.1rem, 5vw, 3rem); }
-.read-head .kicker { margin-top: 16px; color: var(--sky-muted, var(--muted)); }
-.sky .read-head .kicker + h1 { margin-top: 2px; }
-.sky .read-head::before { margin-top: 8px; }
-.read-head .meta { color: var(--sky-muted, var(--muted)); font-size: .9rem; }
-.read-head .poet { color: var(--sky-muted, var(--muted)); font-size: 1rem; margin-bottom: 4px; }
-.reader .sky .kicker { order: -1; }
+.sky .read-head h1 { margin-bottom: 8px; }
+.read-head .meta { color: var(--sky-muted, var(--muted)); font-size: .92rem; margin: 0 auto; max-width: 60ch; }
+.read-head .poet { color: var(--sky-muted, var(--muted)); font-size: 1.02rem; margin: 0 0 6px; }
+.read-head .sa-name { font: 1.15rem/1.5 var(--display); font-style: normal; color: var(--sky-orn, var(--sa)); }
 .r-about { border: 1px solid var(--line); border-radius: var(--r-sm); padding: 10px 16px; margin: 0 0 14px; color: var(--muted); font-size: .95rem; background: transparent; }
 .r-about summary { cursor: pointer; font-weight: 600; color: var(--ink); }
 .r-about[open] summary { margin-bottom: 6px; }
@@ -454,6 +452,7 @@ dialog.paath::backdrop { background: var(--leaf); }
 .pm-top .x { font-size: 1.8rem; padding: 2px 8px; }
 .pm-stage { position: relative; display: grid; place-items: center; padding: 10px max(9vw, 40px); overflow-y: auto; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: pan-y; }
 .pm-stage::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: max(3vw, 12px); right: max(3vw, 12px); border-left: 3px double color-mix(in srgb, var(--rule) 55%, transparent); border-right: 3px double color-mix(in srgb, var(--rule) 55%, transparent); pointer-events: none; }
+.pm-stage:focus { outline: none; }
 .pm-v { max-width: 38em; }
 .pm-v .vk { margin-bottom: 18px; }
 .pm-v .speaker { margin-bottom: 10px; }

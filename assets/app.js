@@ -333,6 +333,82 @@
         if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
       }
     });
+    /* Paath mode: one stanza at a time in large type, full screen; tap, swipe, arrow keys or Space to turn.
+       At the end it offers to add one to the paath count; Esc or Close returns to the same verse on the page. */
+    const pmBtn = $('[data-r="paath"]');
+    let pm = null;
+    function paathMode(start) {
+      if (!verses.length) return;
+      const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
+      const dlg = document.createElement("dialog"); dlg.className = "paath"; dlg.setAttribute("aria-label", T("Paath mode", "पाठ मोड"));
+      dlg.innerHTML = `<div class="pm"><div class="pm-bar" aria-hidden="true"><i></i></div>
+        <div class="pm-top"><span class="pm-title">${Lh(esc(rw.dataset.titleEn), esc(rw.dataset.titleHi))}</span><span><button type="button" class="tbtn" data-r="smaller" aria-label="${T("Smaller text", "छोटे अक्षर")}">A−</button><button type="button" class="tbtn" data-r="bigger" aria-label="${T("Larger text", "बड़े अक्षर")}">A+</button><button type="button" class="x" data-pm-close aria-label="${T("Close", "बन्द करें")}">×</button></span></div>
+        <div class="pm-stage" tabindex="-1" aria-live="polite"></div>
+        <div class="pm-foot"><button type="button" class="btn" data-pm-prev>${Lh("Previous", "पिछला")}</button><span class="pm-n"></span><button type="button" class="btn primary" data-pm-next>${Lh("Next", "अगला")}</button></div></div>`;
+      document.body.appendChild(dlg);
+      const stage = $(".pm-stage", dlg), n = verses.length;
+      pm = { dlg, i: Math.max(0, Math.min(n - 1, start)) };
+      const show = () => {
+        const i = pm.i;
+        $(".pm-bar i", dlg).style.width = (i >= n ? 100 : ((i + 1) / n) * 100) + "%";
+        $("[data-pm-prev]", dlg).disabled = i === 0;
+        $("[data-pm-next]", dlg).hidden = i >= n;
+        if (i >= n) {
+          const c = paath[id] || 0;
+          stage.innerHTML = `<div class="pm-end"><div class="orn" aria-hidden="true">${$(".foot .orn") ? $(".foot .orn").innerHTML : ""}</div><h2>${Lh("Paath complete", "पाठ पूर्ण हुआ")}</h2>
+            <p data-pm-c>${c ? Lh(`Read ${c} time${c > 1 ? "s" : ""} so far`, `अब तक ${devNum(c)} बार पढ़ा`) : Lh("Not counted yet", "अभी गिना नहीं गया")}</p>
+            <div class="pm-acts"><button type="button" class="btn primary" data-pm-count>${Lh("Add one to my paath count", "पाठ-गिनती में एक जोड़ें")}</button><button type="button" class="btn" data-pm-close>${Lh("Close", "बन्द करें")}</button></div></div>`;
+          $(".pm-n", dlg).innerHTML = "";
+          $("[data-pm-count]", dlg).focus();
+          return;
+        }
+        stage.innerHTML = `<div class="pm-v">${[...verses[i].children].filter((c) => !c.classList.contains("vmark")).map((c) => c.outerHTML.replace(/ id="[^"]*"/g, "")).join("")}</div>`;
+        stage.scrollTop = 0;
+        $(".pm-n", dlg).innerHTML = Lh(`${i + 1} / ${n}`, `${devNum(i + 1)} / ${devNum(n)}`);
+      };
+      const go = (d) => { const j = Math.max(0, Math.min(n, pm.i + d)); if (j !== pm.i) { pm.i = j; show(); } };
+      dlg.addEventListener("click", (e) => {
+        if (e.target.closest("[data-pm-close]")) return dlg.close();
+        if (e.target.closest("[data-pm-prev]")) return go(-1);
+        if (e.target.closest("[data-pm-next]")) return go(1);
+        const cnt = e.target.closest("[data-pm-count]");
+        if (cnt) {
+          paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts();
+          cnt.disabled = true; cnt.innerHTML = Lh("Added", "जोड़ दिया"); $("[data-pm-c]", dlg).innerHTML = Lh(`Read ${paath[id]} time${paath[id] > 1 ? "s" : ""}`, `${devNum(paath[id])} बार पढ़ा`);
+          if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
+          return;
+        }
+        if (e.target.closest("a, button, .pm-top, .pm-foot") || pm.i >= n) return;
+        if (e.target.closest(".pm-stage")) { const r = stage.getBoundingClientRect(); go(e.clientX < r.left + r.width * 0.3 ? -1 : 1); }
+      });
+      dlg.addEventListener("keydown", (e) => {
+        const t = e.target, onBtn = t && (t.tagName === "BUTTON" || t.tagName === "A");
+        if ((e.key === " " || e.key === "Enter") && onBtn) return;
+        if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key) && !(e.key === " " && e.shiftKey)) { e.preventDefault(); go(1); }
+        else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey)) { e.preventDefault(); go(-1); }
+        else if (e.key === "Home") { e.preventDefault(); pm.i = 0; show(); }
+        else if (e.key === "End") { e.preventDefault(); pm.i = n - 1; show(); }
+      });
+      let tx = null, ty = 0;
+      stage.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { e.preventDefault(); go(dx < 0 ? 1 : -1); }
+      });
+      dlg.addEventListener("close", () => {
+        const back = Math.min(pm.i, n - 1); pm = null; dlg.remove(); document.body.classList.remove("menu-open");
+        verses.forEach((x) => x.classList.remove("cur")); verses[back].classList.add("cur"); store.set(posKey, String(back));
+        verses[back].scrollIntoView({ block: "center" }); if (pmBtn) pmBtn.focus({ preventScroll: true });
+      });
+      dlg.showModal(); document.body.classList.add("menu-open"); show(); stage.focus(); wake();
+      if (auto) setAuto(0);
+    }
+    if (pmBtn) pmBtn.addEventListener("click", () => {
+      // start from the verse the reader is on: the marked verse, else the first verse in view
+      let at = verses.findIndex((v) => v.classList.contains("cur"));
+      if (at < 0) at = verses.findIndex((v) => v.getBoundingClientRect().bottom > innerHeight * 0.25);
+      paathMode(Math.max(0, at));
+    });
     const goalSel = $("[data-r-goal]");
     function paintEnd() {
       const n = paath[id] || 0, goal = +(store.json("goals", {})[id] || 0);

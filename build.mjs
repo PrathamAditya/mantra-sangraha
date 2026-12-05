@@ -289,11 +289,17 @@ const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="
 /* YouTube: nothing loads from YouTube until the visitor presses play (privacy). */
 const ytSearch = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const ytWatch = (v) => "https://www.youtube.com/watch?v=" + v;
+// a video's own title is often in English; Hindi mode shows the text's Hindi name instead (no roman letters in Hindi mode)
+function ytTitle(id, v) {
+  if (!/[A-Za-z]/.test(v.t)) return esc(v.t);
+  const hi = TEXT[id] ? TEXT[id].t.hi : MANTRA[id] ? MANTRA[id].t.hi : id.startsWith("gita-") ? `श्रीमद्भगवद्गीता, अध्याय ${devNum(id.slice(5))}` : "";
+  return hi ? L(esc(v.t), `${esc(hi)}: यूट्यूब पर गायन`) : `<span class="l-en">${esc(v.t)}</span>`;
+}
 function ytBlock(id, q) {
   const v = VID[id];
   if (!v) return `<p class="yt-links solo"><a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Search for a recording on YouTube", "यूट्यूब पर रिकॉर्डिंग खोजें")}</a></p>`;
   return `<section class="yt" aria-label="Listen">
-  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}" aria-label="Play video"><span class="yt-btn">▶</span><span class="yt-info"><b>${esc(v.t)}</b><small><span class="l-en">${esc(v.c)}${v.d ? " · " : ""}</span>${v.d ? L(esc(v.d), devNum(v.d)) : ""}</small></span></button></div>
+  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}" aria-label="Play video"><span class="yt-btn">▶</span><span class="yt-info"><b>${ytTitle(id, v)}</b><small><span class="l-en">${esc(v.c)}${v.d ? " · " : ""}</span>${v.d ? L(esc(v.d), devNum(v.d)) : ""}</small></span></button></div>
   <p class="yt-links"><a href="${ytWatch(v.v)}" target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a> · <a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Other recordings", "अन्य रिकॉर्डिंग")}</a></p>
 </section>`;
 }
@@ -368,11 +374,14 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
 </li>`;
   }).join("\n");
 }
+// the reading bar; Paath mode (one stanza at a time, full screen) is built by app.js
 function readerTools(id, isAarti) {
   return `<div class="rtools" id="rtools">
+  <button type="button" class="tbtn pm-open" data-r="paath" aria-haspopup="dialog">${ICON.paath}${L("Paath mode", "पाठ मोड")}</button>
   <button type="button" class="tbtn" data-r="smaller" aria-label="Smaller text">A−</button>
   <button type="button" class="tbtn" data-r="bigger" aria-label="Larger text">A+</button>
   <button type="button" class="tbtn" data-r="auto">${L("Scroll", "स्क्रॉल")}</button>
+  <span class="sep" aria-hidden="true"></span>
   <button type="button" class="tbtn" data-r="copy">${L("Copy", "कॉपी")}</button>
   <button type="button" class="tbtn" data-r="share">${L("Share", "साझा करें")}</button>
   <button type="button" class="tbtn" data-fav="${id}">${L("Save", "सहेजें")}</button>
@@ -534,15 +543,14 @@ for (const t of ALL) {
   const sameKind = ALL.filter((x) => x.kind === t.kind), i = sameKind.indexOf(t);
   const prev = sameKind[i - 1], next = sameKind[i + 1];
   const more = ALL.filter((x) => x.god === t.god && x.id !== t.id).slice(0, 6);
-  page({ path: url.text(t.id), title: t.t, desc: t.about.en, active: url.kind(t.kind), bodyClass: `reader kind-${t.kind}`, theme: [g.color, g.color2], body: `
+  page({ path: url.text(t.id), title: t.t, desc: t.about.en, active: url.kind(t.kind), bodyClass: `reader kind-${t.kind}`, theme: [g.color, g.color2], scripts: MALA_JS, body: `
 <div class="rprogress"><i></i></div>
 <article class="wrap read-wrap" data-text="${t.id}" data-title-en="${esc(t.t.en)}" data-title-hi="${esc(t.t.hi)}">
   ${crumbs([[url.kind(t.kind), KINDS[t.kind].pl], [null, t.t]])}
   <header class="read-head">
-    <div><p class="kicker">${Lo(KINDS[t.kind])} · <a href="${url.god(t.god)}">${Lo(GODS[t.god])}</a></p>
     <h1>${Lo(t.t)}</h1>
     ${t.poet ? `<p class="poet">${Lo(t.poet)}</p>` : ""}
-    <p class="meta">${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p></div>
+    <p class="meta">${Lo(KINDS[t.kind])} · <a href="${url.god(t.god)}">${Lo(GODS[t.god])}</a> · ${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत:")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p>
   </header>
   <details class="r-about" open><summary>${L("About this text", "इस पाठ के बारे में")}</summary><p>${Lo(t.about)}</p>
     <p class="r-src">${t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
@@ -610,13 +618,13 @@ ${gm.length ? JAPA_DIALOG : ""}`, data: gm.length ? { mantras: Object.fromEntrie
 <section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section></div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
-    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: hasAudio(c.n) ? ["/assets/gita-audio.js"] : [], body: `
+    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: [...(hasAudio(c.n) ? ["/assets/gita-audio.js"] : []), ...MALA_JS], body: `
 <div class="rprogress"><i></i></div>
 <article class="wrap read-wrap" data-text="gita-${c.n}" data-title-en="Bhagavad Gita ${c.n}" data-title-hi="गीता अध्याय ${devNum(c.n)}">
   ${crumbs([["/gita/", { en: "Gita", hi: "गीता" }], [null, { en: `Chapter ${c.n}`, hi: `अध्याय ${devNum(c.n)}` }]])}
   <header class="read-head">
-    <div><p class="kicker">${L(`Bhagavad Gita · Chapter ${c.n}`, `श्रीमद्भगवद्गीता · अध्याय ${devNum(c.n)}`)}</p><h1>${Lo(GITA_META[i])}</h1><p class="poet" lang="sa">${esc(c.name)}</p>
-    <p class="meta">${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)} · ${L(`~${minutes(c.v, "sa")} min`, `~${devNum(minutes(c.v, "sa"))} मिनट`)}</p></div></header>
+    <h1>${Lo(GITA_META[i])}</h1><p class="poet sa-name" lang="sa">${esc(c.name)}</p>
+    <p class="meta">${L(`Bhagavad Gita, chapter ${c.n}`, `श्रीमद्भगवद्गीता, अध्याय ${devNum(c.n)}`)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)} · ${L(`~${minutes(c.v, "sa")} min`, `~${devNum(minutes(c.v, "sa"))} मिनट`)}</p></header>
   <details class="r-about" open><summary>${L("What happens in this chapter", "इस अध्याय में")}</summary><p>${Lo(GITA_META[i].s)}</p><p class="r-src">${L("Sanskrit: Sanskrit Wikisource (public domain).", "संस्कृत पाठ: संस्कृत विकिस्रोत (सार्वजनिक)।")}${GITA_HI_SRC ? ` ${L(esc(GITA_HI_SRC.en), esc(GITA_HI_SRC.hi))} <a href="${GITA_HI_SRC.url}" rel="noopener">${L("Source", "स्रोत")}</a>.` : ""}${hasAudio(c.n) ? ` ${L("Audio: a computer voice made with AI4Bharat’s Indic Parler-TTS (Apache 2.0), not a recorded recitation.", "ऑडियो: एआई४भारत के इंडिक पार्लर-टीटीएस (अपाचे २.०) से बनी कंप्यूटर आवाज़, किसी का गाया पाठ नहीं।")}` : ""}</p></details>
   ${hasAudio(c.n) ? `<div class="glisten" data-gaudio="${c.n}"${next ? ` data-next="${url.gita(next.n)}"` : ""}><button type="button" class="glisten-btn" data-gaudio-open><span class="yt-btn" aria-hidden="true">▶</span><span><b>${L("Listen, verse by verse", "सुनें, श्लोक-दर-श्लोक")}</b><small>${L("Audio only: each verse in Sanskrit, then its meaning in Hindi. Keeps playing with the screen locked.", "केवल ऑडियो: हर श्लोक संस्कृत में, फिर उसका हिन्दी अर्थ। स्क्रीन बन्द होने पर भी चलता रहता है।")}</small></span></button></div>` : ""}
   ${ytBlock("gita-" + c.n, `Bhagavad Gita chapter ${c.n} sanskrit chanting`)}
