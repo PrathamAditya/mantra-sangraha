@@ -43,6 +43,9 @@ for (const r of REF.days) {
     if (!dr || !ours) { same(r.place, q + " (present)", dr ? "yes" : "no", ours ? "yes" : "no", label); continue; }
     diff(r.place, q, pl, dr[0], ours[0], label + " start"); diff(r.place, q, pl, dr[1], ours[1], label + " end");
   }
+  // dur muhurta (Muhurta Chintamani 6.54)
+  same(r.place, "dur muhurta (count)", String((r.dur || []).length), String(D.muhurta.dur.length), label);
+  (r.dur || []).forEach((x, i) => { if (D.muhurta.dur[i]) { diff(r.place, "dur muhurta", pl, x[0], D.muhurta.dur[i][0], label); diff(r.place, "dur muhurta", pl, x[1], D.muhurta.dur[i][1], label); } });
   const adh = (s) => (/Adhik/.test(s) ? "adhika " : "") + norm(s.replace(/\(Adhik\)/, ""));
   same(r.place, "month (purnimanta)", adh(r.purnimanta), (D.purnimanta.adhika ? "adhika " : "") + norm(D.purnimanta.en), label);
   same(r.place, "month (amanta)", adh(r.amanta), (D.amanta.adhika ? "adhika " : "") + norm(D.amanta.en), label);
@@ -84,10 +87,28 @@ cmp("Purnima (sunrise day)", drikDates("purnima", /^(\w+ )?(Adhika )?Purnima$|Jy
 cmp("Purnima vrat (fast day)", drikDates("purnima", /Purnima Vrat/), fastDay("purnima", "fast"));
 cmp("Amavasya (sunrise day)", drikDates("amavasya", /^(?!Darsha|Adhika Darsha)\w+ (Adhika )?Amavasya$/), oursOf("amavasya", (e) => !e.darsha));
 cmp("Darsha Amavasya", drikDates("amavasya", /Darsha/), fastDay("amavasya", "darsha"));
+// parana windows (Drik's Ekadashi pages)
+for (const r of REF.parana || []) {
+  const e = EV.find((x) => x.id === "ekadashi" && ymd(x) === r.fast && !!x.vaishnava === r.gauna);
+  if (!e || !e.parana) { problems.push(`parana for the fast of ${r.fast}: none found`); continue; }
+  diff("delhi", "Ekadashi parana window", DEL, r.parana[0], e.parana.start, "parana " + r.fast); diff("delhi", "Ekadashi parana window", DEL, r.parana[1], e.parana.end, "parana " + r.fast);
+}
 { // sankrantis: date and moment
   const ours = new Map(EV.filter((e) => e.id === "sankranti" || e.id === "makar-sankranti").map((e) => [ymd(e), e]));
   const dr = new Set(REF.sankranti.map((s) => s.date)); cmp("Sankranti (12 a year)", dr, new Set(ours.keys()));
   for (const s of REF.sankranti) { const e = ours.get(s.date); if (!e || !e.ms) continue; const [y, mo, d] = s.date.split("-").map(Number); const day = s.nextDay ? (() => { const x = new Date(Date.UTC(y, mo - 1, d) - 864e5); return x.toISOString().slice(0, 10); })() : s.date; diff("delhi", "sankranti moment", DEL, day + " " + s.time, e.ms, "sankranti " + s.rashi + " " + s.date); }
+}
+
+// names: Drik's Ekadashi and Pradosh names against ours (for information; the two differ on purpose where noted in assets/panchang.js)
+const nameDiff = new Set();
+for (const y of Object.keys(REF.lists.ekadashi)) for (const e of REF.lists.ekadashi[y]) {
+  const main = e.names.find((n) => /Ekadashi$/.test(n) && !/^(Gauna|Vaishnava) |^Guruvayur/.test(n)); if (!main) continue;
+  const o = EV.find((x) => x.id === "ekadashi" && !x.vaishnava && ymd(x) === e.date); if (!o) continue;
+  const a = norm(main.replace(/ Ekadashi$/, "")), b = norm(o.en.replace(/ Ekadashi$/, ""));
+  if (!b.includes(a) && !a.includes(b)) nameDiff.add(`${main} = ours ${o.en}`);
+}
+for (const y of Object.keys(REF.lists.pradosh)) for (const e of REF.lists.pradosh[y]) {
+  const o = EV.find((x) => x.id === "pradosh" && ymd(x) === e.date); if (o && norm(e.names[0]).slice(0, 4) !== norm(o.en).slice(0, 4)) nameDiff.add(`${e.names[0]} = ours ${o.en}`);
 }
 
 /* ---------- report ---------- */
@@ -98,6 +119,7 @@ for (const r of rows) console.log(r.map((c, i) => c.padEnd(w[i])).join("  "));
 console.log("\nVrat dates, New Delhi, 2026 and 2027:");
 let bad = 0;
 for (const [k, v] of Object.entries(vrat)) { const ok = !v.miss.length && !v.extra.length; if (!ok) bad++; console.log(`  ${k.padEnd(40)} ${String(v.n).padStart(3)} dates  ${ok ? "all agree" : `Drik only: ${v.miss.join(" ")}  ours only: ${v.extra.join(" ")}`}`); }
+if (nameDiff.size) console.log("\nNames that differ from Drik's (by design):\n  " + [...nameDiff].join("\n  "));
 if (problems.length) { console.log("\nDifferences:"); for (const p of problems) console.log("  " + p); }
 // the sankranti moment is left out of the pass mark: Drik's Lahiri ayanamsa is about 15″ larger than ours (see the README note)
 const worst = Math.max(...Object.entries(stats).filter(([k, v]) => !v.text && !/sankranti/.test(k)).map(([, v]) => Math.abs(v.max)));

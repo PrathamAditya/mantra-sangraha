@@ -92,19 +92,26 @@
   }
 
   /* ---------- lunar months ---------- */
-  const monthCache = {};
-  // amanta months overlapping [from, to]: { s, e (new moons), idx (0 = Chaitra), adhika }
+  // New moons are kept in one sorted list that grows as needed, so every call gets exactly the months its own range asks for.
+  // (Before Dec 2026 results were cached per 30-day bucket of the range, so a call could be answered with a list computed for another
+  // range in the same bucket, which could stop up to about 20 days short of the new range's end.)
+  const NM = [];   // [{ t: new moon (ms), sign: sidereal sign of the Sun then }]
+  const nmAt = (t) => ({ t, sign: Math.floor(sunSid(t) / 30) });
+  function nmCover(a, b) {
+    if (!NM.length) { const t = phaseAfter(0, a - 31 * MS, 31); if (!t) return; NM.push(nmAt(t)); }
+    for (let g = 0; g < 2000 && NM[0].t > a; g++) { const t = phaseAfter(0, NM[0].t - 31 * MS, 3); if (!t || t >= NM[0].t - 20 * MS) break; NM.unshift(nmAt(t)); }
+    for (let g = 0; g < 2000 && NM[NM.length - 1].t < b; g++) { const t = phaseAfter(0, NM[NM.length - 1].t + 26 * MS, 6); if (!t) break; NM.push(nmAt(t)); }
+  }
+  const monthMemo = {};
+  // amanta months from the first new moon after (from - 40 days) to the last one before (to + 40 days):
+  // { s, e (new moons), idx (0 = Chaitra), adhika }
   function months(fromMs, toMs) {
-    const key = Math.floor(fromMs / MS / 30) + "-" + Math.floor(toMs / MS / 30);
-    if (monthCache[key]) return monthCache[key];
-    const nms = []; let t = phaseAfter(0, fromMs - 40 * MS, 40);
-    while (t && t < toMs + 40 * MS) { nms.push(t); t = phaseAfter(0, t + 20 * MS, 20); }
-    const out = [];
-    for (let i = 0; i + 1 < nms.length; i++) {
-      const s0 = Math.floor(sunSid(nms[i]) / 30), s1 = Math.floor(sunSid(nms[i + 1]) / 30);
-      out.push({ s: nms[i], e: nms[i + 1], idx: (s0 + 1) % 12, adhika: s0 === s1 });
-    }
-    return (monthCache[key] = out);
+    const a = fromMs - 40 * MS, b = toMs + 40 * MS, key = a + "," + b;
+    if (monthMemo[key]) return monthMemo[key];
+    nmCover(a, b);
+    const sel = NM.filter((x) => x.t >= a && x.t < b), out = [];
+    for (let i = 0; i + 1 < sel.length; i++) out.push({ s: sel[i].t, e: sel[i + 1].t, idx: (sel[i].sign + 1) % 12, adhika: sel[i].sign === sel[i + 1].sign });
+    return (monthMemo[key] = out);
   }
 
   /* ---------- reference moments of a civil day ---------- */
@@ -166,15 +173,17 @@
   };
 
   // lunar months matching (mas, p) in nija months; returns the tithi span for tithi t
+  // (the month list runs 35 days past `to`, and the last month is no longer skipped, so a Shukla tithi in the last month of a short
+  // range is not lost; a Krishna tithi needs the next month for its name and always has it)
   function spansFor(mas, p, t, fromMs, toMs, adhika) {
-    const ms = months(fromMs, toMs), out = [];
-    for (let i = 0; i + 1 < ms.length; i++) {
+    const ms = months(fromMs, toMs + 35 * MS), out = [];
+    for (let i = 0; i < ms.length; i++) {
       const M = ms[i];
       if (M.adhika && !adhika) continue;
       let ok;
       if (mas === undefined) ok = !M.adhika;
       else if (p === "S") ok = M.idx === mas;
-      else { const N = ms[i + 1]; ok = !N.adhika && N.idx === mas; }
+      else { const N = ms[i + 1]; ok = !!N && !N.adhika && N.idx === mas; }
       if (!ok) continue;
       const n = p === "S" ? t : 15 + t;
       const start = phaseAfter((n - 1) * 12, M.s, 31), end = n === 30 ? M.e : phaseAfter(n * 12, M.s, 31);
@@ -342,7 +351,9 @@
   const KARANA = [["Bava", "बव"], ["Balava", "बालव"], ["Kaulava", "कौलव"], ["Taitila", "तैतिल"], ["Gara", "गर"], ["Vanija", "वणिज"], ["Vishti", "विष्टि"],
     ["Shakuni", "शकुनि"], ["Chatushpada", "चतुष्पद"], ["Naga", "नाग"], ["Kimstughna", "किंस्तुघ्न"]];
   // half-tithi 0..59 of the month -> karana: the first half of Shukla Pratipada is Kimstughna, the last three halves (second half of
-  // Krishna Chaturdashi and both halves of Amavasya) are Shakuni, Chatushpada, Naga; the 56 between cycle through the seven moving ones.
+  // Krishna Chaturdashi and both halves of Amavasya) are Shakuni, Chatushpada, Naga; the 56 between cycle through the seven moving ones
+  // (Surya Siddhanta 2.67-68; SS lists the fixed ones as Shakuni, Naga, Chatushpada, Kimstughna, but almanacs today, Drik Panchang and
+  // the kundli engine put Chatushpada before Naga, and so does this).
   const karanaOf = (k) => (k === 0 ? 10 : k >= 57 ? k - 50 : (k - 1) % 7);
   const RASHI = [["Mesha", "मेष"], ["Vrishabha", "वृषभ"], ["Mithuna", "मिथुन"], ["Karka", "कर्क"], ["Simha", "सिंह"], ["Kanya", "कन्या"],
     ["Tula", "तुला"], ["Vrishchika", "वृश्चिक"], ["Dhanu", "धनु"], ["Makara", "मकर"], ["Kumbha", "कुम्भ"], ["Meena", "मीन"]];
@@ -363,13 +374,14 @@
   const masaObj = (x) => (x ? { i: x.i, en: MASA[x.i][0], hi: MASA[x.i][1], adhika: x.adhika } : null);
 
   /* ---------- years ---------- */
-  // Vikram Samvat (north Indian, chaitradi): the year number changes at Chaitra Shukla Pratipada, i.e. at the new moon that begins
-  // the amanta month Chaitra (the first one when Chaitra is adhika). Before it in a Gregorian year: year + 56, from it: year + 57.
-  // Shaka Samvat as printed in panchangs uses the same lunar new year: Vikram - 135.
+  // Vikram Samvat (north Indian, chaitradi): the year begins at Chaitra Shukla Pratipada (Nirnaya Sindhu 2: "चैत्रशुक्लप्रतिपदि
+  // वत्सरारम्भः"), i.e. at the new moon that begins the amanta month Chaitra; when Chaitra is adhika the year begins with the adhika
+  // month (Nirnaya Sindhu 2, Kamalakara's own view; Dharmasindhu 2 for the year's name). Before it in a Gregorian year: year + 56,
+  // from it: year + 57. Shaka Samvat as printed in panchangs: Vikram - 135 (Sewell and Dikshit, The Indian Calendar, 1896, art. 71).
   const yearStart = {};
   function chaitraStart(Y) {
     if (yearStart[Y] !== undefined) return yearStart[Y];
-    const lo = Date.UTC(Y, 1, 10), hi = Date.UTC(Y, 4, 10), M = months(lo, hi).find((x) => x.idx === 0 && x.s >= lo && x.s < hi);
+    const lo = Date.UTC(Y, 1, 10), hi = Date.UTC(Y, 4, 10), M = months(lo, hi).find((x) => x.idx === 0 && x.s >= lo && x.s < hi);   // first Chaitra, adhika or not
     return (yearStart[Y] = M ? M.s : Date.UTC(Y, 2, 25));
   }
   function samvat(ms) {
@@ -378,36 +390,49 @@
   }
 
   /* ---------- muhurtas ---------- */
+  // Day and night are each fifteen muhurtas of equal length (Muhurta Chintamani 6.52-53, Wikisource numbering; 6.50-51 in the
+  // Nirnaya Sagar edition with the Piyushadhara, which quotes Kashyapa: "अह्नः पञ्चदशो भागो मुहूर्तोऽथ तथा निशि").
   // Rahu kaal: the day (sunrise to sunset) in eight equal parts; Rahu takes part 8, 2, 7, 5, 6, 4, 3 on Sunday..Saturday. Popular
-  // practice from south Indian almanacs; no classical text gives this order.
+  // practice from south Indian almanacs; no classical text for this order was found (not in Muhurta Chintamani or BPHS).
   const RAHU_PART = [8, 2, 7, 5, 6, 4, 3];
-  // Gulika and Yamaghantaka (Yamaganda): BPHS ch. 3 (upagrahas): the day in eight parts, ruled in turn by the seven planets in weekday
-  // order starting with the lord of the weekday, the eighth part without a lord. Saturn's part is Gulika, Jupiter's is Yamaghantaka.
+  // Gulika and Yamaghantaka (Yamaganda): BPHS 3.66-69: the day in eight parts, counted from the lord of the weekday in weekday order,
+  // the eighth part without a lord; Saturn's part is Gulika, Jupiter's is Yamaghantaka.
   const lordPart = (planetWd, wd) => ((planetWd - wd + 7) % 7) + 1;
   const eighth = (sr, ss, k) => [sr + ((k - 1) * (ss - sr)) / 8, sr + (k * (ss - sr)) / 8];
   // the k-th of the 15 muhurtas from `s` over a span of `len`
   const muh15 = (s, len, k) => [s + ((k - 1) * len) / 15, s + (k * len) / 15];
+  // Muhurtas barred on each weekday (dur muhurta), Muhurta Chintamani 6.54 (6.52 Nirnaya Sagar): "रवावर्यमा ब्रह्मरक्षश्च सोमे कुजे
+  // वह्निपित्र्ये बुधे चाभिजित्स्यात्। गुरौ तोयरक्षो भृगौ ब्रह्मपित्र्ये शनावीशसार्पौ". With the day list of 6.52 (Girisha, Bhujaga, Mitra,
+  // Pitri, Vasu, Ambu, Vishve, Abhijit, Vidhata, Indra, Indranala, Nirriti, Udakanatha, Aryaman, Bhaga) and the night list of 6.53
+  // (Vahni is the 7th of the night): Sunday day 14; Monday day 9, 12; Tuesday day 4 and night 7; Wednesday day 8; Thursday day 6, 12;
+  // Friday day 4, 9; Saturday day 1, 2. These reproduce Drik Panchang's dur muhurtam on all seven weekdays.
+  const DUR = [[["d", 14]], [["d", 9], ["d", 12]], [["d", 4], ["n", 7]], [["d", 8]], [["d", 6], ["d", 12]], [["d", 4], ["d", 9]], [["d", 1], ["d", 2]]];
   function muhurtas(wd, sr, ss, prevSs, nextSr) {
-    if (!sr || !ss) return { brahma: null, abhijit: null, vijaya: null, nishita: null, rahu: null, yamaganda: null, gulika: null, pradosh: null };
+    if (!sr || !ss) return { brahma: null, abhijit: null, vijaya: null, nishita: null, pradosh: null, rahu: null, yamaganda: null, gulika: null, dur: [] };
     const day = ss - sr, nightBefore = prevSs ? sr - prevSs : null, night = nextSr ? nextSr - ss : null;
     return {
-      // Brahma muhurta: the 14th of the 15 muhurtas of the night, i.e. the two night-muhurtas before sunrise counted back
+      // Brahma muhurta: the 14th muhurta of the night (Arunadatta on Ashtanga Hridaya, Sutrasthana 2.1: "रात्रेश्चतुर्दशो मुहूर्तो
+      // ब्राह्मो मुहूर्तः"), i.e. it ends one night-muhurta before sunrise
       brahma: nightBefore ? muh15(prevSs, nightBefore, 14) : null,
-      // Abhijit: the 8th of the 15 muhurtas of the day (the one around local noon)
-      abhijit: muh15(sr, day, 8),
-      // Vijaya: the 11th muhurta of the day
+      // Abhijit: the 8th muhurta of the day (MC 6.52; the Piyushadhara: "अष्टमोऽभिजित्"); barred on Wednesday (MC 6.54)
+      abhijit: wd === 3 ? null : muh15(sr, day, 8),
+      // Vijaya: the 11th muhurta of the day (Dharmasindhu 2, Vijayadashami: "एकादशो मुहूर्तोऽपि विजयः परिकीर्तितः")
       vijaya: muh15(sr, day, 11),
-      // Nishita: the 8th muhurta of the night (around midnight)
+      // Nishita: the 8th muhurta of the night (Dharmasindhu 2, Janmashtami: "स्थूलदृष्ट्याऽष्टमो मुहूर्तो निशीथः")
       nishita: night ? muh15(ss, night, 8) : null,
+      // Pradosh kaal: the three muhurtas after sunset (Dharmasindhu 1, Trayodashi: "सूर्यास्तमयोत्तरत्रिमुहूर्तात्मकप्रदोष"; Nirnaya Sindhu 2)
+      pradosh: night ? [ss, ss + (3 * night) / 15] : null,
       rahu: eighth(sr, ss, RAHU_PART[wd]),
       yamaganda: eighth(sr, ss, lordPart(4, wd)),
       gulika: eighth(sr, ss, lordPart(6, wd)),
-      // Pradosh kaal: three muhurtas of the night after sunset
-      pradosh: night ? [ss, ss + night / 5] : null
+      dur: DUR[wd].filter(([k]) => k === "d" || night).map(([k, n]) => (k === "d" ? muh15(sr, day, n) : muh15(ss, night, n)))
     };
   }
 
-  /* ---------- the panchang of a civil day ---------- */
+  /* ---------- the panchang of a civil day ----------
+     The five limbs (Surya Siddhanta 2.64-68): a nakshatra is 800 minutes of arc of the Moon's sidereal longitude (2.64), a yoga the same
+     span of the sum of the Sun's and Moon's longitudes (2.65), a tithi 720 minutes of the Moon's distance from the Sun (2.64, 2.66), a
+     karana half a tithi (2.67-68). Every one that runs between this sunrise and the next is listed, with its start and end. */
   const dayCache = {};
   function day(place, y, m, d) {
     const pl = plOf(place), key = pl.lat + "," + pl.lon + "," + pl.tz + "," + y + "-" + m + "-" + d;
@@ -436,7 +461,8 @@
       paksha: tithi[0].p,
       masa: masaObj(lm && lm.purnimanta), amanta: masaObj(lm && lm.amanta), purnimanta: masaObj(lm && lm.purnimanta),
       samvat: samvat(s0),
-      // ritu by the amanta lunar month, two months each from Chaitra (Vasanta) (Amarakosha 1.4.13 counts them from Magha: Shishira)
+      // ritu by the amanta lunar month, two months to a season (Amarakosha 1.4.13: "द्वौ द्वौ मार्गादि मासौ स्यादृतुः", from Margashirsha:
+      // Hemanta, Shishira, Vasanta, Grishma, Varsha, Sharad); this is Drik Panchang's "Vedic ritu"
       ritu: lm ? nm(RITU[Math.floor(lm.amanta.i / 2)]) : null,
       // ayana by the sidereal Sun: Uttarayana from Makara sankranti to Karka sankranti (Surya Siddhanta 14.9)
       ayana: nm(AYANA[sl >= 90 && sl < 270 ? 1 : 0]),
@@ -468,21 +494,29 @@
   }
 
   /* ---------- Ekadashi names ---------- */
-  // Indexed by the purnimanta month (0 = Chaitra) and paksha. See the sources in EKADASHI_SRC.
+  // By the purnimanta month (0 = Chaitra) and paksha, as in the Ekadashi mahatmyas of the Padma Purana, Uttara Khanda (Krishna to
+  // Yudhishthira; chapter numbers as on Sanskrit Wikisource, पद्मपुराणम्/खण्डः ६ (उत्तरखण्डः)), which count each month from its Krishna
+  // paksha (ch. 39: "उत्पन्ना चासिते पक्षे ... मार्गशीर्ष"; ch. 46: "चैत्रमास्यसिते पक्षे नाम्ना वै पापमोचनी"). The same names are listed
+  // in the Shabdakalpadruma (एकादशी) and Garga Samhita 4.8.11-17. `ref` is the Padma Purana chapter; `alt` other names; `popular` marks
+  // a name that is common usage but was not found in those texts (the textual name is then in `text`).
+  const EK = (masa, p, en, hi, ref, extra) => ({ masa, p, adhika: false, en, hi, ref: "Padma Purana, Uttara Khanda " + ref, alt: [], popular: false, ...extra });
   const EKADASHI = [
-    { masa: 0, p: "K", en: "Papamochani", hi: "पापमोचनी" }, { masa: 0, p: "S", en: "Kamada", hi: "कामदा" },
-    { masa: 1, p: "K", en: "Varuthini", hi: "वरूथिनी" }, { masa: 1, p: "S", en: "Mohini", hi: "मोहिनी" },
-    { masa: 2, p: "K", en: "Apara", hi: "अपरा" }, { masa: 2, p: "S", en: "Nirjala", hi: "निर्जला" },
-    { masa: 3, p: "K", en: "Yogini", hi: "योगिनी" }, { masa: 3, p: "S", en: "Devshayani", hi: "देवशयनी" },
-    { masa: 4, p: "K", en: "Kamika", hi: "कामिका" }, { masa: 4, p: "S", en: "Shravana Putrada", hi: "श्रावण पुत्रदा" },
-    { masa: 5, p: "K", en: "Aja", hi: "अजा" }, { masa: 5, p: "S", en: "Parivartini", hi: "परिवर्तिनी" },
-    { masa: 6, p: "K", en: "Indira", hi: "इन्दिरा" }, { masa: 6, p: "S", en: "Papankusha", hi: "पापांकुशा" },
-    { masa: 7, p: "K", en: "Rama", hi: "रमा" }, { masa: 7, p: "S", en: "Devuthani", hi: "देवउठनी" },
-    { masa: 8, p: "K", en: "Utpanna", hi: "उत्पन्ना" }, { masa: 8, p: "S", en: "Mokshada", hi: "मोक्षदा" },
-    { masa: 9, p: "K", en: "Saphala", hi: "सफला" }, { masa: 9, p: "S", en: "Pausha Putrada", hi: "पौष पुत्रदा" },
-    { masa: 10, p: "K", en: "Shattila", hi: "षट्तिला" }, { masa: 10, p: "S", en: "Jaya", hi: "जया" },
-    { masa: 11, p: "K", en: "Vijaya", hi: "विजया" }, { masa: 11, p: "S", en: "Amalaki", hi: "आमलकी" },
-    { masa: null, adhika: true, p: "S", en: "Padmini", hi: "पद्मिनी" }, { masa: null, adhika: true, p: "K", en: "Parama", hi: "परमा" }
+    EK(0, "K", "Papamochani", "पापमोचनी", 46), EK(0, "S", "Kamada", "कामदा", 47),
+    EK(1, "K", "Varuthini", "वरूथिनी", 48), EK(1, "S", "Mohini", "मोहिनी", 49),
+    EK(2, "K", "Apara", "अपरा", 50), EK(2, "S", "Nirjala", "निर्जला", 51),
+    EK(3, "K", "Yogini", "योगिनी", 52), EK(3, "S", "Devshayani", "देवशयनी", 53, { alt: [{ en: "Padma", hi: "पद्मा" }] }),
+    EK(4, "K", "Kamika", "कामिका", 54), EK(4, "S", "Shravana Putrada", "श्रावण पुत्रदा", 55, { alt: [{ en: "Pavitra", hi: "पवित्रा" }] }),
+    EK(5, "K", "Aja", "अजा", 56), EK(5, "S", "Padma (Parivartini)", "पद्मा (परिवर्तिनी)", 57, { alt: [{ en: "Parivartini", hi: "परिवर्तिनी" }, { en: "Vamana", hi: "वामना" }], text: { en: "Padma", hi: "पद्मा" } }),
+    EK(6, "K", "Indira", "इन्दिरा", 58), EK(6, "S", "Papankusha", "पापांकुशा", 59),
+    EK(7, "K", "Rama", "रमा", 60), EK(7, "S", "Prabodhini (Devuthani)", "प्रबोधिनी (देवउठनी)", 61, { alt: [{ en: "Devuthani", hi: "देवउठनी" }, { en: "Haribodhini", hi: "हरिबोधिनी" }], text: { en: "Prabodhini", hi: "प्रबोधिनी" } }),
+    EK(8, "K", "Utpanna", "उत्पन्ना", 39), EK(8, "S", "Mokshada", "मोक्षदा", 39),
+    EK(9, "K", "Saphala", "सफला", 40), EK(9, "S", "Pausha Putrada", "पौष पुत्रदा", 41),
+    EK(10, "K", "Shattila", "षट्तिला", 42), EK(10, "S", "Jaya", "जया", 43),
+    EK(11, "K", "Vijaya", "विजया", 44), EK(11, "S", "Amalaki", "आमलकी", 45),
+    // the adhika (Purushottama) month: the Padma Purana names its Krishna paksha Ekadashi Kamala (ch. 62) and its Shukla paksha one
+    // Kamada (ch. 63); north Indian calendars, Drik Panchang among them, call them Parama and Padmini (popular names, not found in a text)
+    { masa: null, p: "S", adhika: true, en: "Padmini", hi: "पद्मिनी", ref: "Padma Purana, Uttara Khanda 63", alt: [{ en: "Kamada", hi: "कामदा" }], popular: true, text: { en: "Kamada", hi: "कामदा" } },
+    { masa: null, p: "K", adhika: true, en: "Parama", hi: "परमा", ref: "Padma Purana, Uttara Khanda 62", alt: [{ en: "Kamala", hi: "कमला" }], popular: true, text: { en: "Kamala", hi: "कमला" } }
   ];
   const ekadashiName = (masa, p, adhika) => EKADASHI.find((x) => (adhika ? x.adhika && x.p === p : x.masa === masa && x.p === p));
 
@@ -540,8 +574,8 @@
     const f = local(pl, fromMs), t = local(pl, toMs), fk = dkey(f), tk = dkey(t), out = [];
     const add = (x, e) => { if (x && dkey(x) >= fk && dkey(x) <= tk) out.push({ y: x.y, m: x.m, d: x.d, ...e }); };
 
-    // festivals (FEST rules above)
-    for (const x of festivals(pl, fromMs - 3 * MS, toMs + 3 * MS)) {
+    // festivals (FEST rules above); asked from a month earlier so that a Shravan that began before the range still gives its Mondays
+    for (const x of festivals(pl, fromMs - 32 * MS, toMs + 3 * MS)) {
       const nmF = FEST_NAME[x.id] || [x.id, x.id];
       if (x.monthSpan) {
         // Shravan: every Monday of the purnimanta month
@@ -552,8 +586,9 @@
         }
         continue;
       }
-      if (x.dahan) add(x.dahan, { id: x.id, kind: "festival", en: "Holika Dahan", hi: "होलिका दहन", href: festHref(x.id) });
-      add(x, { id: x.id, kind: "festival", en: nmF[0], hi: nmF[1], href: festHref(x.id), ms: x.ms });
+      const tw = x.start ? { tithi: x.tithi, p: x.p, start: x.start, end: x.endMs, masa: masaObj({ i: x.masa, adhika: false }) } : {};
+      if (x.dahan) add(x.dahan, { id: x.id, kind: "festival", en: "Holika Dahan", hi: "होलिका दहन", href: festHref(x.id), ...tw });
+      add(x, { id: x.id, kind: "festival", en: nmF[0], hi: nmF[1], href: festHref(x.id), ms: x.ms, ...tw });
     }
 
     // monthly observances, from each amanta month that overlaps the range
@@ -564,18 +599,19 @@
       // tithi n of this month: found with MoonPhase(), then refined to the apparent elongation
       const span = (n) => ({ n, start: reach(elongApp, (n - 1) * 12, phaseAfter((n - 1) * 12, M.s, 31), RATE.tithi), end: reach(elongApp, (n * 12) % 360, n === 30 ? M.e : phaseAfter(n * 12, M.s, 31), RATE.tithi) });
       const pm = (n) => (n <= 15 ? { i: M.idx, adhika: M.adhika } : { i: N.idx, adhika: M.adhika });   // purnimanta month of tithi n
-      const base = (sp) => ({ tithi: sp.n, start: sp.start, end: sp.end, masa: masaObj(pm(sp.n)) });
+      const base = (sp) => ({ tithi: sp.n, p: sp.n <= 15 ? "S" : "K", start: sp.start, end: sp.end, masa: masaObj(pm(sp.n)) });
       for (const n of [11, 26]) {
         const sp = span(n), mo = pm(n), p = n <= 15 ? "S" : "K", nameE = ekadashiName(mo.i, p, mo.adhika), r = ekadashiDays(pl, sp);
         const en = nameE.en + " Ekadashi", hi = nameE.hi + " एकादशी";
-        add(r.smarta, { id: "ekadashi", kind: "vrat", en, hi, href: vratHref("ekadashi"), name: nameE, ...base(sp) });
+        add(r.smarta, { id: "ekadashi", kind: "vrat", en, hi, href: vratHref("ekadashi"), name: nameE, ...base(sp), parana: parana(pl, r.smarta, sp) });
         if (r.vaishnava && dkey(r.vaishnava) !== dkey(r.smarta))
-          add(r.vaishnava, { id: "ekadashi", kind: "vrat", en: en + " (Vaishnava)", hi: hi + " (वैष्णव)", href: vratHref("ekadashi"), name: nameE, vaishnava: true, ...base(sp) });
+          add(r.vaishnava, { id: "ekadashi", kind: "vrat", en: en + " (Vaishnava)", hi: hi + " (वैष्णव)", href: vratHref("ekadashi"), name: nameE, vaishnava: true, ...base(sp), parana: parana(pl, r.vaishnava, sp) });
       }
       // Pradosh: the day whose pradosh kaal has the larger share of Trayodashi
       for (const n of [13, 28]) {
         const sp = span(n), x = pradoshDay(pl, sp) || sunriseDay(pl, sp), w = wdOf(x.y, x.m, x.d);
-        const special = { 1: ["Soma Pradosh", "सोम प्रदोष"], 2: ["Bhauma Pradosh", "भौम प्रदोष"], 6: ["Shani Pradosh", "शनि प्रदोष"] }[w] || ["Pradosh Vrat", "प्रदोष व्रत"];
+        // named by the weekday, as almanacs do (Soma, Bhauma and Shani pradosh are the ones most kept)
+        const special = [["Ravi Pradosh", "रवि प्रदोष"], ["Soma Pradosh", "सोम प्रदोष"], ["Bhauma Pradosh", "भौम प्रदोष"], ["Budha Pradosh", "बुध प्रदोष"], ["Guru Pradosh", "गुरु प्रदोष"], ["Shukra Pradosh", "शुक्र प्रदोष"], ["Shani Pradosh", "शनि प्रदोष"]][w];
         add(x, { id: "pradosh", kind: "vrat", en: special[0], hi: special[1], href: vratHref("pradosh"), ...base(sp) });
       }
       {
@@ -648,6 +684,28 @@
     return { smarta, vaishnava, gauna };
   }
 
+  // Parana, breaking the Ekadashi fast, on the day after the fast:
+  // - not during Hari Vasara, the first quarter of Dvadashi (Nirnaya Sindhu 1, Ekadashi, quoting the Vishnudharma: "द्वादश्याः प्रथमः
+  //   पादो हरिवासरसंज्ञितः। तमतिक्रम्य कुर्वीत पारणं विष्णुतत्परः॥");
+  // - within the first three muhurtas of the morning (Dharmasindhu 1: "प्रातर्मुहूर्तत्रयमध्ये एव पारणम्", for a Dvadashi lasting past
+  //   midday), and before Dvadashi ends;
+  // - if Hari Vasara is still running when those three muhurtas end, not at midday but in the afternoon (Dharmasindhu reports this view:
+  //   "अपराह्ण एवेति केचित्"), taken as the fourth fifth of daylight;
+  // - if no Dvadashi is left at sunrise, in Trayodashi, in the morning (Dharmasindhu 1: "कलामात्राया अपि द्वादश्या अभावे त्रयोदश्यां पारणम्").
+  // These windows reproduce the parana times Drik Panchang gives (checked on five fasts in 2026-27).
+  function parana(pl, fast, sp) {
+    const x = addDays(fast.y, fast.m, fast.d, 1), a = sun(pl, x.y, x.m, x.d);
+    if (!a.sr || !a.ss) return null;
+    const L = a.ss - a.sr, dvEnd = reach(elongApp, ((sp.n + 1) * 12) % 360, sp.end + MS, RATE.tithi), dvStart = sp.end;
+    const hv = dvStart + (dvEnd - dvStart) / 4, pratah = [a.sr, a.sr + L / 5], apar = [a.sr + 0.6 * L, a.sr + 0.8 * L];
+    const base = { y: x.y, m: x.m, d: x.d, hariVasaraEnd: hv, dvadashiEnd: dvEnd };
+    if (dvEnd <= a.sr) return { ...base, start: pratah[0], end: pratah[1], rule: "trayodashi" };
+    const st = Math.max(a.sr, hv);
+    if (st < pratah[1]) return { ...base, start: st, end: Math.min(pratah[1], dvEnd), rule: "pratah" };
+    if (dvEnd > apar[0]) return { ...base, start: Math.max(st, apar[0]), end: Math.min(apar[1], dvEnd), rule: "aparahna" };
+    return { ...base, start: st, end: dvEnd, rule: "dvadashi" };
+  }
+
   // the moments the sidereal Sun enters each sign, between two instants: [{ rashi, ms }]
   function sankrantis(fromMs, toMs) {
     const out = [];
@@ -662,5 +720,5 @@
 
   G.Panchang = { PLACES, MASA, TITHI, NAKSHATRA, FEST, VRATA, tithiName, tithiAt, tithiSpan, months, festivals, now, nextVrata, local, offsetMin, sun, sankranti,
     day, month, events, EKADASHI, RITU, AYANA, YOGA, KARANA, RASHI, VARA, RAHU_PART, lunarMonth, samvat, sankrantis,
-    _: { refMoment, firstDay, ekadashiDays, madhyahnaDay, sunriseDay, moonriseOf, moonEvent, reach, parts, elong, elongApp, moonSid, sunSid, yogaLon, localMidnight, phaseAfter, dayFor } };
+    _: { refMoment, firstDay, ekadashiDays, parana, madhyahnaDay, sunriseDay, moonriseOf, moonEvent, reach, parts, elong, elongApp, moonSid, sunSid, yogaLon, localMidnight, phaseAfter, dayFor } };
 })(typeof window !== "undefined" ? window : globalThis);
