@@ -79,3 +79,41 @@ and synced progress — favs, paath, goals, japalog — (`user_state`). Tables a
 (apply with `wrangler d1 execute mantra-sangraha-stats --remote --file worker/schema.sql`; all CREATE IF NOT EXISTS).
 Local test: `wrangler dev --local --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y` (the local runtime
 is older than the deployed compatibility date). Don't rebuild while `wrangler dev` runs: the build wipes public/.
+
+## Calendar feed and reminders (/reminders/, Dec 2026)
+`/cal/<place>.ics?lang=en|hi&ev=festivals,ekadashi,...` is a calendar subscription feed (RFC 5545, all-day events, about
+14 months: one back, thirteen ahead). `<place>` is a key of `Panchang.PLACES` (`delhi`) or `lat,lon,Area~City`
+(`18.5,73.9,Asia~Kolkata`, `~` for `/`; optional `&name=`). Groups: festivals, ekadashi, purnima, amavasya, pradosh,
+sankashti, chaturthi (Vinayaka), shivratri (Masik), sankranti; default the first four. `/cal/<place>.json?ev=` gives the next
+four months for the reminders page. Nothing is stored; responses are cached by URL for 12 hours (Cache API, per data centre;
+the Cache API does nothing on workers.dev, so the reminders page always links to mantra.amoebax.in).
+- `worker/engine.js` bundles `assets/vendor/astronomy.min.js`, `assets/kundli.js`, `assets/panchang.js` and the festival names
+  from `src/library.js` into the Worker (loaded lazily, only for /cal/ and /api/push/). `events()` uses `Panchang.events` when
+  it exists; otherwise festivals() plus the VRATA rules (identical to nextVrata over 14 months at five places).
+- Cost: an uncached feed is about 150 to 310 ms of CPU (workerd, local), a cached one about 8 ms. The Free plan allows 10 ms
+  per request, so the feed and the push cron need the Workers Paid plan (or will fail with error 1102 when uncached).
+- Worker bundle: about 410 KB, 110 KB gzipped (was 24 KB).
+
+Notifications (Web Push, opt-in): `worker/push.js`, `assets/sw.js`, `assets/reminders.js`. Pushes carry no payload; the service
+worker fetches the words from `/api/push/msg?id=<base64url SHA-256 of the push endpoint>`. Table `push_subs`: endpoint, place
+(PLACES key or 0.1 degree), choices, next send time, last message. No email, IP, user agent or encryption keys. Rows go on
+unsubscribe, on 404/410 from the push service, or after 10 failed sends. Endpoints must belong to a known push service (FCM,
+Mozilla, Windows, Apple). Rate limits (salted IP hash in `auth_fail`, deleted after a day): 10 new subscriptions and 60 changes
+per network per day, 5 test pushes per subscription per day, 50 000 subscriptions in all. Cron `*/15 * * * *` sends what is
+due, `PUSH_BATCH` rows per run (40 by default, for the Free plan's 50 subrequests). The page module also writes
+`/manifest.webmanifest`, `/manifest-hi.webmanifest` and `/icons/*` (iPhone push needs the site on the Home Screen).
+
+Deploy (owner only; these touch production):
+
+    node tools/vapid-keys.mjs                    # prints a new key pair (keep the private key secret, never commit it)
+    wrangler secret put VAPID_PUBLIC             # paste the public key
+    wrangler secret put VAPID_PRIVATE            # paste the private key
+    wrangler secret put VAPID_SUBJECT            # https://mantra.amoebax.in/ or a mailto: address
+    wrangler d1 execute mantra-sangraha-stats --remote --file worker/schema.sql   # adds push_subs; all CREATE IF NOT EXISTS
+    node build.mjs && wrangler deploy
+
+Without the VAPID secrets the calendar feed still works and the page says notifications are not set up. Never set
+`PUSH_DEV` in production: it allows local mock endpoints and the test route `/api/push/cron?now=<ms>`.
+Local test: `node tools/vapid-keys.mjs --dev-vars` (writes .dev.vars, add `PUSH_DEV=1`), apply the schema with `--local`,
+then `wrangler dev --local --port 8803 --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y`. Headless Chrome cannot
+register with FCM, so real delivery has to be checked in a normal browser after deploying.
