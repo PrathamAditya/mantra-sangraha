@@ -66,6 +66,9 @@
     const group = e.kind === "festival" ? "festivals" : e.kind === "sankranti" ? "sankranti" : GROUP_OF_ID[e.id];
     if (!group) return null;
     const x = Object.assign({}, e, { group, href: e.href || hrefOf(group, e.id) });
+    // the engine gives masa as {i, en, hi, adhika} and the sankranti sign as rashi; this file works with indexes
+    if (e.masa != null && typeof e.masa === "object") { x.masa = e.masa.i; x.adhika = !!e.masa.adhika; }
+    if (x.sign == null && e.rashi != null) x.sign = typeof e.rashi === "object" ? e.rashi.i : e.rashi;
     const fr = P().FEST[e.id];
     if ((group === "sankranti" && (x.sign == null || x.ms == null)) || (fr && fr.sankranti !== undefined && x.ms == null)) {
       const t = key(e), s = sankrantis(pl, t - 2 * DAY, t + DAY).find((z) => Math.abs(key(z) - t) < DAY);
