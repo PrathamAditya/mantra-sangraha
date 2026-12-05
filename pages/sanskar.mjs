@@ -79,7 +79,7 @@ ${priest}
   const longOnes = SK.items.filter((x) => x.page).concat(SK.antyeshti);
   for (const x of longOnes) {
     const fact = (k, v) => (v ? `<div class="fact"><span>${Lo(k)}</span><b>${v}</b></div>` : "");
-    const secs = (SK.pages[x.id] || []).map((s) => `<section class="sk-sec" id="${s.id}"><h2 class="sec-title">${Lo(s.t)}</h2>${(s.p || []).map((p) => P(p)).join("")}${(s.verse || []).map(verse).join("")}</section>`).join("");
+    const secs = (SK.pages[x.id] || []).map((s) => `<section class="sk-sec" id="${s.id}"><h2 class="sec-title">${Lo(s.t)}</h2>${(s.p || []).map((p) => P(p)).join("")}${(s.verse || []).map(verse).join("")}${s.links ? `<p class="pills static">${s.links.map((l) => `<a class="pill" href="${l.href}">${Lo(l.t)}</a>`).join("")}</p>` : ""}</section>`).join("");
     const tl = PAGE_TOOL[x.id] ? TOOLS.find((t) => t.id === PAGE_TOOL[x.id]) : null;
     const i = longOnes.indexOf(x), prev = longOnes[i - 1], next = longOnes[i + 1];
     page({ path: `/sanskar/${x.id}/`, title: { en: `${x.t.en}: the samskara, its time and verses`, hi: `${x.t.hi}: संस्कार, समय और मन्त्र` }, active: "/puja/",
