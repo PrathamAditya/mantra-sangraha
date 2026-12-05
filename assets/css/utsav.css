@@ -1,0 +1,86 @@
+/* Festival guide pages (/festivals/<id>/). Shared tokens only, so it follows the light and dark designs. Prefix: ut- */
+.ut-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.ut-wrap [data-sadhana-add]:empty { display: none; }
+.ut-toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 24px 0 0; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .92rem; }
+.ut-toc a { color: var(--muted); text-decoration: none; }
+.ut-toc a:hover { color: var(--accent); }
+.ut-wrap section[id] { scroll-margin-top: 84px; }
+.ut-sec .sec-title { margin-top: 44px; }
+.ut-h3 { font-size: 1.08rem; margin: 22px 0 8px; }
+
+/* the date and muhurta box */
+.ut-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 10px; font-size: .92rem; }
+.ut-bar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.ut-bar select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 5px 8px; max-width: 100%; }
+.ut-when { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line)); border-top: 3px solid var(--god, var(--accent)); border-radius: var(--r); background: var(--card); }
+.ut-next { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
+.ut-next b { display: block; font-size: 1.15rem; font-weight: 600; }
+.ut-next small { color: var(--muted); font-size: .9rem; }
+.ut-badge { flex: none; display: grid; justify-items: center; width: 54px; padding: 4px 0; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); line-height: 1.1; }
+.ut-badge b { font: 600 1.3rem/1.1 var(--serif); display: inline; }
+.ut-badge > span { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; }
+.ut-badge > small { font-size: .68rem; color: var(--muted); }
+.ut-mu { margin: 0; }
+.ut-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ut-row:last-child { border-bottom: 0; }
+.ut-row dt { color: var(--muted); font-size: .93rem; }
+.ut-row dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ut-row dd small { color: var(--muted); }
+.ut-row.ut-main dt { color: var(--ink); font-weight: 600; }
+.ut-row.ut-main dd { font-weight: 600; color: var(--accent); }
+.ut-none { color: var(--muted); font-style: italic; }
+.ut-soon { margin: 0; padding: 4px 0; color: var(--muted); }
+.ut-also { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .93rem; }
+.ut-tz { margin: 8px 0 0; }
+@media (max-width: 560px) { .ut-row { grid-template-columns: 1fr; gap: 2px; } .ut-row dd { padding-left: 0; } }
+.ut-facts { margin-top: 16px; }
+.ut-facts .fact { grid-template-columns: 150px 1fr; }
+.ut-facts .fact b { font-weight: 400; }
+@media (max-width: 520px) { .ut-facts .fact { grid-template-columns: 1fr; gap: 2px; } }
+.ut-rules, .ut-notes, .ut-src { margin: 8px 0; padding-left: 20px; }
+.ut-rules li, .ut-notes li, .ut-src li { margin: 0 0 8px; }
+.ut-rules li, .ut-src li { font-size: .93rem; }
+
+/* samagri checklist */
+.ut-list { list-style: none; margin: 8px 0; padding: 0; columns: 2 280px; column-gap: 24px; }
+.ut-list li { break-inside: avoid; margin: 0 0 6px; }
+.ut-list label { display: flex; align-items: flex-start; gap: 10px; padding: 6px 8px; border-radius: var(--r-sm); cursor: pointer; }
+.ut-list label:hover { background: color-mix(in srgb, var(--accent-soft) 50%, transparent); }
+.ut-list input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); }
+.ut-list input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.ut-clear { font-size: .88rem; }
+
+/* steps and verses */
+.ut-steps { list-style: none; margin: 8px 0; padding: 0; }
+.ut-steps > li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.ut-steps > li:last-child { border-bottom: 0; }
+.ut-steps > li > div { flex: 1; min-width: 0; }
+.ut-sn { flex: none; display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 4px; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--gold); font: 600 .95rem/1 var(--serif); }
+.ut-steps h3 { margin: 3px 0 4px; font-size: 1.08rem; }
+.ut-steps p { margin: 0 0 6px; }
+.ut-sa { margin: 10px 0 8px; padding: 12px 16px; border-radius: var(--r); background: var(--card); border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--line)); }
+.ut-sa .sa { font-size: 1.15rem; line-height: 1.8; margin: 2px 0; color: var(--sa); }
+.ut-sa .rom { margin: 0 0 6px; color: var(--muted); font-size: .9rem; font-style: italic; }
+.ut-sa .ut-mean { margin: 4px 0; }
+.ut-sa .cite { margin: 4px 0 0; }
+.ut-steps .linkbtn { display: inline-block; margin-top: 2px; font-size: .9rem; }
+.ut-recite { gap: 6px; }
+.ut-recite .pill { padding: 5px 10px; font-size: .88rem; }
+.ut-katha p { margin: 0 0 10px; }
+.ut-nokatha { padding: 10px 14px; border: 1px dashed var(--line); border-radius: var(--r-sm); color: var(--muted); font-size: .93rem; }
+.ut-related { margin-top: 26px; }
+.ut-related .pills { display: inline-flex; vertical-align: middle; }
+.ut-more { margin-top: 30px; }
+.ut-more .pills { gap: 6px; }
+
+/* print: the date box as computed, the checklist with empty boxes, the steps and verses */
+@media print {
+  .ut-noprint, .ut-actions, .ut-toc, .ut-bar, [data-sadhana-add], .ut-more { display: none !important; }
+  .ut-when, .ut-sa { box-shadow: none; break-inside: avoid; border-color: #999; }
+  .ut-steps > li, .ut-row { break-inside: avoid; }
+  .ut-list { columns: 2; }
+  .ut-list input { appearance: none; -webkit-appearance: none; border: 1.2px solid #444; border-radius: 2px; }
+  .ut-list input:checked + span { text-decoration: none; color: inherit; }
+  .ut-page .page-head p { color: #333; }
+  a { color: inherit; text-decoration: none; }
+}
