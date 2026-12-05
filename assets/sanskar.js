@@ -157,8 +157,7 @@
       const list = [];
       let k = 0;
       for (const g of groups) {
-        const anyM = g.nija || g.adhika;
-        if (anyM.e <= m.monthStart + DAY) continue;          // the month of death itself, or earlier
+        if ((g.adhika || g.nija).s <= m.monthStart + DAY) continue;   // the month of death itself (and its pair), or earlier
         k++;
         let M, why = "";
         if (k === 1) { M = g.adhika || g.nija; if (g.adhika) why = "first-adhika"; }
@@ -240,8 +239,8 @@
       const fromKey = key(dayOf(pl, fromMs)), list = [];
       let k = 0;
       for (const g of groups) {
+        if ((g.adhika || g.nija).s <= m.monthStart + DAY) continue;   // the month of birth itself, or earlier
         const M = g.nija || g.adhika;
-        if (M.e <= m.monthStart + DAY) continue;
         k++;
         const sp = span(M, n); if (!sp) continue;
         const b = birthdayDay(pl, sp, m.nak);
@@ -447,7 +446,7 @@ ${actions(true)}${priest}`;
       }
       const ms = momentOf(d), A = atPlace(d), now = Date.now();
       if (ms > now) throw err("The date of birth is in the future.", "जन्म की तिथि भविष्य में है।");
-      const r = C.janma(ms, A.pl, now - 86400000, 10), m = r.m;
+      const r = C.janma(ms, A.pl, now, 10), m = r.m;
       const howTxt = { nakshatra: ["On this day the tithi of birth meets the birth star.", "इस दिन जन्म-तिथि और जन्म-नक्षत्र साथ हैं।"], sunrise: ["The tithi holds at sunrise.", "सूर्योदय पर तिथि है।"],
         short: ["The tithi holds at sunrise for less than three muhurtas, so the day before is taken.", "सूर्योदय पर तिथि तीन मुहूर्त से कम है, इसलिए पहला दिन लिया गया।"], one: ["The tithi falls within this one day.", "तिथि इसी एक दिन में है।"], start: ["", ""] };
       const items = r.list.map((x) => `<li><span class="sk-d">${fdate(x)}</span>${howTxt[x.how][0] ? `<small>${Lh(howTxt[x.how][0], howTxt[x.how][1])}${x.adhikaYear ? " " + Lh("A leap month of the same name falls this year; the birthday is in the regular month.", "इस वर्ष इसी नाम का अधिक मास है; जन्मदिन शुद्ध मास में।") : ""}</small>` : ""}</li>`).join("");
