@@ -10,7 +10,7 @@
     json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
   };
-  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "bookmarks"];
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "japadays", "bookmarks", "sadhana"];   // never "sadhana:local"
   let syncSoon = () => {};
   const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
   const T = (en, hi) => (lang() === "hi" ? hi : en);
@@ -342,7 +342,7 @@
       const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
       const dlg = document.createElement("dialog"); dlg.className = "paath"; dlg.setAttribute("aria-label", T("Paath mode", "पाठ मोड"));
       dlg.innerHTML = `<div class="pm"><div class="pm-bar" aria-hidden="true"><i></i></div>
-        <div class="pm-top"><span class="pm-title">${Lh(esc(rw.dataset.titleEn), esc(rw.dataset.titleHi))}</span><span><button type="button" class="tbtn" data-r="smaller" aria-label="${T("Smaller text", "छोटे अक्षर")}">A−</button><button type="button" class="tbtn" data-r="bigger" aria-label="${T("Larger text", "बड़े अक्षर")}">A+</button><button type="button" class="x" data-pm-close aria-label="${T("Close", "बन्द करें")}">×</button></span></div>
+        <div class="pm-top"><span class="pm-title">${Lh(esc(rw.dataset.titleEn), esc(rw.dataset.titleHi))}</span><span><button type="button" class="tbtn" data-r="smaller" aria-label="${T("Smaller text", "छोटे अक्षर")}">${Lh("A−", "अ−")}</button><button type="button" class="tbtn" data-r="bigger" aria-label="${T("Larger text", "बड़े अक्षर")}">${Lh("A+", "अ+")}</button><button type="button" class="x" data-pm-close aria-label="${T("Close", "बन्द करें")}">×</button></span></div>
         <div class="pm-stage" tabindex="-1" aria-live="polite"></div>
         <div class="pm-foot"><button type="button" class="btn" data-pm-prev>${Lh("Previous", "पिछला")}</button><span class="pm-n"></span><button type="button" class="btn primary" data-pm-next>${Lh("Next", "अगला")}</button></div></div>`;
       document.body.appendChild(dlg);
@@ -663,7 +663,10 @@
   paintAcct();
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
-    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) } };
+    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) },
+      sadhana: window.Sadhana ? window.Sadhana.merge(a.sadhana, b.sadhana) : (a.sadhana || b.sadhana || {}), japadays: {} };
+    // japadays: { date: { mantraId: count } }, merged per date per mantra by the larger count
+    for (const src of [a.japadays || {}, b.japadays || {}]) for (const [d, ids] of Object.entries(src)) { out.japadays[d] = out.japadays[d] || {}; for (const [id, v] of Object.entries(ids || {})) out.japadays[d][id] = Math.max(+v || 0, out.japadays[d][id] || 0); }
     for (const [k, v] of Object.entries(a.bookmarks || {})) if (!out.bookmarks[k] || (v.t || 0) >= (out.bookmarks[k].t || 0)) out.bookmarks[k] = v;
     for (const [k, v] of Object.entries(a.paath || {})) out.paath[k] = Math.max(v, out.paath[k] || 0);
     for (const [k, v] of Object.entries(a.japalog || {})) out.japalog[k] = Math.max(v, out.japalog[k] || 0);
