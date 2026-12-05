@@ -115,7 +115,10 @@
     function monthly() {
       $$("[data-vrata]").forEach((row) => {
         let v = $(".vnext", row); if (!v) { v = document.createElement("span"); v.className = "vnext"; row.appendChild(v); }
-        const next = P.nextVrata(KEY, row.dataset.vrata, Date.now());
+        // the same days as /vrat/, the home page and the calendars (Panchang.events); nextVrata only without it
+        let next = [];
+        if (typeof P.events === "function") { try { const l = P.local(place(), Date.now()), from = Date.UTC(l.y, l.m - 1, l.d) - 14 * 3600e3; next = P.events(KEY, from, from + 75 * DAY).filter((e) => e.id === row.dataset.vrata).slice(0, 3); } catch (e) { next = []; } }
+        if (!next.length) next = P.nextVrata(KEY, row.dataset.vrata, Date.now());
         v.innerHTML = next.length ? `${Lh("Next: ", "अगली: ")}${next.map((x) => dateL(D(x.y, x.m, x.d))).join(Lh(", ", ", "))}` : "";
       });
     }
