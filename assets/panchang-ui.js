@@ -32,6 +32,11 @@
     const l = P.local(place(), ms), h12 = l.h % 12 || 12, mm = String(l.mi).padStart(2, "0");
     return Lh(`${h12}:${mm} ${l.h < 12 ? "am" : "pm"}`, `${N(String(l.h).padStart(2, "0"))}:${N(mm)}`);
   }
+  // a span of time: "9:35–10:53 am", "11:40 am–1:02 pm"; Hindi in 24-hour time
+  function rangeL(a, b) {
+    const x = P.local(place(), a), y = P.local(place(), b), f = (l) => `${l.h % 12 || 12}:${String(l.mi).padStart(2, "0")}`, ap = (l) => (l.h < 12 ? "am" : "pm"), g = (l) => `${N(String(l.h).padStart(2, "0"))}:${N(String(l.mi).padStart(2, "0"))}`;
+    return Lh(ap(x) === ap(y) ? `${f(x)}–${f(y)} ${ap(y)}` : `${f(x)} ${ap(x)}–${f(y)} ${ap(y)}`, `${g(x)}–${g(y)}`);
+  }
   const dtL = (ms) => { const l = P.local(place(), ms); return Lh(`${l.d} ${MON[l.m - 1][0]}, `, `${N(l.d)} ${MON[l.m - 1][1]}, `) + timeL(ms); };
   const tzL = () => {
     const p = place();
@@ -58,6 +63,7 @@
   /* ---------- festivals page ---------- */
   function festivalsPage(root) {
     const sel = $("[data-place]", root), now = $("[data-pnow]", root), months = $(".months");
+    try { const l = P.local(place(), Date.now()), s = P.sun(place(), l.y, l.m, l.d); if (MS.sky && s.sr && s.ss) MS.sky.update(s.sr, s.ss); } catch (e) { /* ignore */ }
     if (!months) return;
     const articles = {}; $$(".fest", months).forEach((a) => { articles[a.id] = a; });
     // a holder for the dated list; the static month list stays as the fallback and is emptied into it
@@ -114,20 +120,92 @@
     document.addEventListener("langchange", () => { if (now) now.innerHTML = `<b>${Lh("Today", "आज")}</b> ${todayLine()}`; });
   }
 
-  /* ---------- home ---------- */
+  /* ---------- home: the leaf of today's panchang, the masthead's lunar date, the days ahead, the moon ----------
+     Uses Panchang.day() / Panchang.events() where the engine has them, otherwise Panchang.now(), sun(), festivals(), nextVrata(). */
+  const WDL = [["Sunday", "रविवार"], ["Monday", "सोमवार"], ["Tuesday", "मंगलवार"], ["Wednesday", "बुधवार"], ["Thursday", "गुरुवार"], ["Friday", "शुक्रवार"], ["Saturday", "शनिवार"]];
+  const VRATA_IDS = ["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"];
+  const keyOf = (x) => Date.UTC(x.y, x.m - 1, x.d);
+  // Rahu kaal: the day from sunrise to sunset in eight parts; the part by weekday (Sun 8, Mon 2, Tue 7, Wed 5, Thu 6, Fri 4, Sat 3), as in printed panchangs
+  const rahuOf = (sr, ss, wd) => { const p = (ss - sr) / 8, i = [7, 1, 6, 4, 5, 3, 2][wd]; return [sr + i * p, sr + (i + 1) * p]; };
+  // Vikram Samvat begins at Chaitra Shukla Pratipada (amanta new year); Shaka = Vikram - 135
+  const samvatOf = (l, n) => { if (n.masa == null) return null; const a = n.p === "K" ? (n.masa + 11) % 12 : n.masa; const v = l.m <= 4 && a >= 8 ? l.y + 56 : l.y + 57; return { vikram: v, shaka: v - 135 }; };
+  function fallbackDay(l) {
+    const pl = place(), s = P.sun(pl, l.y, l.m, l.d), nx = new Date(Date.UTC(l.y, l.m - 1, l.d) + DAY), s2 = P.sun(pl, nx.getUTCFullYear(), nx.getUTCMonth() + 1, nx.getUTCDate());
+    const at = s.sr || Date.now(), n = P.now(KEY, at), tithi = [{ n: n.tithi, p: n.p, k: n.k, en: n.tithiEn, hi: n.tithiHi, start: n.start, end: n.end }];
+    if (n.end && s2.sr && n.end < s2.sr) { const m = P.now(KEY, n.end + 60000); tithi.push({ n: m.tithi, p: m.p, k: m.k, en: m.tithiEn, hi: m.tithiHi, start: m.start, end: m.end }); }
+    return { y: l.y, m: l.m, d: l.d, wd: l.wd, sunrise: s.sr, sunset: s.ss, nextSunrise: s2.sr, tithi, nakshatra: [{ i: n.nak, en: n.nakEn, hi: n.nakHi, end: null }],
+      masa: n.masa == null ? null : { i: n.masa, en: P.MASA[n.masa][0], hi: P.MASA[n.masa][1], adhika: n.adhika }, paksha: n.p, samvat: samvatOf(l, n),
+      muhurta: s.sr && s.ss ? { rahu: rahuOf(s.sr, s.ss, l.wd) } : {}, events: null };
+  }
+  function eventsBetween(fromMs, toMs, names) {
+    if (typeof P.events === "function") { try { return P.events(KEY, fromMs, toMs); } catch (e) { /* fall back */ } }
+    const out = [];
+    for (const e of P.festivals(KEY, fromMs, toMs)) if (names.fest[e.id]) out.push({ id: e.id, kind: "festival", y: e.y, m: e.m, d: e.d, href: "/festivals/#" + e.id });
+    for (const id of VRATA_IDS) for (const x of P.nextVrata(KEY, id, fromMs)) if (keyOf(x) <= toMs) out.push({ id, kind: "vrat", y: x.y, m: x.m, d: x.d, href: "/vrat/#" + id });
+    return out.sort((a, b) => keyOf(a) - keyOf(b));
+  }
+  const evName = (e, names) => { const f = (e.kind === "festival" ? names.fest[e.id] : names.vrata[e.id]) || {}; return Lh(esc(e.en || f.en || e.id), esc(e.hi || f.hi || e.id)); };
+  const kindL = (k) => (k === "festival" ? Lh("festival", "पर्व") : k === "sankranti" ? Lh("sankranti", "संक्रान्ति") : Lh("vrat", "व्रत"));
+  // the Moon, drawn at its phase (Moon minus Sun elongation, 0 to 360) and placed by its altitude and azimuth
+  function moonSVG(e, south) {
+    const r = 12, c = 13, rx = Math.abs(r * Math.cos((e * Math.PI) / 180)).toFixed(2), wax = e < 180, gib = e > 90 && e < 270;
+    const d = `M${c} ${c - r}A${r} ${r} 0 0 ${wax ? 1 : 0} ${c} ${c + r}A${rx} ${r} 0 0 ${wax ? (gib ? 1 : 0) : (gib ? 0 : 1)} ${c} ${c - r}Z`;
+    return `<svg viewBox="0 0 26 26"${south ? ' style="transform:scaleX(-1)"' : ""}><circle cx="13" cy="13" r="12" fill="#fff6dd" fill-opacity=".14" stroke="#fff6dd" stroke-opacity=".25" stroke-width=".6"/><path d="${d}" fill="#f6ebcc"/></svg>`;
+  }
+  function placeMoon(sr, ss) {
+    const el = $("[data-sky-body]"), A = window.Astronomy, now = Date.now();
+    if (!el || !A || (sr && ss && now >= sr && now <= ss)) return;
+    try {
+      const pl = place(), obs = new A.Observer(pl.lat, pl.lon, 0), t = new Date(now);
+      const eq = A.Equator(A.Body.Moon, t, obs, true, true), hor = A.Horizon(t, obs, eq.ra, eq.dec, "normal");
+      if (hor.altitude < 2) { el.hidden = true; return; }
+      let x = Math.min(0.97, Math.max(0.03, (hor.azimuth - 90) / 180)); if (pl.lat < 0) x = 1 - x;
+      el.className = "sky-body moon"; el.innerHTML = moonSVG(A.MoonPhase(t), pl.lat < 0); el.hidden = false;
+      el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";
+    } catch (e) { /* no moon then */ }
+  }
   function home() {
-    const box = $("#fest-next"); if (!box) return;
-    const data = (() => { try { return JSON.parse($("#page-data").textContent).fest; } catch (e) { return null; } })();
-    if (!data) return;
-    const by = {}; data.forEach((f) => { by[f.id] = f; });
-    const list = upcoming().filter((e) => by[e.id]).slice(0, 5);
-    if (list.length) box.innerHTML = list.map((e) => {
-      const f = by[e.id], dd = daysFromNow(e.y, e.m, e.d), d = D(e.y, e.m, e.d);
-      const when = dd === 0 ? Lh("today", "आज") : dd === 1 ? Lh("tomorrow", "कल") : dateL(d);
-      return `<a class="fest-row" href="/festivals/#${f.id}" style="--god:${f.color}"><b>${Lh(esc(f.en), esc(f.hi))}</b><span>${when}</span></a>`;
-    }).join("");
-    const tm = $(".today-main h2");
-    if (tm && !$(".ptoday")) { const p = document.createElement("p"); p.className = "ptoday"; p.innerHTML = todayLine(); tm.after(p); }
+    const leaf = $(".leaf[data-panchang]"); if (!leaf) return;
+    const pd = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return {}; } })();
+    const names = { fest: {}, vrata: pd.vrata || {} }; (pd.fest || []).forEach((f) => { names.fest[f.id] = f; });
+    const pl = place(), l = P.local(pl, Date.now());
+    let d = null;
+    if (typeof P.day === "function") { try { d = P.day(KEY, l.y, l.m, l.d); } catch (e) { d = null; } }
+    if (!d) d = fallbackDay(l);
+    const sr = d.sunrise, ss = d.sunset, mu = d.muhurta || {};
+    if (MS.sky && sr && ss) MS.sky.update(sr, ss, mu.brahma || null);
+    const nextSr = d.nextSunrise || (sr ? sr + DAY : null);
+    const until = (ms) => { if (!ms) return ""; const x = P.local(pl, ms), other = keyOf(x) !== keyOf(l); return Lh("until ", "") + (other ? Lh(`${x.d} ${MON[x.m - 1][0]}, `, `${N(x.d)} ${MON[x.m - 1][1]}, `) : "") + timeL(ms) + Lh("", " तक"); };
+    const pk = (p) => (p === "S" ? Lh("Shukla ", "शुक्ल ") : Lh("Krishna ", "कृष्ण "));
+    const t0 = d.tithi[0], t1 = d.tithi[1], n0 = d.nakshatra && d.nakshatra[0];
+    const set = (k, h) => { const el = $(`[data-l="${k}"]`, leaf); if (el) el.innerHTML = h; };
+    set("tithi", `<b>${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}</b><small>${t0.end && nextSr && t0.end < nextSr ? until(t0.end) + (t1 ? `, ${Lh("then ", "फिर ")}${Lh(esc(t1.en), esc(t1.hi))}` : "") : Lh("all day", "पूरे दिन")}</small>`);
+    set("nak", n0 ? `<b>${Lh(esc(n0.en), esc(n0.hi))}</b><small>${n0.end ? until(n0.end) : "&nbsp;"}</small>` : "");
+    set("sun", sr ? `<b>${timeL(sr)}</b><small>${Lh("Sunset ", "सूर्यास्त ")}${ss ? timeL(ss) : ""}</small>` : `<b>${Lh("None today", "आज नहीं")}</b>`);
+    set("rahu", mu.rahu ? `<b>${rangeL(mu.rahu[0], mu.rahu[1])}</b><small>${tzL()}</small>` : "");
+    // today's observances, or the next one
+    const today = keyOf(l);
+    const ahead = eventsBetween(Date.now() - DAY / 2, Date.now() + 75 * DAY, names).filter((e) => keyOf(e) >= today);
+    const todays = (d.events && d.events.length ? d.events : ahead.filter((e) => keyOf(e) === today));
+    const link = (e) => `<a href="${e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id}">${evName(e, names)}</a> <span class="k">${kindL(e.kind)}</span>`;
+    const nxt = ahead.find((e) => keyOf(e) > today);
+    set("obs", `<b>${Lh("Today", "आज")}</b> ` + (todays.length ? todays.map(link).join(" ") : `<span>${Lh("No vrat or festival.", "कोई व्रत या पर्व नहीं।")}</span>` + (nxt ? ` <span class="k">${Lh("Next:", "अगला:")}</span> ${link(nxt)} <span class="k">${keyOf(nxt) - today === DAY ? Lh("tomorrow", "कल") : dateL(D(nxt.y, nxt.m, nxt.d))}</span>` : "")));
+    // masthead: weekday and date at the place, the lunar date and the samvat
+    const q = (s) => $(s), adh = d.masa && d.masa.adhika ? Lh("Adhika ", "अधिक ") : "";
+    if (q("[data-wd]")) q("[data-wd]").innerHTML = Lh(WDL[l.wd][0], WDL[l.wd][1]);
+    if (q("[data-gdate]")) q("[data-gdate]").innerHTML = Lh(`${l.d} ${MONL[l.m - 1]} ${l.y}`, `${N(l.d)} ${MON[l.m - 1][1]} ${N(l.y)}`);
+    if (q("[data-lunar]")) q("[data-lunar]").innerHTML = d.masa ? `${adh}${Lh(esc(d.masa.en), esc(d.masa.hi))} ${pk(d.paksha || t0.p)}${Lh(esc(t0.en), esc(t0.hi))}` : `${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}`;
+    if (q("[data-samvat]") && d.samvat) q("[data-samvat]").innerHTML = Lh(`Vikram Samvat ${d.samvat.vikram}`, `विक्रम संवत् ${N(d.samvat.vikram)}`);
+    $$("[data-place-name]").forEach((x) => { x.innerHTML = Lh(esc(pl.en), esc(pl.hi)); });
+    // the days ahead
+    const list = $("[data-coming]");
+    if (list) {
+      const rows = ahead.filter((e) => keyOf(e) > today).filter((e, i, a) => a.findIndex((x) => x.id === e.id && keyOf(x) === keyOf(e)) === i).slice(0, 8);
+      list.innerHTML = rows.map((e) => { const dd = daysFromNow(e.y, e.m, e.d), dt = D(e.y, e.m, e.d);
+        return `<li><a href="${e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id}"><span class="cdate"><b>${Lh(e.d, N(e.d))}</b><span>${Lh(MON[e.m - 1][0], MON[e.m - 1][1])}</span><span>${Lh(WD[dt.wd][0], WD[dt.wd][1])}</span></span><span class="cname"><b>${evName(e, names)}</b><small>${kindL(e.kind)} · ${dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`)}</small></span></a></li>`; }).join("");
+    }
+    placeMoon(sr, ss);
+    setInterval(() => placeMoon(sr, ss), 5 * 60000);
   }
 
   const page = $("[data-panchang]");

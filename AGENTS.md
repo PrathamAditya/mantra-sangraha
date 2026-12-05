@@ -21,14 +21,27 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    YouTube channel names are shown in English mode only; the video popup title uses `data-yt-label-hi`.
 2. **No AI "slop" in design or copy.** No emoji, gimmick animations, flowery or marketing copy, em-dash-heavy prose. Plain,
    short, accurate wording. Flat, quiet design.
-3. **It must feel religious, calm and soothing** (owner, 1 Dec 2026, asked twice). The design language is built from Hindu
-   sacred art, not generic web UI: maroon-and-gold *sanctum* bands at the top of pages (brocade dots, lamp-light from
-   below, a scalloped canopy edge), a marigold-and-mango-leaf *toran* and a lit *diya* on the home page, the invocation
-   ॥ श्री गणेशाय नमः ॥ above the home title and ॥ ॐ ॥ above page titles, Sanskrit section names between dandas,
-   deities in arched *shrine niches*, verses on a *pothi* manuscript leaf with double red margin rules, a temple-night
-   footer closing with the Shanti mantra. Palette: sandalwood/ivory paper, kumkum red, saffron, temple gold (tokens on
-   :root, `--temple*`). Motion is limited to the diya flame (off with reduced motion); hovers change colour only.
-   The full-width bands are pseudo-elements sized `calc(50% - 50vw)`; html/body use `overflow-x: clip`.
+3. **It must feel religious, calm and soothing** (owner, 1 Dec 2026, asked twice). The design (Dec 2026, "sacred time") is
+   built from Hindu sacred art and the panchang, not generic web UI. Every page title sits in a **sky band** that shows the sky
+   of the visitor's moment, a still image in four phases: `dawn` (Brahma muhurta, indigo with a thin saffron horizon), `day`
+   (sandal and gold), `dusk` (sandhya, vermilion into gold), `night` (indigo-maroon with fixed stars). `html[data-sky]` is set by
+   the inline INIT script before first paint from the sunrise/sunset cached in localStorage `sun` (written by app.js
+   `MS.sky.update()` wherever the panchang engine runs), else from the clock; app.js re-checks every minute and cross-fades once
+   on a change (not with reduced motion). `?sky=dawn|day|dusk|night` forces a phase for checking. `page()` wraps the crumbs and the
+   first `.page-head`/`.read-head` of every page in `<div class="sky">` (`skyWrap`); the band ends in a gold-and-kumkum double rule.
+   Text on every band passes WCAG AA in all phases, light and dark (checked with a script; keep it so when changing colours).
+   Home is **Today (आज)**: a masthead with ॥ श्री गणेशाय नमः ॥, the weekday, the lunar date and Vikram Samvat over the sun's arc
+   (the Moon, at its real phase and position, at night) and a lit diya on the horizon; then a panchang *leaf* (double red rule:
+   tithi, nakshatra, sunrise, Rahu kaal, today's vrat/festival), Now (part of the day and its shloka), the sadhana widget,
+   the deity of the weekday, the Gita verse of the day, vrats and festivals ahead, and a doorway to the library.
+   Elsewhere: ॥ ॐ ॥ above page titles, Sanskrit section names between dandas, deities in arched niches framed by a thin gold
+   line, verses on a *pothi* leaf with double red margin rules, Paath mode (one stanza at a time, full screen), a night
+   footer closing with the Shanti mantra. Palette: paper (light) or night indigo (dark, designed, not inverted); kumkum red,
+   saffron and temple gold. Type: Sanskrit and verse in **Tiro Devanagari Hindi** (`--display`, assets/fonts/tiro-deva.woff2,
+   OFL, subset), Hindi prose in Noto Serif Devanagari (`--dev`, also first in `--sans`), English in EB Garamond (`--serif`);
+   rem sizes grow 6% in Hindi mode. Flat bordered surfaces, modest radius, no shadows or gradients outside the sky; no emoji,
+   no animation other than the one sky cross-fade; hovers change colour only. Full-width bands use `calc(50% - 50vw)`;
+   html/body have `overflow-x: clip`.
 4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
    New pages go into a group so they appear in the menu, footer and home page automatically.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
