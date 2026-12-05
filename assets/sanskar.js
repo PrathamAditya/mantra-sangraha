@@ -34,17 +34,18 @@
   const DAY = 86400000, MIN = 60000;
 
   /* ---------- name syllables (shatapada chakra) ---------- */
-  // In the order of the chakra, from Krittika, with Abhijit (28 stars x 4 padas). Regular syllables as the verse quoted in the
-  // Piyushadhara on Muhurta Chintamani 5.11 spells them (long vowels: चूचेचोला, लीलूलेलो, मामीमूमे ...; short where the print has
-  // them: वु, कु, गु); the twelve extra letters (after कु पु भु दु) as Narapati's Svarodaya gives them, without a vowel sign
-  // ("कुघङच्छ ... पुषणठ ... भुधफढ ... दुथझञ", shatapada chakra vv. 4-6). Check: the same table results from Narapati's rule
-  // (groups अ व क ह ड, म ट प र त, न य भ ज ख, ग स द च ल with the vowels a i u e o, the extra letters after the u-syllables).
+  // In the order of the chakra, from Krittika, with Abhijit (28 stars x 4 padas). The consonants and vowels are those of Narapati's
+  // rule (groups अ व क ह ड, म ट प र त, न य भ ज ख, ग स द च ल with the vowels a i u e o, and the extra letters घ ङ छ, ष ण ठ, ध फ ढ,
+  // थ झ ञ after कु पु भु दु, shatapada chakra vv. 3-8), the same as the verse in the Piyushadhara on Muhurta Chintamani 5.11
+  // ("चूचेचोला पदेऽश्विभे लीलूलेलो यमस्य भे ..."). Vowel length (कु/कू, ध/धा) is not settled by the prints read (the verse lengthens
+  // vowels for the metre, Narapati writes them short, and the OCR of both is unsure there), so the spelling is the one the kundli
+  // page already uses (kundli.js AKSHAR): the two pages show the same syllables.
   const CHAKRA = [
-    ["krittika", "अ इ उ ए", "A I U E"], ["rohini", "ओ वा वी वु", "O Va Vi Vu"], ["mrigashira", "वे वो का की", "Ve Vo Ka Ki"], ["ardra", "कु घ ङ छ", "Ku Gha Nga Chha"],
-    ["punarvasu", "के को हा ही", "Ke Ko Ha Hi"], ["pushya", "हू हे हो डा", "Hu He Ho Da"], ["ashlesha", "डी डू डे डो", "Di Du De Do"], ["magha", "मा मी मू मे", "Ma Mi Mu Me"],
+    ["krittika", "अ इ उ ए", "A I U E"], ["rohini", "ओ वा वी वू", "O Va Vi Vu"], ["mrigashira", "वे वो का की", "Ve Vo Ka Ki"], ["ardra", "कु घ ङ छ", "Ku Gha Nga Chha"],
+    ["punarvasu", "के को हा ही", "Ke Ko Ha Hi"], ["pushya", "हु हे हो डा", "Hu He Ho Da"], ["ashlesha", "डी डू डे डो", "Di Du De Do"], ["magha", "मा मी मू मे", "Ma Mi Mu Me"],
     ["pphalguni", "मो टा टी टू", "Mo Ta Ti Tu"], ["uphalguni", "टे टो पा पी", "Te To Pa Pi"], ["hasta", "पू ष ण ठ", "Pu Sha Na Tha"], ["chitra", "पे पो रा री", "Pe Po Ra Ri"],
     ["swati", "रू रे रो ता", "Ru Re Ro Ta"], ["vishakha", "ती तू ते तो", "Ti Tu Te To"], ["anuradha", "ना नी नू ने", "Na Ni Nu Ne"], ["jyeshtha", "नो या यी यू", "No Ya Yi Yu"],
-    ["mula", "ये यो भा भी", "Ye Yo Bha Bhi"], ["pashadha", "भू ध फ ढ", "Bhu Dha Pha Dha"], ["uashadha", "भे भो जा जी", "Bhe Bho Ja Ji"], ["abhijit", "जू जे जो खा", "Ju Je Jo Kha"],
+    ["mula", "ये यो भा भी", "Ye Yo Bha Bhi"], ["pashadha", "भू धा फा ढा", "Bhu Dha Pha Dha"], ["uashadha", "भे भो जा जी", "Bhe Bho Ja Ji"], ["abhijit", "जू जे जो खा", "Ju Je Jo Kha"],
     ["shravana", "खी खू खे खो", "Khi Khu Khe Kho"], ["dhanishta", "गा गी गु गे", "Ga Gi Gu Ge"], ["shatabhisha", "गो सा सी सू", "Go Sa Si Su"], ["pbhadrapada", "से सो दा दी", "Se So Da Di"],
     ["ubhadrapada", "दू थ झ ञ", "Du Tha Jha Nya"], ["revati", "दे दो चा ची", "De Do Cha Chi"], ["ashvini", "चू चे चो ला", "Chu Che Cho La"], ["bharani", "ली लू ले लो", "Li Lu Le Lo"]
   ].map(([id, d, r]) => ({ id, d: d.split(" "), r: r.split(" ") }));
