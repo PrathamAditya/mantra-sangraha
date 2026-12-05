@@ -1,5 +1,5 @@
 /* Calendar logic for reminders, shared by three callers:
-   - pages/reminders.mjs at build time (through vm): writes the calendar files public/cal/<place>-<lang>-<variant>.ics
+   - pages/reminders.mjs at build time: every city's events, written compactly to public/cal/data/ (worker/ics.js formats them)
    - assets/reminders.js on /reminders/: the preview, and the notification schedule of a browser that subscribes
    - assets/reminders-sync.js on other pages: renews that schedule once a month
    Needs window.Astronomy, window.Kundli and window.Panchang (assets/vendor/astronomy.min.js, kundli.js, panchang.js), and
@@ -24,7 +24,7 @@
     sankranti: { en: "Sankranti", hi: "संक्रान्ति" }
   };
   const ORDER = Object.keys(GROUPS);
-  // the calendar files published for every city: the main days, everything, and single kinds of day
+  // named sets of kinds; worker/ics.js serves /cal/<city>-<lang>-<variant>.ics for these
   const VARIANTS = { main: ["festivals", "ekadashi", "purnima", "amavasya"], all: ORDER.slice(),
     festivals: ["festivals"], ekadashi: ["ekadashi"], purnima: ["purnima"], amavasya: ["amavasya"], pradosh: ["pradosh"],
     sankashti: ["sankashti"], chaturthi: ["chaturthi"], shivratri: ["shivratri"], sankranti: ["sankranti"] };
@@ -204,16 +204,10 @@
   const MON = [["Jan", "जनवरी"], ["Feb", "फ़रवरी"], ["Mar", "मार्च"], ["Apr", "अप्रैल"], ["May", "मई"], ["Jun", "जून"], ["Jul", "जुलाई"], ["Aug", "अगस्त"], ["Sep", "सितम्बर"], ["Oct", "अक्टूबर"], ["Nov", "नवम्बर"], ["Dec", "दिसम्बर"]];
   const devNum = (s) => String(s).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
   const pad = (n) => String(n).padStart(2, "0");
+  const dateVal = (y, m, d) => `${y}${pad(m)}${pad(d)}`;
   function fmtDay(y, m, d, hi) { const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return hi ? `${WD[wd][1]} ${devNum(d)} ${MON[m - 1][1]}` : `${WD[wd][0]} ${d} ${MON[m - 1][0]}`; }
   function fmtTime(pl, ms, hi) { const l = P().local(pl, ms); return hi ? devNum(`${pad(l.h)}:${pad(l.mi)}`) : `${l.h % 12 || 12}:${pad(l.mi)} ${l.h < 12 ? "am" : "pm"}`; }
   const fmtDT = (pl, ms, hi) => { const l = P().local(pl, ms); return `${fmtDay(l.y, l.m, l.d, hi)}, ${fmtTime(pl, ms, hi)}`; };
-  // the zone's short name at that moment (so summer time is right): IST, EST, GMT+1 ...
-  function tzLabel(pl, hi, ms) {
-    if (pl.tz === "Asia/Kolkata") return hi ? "भारतीय समय" : "IST";
-    if (hi) return "स्थानीय समय";
-    try { return new Intl.DateTimeFormat("en-US", { timeZone: pl.tz, timeZoneName: "short" }).formatToParts(new Date(ms)).find((x) => x.type === "timeZoneName").value.replace(/^GMT\+0$/, "GMT"); }
-    catch (e) { return pl.tz; }
-  }
   const masaName = (e, hi) => (e.masa == null ? "" : (e.adhika ? (hi ? "अधिक " : "Adhika ") : "") + P().MASA[e.masa][hi ? 1 : 0]);
   // the name: the engine's; full and new moons get their month, as almanacs print them (e.g. Margashirsha Purnima)
   function summary(e, hi) {
@@ -230,74 +224,6 @@
     const t = P().tithiName(n);
     return hi ? t.hi : t.en;
   }
-  // the description of a calendar event (without the link)
-  function details(e, pl, hi) {
-    const L = [], tz = tzLabel(pl, hi, e.start || e.ms || key(e));
-    if (e.group === "sankranti" || (e.ms && !e.start)) {
-      const sign = K().SIGNS[e.sign != null ? e.sign : 9];
-      L.push(hi ? `सूर्य का ${sign[2]} राशि (निरयण) में प्रवेश: ${fmtDT(pl, e.ms, true)} (${tz})। सूर्यास्त के बाद हो तो अगला दिन दिया गया है।`
-        : `The Sun enters sidereal ${sign[1]} on ${fmtDT(pl, e.ms, false)} (${tz}). If that is after sunset, the next day is given.`);
-    } else if (e.start && e.end) {
-      const paksha = e.p === "S" ? (hi ? "शुक्ल" : "Shukla") : e.p === "K" ? (hi ? "कृष्ण" : "Krishna") : "";
-      const tname = e.group === "festivals" ? [masaName(e, hi), paksha, tithiOf(e, hi)].filter(Boolean).join(" ")
-        : e.group === "purnima" || e.group === "amavasya" ? [masaName(e, hi), tithiOf(e, hi)].filter(Boolean).join(" ") : tithiOf(e, hi);
-      L.push(hi ? `${tname} तिथि: ${fmtDT(pl, e.start, true)} से ${fmtDT(pl, e.end, true)} तक (${tz})।`
-        : `${tname} tithi: ${fmtDT(pl, e.start, false)} to ${fmtDT(pl, e.end, false)} (${tz}).`);
-      if (e.group !== "festivals" && e.group !== "purnima" && e.group !== "amavasya" && e.masa != null)
-        L.push(hi ? `${masaName(e, true)} मास, ${e.p === "S" ? "शुक्ल" : "कृष्ण"} पक्ष।` : `${masaName(e, false)} month, ${e.p === "S" ? "Shukla" : "Krishna"} paksha.`);
-    }
-    if (e.until) L.push(hi ? `यह मास ${fmtDay(e.until.y, e.until.m, e.until.d, true)} तक चलता है।` : `The month runs to ${fmtDay(e.until.y, e.until.m, e.until.d, false)}.`);
-    if (e.dahan) L.push(hi ? `होलिका दहन एक दिन पहले, ${fmtDay(e.dahan.y, e.dahan.m, e.dahan.d, true)} को।` : `Holika Dahan is the evening before, ${fmtDay(e.dahan.y, e.dahan.m, e.dahan.d, false)}.`);
-    if (e.alt) L.push(hi ? `भद्रा मध्यरात्रि के बाद तक रहती है, इसलिए कुछ पंचांगों में होलिका दहन ${fmtDay(e.alt.dahan.y, e.alt.dahan.m, e.alt.dahan.d, true)} को और होली ${fmtDay(e.alt.holi.y, e.alt.holi.m, e.alt.holi.d, true)} को है।`
-      : `Bhadra lasts past midnight, so some almanacs give Holika Dahan on ${fmtDay(e.alt.dahan.y, e.alt.dahan.m, e.alt.dahan.d, false)} and Holi on ${fmtDay(e.alt.holi.y, e.alt.holi.m, e.alt.holi.d, false)}.`);
-    if (e.parana && e.parana.y) {
-      const pd = fmtDay(e.parana.y, e.parana.m, e.parana.d, hi);
-      const pt = e.parana.start && e.parana.end ? (hi ? `, ${fmtTime(pl, e.parana.start, true)} से ${fmtTime(pl, e.parana.end, true)} तक` : `, ${fmtTime(pl, e.parana.start, false)} to ${fmtTime(pl, e.parana.end, false)}`) : "";
-      L.push(hi ? `पारण: ${pd}${pt} (${tz})।` : `Parana (breaking the fast): ${pd}${pt} (${tz}).`);
-    }
-    return L;
-  }
-
-  /* ---------- calendar files (RFC 5545) ---------- */
-  const icsText = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-  const utf8len = (ch) => { const c = ch.codePointAt(0); return c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; };
-  // fold a content line at 75 octets, never inside a UTF-8 sequence; continuation lines start with one space
-  function fold(line) {
-    let n = 0; for (const ch of line) n += utf8len(ch);
-    if (n <= 75) return line;
-    const out = []; let cur = ""; n = 0;
-    for (const ch of line) {
-      const b = utf8len(ch);
-      if (n + b > 75) { out.push(cur); cur = " "; n = 1; }
-      cur += ch; n += b;
-    }
-    out.push(cur);
-    return out.join("\r\n");
-  }
-  const stamp = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const dateVal = (y, m, d) => `${y}${pad(m)}${pad(d)}`;
-  const nextDate = (y, m, d) => { const n = new Date(Date.UTC(y, m - 1, d) + DAY); return dateVal(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate()); };
-  // UIDs depend only on the kind of day, its date, the city and the language, so a rebuilt file updates events in place
-  function buildICS({ list, pl, placeKey, placeName, lang, variant, groups, now, url }) {
-    const hi = lang === "hi";
-    const calName = hi ? `मन्त्र संग्रह · ${placeName}` : `Mantra Sangraha · ${placeName}`;
-    const desc = hi ? `${groups.map((g) => GROUPS[g].hi).join(", ")}: ${placeName} के लिए मन्त्र संग्रह की गणना। स्थानीय पंचांगों में एक दिन का अन्तर हो सकता है। ${SITE}/reminders/`
-      : `${groups.map((g) => GROUPS[g].en).join(", ")}, calculated for ${placeName} by Mantra Sangraha. Local almanacs can differ by a day. ${SITE}/reminders/`;
-    const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AmoebaX//Mantra Sangraha//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      `NAME:${icsText(calName)}`, `X-WR-CALNAME:${icsText(calName)}`, `DESCRIPTION:${icsText(desc)}`, `X-WR-CALDESC:${icsText(desc)}`,
-      "REFRESH-INTERVAL;VALUE=DURATION:P1D", "X-PUBLISHED-TTL:P1D", `SOURCE;VALUE=URI:${url}`, `URL;VALUE=URI:${SITE}/reminders/`];
-    const seen = new Set();
-    for (const e of list) {
-      const day = dateVal(e.y, e.m, e.d), uid = `${e.id}-${day}-${placeKey}-${lang}@mantra.amoebax.in`;
-      if (seen.has(uid)) continue; seen.add(uid);
-      const text = details(e, pl, hi).concat(SITE + e.href).join("\n");
-      L.push("BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${stamp(now)}`, `DTSTART;VALUE=DATE:${day}`, `DTEND;VALUE=DATE:${nextDate(e.y, e.m, e.d)}`,
-        `SUMMARY:${icsText(summary(e, hi))}`, `DESCRIPTION:${icsText(text)}`, "TRANSP:TRANSPARENT", "END:VEVENT");
-    }
-    L.push("END:VCALENDAR");
-    return L.map(fold).join("\r\n") + "\r\n";
-  }
-  const feedPath = (placeKey, lang, variant) => `/cal/${placeKey}-${lang}-${variant}.ics`;
   // the published city nearest to a point (great-circle distance), for the calendar files
   function nearest(lat, lon) {
     const R = Math.PI / 180;
@@ -367,6 +293,6 @@
     return r;
   }
 
-  G.RemCal = { GROUPS, ORDER, VARIANTS, SITE, events, eventsRaw, pick, summary, details, tithiOf, buildICS, feedPath, nearest, schedule, sync,
+  G.RemCal = { GROUPS, ORDER, VARIANTS, SITE, events, eventsRaw, pick, summary, tithiOf, nearest, schedule, sync,
     fmtDay, fmtDT, devNum, localMidnight, REFRESH };
 })(typeof window !== "undefined" ? window : globalThis);

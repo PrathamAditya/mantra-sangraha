@@ -4,10 +4,11 @@
 // so nobody can be followed across days, and the hashes are deleted after two days. IPs are never stored.
 // Private dashboard: /stats?key=STATS_KEY   (JSON: /stats.json?key=STATS_KEY)
 // Accounts, saved kundlis and the place search live under /api/ (worker/api.js).
-// Opt-in push reminders live under /api/push/ (worker/push.js). The Worker runs no astronomy: calendar files (/cal/) are
-// static, built by pages/reminders.mjs, and each browser works out its own notices.
+// Opt-in push reminders live under /api/push/ (worker/push.js); calendar files /cal/*.ics are formatted by worker/ics.js
+// from event data the build writes to /cal/data/. The Worker runs no astronomy; each browser works out its own notices.
 import { api, apiCleanup } from "./api.js";
 import { pushApi, pushCron, pushCleanup } from "./push.js";
+import { cal } from "./ics.js";
 
 const CLEANUP_CRON = "30 0 * * *";   // daily, 06:00 IST; the other cron (every 15 minutes) sends push reminders
 
@@ -127,6 +128,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname.startsWith("/api/push/")) return pushApi(req, env, ctx, url);
     if (url.pathname.startsWith("/api/")) return api(req, env, ctx, url);
+    if (url.pathname.startsWith("/cal/") && url.pathname.endsWith(".ics")) return cal(req, env, ctx, url);
     if (url.pathname === "/stats" || url.pathname === "/stats/" || url.pathname === "/stats.json") return stats(env, url);
     if (url.pathname.startsWith("/audio/")) return audio(req, env);
     const res = await env.ASSETS.fetch(req);
