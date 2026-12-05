@@ -1,5 +1,5 @@
 {
- "source": "Drik Panchang (drikpanchang.com) festival pages, fetched 5 Dec 2026, for the place named (geoname id in the URL); dates as printed. Lists: Durga Puja calendar (Kolkata and New Delhi pages), Mahalaya Shraddha list, Diwali calendar (New Delhi), Dwadashi list (New Delhi).",
+ "source": "Drik Panchang (drikpanchang.com) festival pages, fetched 5 Dec 2026, for the place named (geoname id in the URL); dates as printed. Lists: Durga Puja calendar (Kolkata and New Delhi pages), Mahalaya Shraddha list, Diwali calendar (New Delhi), Dwadashi list (New Delhi). Regional month grids (Tamil 24 months, Malayalam 12) fetched 5 Dec 2026; after that Drik answered further requests with a challenge page, so the Bengali, Odia and Assamese month grids could not be fetched.",
  "festivals": {
   "raksha-bandhan": [
    {
@@ -627,7 +627,7 @@
   "malayalam": {
    "place": "thiruvananthapuram",
    "drikPlace": "Thiruvananthapuram, India",
-   "source": "Malayalam month calendar grids (2026) and Malayalam New Year page (2027)",
+   "source": "Malayalam month calendar grids (2026), Malayalam New Year page (Chingam 1, 2027) and Malayalam calendar page (Mandalakala begins = Vrischikam 1, 2027)",
    "starts": [
     "2026-01-15",
     "2026-02-13",
@@ -641,13 +641,14 @@
     "2026-10-18",
     "2026-11-17",
     "2026-12-16",
-    "2027-08-18"
+    "2027-08-18",
+    "2027-11-17"
    ]
   },
   "bengali": {
    "place": "kolkata",
    "drikPlace": "Kolkata, India",
-   "source": "Pohela Boishakh pages, Durga Puja calendar (Bengali dates), month grid July 2027",
+   "source": "Pohela Boishakh pages (Boishakh 1), Durga Puja calendar with Bengali dates (Kartik 1 2026, Ashshin 1 2027), month grid July 2027 (Shrabon 1); Rabindranath Tagore Jayanti on 25 Boishakh (9 May 2026 and 2027) agrees",
    "starts": [
     "2026-04-15",
     "2026-10-18",
