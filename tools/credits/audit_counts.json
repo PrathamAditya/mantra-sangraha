@@ -1,0 +1,533 @@
+{
+ "shiv-tandav-stotram": [
+  {
+   "title": "शिवताण्डवस्तोत्रम्",
+   "revid": 418608,
+   "total": 2,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "lingashtakam": [
+  {
+   "title": "लिङ्गाष्टकम्",
+   "revid": 229442,
+   "total": 14,
+   "spelling": 13,
+   "other": 1,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "madhurashtakam": [
+  {
+   "title": "मधुराष्टकम्",
+   "revid": 415340,
+   "total": 2,
+   "spelling": 2,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "achyutashtakam": [
+  {
+   "title": "अच्युताष्टकम्",
+   "revid": 369168,
+   "total": 1,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "ganesha-pancharatnam": [
+  {
+   "title": "गणेशपञ्चरत्नम्",
+   "revid": 226046,
+   "total": 1,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "nirvana-shatakam": [
+  {
+   "title": "निर्वाणषट्कम्",
+   "revid": 411221,
+   "total": 8,
+   "spelling": 1,
+   "other": 2,
+   "witness_only": 5,
+   "site_only": 0
+  }
+ ],
+ "kanakadhara-stotram": [
+  {
+   "title": "कनकधारास्तोत्रम्",
+   "revid": 399053,
+   "total": 3,
+   "spelling": 1,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "rudrashtakam": [
+  {
+   "title": "रुद्राष्टकम्",
+   "revid": 334499,
+   "total": 19,
+   "spelling": 17,
+   "other": 1,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "aditya-hridayam": [
+  {
+   "title": "आदित्यहृदयम्",
+   "revid": 192642,
+   "total": 3,
+   "spelling": 1,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "ram-raksha-stotram": [
+  {
+   "title": "रामरक्षास्तोत्रम्",
+   "revid": 403980,
+   "total": 31,
+   "spelling": 21,
+   "other": 7,
+   "witness_only": 3,
+   "site_only": 0
+  },
+  {
+   "title": "श्रीरामरक्षास्तोत्रम्",
+   "revid": 54878,
+   "total": 26,
+   "spelling": 19,
+   "other": 4,
+   "witness_only": 3,
+   "site_only": 0
+  }
+ ],
+ "shiva-manasa-puja": [
+  {
+   "title": "शिवमानसपूजा",
+   "revid": 334324,
+   "total": 3,
+   "spelling": 0,
+   "other": 2,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "bhavani-ashtakam": [
+  {
+   "title": "भवान्यष्टकम्",
+   "revid": 35918,
+   "total": 2,
+   "spelling": 1,
+   "other": 0,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "devi-aparadha-kshamapana": [
+  {
+   "title": "देव्यपराधक्षमापनस्तोत्रम्",
+   "revid": 334325,
+   "total": 2,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "annapurna-stotram": [
+  {
+   "title": "अन्नपूर्णास्तोत्रम्",
+   "revid": 180872,
+   "total": 10,
+   "spelling": 8,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "navagraha-stotram": [
+  {
+   "title": "नवग्रहस्तोत्रम्",
+   "revid": 409357,
+   "total": 12,
+   "spelling": 0,
+   "other": 10,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "ramashtakam": [
+  {
+   "title": "रामाष्टकम्",
+   "revid": 32609,
+   "total": 71,
+   "spelling": 15,
+   "other": 31,
+   "witness_only": 12,
+   "site_only": 13
+  },
+  {
+   "title": "श्रीरामाष्टकम्",
+   "revid": 32610,
+   "total": 1,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "dakshinamurti-stotram": [
+  {
+   "title": "दक्षिणामूर्तिस्तोत्रम्",
+   "revid": 31234,
+   "total": 10,
+   "spelling": 8,
+   "other": 2,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "bhaja-govindam": [
+  {
+   "title": "भजगोविन्दम्",
+   "revid": 368051,
+   "total": 11,
+   "spelling": 9,
+   "other": 1,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "ganapati-atharvashirsha": [
+  {
+   "title": "गणपत्यथर्वशीर्षम्",
+   "revid": 415703,
+   "total": 13,
+   "spelling": 0,
+   "other": 3,
+   "witness_only": 10,
+   "site_only": 0
+  },
+  {
+   "title": "गणपत्यथर्वशीर्षोपनिषत्",
+   "revid": 100769,
+   "total": 37,
+   "spelling": 12,
+   "other": 17,
+   "witness_only": 4,
+   "site_only": 4
+  }
+ ],
+ "shri-suktam": [
+  {
+   "title": "श्रीसूक्तम्",
+   "revid": 287919,
+   "total": 36,
+   "spelling": 31,
+   "other": 4,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "purusha-suktam": [
+  {
+   "title": "पुरुषसूक्तम्",
+   "revid": 417938,
+   "total": 9,
+   "spelling": 7,
+   "other": 1,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "kalabhairava-ashtakam": [
+  {
+   "title": "कालभैरवाष्टकम्",
+   "revid": 56881,
+   "total": 44,
+   "spelling": 37,
+   "other": 6,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "isha-upanishad": [
+  {
+   "title": "ईशोपनिषत्",
+   "revid": 37761,
+   "total": 4,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 4,
+   "site_only": 0
+  }
+ ],
+ "gita-chapter-12": [
+  {
+   "title": "भगवद्गीता/भक्तियोगः",
+   "revid": 333675,
+   "total": 2,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "gita-chapter-15": [
+  {
+   "title": "भगवद्गीता/पुरुषोत्तमयोगः",
+   "revid": 371660,
+   "total": 2,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "vishnu-sahasranama": [
+  {
+   "title": "विष्णुसहस्रनामस्तोत्रम्‌",
+   "revid": 413443,
+   "total": 6,
+   "spelling": 0,
+   "other": 1,
+   "witness_only": 3,
+   "site_only": 2
+  }
+ ],
+ "devi-sukta-rigveda": [
+  {
+   "title": "ऋग्वेदः सूक्तं १०.१२५",
+   "revid": 400730,
+   "total": 0,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "nasadiya-sukta": [
+  {
+   "title": "ऋग्वेदः सूक्तं १०.१२९",
+   "revid": 402226,
+   "total": 0,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "sanjnana-sukta": [
+  {
+   "title": "ऋग्वेदः सूक्तं १०.१९१",
+   "revid": 208444,
+   "total": 0,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "agni-sukta": [
+  {
+   "title": "ऋग्वेदः सूक्तं १.१",
+   "revid": 410218,
+   "total": 1,
+   "spelling": 1,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "prithvi-sukta": [
+  {
+   "title": "अथर्ववेदः/काण्डं १२/सूक्तम् ०१",
+   "revid": 224201,
+   "total": 0,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "shiva-sankalpa-sukta": [
+  {
+   "title": "शुक्लयजुर्वेदः/अध्यायः ३४",
+   "revid": 366847,
+   "total": 23,
+   "spelling": 15,
+   "other": 8,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "gurvashtakam": [
+  {
+   "title": "गुर्वष्टकम्",
+   "revid": 288386,
+   "total": 72,
+   "spelling": 52,
+   "other": 18,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "bilvashtakam": [
+  {
+   "title": "बिल्वाष्टकम्",
+   "revid": 320186,
+   "total": 16,
+   "spelling": 3,
+   "other": 5,
+   "witness_only": 2,
+   "site_only": 6
+  }
+ ],
+ "shiv-panchakshara-stotram": [
+  {
+   "title": "शिवपञ्चाक्षरस्तोत्रम्",
+   "revid": 289329,
+   "total": 15,
+   "spelling": 4,
+   "other": 8,
+   "witness_only": 2,
+   "site_only": 1
+  }
+ ],
+ "shiva-mahimna-stotram": [
+  {
+   "title": "शिवमहिम्नःस्तोत्रम्",
+   "revid": 320011,
+   "total": 8,
+   "spelling": 5,
+   "other": 1,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "sankatnashan-ganesh-stotram": [
+  {
+   "title": "सङ्कटनाशनगणेशस्तोत्रम्",
+   "revid": 319885,
+   "total": 18,
+   "spelling": 10,
+   "other": 6,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "surya-ashtakam": [
+  {
+   "title": "सूर्याष्टकम्",
+   "revid": 320157,
+   "total": 10,
+   "spelling": 0,
+   "other": 3,
+   "witness_only": 2,
+   "site_only": 5
+  }
+ ],
+ "hanumat-pancharatnam": [
+  {
+   "title": "हनुमत्पञ्चरत्नम्",
+   "revid": 288101,
+   "total": 2,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "samaveda-agna-ayahi": [
+  {
+   "title": "सामवेदः/कौथुमीया/संहिता/पूर्वार्चिकः/छन्द आर्चिकः/1.1.1 प्रथमप्रपाठकः/1.1.1.1 प्रथमा दशतिः",
+   "revid": 274559,
+   "total": 0,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 0,
+   "site_only": 0
+  }
+ ],
+ "mandukya-upanishad": [
+  {
+   "title": "माण्डुक्योपनिषद्",
+   "revid": 41448,
+   "total": 9,
+   "spelling": 5,
+   "other": 2,
+   "witness_only": 2,
+   "site_only": 0
+  },
+  {
+   "title": "माण्डुक्योपनिषत्",
+   "revid": 414993,
+   "total": 3,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 3,
+   "site_only": 0
+  }
+ ],
+ "ya-devi-stuti": [
+  {
+   "title": "मार्कण्डेयपुराणम्/अध्यायः ०८१-०८५",
+   "revid": 410281,
+   "total": 8,
+   "spelling": 4,
+   "other": 1,
+   "witness_only": 3,
+   "site_only": 0
+  }
+ ],
+ "mahishasura-mardini": [
+  {
+   "title": "महिषासुरमर्दिनी स्तोत्रम्",
+   "revid": 420408,
+   "total": 11,
+   "spelling": 4,
+   "other": 5,
+   "witness_only": 2,
+   "site_only": 0
+  }
+ ],
+ "durga-chalisa": [
+  {
+   "title": "दुर्गा चालीसा",
+   "revid": 415580,
+   "total": 2,
+   "spelling": 0,
+   "other": 1,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ],
+ "saraswati-vandana": [
+  {
+   "title": "सरस्वतीस्तोत्राणि",
+   "revid": 311441,
+   "total": 1,
+   "spelling": 0,
+   "other": 0,
+   "witness_only": 1,
+   "site_only": 0
+  }
+ ]
+}
