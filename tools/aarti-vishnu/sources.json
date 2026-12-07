@@ -1,0 +1,21 @@
+{
+  "tukaram_wikisource": {
+    "what": "Marathi Wikisource, तुकाराम गाथा/गाथा १५०१ ते १८००, items 1565-1577 (section 'आरत्या')",
+    "url_raw": "https://mr.wikisource.org/w/index.php?title=%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7%E0%A5%AB%E0%A5%A6%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A7%E0%A5%AE%E0%A5%A6%E0%A5%A6&action=raw&oldid=156754",
+    "revid": 156754,
+    "licence": "CC BY-SA 4.0 (transcription); the work is public domain"
+  },
+  "tukaram_print": {
+    "what": "Tukaram's Gatha, Government of Bombay edition 1950 (reprint 1973), scan on the Internet Archive; the aartis are items 1570-1582 (the transcription's numbers + 5). Read only, used to check.",
+    "url": "https://archive.org/details/sant-tukaram-gatha"
+  },
+  "nityanemavali_pages": {
+    "what": "Marathi Wikisource Page: namespace, नित्यनेमावली.pdf pages 40, 93, 94, 106, 107 (proofread level 4); fetched by nn_lib.fetch_pages()",
+    "scan": "https://commons.wikimedia.org/wiki/File:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf",
+    "licence": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Wikimedia Commons)"
+  },
+  "namdev_print": {
+    "what": "Namdev Gatha, Tatvavivechak edition 1894, scan on the Internet Archive; abhang 2094 is the other form of the kakad aarti. Read only, used to compare.",
+    "url": "https://archive.org/details/sant-namdev-gatha"
+  }
+}
