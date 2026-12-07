@@ -31,6 +31,8 @@ const VERSION = "v4-" + new Date().toISOString().slice(0, 16).replace(/[-:]/g, "
 /* ---------------- data model ---------------- */
 const ALL = [...TEXTS, ...VEDA_TEXTS, ...BHAJANS];
 const TEXT = Object.fromEntries(ALL.map((t) => [t.id, t]));
+// credits written separately for texts that predate the credit field (src/credits-existing.js -> window.CREDITS)
+for (const t of ALL) if (!t.credit && W.CREDITS && W.CREDITS[t.id]) t.credit = W.CREDITS[t.id];
 const MANTRA = Object.fromEntries(MANTRAS.map((m) => [m.id, m]));
 const KINDS = {
   mantra:  { en: "Mantra", hi: "मन्त्र", pl: { en: "Mantras", hi: "मन्त्र" }, intro: { en: "Beej mantras, name mantras, Gayatris and single shlokas, with meaning and traditional use.", hi: "बीज मन्त्र, नाम मन्त्र, गायत्री और एक-एक श्लोक, अर्थ और पारम्परिक उपयोग सहित।" } },
@@ -164,6 +166,7 @@ const GROUPS = [
     ["/saved/", { en: "Saved", hi: "सहेजे गए" }, { en: "Your favourites, bookmarks and paath count", hi: "आपके पसंदीदा, पुस्तक-चिह्न और पाठ-गिनती" }],
     ["/learn/", { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }, { en: "Letters and how to say them", hi: "अक्षर और उनका उच्चारण" }],
     ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }],
+    ["/credits/", { en: "Credits for every text", hi: "हर पाठ का श्रेय" }, { en: "Composer, source, licence and what was checked", hi: "रचयिता, स्रोत, लाइसेंस और क्या जाँचा गया" }],
     ["/account/", { en: "Account", hi: "खाता" }, { en: "Keep your progress on every device", hi: "अपनी प्रगति हर डिवाइस पर रखें" }]] }
 ];
 const ICON = {
@@ -335,12 +338,32 @@ function mantraCard(m) {
   </div>
 </article>`;
 }
+/* ---- credits: who wrote a text, which free sources it was taken from, what was checked ---- */
+const licHi = (lic) => { const o = []; if (/CC BY-SA/i.test(lic)) o.push("साझा-अनुमति लाइसेंस (सीसी बाय-एसए)"); if (/CC0/i.test(lic)) o.push("सीसी०, सार्वजनिक"); if (/public domain|^PD\b/i.test(lic)) o.push("सार्वजनिक (कॉपीराइट समाप्त)"); if (/CC BY(?!-)/i.test(lic)) o.push("सीसी बाय"); return o.join("; "); };
+const crSrc = (e, withLic) => {
+  const name = e.url ? `<a href="${esc(e.url)}" rel="noopener" target="_blank">${Lo(e)}</a>` : Lo(e);
+  const lic = withLic && e.lic ? ` <span class="lic">(${L(esc(e.lic), esc(licHi(e.lic) || ""))})</span>` : "";
+  return name + lic;
+};
+const crCheck = (t) => { const c = t.credit; if (!c) return null; return c.checked && c.checked.length ? { en: "compared with another source", hi: "दूसरे स्रोत से मिलाया गया" } : { en: "single source", hi: "एक ही स्रोत" }; };
+function creditBlock(t) {
+  const c = t.credit; if (!c) return "";
+  const row = (lab, html) => html ? `<dt>${lab}</dt><dd>${html}</dd>` : "";
+  const list = (xs, withLic) => xs && xs.length ? `<ul>${xs.map((e) => `<li>${crSrc(e, withLic)}</li>`).join("")}</ul>` : "";
+  return `<div class="r-credit"><h3>${L("Credits", "श्रेय")}</h3><dl>
+    ${row(L("Composer", "रचयिता"), c.author ? Lo(c.author) : L("anonymous, traditional", "अज्ञात, परम्परागत"))}
+    ${row(L("Text taken from", "पाठ यहाँ से लिया"), list(c.text, true))}
+    ${row(L("Also read to check", "जाँच के लिए भी पढ़ा"), list(c.checked, false))}
+    ${row(L("Edition", "संस्करण"), c.edition ? Lo(c.edition) : "")}
+    ${row(L("What was done", "क्या किया गया"), c.how ? Lo(c.how) : "")}
+  </dl></div>`;
+}
 function textCard(t, opts = {}) {
   const first = (t.v.find((v) => v.k !== "dhyana" && v.k !== "purva") || t.v[0]).x.split("\n").slice(0, 2).join("\n");
   const g = GOD_PROFILES[t.god];
-  const s = [t.t.en, t.t.hi, GODS[t.god].en, GODS[t.god].hi, GODS[t.god].alias, t.about.en, t.about.hi, first, t.poet ? t.poet.en + " " + t.poet.hi : ""].join(" ");
-  return `<a class="card tcard kind-${t.kind}" href="${url.text(t.id)}" data-id="${t.id}" data-god="${t.god}" data-s="${esc(s)}" style="--god:${g.color};--god2:${g.color2}">
-  <div class="card-head"><span class="god-tag">${Lo(GODS[t.god])}</span><span class="type">${Lo(KINDS[t.kind])}</span></div>
+  const s = [t.t.en, t.t.hi, GODS[t.god].en, GODS[t.god].hi, GODS[t.god].alias, t.form ? t.form.en + " " + t.form.hi : "", t.about.en, t.about.hi, first, t.poet ? t.poet.en + " " + t.poet.hi : "", t.credit && t.credit.author ? t.credit.author.en + " " + t.credit.author.hi : ""].join(" ");
+  return `<a class="card tcard kind-${t.kind}" href="${url.text(t.id)}" data-id="${t.id}" data-god="${t.god}" data-tags="${(t.tags || []).join(" ")}" data-s="${esc(s)}" style="--god:${g.color};--god2:${g.color2}">
+  <div class="card-head"><span class="god-tag">${Lo(GODS[t.god])}${t.form ? ` · ${Lo(t.form)}` : ""}</span><span class="type">${Lo(KINDS[t.kind])}</span></div>
   <h3>${Lo(t.t)}</h3>
   ${t.poet ? `<p class="poet">${Lo(t.poet)}</p>` : ""}
   <p class="sa preview" lang="${t.lang}">${nl(first)}</p>
@@ -483,7 +506,14 @@ function listing(kind, items, cardFn) {
   const gods = [...new Set(items.map((x) => x.god))];
   const chips = `<button type="button" class="chip" aria-pressed="true" data-fgod="all">${L("All", "सभी")}</button>` +
     Object.keys(GODS).filter((g) => gods.includes(g)).map((g) => `<button type="button" class="chip" aria-pressed="false" data-fgod="${g}">${Lo(GODS[g])}</button>`).join("");
-  const tags = kind === "mantra" ? `<div class="row"><span class="lbl">${L("Purpose", "उद्देश्य")}</span><div class="chips"><button type="button" class="chip" aria-pressed="true" data-ftag="all">${L("All", "सभी")}</button>${Object.keys(TAGS).map((t) => `<button type="button" class="chip" aria-pressed="false" data-ftag="${t}">${Lo(TAGS[t])}</button>`).join("")}<button type="button" class="chip" aria-pressed="false" data-ftag="beej">${L("Beej mantras", "बीज मन्त्र")}</button></div></div>` : "";
+  const WD = { mon: ["Monday", "सोमवार"], tue: ["Tuesday", "मंगलवार"], wed: ["Wednesday", "बुधवार"], thu: ["Thursday", "गुरुवार"], fri: ["Friday", "शुक्रवार"], sat: ["Saturday", "शनिवार"], sun: ["Sunday", "रविवार"] };
+  const OCC = { morning: ["Morning", "प्रातः"], evening: ["Evening", "सायं"], daily: ["Daily", "नित्य"], ekadashi: ["Ekadashi", "एकादशी"], "aarti-end": ["After aarti", "आरती के बाद"] };
+  const tagLabel = (t) => { const [g, v] = t.split(":"); if (g === "weekday" && WD[v]) return { en: WD[v][0], hi: WD[v][1] }; if (g === "occasion" && OCC[v]) return { en: OCC[v][0], hi: OCC[v][1] }; if (g === "festival") { const f = FESTIVALS.find((x) => x.id === v); if (f) return f.t; } return null; };
+  const tagCount = {}; for (const x of items) for (const t of x.tags || []) tagCount[t] = (tagCount[t] || 0) + 1;
+  const tagKey = (t) => (t.startsWith("weekday") ? "0" : t.startsWith("occasion") ? "1" : "2") + t;
+  const useTags = Object.keys(tagCount).filter((t) => tagCount[t] >= 2 && tagLabel(t)).sort((a, b) => tagKey(a).localeCompare(tagKey(b)));
+  const textTags = useTags.length ? `<div class="row"><span class="lbl">${L("For", "किसलिए")}</span><div class="chips"><button type="button" class="chip" aria-pressed="true" data-ftag="all">${L("All", "सभी")}</button>${useTags.map((t) => `<button type="button" class="chip" aria-pressed="false" data-ftag="${t}">${Lo(tagLabel(t))}</button>`).join("")}</div></div>` : "";
+  const tags = kind === "mantra" ? `<div class="row"><span class="lbl">${L("Purpose", "उद्देश्य")}</span><div class="chips"><button type="button" class="chip" aria-pressed="true" data-ftag="all">${L("All", "सभी")}</button>${Object.keys(TAGS).map((t) => `<button type="button" class="chip" aria-pressed="false" data-ftag="${t}">${Lo(TAGS[t])}</button>`).join("")}<button type="button" class="chip" aria-pressed="false" data-ftag="beej">${L("Beej mantras", "बीज मन्त्र")}</button></div></div>` : textTags;
   page({ path: url.kind(kind), title: KINDS[kind].pl, active: url.kind(kind), desc: KINDS[kind].intro.en, bodyClass: "listing", scripts: kind === "mantra" ? MALA_JS : [], body: `
 <div class="wrap">
   ${crumbs([[null, KINDS[kind].pl]])}
@@ -539,10 +569,11 @@ for (const t of ALL) {
   <header class="read-head">
     <h1>${Lo(t.t)}</h1>
     ${t.poet ? `<p class="poet">${Lo(t.poet)}</p>` : ""}
-    <p class="meta">${Lo(KINDS[t.kind])} · <a href="${url.god(t.god)}">${Lo(GODS[t.god])}</a> · ${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत:")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p>
+    <p class="meta">${Lo(KINDS[t.kind])} · <a href="${url.god(t.god)}">${Lo(GODS[t.god])}</a>${t.form ? ` (${Lo(t.form)})` : ""} · ${L(`${t.v.length} verses`, `${devNum(t.v.length)} पद`)} · ${L(`~${minutes(t.v, t.lang)} min`, `~${devNum(minutes(t.v, t.lang))} मिनट`)}${book ? ` · ${L("from", "स्रोत:")} <a href="/granth/#${book.id}">${Lo(book.t)}</a>` : ""}</p>
   </header>
   <details class="r-about" open><summary>${L("About this text", "इस पाठ के बारे में")}</summary><p>${Lo(t.about)}</p>
-    <p class="r-src">${t.srcNote ? Lo(t.srcNote) : t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p></details>
+    ${t.credit ? "" : `<p class="r-src">${t.srcNote ? Lo(t.srcNote) : t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p>`}</details>
+  ${creditBlock(t)}
   ${ytBlock(t.id, t.t.en + (t.kind === "aarti" && !/aarti/i.test(t.t.en) ? " aarti" : ""))}
   ${readerTools(t.id, t.kind === "aarti")}
   ${t.v.some((v) => v.h) ? `<nav class="gr-toc" aria-label="Sections"><h2>${L("Sections", "प्रसंग")}</h2><ol>${t.v.map((v, i) => v.h ? `<li><a href="#s${i + 1}">${Lo(v.h)}</a></li>` : "").join("")}</ol></nav>` : ""}
@@ -820,7 +851,7 @@ page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ �
 /* ---------------- page modules ----------------
    Each pages/*.mjs exports default function (H) { ... } and makes its pages with H.page(...). H holds the shared helpers and data.
    Modules own their own CSS (assets/css/<name>.css, appended to style.css) and scripts (assets/<name>.js, copied automatically). */
-const H = { page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION,
+const H = { crSrc, crCheck, creditBlock, page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION,
   GODS, GOD_PROFILES, GOD_IMG, gpic, gcredit, godChip, TEXT, MANTRA, ALL, MANTRAS, TEXTS, KINDS, TEXT_KINDS, FESTIVALS, MONTHLY, BOOKS, WEEK, VIDHI,
   GITA_TEXT, GITA_META, INDEX, PAGES, W, translit, textCard, mantraCard, versesHTML, readerTools, readerEnd, ytBlock, ROOT, OUT, ASSETS, fs, path };
 if (fs.existsSync(path.join(ROOT, "pages")))
@@ -1038,6 +1069,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
 <h2>${L("13. What this page does not do", "१३. यह पृष्ठ क्या नहीं करता")}</h2>
 <p>${L("Beyond the classical descriptions in the summary, it does not write predictions. BPHS judges results from the strength of planets (shadbala, ashtakavarga and much else), and a short automatic paragraph would not be faithful to the text. For anything important, take the chart to an astrologer you trust.", "सार के शास्त्रीय वर्णनों के अतिरिक्त यह फलादेश नहीं लिखता। बृ.पा.हो. फल ग्रहों के बल (षड्बल, अष्टकवर्ग और बहुत कुछ) से निकालता है, और स्वचालित छोटा अनुच्छेद ग्रन्थ के प्रति न्याय नहीं करेगा। किसी महत्त्वपूर्ण निर्णय के लिए कुण्डली किसी विश्वसनीय ज्योतिषी को दिखाएँ।")}</p>
 <h2>${L("Sources", "स्रोत")}</h2>
+<p>${L("For the composer, source, licence and checks of each prayer, see <a href=\"/credits/\">Credits for every text</a>.", "हर पाठ के रचयिता, स्रोत, लाइसेंस और जाँच के लिए <a href=\"/credits/\">हर पाठ का श्रेय</a> देखें।")}</p>
 <ul>
 <li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">Brihat Parashara Hora Shastra</a>, Sanskrit text on Wikisource, chapters 3, 6, 11, 24, 36–38, 46, 51, 66 and 75. Obvious typing errors in the online text (such as विचक्षणौः for विचक्षणैः) are corrected in the verses quoted here.", "<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">बृहत्पाराशरहोराशास्त्र</a>, विकिस्रोत पर संस्कृत पाठ, अध्याय ३, ६, ११, २४, ३६–३८, ४६, ५१, ६६ और ७५। यहाँ उद्धृत श्लोकों में ऑनलाइन पाठ की स्पष्ट टंकण-त्रुटियाँ (जैसे विचक्षणैः के स्थान पर विचक्षणौः) सुधारी गई हैं।")}</li>
 <li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">Muhurta Chintamani</a> of Daivajna Rama, Sanskrit text on Wikisource, vivaha prakarana (chapter 6), verses 21–35, for kundli matching.", "दैवज्ञ राम का <a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">मुहूर्तचिन्तामणि</a>, विकिस्रोत पर संस्कृत पाठ, विवाह प्रकरण (अध्याय ६), श्लोक २१–३५, कुण्डली मिलान के लिए।")}</li>
