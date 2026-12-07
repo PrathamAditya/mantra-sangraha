@@ -221,4 +221,15 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
 - **Read in your script** (assets/script.js, window.Script, localStorage `script`): Devanagari → Bengali, Gurmukhi, Gujarati, Odia,
   Tamil (plain or with superscript marks), Telugu, Kannada, Malayalam, and IAST for the roman line. Applied to .vx .sa .vref
   .speaker .sa-name; `data-sc-skip` opts an element out. Fonts self-hosted, loaded only when used. `node tools/script-test.mjs`.
+- **Samskaras** (/sanskar/, /sanskar/<id>/ for the sixteen and the last rite; pages/sanskar.mjs, src/sanskar.js → window.SANSKAR,
+  assets/sanskar.js): list of sixteen from Vyasa Smriti 1.13-15, times from Manusmriti 2, rites from the Paraskara, Ashvalayana and
+  Gobhila Grihya Sutras (English quotes Oldenberg/Buhler, SBE), muhurta from Muhurta Chintamani ch. 5. "Today" lines are popular
+  practice and say so. Three tools for `Panchang.savedPlace()`: /sanskar/shraddha/ (death date → tithi, ten years of dates plus the
+  Pitru Paksha day; aparahna rule from Dharmasindhu and Nirnaya Sindhu, the ekoddishta midday day shown when it differs),
+  /sanskar/janma-tithi/ (Hindu birthday each year), /sanskar/namakshar/ (name syllables from the nakshatra pada, Narapati
+  Jayacharya; the kundli links here with `#s=`). Linked from the Amavasya vrat card and the Pitru Paksha festival.
+  `node tools/sanskar_drik_check.cjs` (45 cases vs Drik, all equal); 26 more cases wait in sanskar_drik_cases.json for
+  `node tools/sanskar_drik_fetch.cjs` once Drik stops blocking.
+- Owner decisions, 7 Dec 2026 (all defaults): Odia months by Sewell's rule until Drik can be checked; regional festivals shown in
+  every city; IAST shows under the Devanagari, not instead of it; shraddha uses the aparahna rule with the midday day shown.
 - Keep every Devanagari digit check by eye when fonts change (round 1: a Tiro subset drew ९ like ६).
