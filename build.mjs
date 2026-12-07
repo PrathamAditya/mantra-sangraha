@@ -108,7 +108,7 @@ function tword(w, lang) {
     else if (c >= "०" && c <= "९") out += c.charCodeAt(0) - 0x966;
     else out += c;
   }
-  if (lang === "hi" && inherent && ak > 1) out = out.slice(0, -1);
+  if ((lang === "hi" || lang === "mr") && inherent && ak > 1) out = out.slice(0, -1);
   return out + m[2];
 }
 function translit(text, lang) {
