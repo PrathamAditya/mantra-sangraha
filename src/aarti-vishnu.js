@@ -954,7 +954,7 @@ window.TEXTS.push(
 "text": [
 {
 "en": "Marathi Wikisource, 'नित्यनेमावली.pdf', page 40 (revision 224155)",
-"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, पृष्ठ ४० (संशोधन २२४१५५)",
+"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, पृष्ठ ४० (संशोधन २२४१५५)",
 "url": "https://mr.wikisource.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf/%E0%A5%AA%E0%A5%A6?oldid=224155",
 "lic": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 }
@@ -1042,7 +1042,7 @@ window.TEXTS.push(
 "text": [
 {
 "en": "Marathi Wikisource, 'नित्यनेमावली.pdf', page 93 (revision 224974)",
-"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, पृष्ठ ९३ (संशोधन २२४९७४)",
+"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, पृष्ठ ९३ (संशोधन २२४९७४)",
 "url": "https://mr.wikisource.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf/%E0%A5%AF%E0%A5%A9?oldid=224974",
 "lic": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 }
@@ -1132,7 +1132,7 @@ window.TEXTS.push(
 "text": [
 {
 "en": "Marathi Wikisource, 'नित्यनेमावली.pdf', page 93 (revision 224974); page 94 (revision 224975)",
-"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, पृष्ठ ९३ (संशोधन २२४९७४); पृष्ठ ९४ (संशोधन २२४९७५)",
+"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, पृष्ठ ९३ (संशोधन २२४९७४); पृष्ठ ९४ (संशोधन २२४९७५)",
 "url": "https://mr.wikisource.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf/%E0%A5%AF%E0%A5%A9?oldid=224974",
 "lic": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 }
@@ -1207,7 +1207,7 @@ window.TEXTS.push(
 "text": [
 {
 "en": "Marathi Wikisource, 'नित्यनेमावली.pdf', page 106 (revision 224972)",
-"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, पृष्ठ १०६ (संशोधन २२४९७२)",
+"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, पृष्ठ १०६ (संशोधन २२४९७२)",
 "url": "https://mr.wikisource.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf/%E0%A5%A7%E0%A5%A6%E0%A5%AC?oldid=224972",
 "lic": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 }
@@ -1284,7 +1284,7 @@ window.TEXTS.push(
 "text": [
 {
 "en": "Marathi Wikisource, 'नित्यनेमावली.pdf', page 107 (revision 225119)",
-"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, पृष्ठ १०७ (संशोधन २२५११९)",
+"hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, पृष्ठ १०७ (संशोधन २२५११९)",
 "url": "https://mr.wikisource.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%A8:%E0%A4%A8%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.pdf/%E0%A5%A7%E0%A5%A6%E0%A5%AD?oldid=225119",
 "lic": "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 }

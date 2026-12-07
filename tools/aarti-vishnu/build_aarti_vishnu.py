@@ -116,7 +116,7 @@ COMMONS = "https://commons.wikimedia.org/wiki/File:" + q("नित्यने�
 NN_LIC = "CC BY-SA 4.0 (transcription and scan, released by the rights holder through Commons)"
 def pg_src(nums):
     en = "; ".join(f"page {n} (revision {PAGES[n][0]})" for n in nums); hi = "; ".join(f"पृष्ठ {dv(n)} (संशोधन {dv(PAGES[n][0])})" for n in nums)
-    return {"en": "Marathi Wikisource, 'नित्यनेमावली.pdf', " + en, "hi": "मराठी विकिस्रोत, ‘नित्यनेमावली.pdf’, " + hi,
+    return {"en": "Marathi Wikisource, 'नित्यनेमावली.pdf', " + en, "hi": "मराठी विकिस्रोत, ‘नित्यनेमावली’, " + hi,
             "url": "https://mr.wikisource.org/wiki/" + q("पान:नित्यनेमावली.pdf/" + dv(nums[0])) + "?oldid=" + str(PAGES[nums[0]][0]), "lic": NN_LIC}
 def scan(nums):
     return {"en": "Page scan of the same book, pages " + ", ".join(map(str, nums)) + " of the file; read against the transcription", "hi": "उसी पुस्तक का पृष्ठ-स्कैन, फ़ाइल के पृष्ठ " + ", ".join(dv(n) for n in nums) + "; प्रतिलिपि से मिलाया गया", "url": COMMONS}

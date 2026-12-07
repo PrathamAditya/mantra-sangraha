@@ -209,7 +209,7 @@ FIXES_BK = [
     ("gwal-devi-kavitt", 9, "वीच मेरो मात", "वीच मेरी मात", "मेरी, as in the verse before it"),
 ]
 NF = collections.Counter(f[0] for f in FIXES_BK)
-SCAN = {"en": "Page scan of Bhaktabhavan (the Google Books scan on Wikimedia Commons, file ‘भक्तभावन.pdf’), read by eye line by line (not copied)",
+SCAN = {"en": "Page scan of Bhaktabhavan (the Google Books scan on Wikimedia Commons, file ‘भक्तभावन’), read by eye line by line (not copied)",
         "hi": "‘भक्तभावन’ के पृष्ठों का स्कैन (विकिमीडिया कॉमन्स पर गूगल बुक्स का स्कैन, फ़ाइल ‘भक्तभावन’), पंक्ति-पंक्ति आँख से पढ़ा गया (नकल नहीं किया)",
         "url": "https://commons.wikimedia.org/wiki/File:%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%AD%E0%A4%BE%E0%A4%B5%E0%A4%A8.pdf"}
 _APPLIED = collections.Counter()
