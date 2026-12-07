@@ -1,0 +1,78 @@
+{
+ "_note": "Sanskrit Wikisource pages read through the shared fetcher (action=parse, so the Page: scans are transcluded). `copied` = text taken; `compared` = read only to find errors.",
+ "copied": {
+  "सौन्दर्यलहरी": {
+   "revid": 289332,
+   "url": "https://sa.wikisource.org/w/index.php?title=सौन्दर्यलहरी&oldid=289332"
+  },
+  "शिवानन्दलहरी": {
+   "revid": 289311,
+   "url": "https://sa.wikisource.org/w/index.php?title=शिवानन्दलहरी&oldid=289311"
+  },
+  "दशश्लोकीस्तुतिः": {
+   "revid": 289321,
+   "url": "https://sa.wikisource.org/w/index.php?title=दशश्लोकीस्तुतिः&oldid=289321"
+  },
+  "नर्मदाष्टकम् (मूलसहितम्)": {
+   "revid": 288255,
+   "url": "https://sa.wikisource.org/w/index.php?title=नर्मदाष्टकम्_(मूलसहितम्)&oldid=288255"
+  },
+  "यमुनाष्टकम् (मुरारिकायकालिमा)": {
+   "revid": 288292,
+   "url": "https://sa.wikisource.org/w/index.php?title=यमुनाष्टकम्_(मुरारिकायकालिमा)&oldid=288292"
+  },
+  "यमुनाष्टकम् (कृपापारावारा)": {
+   "revid": 288295,
+   "url": "https://sa.wikisource.org/w/index.php?title=यमुनाष्टकम्_(कृपापारावारा)&oldid=288295"
+  },
+  "काशीपञ्चकम्": {
+   "revid": 200562,
+   "url": "https://sa.wikisource.org/w/index.php?title=काशीपञ्चकम्&oldid=200562"
+  },
+  "शिक्षाष्टकम्": {
+   "revid": 410364,
+   "url": "https://sa.wikisource.org/w/index.php?title=शिक्षाष्टकम्&oldid=410364"
+  },
+  "गङ्गाष्टकम्": {
+   "revid": 90917,
+   "url": "https://sa.wikisource.org/w/index.php?title=गङ्गाष्टकम्&oldid=90917"
+  },
+  "गङ्गास्तोत्रम्": {
+   "revid": 339240,
+   "url": "https://sa.wikisource.org/w/index.php?title=गङ्गास्तोत्रम्&oldid=339240"
+  },
+  "हस्तामलकस्तोत्रम्": {
+   "revid": 108412,
+   "url": "https://sa.wikisource.org/w/index.php?title=हस्तामलकस्तोत्रम्&oldid=108412"
+  }
+ },
+ "compared": {
+  "सौन्दर्यलहरी (लक्ष्मीधरव्याख्यासमलङ्कृता)": {
+   "revid": 417794,
+   "url": "https://sa.wikisource.org/w/index.php?title=सौन्दर्यलहरी_(लक्ष्मीधरव्याख्यासमलङ्कृता)&oldid=417794"
+  },
+  "शिवानन्दलहरी (बृहत्स्तोत्ररत्नाकरान्तर्गता)": {
+   "revid": 320038,
+   "url": "https://sa.wikisource.org/w/index.php?title=शिवानन्दलहरी_(बृहत्स्तोत्ररत्नाकरान्तर्गता)&oldid=320038"
+  },
+  "नर्मदाष्टकम्": {
+   "revid": 223814,
+   "url": "https://sa.wikisource.org/w/index.php?title=नर्मदाष्टकम्&oldid=223814"
+  },
+  "काशीपञ्चकम् (मूलसहितम्)": {
+   "revid": 288389,
+   "url": "https://sa.wikisource.org/w/index.php?title=काशीपञ्चकम्_(मूलसहितम्)&oldid=288389"
+  }
+ },
+ "texts_not_built": {
+  "reason": "Seen on Sanskrit Wikisource but not built: OCR-damaged (anusvara/visarga lost, stray letters) with no second text to repair them, or typing slips that cannot be certified",
+  "pages": [
+   "गङ्गाष्टकम् (मूलसहितम्) [Shankara, 1910 OCR]",
+   "मणिकर्णिकाष्टकम् [1910 OCR]",
+   "गङ्गाष्टकम् (कालिदासकृतम्)",
+   "श्यामलादण्डकम् (कालिदासविरचितम्)",
+   "द्वादशस्तोत्राणि [Madhva; typos in verse 1 and no second text]",
+   "यमुनास्तोत्ररत्नम् [Alavandar; stray characters]"
+  ]
+ }
+}
