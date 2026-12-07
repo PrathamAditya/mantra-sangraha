@@ -724,6 +724,19 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .kf input:focus, .kf select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
 .krow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 520px) { .krow { grid-template-columns: 1fr; gap: 0; } }
+/* Hindi date and time fields (app.js): the browser's own date/time control speaks its locale, so Hindi mode shows these instead */
+.dt-f { display: none; gap: 6px; min-width: 0; }
+html[data-lang="hi"] .dt-f { display: flex; }
+html[data-lang="hi"] input[data-dt] { display: none; }
+html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
+:where(.dt-f) select, :where(.dt-f) input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 7px 8px; min-width: 0; }
+:where(.dt-f) :focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.dt-f [data-dt-p="y"] { font-variant-numeric: tabular-nums; }
+.dt-date [data-dt-p="d"] { flex: 0 1 5em; }
+.dt-date [data-dt-p="m"] { flex: 1 1 7em; }
+.dt-date [data-dt-p="y"] { flex: 0 1 5.5em; }
+.dt-time [data-dt-p="h"] { flex: 1 1 10em; }
+.dt-time [data-dt-p="i"], .dt-time [data-dt-p="s"] { flex: 0 1 5.5em; }
 .kerr { margin: 0 0 10px; color: #b42318; font-size: .92rem; }
 :root[data-theme="dark"] .kerr { color: #f97066; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kerr { color: #f97066; } }
@@ -778,6 +791,8 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .kfig figcaption { text-align: center; font-size: .9rem; color: var(--muted); margin-top: 4px; }
 .kvsel { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .86rem; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
 .kvsel select, .kvsel input[type="date"] { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 3px 6px; }
+.kvsel .dt-f input { background: var(--card); padding: 3px 6px; width: 4.5em; }
+.kvsel .dt-f > * { flex: 0 0 auto; }
 .kvsel + div .kfig figcaption { display: none; }
 .kchart { display: block; width: 100%; max-width: 420px; margin: 0 auto; background: var(--leaf); }
 .kchart rect, .kchart path { fill: none; stroke: color-mix(in srgb, var(--rule) 75%, var(--ink)); stroke-width: 1.2; }

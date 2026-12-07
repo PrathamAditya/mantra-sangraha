@@ -622,6 +622,81 @@
     const b = e.target.closest("[data-copy]"); if (!b) return;
     toast((await copyText(b.dataset.copy)) ? T("Copied", "कॉपी हुआ") : b.dataset.copy);
   });
+  /* ---------- date and time fields in Hindi ----------
+     The browser draws <input type="date|time"> in its own language (mm/dd/yyyy, AM/PM), so Hindi mode would show roman text.
+     In Hindi mode each such input is hidden (CSS) and day / month / year or hour / minute fields stand in for it. The input stays
+     the one value every page reads and writes: the fields write into it and fire input + change on it, and setting .value or a
+     form reset repaints the fields. English mode keeps the browser's control. data-native opts an input out. */
+  const HI_MON = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"];
+  const VAL = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const digitsOf = (s) => String(s || "").replace(/[०-९]/g, (d) => "०१२३४५६७८९".indexOf(d)).replace(/\D/g, "");
+  const dayPart = (h) => (h < 4 ? "रात" : h < 12 ? "सुबह" : h < 16 ? "दोपहर" : h < 20 ? "शाम" : "रात");
+  const optList = (ph, a, b, text) => `<option value="">${ph}</option>` + Array.from({ length: b - a + 1 }, (_, i) => `<option value="${a + i}">${text(a + i)}</option>`).join("");
+  const DT_SEL = 'input[type="date"], input[type="time"]';
+  let lastPart = null; // the field last used, so focus survives a page re-rendering the input
+  function hiField(inp) {
+    if (inp.hasAttribute("data-dt") || inp.hasAttribute("data-native")) return;
+    inp.setAttribute("data-dt", "");
+    const isDate = inp.type === "date", withSec = !isDate && +inp.step > 0 && +inp.step < 60;
+    const key = inp.name || ([...inp.attributes].find((a) => a.name.startsWith("data-") && a.name !== "data-dt") || {}).name || "";
+    const lab = inp.closest("label"), labHi = lab && lab.querySelector(".l-hi");
+    const box = document.createElement("span");
+    box.className = "dt-f " + (isDate ? "dt-date" : "dt-time");
+    box.setAttribute("role", "group"); box.setAttribute("aria-label", labHi ? labHi.textContent.trim() : isDate ? "दिनांक" : "समय");
+    box.innerHTML = isDate
+      ? `<select data-dt-p="d" aria-label="दिन">${optList("दिन", 1, 31, devNum)}</select>`
+        + `<select data-dt-p="m" aria-label="मास">${optList("मास", 1, 12, (m) => HI_MON[m - 1])}</select>`
+        + `<input data-dt-p="y" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="वर्ष" aria-label="वर्ष">`
+      : `<select data-dt-p="h" aria-label="घंटा">${optList("घंटा", 0, 23, (h) => `${devNum(pad2(h))} (${dayPart(h)} ${devNum(h % 12 || 12)} बजे)`)}</select>`
+        + `<select data-dt-p="i" aria-label="मिनट">${optList("मिनट", 0, 59, (m) => devNum(pad2(m)))}</select>`
+        + (withSec ? `<select data-dt-p="s" aria-label="सेकंड">${optList("सेकंड", 0, 59, (s) => devNum(pad2(s)))}</select>` : "");
+    inp.after(box);
+    const P = (k) => box.querySelector(`[data-dt-p="${k}"]`);
+    const read = () => {
+      if (!isDate) {
+        const h = P("h").value, i = P("i").value, s = withSec ? P("s").value || "0" : "";
+        return h !== "" && i !== "" ? `${pad2(h)}:${pad2(i)}${withSec ? ":" + pad2(s) : ""}` : "";
+      }
+      const d = +P("d").value, m = +P("m").value, ys = digitsOf(P("y").value);
+      const dim = m ? new Date(Date.UTC(ys.length === 4 ? +ys : 2000, m, 0)).getUTCDate() : 31;
+      [...P("d").options].forEach((o) => { if (o.value) o.disabled = +o.value > dim; });
+      if (d > dim) P("d").value = "";
+      return d && d <= dim && m && ys.length === 4 && +ys >= 1000 ? `${ys}-${pad2(m)}-${pad2(d)}` : "";
+    };
+    const paint = () => {
+      const v = VAL.get.call(inp);
+      if (isDate) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+        P("d").value = m ? String(+m[3]) : ""; P("m").value = m ? String(+m[2]) : ""; P("y").value = m ? devNum(m[1]) : "";
+      } else {
+        const m = /^(\d{2}):(\d{2})(?::(\d{2}))?/.exec(v);
+        P("h").value = m ? String(+m[1]) : ""; P("i").value = m ? String(+m[2]) : ""; if (withSec) P("s").value = m && m[3] ? String(+m[3]) : "";
+      }
+      if (isDate) read(); // disables days the month does not have
+    };
+    const write = (e) => {
+      e.stopPropagation();
+      const y = e.target.getAttribute("data-dt-p") === "y" && e.target;
+      if (y) { const n = devNum(digitsOf(y.value).slice(0, 4)); if (y.value !== n) y.value = n; }
+      lastPart = { key, p: e.target.getAttribute("data-dt-p"), t: Date.now() };
+      const v = read(); if (v === VAL.get.call(inp)) return;
+      VAL.set.call(inp, v);
+      inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    box.addEventListener("input", write); box.addEventListener("change", write);
+    Object.defineProperty(inp, "value", { configurable: true, get() { return VAL.get.call(this); }, set(v) { VAL.set.call(this, v); paint(); } });
+    inp.focus = function (o) { if (lang() === "hi") box.querySelector("select, input").focus(o); else HTMLElement.prototype.focus.call(this, o); };
+    if (inp.form) inp.form.addEventListener("reset", () => setTimeout(paint, 0));
+    paint();
+    if (key && lastPart && lastPart.key === key && Date.now() - lastPart.t < 1500 && lang() === "hi") P(lastPart.p).focus({ preventScroll: true });
+  }
+  document.querySelectorAll(DT_SEL).forEach(hiField);
+  new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => {
+    if (n.nodeType !== 1) return;
+    if (n.matches(DT_SEL)) hiField(n); else if (n.getElementsByTagName("input").length) n.querySelectorAll(DT_SEL).forEach(hiField);
+  }))).observe(document.body, { childList: true, subtree: true });
+
   window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky };
   /* ---------- reminders: renew this browser's notification schedule once a month (assets/reminders-sync.js; only if notifications are on) ---------- */
   if (!$("[data-rm]") && Date.now() > +store.get("rm:refresh", "Infinity")) { const s = document.createElement("script"); s.src = "/assets/reminders-sync.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || ""); document.head.appendChild(s); }

@@ -272,7 +272,9 @@ ${list}</div>`;
   }));
   const todayBtn = $("[data-pc-today]"); if (todayBtn) todayBtn.addEventListener("click", () => { const t = today(); S.y = t.y; S.m = t.m; S.d = t.d; render(true); });
   if (dateBtn && dateIn) dateBtn.addEventListener("click", () => {
-    try { if (dateIn.showPicker) { dateIn.showPicker(); return; } } catch (e) { /* fall back to the plain field */ }
+    // the browser's picker speaks its own language; in Hindi mode the day / month / year fields from app.js open in its place
+    const hiFields = document.documentElement.getAttribute("data-lang") === "hi" && dateIn.hasAttribute("data-dt");
+    if (!hiFields) try { if (dateIn.showPicker) { dateIn.showPicker(); return; } } catch (e) { /* fall back to the plain field */ }
     dateBtn.parentElement.classList.add("pc-native"); dateIn.removeAttribute("tabindex"); dateIn.removeAttribute("aria-hidden"); dateIn.focus();
   });
   if (dateIn) dateIn.addEventListener("change", () => { const m = dateIn.value.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m || +m[1] < 1900 || +m[1] > 2099) return; S.y = +m[1]; S.m = +m[2]; S.d = +m[3]; render(true); });

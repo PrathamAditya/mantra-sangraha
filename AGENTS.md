@@ -230,6 +230,11 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
   Jayacharya; the kundli links here with `#s=`). Linked from the Amavasya vrat card and the Pitru Paksha festival.
   `node tools/sanskar_drik_check.cjs` (45 cases vs Drik, all equal); 26 more cases wait in sanskar_drik_cases.json for
   `node tools/sanskar_drik_fetch.cjs` once Drik stops blocking.
+- **Date and time boxes in Hindi** (7 Dec 2026, assets/app.js "date and time fields in Hindi"): browsers draw `<input type="date|time">`
+  in their own language (mm/dd/yyyy, AM/PM), so in Hindi mode every such input is hidden and दिन / मास / वर्ष (year typed, shown in
+  Devanagari digits) or घंटा / मिनट (/ सेकंड when step < 60) fields stand in. Page code keeps reading and setting `.value` and
+  listening for input/change on the original input; a form reset repaints. Inputs added later (MutationObserver) are handled too.
+  `data-native` opts out. On /panchang/ the date button opens these fields instead of the browser picker in Hindi mode.
 - Owner decisions, 7 Dec 2026 (all defaults): Odia months by Sewell's rule until Drik can be checked; regional festivals shown in
   every city; IAST shows under the Devanagari, not instead of it; shraddha uses the aparahna rule with the midday day shown.
 - Keep every Devanagari digit check by eye when fonts change (round 1: a Tiro subset drew ९ like ६).
