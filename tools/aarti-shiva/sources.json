@@ -1,0 +1,14 @@
+{
+ "scan": {
+  "title": "आरती-संग्रह (Aarti-Sangraha), ed. Vasudev Moreshwar Potdar, Bombay, revised 3rd ed., Shake 1810 / 1888",
+  "url": "https://commons.wikimedia.org/wiki/File:%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80-%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9.pdf",
+  "file": "https://upload.wikimedia.org/wikipedia/commons/2/2b/%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80-%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%B9.pdf",
+  "licence": "Public domain (Commons tags: PD India, PD US expired); uploaded 2023-05-21, scanned by Pune Nagar Vachan Mandir",
+  "pages": "191 pdf pages; printed page n = pdf page n + 6; 400 ppi JPEGs, no usable text layer (no OCR used)",
+  "contents": {"aarti-karu-tuj-moraya": "printed 1 (pdf 7)", "nanadravye-durva-shendur": "printed 2 (pdf 7)", "sukhakarta-dukhaharta": "printed 2 (pdf 8)",
+               "shendur-laal-chadhayo": "printed 2 (pdf 8)", "jai-dev-jai-dev-jai-vakratunda": "printed 2-3 (pdf 8-9)", "lavthavati-vikrala": "printed 24-25 (pdf 30-31)",
+               "panchanan-hayavahan": "printed 171-172 (pdf 177-178)", "aarti-shrishanideva": "printed 159-160 (pdf 165)"}
+ },
+ "om-jai-gangadhar-har": {"url": "https://sa.wikisource.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%86%E0%A4%B0%E0%A4%A4%E0%A5%80", "revid": 33009},
+ "ramdas-dates": {"url": "https://mr.wikisource.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BF%E0%A4%95:%E0%A4%B8%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%A5_%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A4%BE%E0%A4%B8_%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80", "revid": 126082, "used_for": "dates 1608-1682 only"}
+}
