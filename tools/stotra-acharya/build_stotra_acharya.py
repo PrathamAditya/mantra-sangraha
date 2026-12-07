@@ -325,6 +325,8 @@ def build_all():
       [])
     r["v"][1]["sp"] = "हस्तामलक उवाच"
     out.append(r)
+    for t in out:                       # reader note: two compared witnesses -> "wikisource"; one witness -> "wikisource-raw" (count checked, not proof-read)
+        if not t["credit"]["checked"] and t["id"] != "kashi-panchakam": t["src"] = "wikisource-raw"
     return out
 
 if __name__ == "__main__":

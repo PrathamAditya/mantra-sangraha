@@ -968,7 +968,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [
 "weekday:mon"
 ],
@@ -1136,7 +1136,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [],
 "credit": {
 "author": {
@@ -1218,7 +1218,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [],
 "credit": {
 "author": {
@@ -1362,7 +1362,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [],
 "credit": {
 "author": {
@@ -1436,7 +1436,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [
 "festival:ganga-dussehra"
 ],
@@ -1532,7 +1532,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [
 "festival:ganga-dussehra"
 ],
@@ -1629,7 +1629,7 @@ window.TEXTS.push(
 ],
 "refrain": null,
 "lang": "sa",
-"src": "wikisource",
+"src": "wikisource-raw",
 "tags": [],
 "credit": {
 "author": {
