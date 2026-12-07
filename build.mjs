@@ -342,7 +342,7 @@ function mantraCard(m) {
 const licHi = (lic) => { const o = []; if (/CC BY-SA/i.test(lic)) o.push("साझा-अनुमति लाइसेंस (सीसी बाय-एसए)"); if (/CC0/i.test(lic)) o.push("सीसी०, सार्वजनिक"); if (/public domain|^PD\b/i.test(lic)) o.push("सार्वजनिक (कॉपीराइट समाप्त)"); if (/CC BY(?!-)/i.test(lic)) o.push("सीसी बाय"); return o.join("; "); };
 const crSrc = (e, withLic) => {
   const name = e.url ? `<a href="${esc(e.url)}" rel="noopener" target="_blank">${Lo(e)}</a>` : Lo(e);
-  const lic = withLic && e.lic ? ` <span class="lic">(${L(esc(e.lic), esc(licHi(e.lic) || ""))})</span>` : "";
+  const lic = withLic && e.lic ? ` <span class="lic">(${e.lic === "unknown" ? L("source and licence not recorded", "स्रोत और लाइसेंस दर्ज नहीं") : L(esc(e.lic), esc(licHi(e.lic) || ""))})</span>` : "";
   return name + lic;
 };
 const crCheck = (t) => { const c = t.credit; if (!c) return null; return c.checked && c.checked.length ? { en: "compared with another source", hi: "दूसरे स्रोत से मिलाया गया" } : { en: "single source", hi: "एक ही स्रोत" }; };

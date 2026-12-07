@@ -2595,8 +2595,8 @@ window.TEXTS = [
 "hi": "आरती श्री रामायण जी की"
 },
 "about": {
-"en": "Goswami Tulsidas’s aarti of the Ramayana itself, sung at the close of a Ramcharitmanas paath.",
-"hi": "गोस्वामी तुलसीदास रचित, स्वयं रामायण की आरती, श्रीरामचरितमानस के पाठ के समापन पर गाई जाती है।"
+"en": "Aarti of the Ramayana itself, traditionally attributed to Goswami Tulsidas, sung at the close of a Ramcharitmanas paath.",
+"hi": "स्वयं रामायण की आरती, परम्परा से गोस्वामी तुलसीदास की मानी जाती है; श्रीरामचरितमानस के पाठ के समापन पर गाई जाती है।"
 },
 "v": [
 {
@@ -3077,8 +3077,8 @@ window.TEXTS = [
 "hi": "सूर्याष्टकम्"
 },
 "about": {
-"en": "“Adideva namastubhyam…”: eight verses to the Sun, spoken by Samba. Recited at sunrise, especially on Sundays.",
-"hi": "“आदिदेव नमस्तुभ्यं…”: साम्ब द्वारा कहे गए सूर्यदेव के आठ श्लोक। सूर्योदय के समय, विशेषकर रविवार को पढ़े जाते हैं।"
+"en": "“Adideva namastubhyam…”: eight verses to the Sun, introduced in the text as spoken by Samba. Recited at sunrise, especially on Sundays.",
+"hi": "“आदिदेव नमस्तुभ्यं…”: सूर्यदेव के आठ श्लोक, जिन्हें पाठ में साम्ब द्वारा कहा गया बताया गया है। सूर्योदय के समय, विशेषकर रविवार को पढ़े जाते हैं।"
 },
 "v": [
 {
@@ -3173,8 +3173,8 @@ window.TEXTS = [
 "hi": "संकटमोचन हनुमानाष्टक"
 },
 "about": {
-"en": "Goswami Tulsidas’s eight stanzas recalling every crisis Hanuman resolved, each ending “who in the world does not know your name, Sankatmochan?” Often read right after the Hanuman Chalisa.",
-"hi": "गोस्वामी तुलसीदास रचित आठ छन्द, जिनमें हनुमानजी द्वारा दूर किए गए हर संकट का स्मरण है और हर छन्द “को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो” पर समाप्त होता है। प्रायः हनुमान चालीसा के बाद पढ़ा जाता है।"
+"en": "Eight stanzas, traditionally attributed to Goswami Tulsidas, recalling every crisis Hanuman resolved, each ending “who in the world does not know your name, Sankatmochan?” Often read right after the Hanuman Chalisa.",
+"hi": "परम्परा से गोस्वामी तुलसीदास के माने जानेवाले आठ छन्द, जिनमें हनुमानजी द्वारा दूर किए गए हर संकट का स्मरण है और हर छन्द “को नहिं जानत है जग में कपि, संकटमोचन नाम तिहारो” पर समाप्त होता है। प्रायः हनुमान चालीसा के बाद पढ़ा जाता है।"
 },
 "v": [
 {

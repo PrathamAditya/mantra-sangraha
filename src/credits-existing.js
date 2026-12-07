@@ -8,8 +8,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -21,8 +21,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The site's text has 43 entries: the opening couplets, the 40 chaupais and the closing couplet.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। साइट के पाठ में ४३ प्रविष्टियाँ हैं: आरम्भ के दोहे, ४० चौपाइयाँ और अन्त का दोहा।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The site's text has 43 entries: the opening couplets, the 40 chaupais and the closing couplet.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। साइट के पाठ में ४३ प्रविष्टियाँ हैं: आरम्भ के दोहे, ४० चौपाइयाँ और अन्त का दोहा।"
   }
  },
  "shiv-chalisa": {
@@ -32,8 +32,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -45,8 +45,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "durga-chalisa": {
@@ -64,8 +64,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 415580 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. This is a page of Sanskrit Wikisource holding a Hindi text. The page also lists related pages (Gayatri chalisa, Durga aarti and others) below the text; they are not on the site. Chalisa wording varies between booklets. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५५८० (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। यह संस्कृत विकिस्रोत का पृष्ठ है जिसमें हिन्दी पाठ है। पृष्ठ पर पाठ के नीचे सम्बन्धित पृष्ठों (गायत्री चालीसा, दुर्गा आरती आदि) की सूची भी है; वह साइट पर नहीं है। चालीसा के शब्द पुस्तिका-पुस्तिका में बदलते हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 415580 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. This is a page of Sanskrit Wikisource holding a Hindi text. The page also lists related pages (Gayatri chalisa, Durga aarti and others) below the text; they are not on the site. Chalisa wording varies between booklets. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५५८० (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। यह संस्कृत विकिस्रोत का पृष्ठ है जिसमें हिन्दी पाठ है। पृष्ठ पर पाठ के नीचे सम्बन्धित पृष्ठों (गायत्री चालीसा, दुर्गा आरती आदि) की सूची भी है; वह साइट पर नहीं है। चालीसा के शब्द पुस्तिका-पुस्तिका में बदलते हैं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "om-jai-jagdish-hare": {
@@ -75,8 +75,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -88,8 +88,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "jai-ganesh-deva": {
@@ -99,15 +99,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "om-jai-shiv-omkara": {
@@ -117,30 +117,30 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "aarti-kunj-bihari": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "jai-ambe-gauri": {
@@ -150,45 +150,45 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "aarti-hanuman-lala": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "om-jai-lakshmi-mata": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "shiv-tandav-stotram": {
@@ -206,8 +206,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 418608 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१८६०८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 418608 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१८६०८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "shiv-panchakshara-stotram": {
@@ -217,8 +217,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -231,8 +231,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 289329 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 3 differences of wording: मन्दारपुष्प, बहुपुष्प… on the site against मन्दारमुख्य on the page; the page has ‘मकारमहिताय’ where the site has ‘मकाराय’; the page's ‘विलोचनाय’ is ‘त्रिलोचनाय’ on the site; the page's title and closing lines are not on the site. The page was used only for comparison: the site's wording is a popular version whose source was not recorded, so the page is not named as its source. The closing verse on the site (‘पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसन्निधौ…’) is not on the page, which ends with its colophon. Its source is not recorded; it was typed by hand in an earlier session. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८९३२९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और ३ शब्द-भेद: साइट पर मन्दारपुष्प और पृष्ठ पर मन्दारमुख्य; पृष्ठ पर ‘मकारमहिताय’ और साइट पर ‘मकाराय’; पृष्ठ पर ‘विलोचनाय’ और साइट पर ‘त्रिलोचनाय’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पृष्ठ केवल मिलान के लिए देखा गया: साइट का पाठ प्रचलित रूप है जिसका स्रोत दर्ज नहीं है, इसलिए पृष्ठ को उसका स्रोत नहीं कहा गया। साइट का अन्तिम श्लोक (‘पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसन्निधौ…’) पृष्ठ पर नहीं है; पृष्ठ अपनी पुष्पिका पर समाप्त होता है। इसका स्रोत दर्ज नहीं है; यह पहले के कार्य-सत्र में हाथ से टंकित किया गया था। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 289329 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 3 differences of wording: मन्दारपुष्प, बहुपुष्प… on the site against मन्दारमुख्य on the page; the page has ‘मकारमहिताय’ where the site has ‘मकाराय’; the page's ‘विलोचनाय’ is ‘त्रिलोचनाय’ on the site; the page's title and closing lines are not on the site. The page was used only for comparison: the site's wording is a popular version whose source was not recorded, so the page is not named as its source. The closing verse on the site (‘पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसन्निधौ…’) is not on the page, which ends with its colophon. Its source is not recorded; it was typed by hand by the site’s editors. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८९३२९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और ३ शब्द-भेद: साइट पर मन्दारपुष्प और पृष्ठ पर मन्दारमुख्य; पृष्ठ पर ‘मकारमहिताय’ और साइट पर ‘मकाराय’; पृष्ठ पर ‘विलोचनाय’ और साइट पर ‘त्रिलोचनाय’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पृष्ठ केवल मिलान के लिए देखा गया: साइट का पाठ प्रचलित रूप है जिसका स्रोत दर्ज नहीं है, इसलिए पृष्ठ को उसका स्रोत नहीं कहा गया। साइट का अन्तिम श्लोक (‘पञ्चाक्षरमिदं पुण्यं यः पठेच्छिवसन्निधौ…’) पृष्ठ पर नहीं है; पृष्ठ अपनी पुष्पिका पर समाप्त होता है। इसका स्रोत दर्ज नहीं है; यह पहले साइट के सम्पादकों द्वारा हाथ से टंकित किया गया था। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Shankaracharya-viracitani stotrani, part 1, as transcribed on Sanskrit Wikisource (year on the page: 1910)",
@@ -251,8 +251,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 229442 of the page (the current revision that day). 14 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page names no author, and neither does any source read for this text; the site's description does not name one either. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२९४४२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १४ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर कोई रचयिता नहीं लिखा, और इस पाठ के लिए पढ़े किसी स्रोत में भी नहीं; साइट के विवरण में भी नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 229442 of the page (the current revision that day). 14 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page names no author, and neither does any source read for this text; the site's description does not name one either. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२९४४२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १४ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर कोई रचयिता नहीं लिखा, और इस पाठ के लिए पढ़े किसी स्रोत में भी नहीं; साइट के विवरण में भी नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "madhurashtakam": {
@@ -270,8 +270,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 415340 of the page (the current revision that day). 2 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५३४० (उस दिन का वर्तमान संशोधन) से मिलाया गया। २ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 415340 of the page (the current revision that day). 2 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५३४० (उस दिन का वर्तमान संशोधन) से मिलाया गया। २ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "achyutashtakam": {
@@ -289,8 +289,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 369168 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३६९१६८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 369168 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३६९१६८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "ganesha-pancharatnam": {
@@ -308,8 +308,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 226046 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२६०४६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 226046 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२६०४६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "nirvana-shatakam": {
@@ -327,8 +327,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 411221 of the page (the current revision that day). 3 differences of wording: तीर्थं, यज्ञाः, रूपो on the site against तीर्थो, यज्ञः, रूपः on the page; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page prints three alternative lines marked ‘अथवा’; the site keeps one reading of each. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४११२२१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ३ शब्द-भेद: साइट पर तीर्थं, यज्ञाः, रूपो और पृष्ठ पर तीर्थो, यज्ञः, रूपः; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर ‘अथवा’ से जुड़ी तीन वैकल्पिक पंक्तियाँ छपी हैं; साइट पर उनमें से एक-एक पाठ रखा गया है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 411221 of the page (the current revision that day). 3 differences of wording: तीर्थं, यज्ञाः, रूपो on the site against तीर्थो, यज्ञः, रूपः on the page; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page prints three alternative lines marked ‘अथवा’; the site keeps one reading of each. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४११२२१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ३ शब्द-भेद: साइट पर तीर्थं, यज्ञाः, रूपो और पृष्ठ पर तीर्थो, यज्ञः, रूपः; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर ‘अथवा’ से जुड़ी तीन वैकल्पिक पंक्तियाँ छपी हैं; साइट पर उनमें से एक-एक पाठ रखा गया है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "mahishasura-mardini": {
@@ -346,8 +346,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 420408 of the page. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. 6 letter-level spelling differences remain (vowel length, conjuncts such as सूनुसुते for the page's सुनूसुते). One verse needs checking: in the page's current text, verse 11 is garbled by markup damage (it begins ‘अयि वहंंं …’) while the site reads ‘अयि सुमनः सुमनः सुमनः सुमनः सुमनोहरकान्तियुते …’; the site's reading cannot be backed by the current revision, and the earlier revision it came from was not recorded. The page's title and closing lines are not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४२०४०८ से मिलाया गया। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। ६ अक्षर-स्तर के वर्तनी-भेद शेष हैं (ह्रस्व-दीर्घ, संयुक्ताक्षर, जैसे पृष्ठ के सुनूसुते के स्थान पर सूनुसुते)। एक श्लोक की जाँच चाहिए: पृष्ठ के वर्तमान पाठ में श्लोक ११ मार्कअप की क्षति से बिगड़ा है (वह ‘अयि वहंंं …’ से आरम्भ होता है) जबकि साइट पर ‘अयि सुमनः सुमनः सुमनः सुमनः सुमनोहरकान्तियुते …’ है; साइट के इस पाठ को वर्तमान संशोधन का समर्थन नहीं है, और जिस पुराने संशोधन से वह आया, वह दर्ज नहीं है। पृष्ठ का शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 420408 of the page. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. 6 letter-level spelling differences remain (vowel length, conjuncts such as सूनुसुते for the page's सुनूसुते). One verse needs checking: in the page's current text, verse 11 is garbled by markup damage (it begins ‘अयि वहंंं …’) while the site reads ‘अयि सुमनः सुमनः सुमनः सुमनः सुमनोहरकान्तियुते …’; the site's reading cannot be backed by the current revision, and the earlier revision it came from was not recorded. The page's title and closing lines are not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४२०४०८ से मिलाया गया। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। ६ अक्षर-स्तर के वर्तनी-भेद शेष हैं (ह्रस्व-दीर्घ, संयुक्ताक्षर, जैसे पृष्ठ के सुनूसुते के स्थान पर सूनुसुते)। एक श्लोक की जाँच चाहिए: पृष्ठ के वर्तमान पाठ में श्लोक ११ मार्कअप की क्षति से बिगड़ा है (वह ‘अयि वहंंं …’ से आरम्भ होता है) जबकि साइट पर ‘अयि सुमनः सुमनः सुमनः सुमनः सुमनोहरकान्तियुते …’ है; साइट के इस पाठ को वर्तमान संशोधन का समर्थन नहीं है, और जिस पुराने संशोधन से वह आया, वह दर्ज नहीं है। पृष्ठ का शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "kanakadhara-stotram": {
@@ -365,8 +365,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 399053 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३९९०५३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 399053 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३९९०५३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "rudrashtakam": {
@@ -384,8 +384,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 334499 of the page (the current revision that day). 17 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: आपन्नमामीश on the site against आपन्नमाशीश on the page; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४४९९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १७ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर आपन्नमामीश और पृष्ठ पर आपन्नमाशीश; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 334499 of the page (the current revision that day). 17 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: आपन्नमामीश on the site against आपन्नमाशीश on the page; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४४९९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १७ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर आपन्नमामीश और पृष्ठ पर आपन्नमाशीश; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "shri-ram-stuti": {
@@ -395,15 +395,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. As the site's description says, the first part is from the Vinay Patrika and the last lines from the Ramcharitmanas (Bal Kand); the printed editions of those books were not opened for this check.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। जैसा साइट के विवरण में है, पहला भाग विनयपत्रिका से और अन्त की पंक्तियाँ रामचरितमानस (बालकाण्ड) से हैं; इस जाँच के लिए उन पुस्तकों के छपे संस्करण नहीं खोले गए।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. As the site's description says, the first part is from the Vinay Patrika and the last lines from the Ramcharitmanas (Bal Kand); the printed editions of those books were not opened for this check.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। जैसा साइट के विवरण में है, पहला भाग विनयपत्रिका से और अन्त की पंक्तियाँ रामचरितमानस (बालकाण्ड) से हैं; इस जाँच के लिए उन पुस्तकों के छपे संस्करण नहीं खोले गए।"
   }
  },
  "ya-devi-stuti": {
@@ -413,8 +413,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -427,16 +427,16 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "The site's text is a popular selection typed in an earlier session; its source was not recorded. Compared on 7 December 2026 with revision 410281 of the Wikisource page of Markandeya Purana chapters 81 to 85, which is used here only for comparison. The site has 24 entries running from ‘नमो देव्यै महादेव्यै’ (85.7) to ‘चितिरूपेण…’ (85.37). It leaves out the page's verses 85.8 to 85.11 (‘रौद्रायै नमो नित्यायै…’ to ‘अतिसौम्यातिरौद्रायै…’) and the two ‘या देवी’ lines for धृति and नीति, which the page has; the site's selection is therefore not the whole run of the chapter. The wording otherwise matches except for 2 small spelling differences and one slip on the page (‘मनो नमः’ where the site reads ‘नमो नमः’). The stuti is chapter 5 of the Devi Mahatmya in the usual numbering; only the page's own numbering (85) was read. Not checked against a printed edition.",
-   "hi": "साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित चयन है; उसका स्रोत दर्ज नहीं है। ७ दिसम्बर २०२६ को मार्कण्डेय पुराण के अध्याय ८१ से ८५ के विकिस्रोत पृष्ठ के संशोधन ४१०२८१ से मिलाया गया, जिसे यहाँ केवल मिलान के लिए रखा गया है। साइट पर २४ प्रविष्टियाँ हैं, जो ‘नमो देव्यै महादेव्यै’ (८५.७) से ‘चितिरूपेण…’ (८५.३७) तक चलती हैं। पृष्ठ के श्लोक ८५.८ से ८५.११ (‘रौद्रायै नमो नित्यायै…’ से ‘अतिसौम्यातिरौद्रायै…’ तक) और धृति तथा नीति की दो ‘या देवी’ पंक्तियाँ साइट पर छोड़ी गई हैं, जो पृष्ठ पर हैं; इसलिए साइट का पाठ अध्याय की पूरी शृंखला नहीं, एक चयन है। शेष पाठ २ छोटे वर्तनी-भेदों और पृष्ठ की एक भूल (साइट पर ‘नमो नमः’ के स्थान पर पृष्ठ पर ‘मनो नमः’) को छोड़कर मिलता है। यह स्तुति देवी माहात्म्य के प्रचलित क्रमांक में अध्याय ५ है; केवल पृष्ठ का अपना क्रमांक (८५) पढ़ा गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "The site's text is a popular selection typed earlier by the site’s editors; its source was not recorded. Compared on 7 December 2026 with revision 410281 of the Wikisource page of Markandeya Purana chapters 81 to 85, which is used here only for comparison. The site has 24 entries running from ‘नमो देव्यै महादेव्यै’ (85.7) to ‘चितिरूपेण…’ (85.37). It leaves out the page's verses 85.8 to 85.11 (‘रौद्रायै नमो नित्यायै…’ to ‘अतिसौम्यातिरौद्रायै…’) and the two ‘या देवी’ lines for धृति and नीति, which the page has; the site's selection is therefore not the whole run of the chapter. The wording otherwise matches except for 2 small spelling differences and one slip on the page (‘मनो नमः’ where the site reads ‘नमो नमः’). The stuti is chapter 5 of the Devi Mahatmya in the usual numbering; only the page's own numbering (85) was read. Not checked against a printed edition.",
+   "hi": "साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित चयन है; उसका स्रोत दर्ज नहीं है। ७ दिसम्बर २०२६ को मार्कण्डेय पुराण के अध्याय ८१ से ८५ के विकिस्रोत पृष्ठ के संशोधन ४१०२८१ से मिलाया गया, जिसे यहाँ केवल मिलान के लिए रखा गया है। साइट पर २४ प्रविष्टियाँ हैं, जो ‘नमो देव्यै महादेव्यै’ (८५.७) से ‘चितिरूपेण…’ (८५.३७) तक चलती हैं। पृष्ठ के श्लोक ८५.८ से ८५.११ (‘रौद्रायै नमो नित्यायै…’ से ‘अतिसौम्यातिरौद्रायै…’ तक) और धृति तथा नीति की दो ‘या देवी’ पंक्तियाँ साइट पर छोड़ी गई हैं, जो पृष्ठ पर हैं; इसलिए साइट का पाठ अध्याय की पूरी शृंखला नहीं, एक चयन है। शेष पाठ २ छोटे वर्तनी-भेदों और पृष्ठ की एक भूल (साइट पर ‘नमो नमः’ के स्थान पर पृष्ठ पर ‘मनो नमः’) को छोड़कर मिलता है। यह स्तुति देवी माहात्म्य के प्रचलित क्रमांक में अध्याय ५ है; केवल पृष्ठ का अपना क्रमांक (८५) पढ़ा गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "saraswati-vandana": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -468,8 +468,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 333675 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The verses match the page word for word when spelling is ignored (no differences at all apart from the following); the page adds the opening ‘ॐ श्रीपरमात्मने नमः’ and the closing chapter colophon, which are not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३३६७५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। श्लोकों में कोई भेद नहीं; पृष्ठ पर आरम्भ का ‘ॐ श्रीपरमात्मने नमः’ और अन्त की अध्याय-पुष्पिका अतिरिक्त है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 333675 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The verses match the page word for word when spelling is ignored (no differences at all apart from the following); the page adds the opening ‘ॐ श्रीपरमात्मने नमः’ and the closing chapter colophon, which are not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३३६७५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। श्लोकों में कोई भेद नहीं; पृष्ठ पर आरम्भ का ‘ॐ श्रीपरमात्मने नमः’ और अन्त की अध्याय-पुष्पिका अतिरिक्त है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "aditya-hridayam": {
@@ -487,8 +487,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 192642 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन १९२६४२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 192642 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन १९२६४२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "ram-raksha-stotram": {
@@ -523,8 +523,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -536,68 +536,68 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "om-jai-saraswati-mata": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "ambe-tu-hai-jagdambe": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "om-jai-gange-mata": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "shani-dev-aarti": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. No author is named in the text, and no source read names one: anonymous, traditional.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है और पढ़े किसी स्रोत में भी नहीं: अज्ञात, पारम्परिक।"
   }
  },
  "satyanarayan-aarti": {
@@ -607,15 +607,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "ramayan-ji-ki-aarti": {
@@ -625,15 +625,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "shiva-manasa-puja": {
@@ -651,8 +651,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 334324 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: विहितमविहितं on the site against विदितमविदितं on the page (in both places it occurs); the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page ends with an extra verse about reciting it three times a day (‘इत्येवं हरपूजने…’) which is not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४३२४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर विहितमविहितं और पृष्ठ पर विदितमविदितं (दोनों स्थानों पर); पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के अन्त में दिन में तीन बार पाठ के बारे में एक अतिरिक्त श्लोक (‘इत्येवं हरपूजने…’) है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 334324 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: विहितमविहितं on the site against विदितमविदितं on the page (in both places it occurs); the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page ends with an extra verse about reciting it three times a day (‘इत्येवं हरपूजने…’) which is not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४३२४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर विहितमविहितं और पृष्ठ पर विदितमविदितं (दोनों स्थानों पर); पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के अन्त में दिन में तीन बार पाठ के बारे में एक अतिरिक्त श्लोक (‘इत्येवं हरपूजने…’) है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "kalabhairava-ashtakam": {
@@ -662,8 +662,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -692,8 +692,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 320186 of the page (the current revision that day). 11 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 3 differences of wording: महादेवस्य पूजार्थं and प्रयागमाधवं दृष्ट्वा on the site against महादेवैश्च पूजार्थ and प्रयागमे दृष्ट्वा on the page, and the page has the extra word ‘गया’ in the Kashi-Prayag line; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page names its author as unknown, and no other source read for this text names one. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२०१८६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ११ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और ३ शब्द-भेद: साइट पर ‘महादेवस्य पूजार्थं’ और ‘प्रयागमाधवं दृष्ट्वा’ तथा पृष्ठ पर ‘महादेवैश्च पूजार्थ’ और ‘प्रयागमे दृष्ट्वा’, और काशी-प्रयाग की पंक्ति में पृष्ठ पर अतिरिक्त शब्द ‘गया’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर रचयिता ‘अज्ञात’ लिखा है और इस पाठ के लिए पढ़े किसी अन्य स्रोत में भी नहीं मिलता। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 320186 of the page (the current revision that day). 11 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 3 differences of wording: महादेवस्य पूजार्थं and प्रयागमाधवं दृष्ट्वा on the site against महादेवैश्च पूजार्थ and प्रयागमे दृष्ट्वा on the page, and the page has the extra word ‘गया’ in the Kashi-Prayag line; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page names its author as unknown, and no other source read for this text names one. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२०१८६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ११ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और ३ शब्द-भेद: साइट पर ‘महादेवस्य पूजार्थं’ और ‘प्रयागमाधवं दृष्ट्वा’ तथा पृष्ठ पर ‘महादेवैश्च पूजार्थ’ और ‘प्रयागमे दृष्ट्वा’, और काशी-प्रयाग की पंक्ति में पृष्ठ पर अतिरिक्त शब्द ‘गया’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ पर रचयिता ‘अज्ञात’ लिखा है और इस पाठ के लिए पढ़े किसी अन्य स्रोत में भी नहीं मिलता। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Brihat Stotra Ratnakara, part 1, as transcribed on Sanskrit Wikisource (year on the page: 1953)",
@@ -715,8 +715,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 319885 of the page (the current revision that day). 14 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 2 differences of wording: भालचन्द्रं and परम् on the site against फालचन्द्रं and प्रभो on the page; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३१९८८५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १४ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और २ शब्द-भेद: साइट पर भालचन्द्रं और परम् तथा पृष्ठ पर फालचन्द्रं और प्रभो; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 319885 of the page (the current revision that day). 14 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 2 differences of wording: भालचन्द्रं and परम् on the site against फालचन्द्रं and प्रभो on the page; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३१९८८५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १४ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और २ शब्द-भेद: साइट पर भालचन्द्रं और परम् तथा पृष्ठ पर फालचन्द्रं और प्रभो; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Brihat Stotra Ratnakara, part 1, as transcribed on Sanskrit Wikisource (year on the page: 1953)",
@@ -738,8 +738,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 35918 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३५९१८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 35918 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३५९१८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "devi-aparadha-kshamapana": {
@@ -757,8 +757,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 334325 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४३२५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 334325 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३३४३२५ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "annapurna-stotram": {
@@ -776,8 +776,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 180872 of the page (the current revision that day). 8 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन १८०८७२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ८ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 180872 of the page (the current revision that day). 8 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन १८०८७२ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ८ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "navagraha-stotram": {
@@ -795,8 +795,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 409357 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds the name of each planet as a heading and, after the colophon, a second hymn (a Navagraha pida-hara stotra) which is not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४०९३५७ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर हर ग्रह का नाम शीर्षक के रूप में जोड़ा गया है और पुष्पिका के बाद एक दूसरा स्तोत्र (नवग्रहपीडाहर स्तोत्र) भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 409357 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds the name of each planet as a heading and, after the colophon, a second hymn (a Navagraha pida-hara stotra) which is not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४०९३५७ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर हर ग्रह का नाम शीर्षक के रूप में जोड़ा गया है और पुष्पिका के बाद एक दूसरा स्तोत्र (नवग्रहपीडाहर स्तोत्र) भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "surya-ashtakam": {
@@ -814,8 +814,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 320157 of the page (the current revision that day). 7 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: ग्रहपीडा on the site against प्रहपीडा on the page; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The refrain ‘तं सूर्यं प्रणमाम्यहम्’ is written out in every verse on the site and abbreviated on the page. The page also has a final verse (‘आमिषं मधुपानं च…’) that is not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२०१५७ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ७ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर ग्रहपीडा और पृष्ठ पर प्रहपीडा; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। टेक ‘तं सूर्यं प्रणमाम्यहम्’ साइट पर हर श्लोक में पूरी लिखी है और पृष्ठ पर संक्षिप्त है। पृष्ठ पर एक अन्तिम श्लोक (‘आमिषं मधुपानं च…’) भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 320157 of the page (the current revision that day). 7 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: ग्रहपीडा on the site against प्रहपीडा on the page; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The refrain ‘तं सूर्यं प्रणमाम्यहम्’ is written out in every verse on the site and abbreviated on the page. The page also has a final verse (‘आमिषं मधुपानं च…’) that is not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२०१५७ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ७ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: साइट पर ग्रहपीडा और पृष्ठ पर प्रहपीडा; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। टेक ‘तं सूर्यं प्रणमाम्यहम्’ साइट पर हर श्लोक में पूरी लिखी है और पृष्ठ पर संक्षिप्त है। पृष्ठ पर एक अन्तिम श्लोक (‘आमिषं मधुपानं च…’) भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Brihat Stotra Ratnakara, part 1, as transcribed on Sanskrit Wikisource (year on the page: 1953)",
@@ -837,8 +837,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 288101 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८८१०१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 288101 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८८१०१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Shankaracharya-viracitani stotrani, part 2, as transcribed on Sanskrit Wikisource (year on the page: 1910)",
@@ -852,15 +852,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "gurvashtakam": {
@@ -878,8 +878,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 288386 of the page (the current revision that day). 70 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page transcribes scanned pages 152 to 154 of the 1910 volume. The refrain line is written out in every verse on the site; the page abbreviates it in places, and some letters on the page are garbled; both show up as differences. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८८३८६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ७० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ १९१० की पुस्तक के स्कैन किए पृष्ठ १५२ से १५४ से टंकित है। टेक की पंक्ति साइट पर हर श्लोक में पूरी लिखी है; पृष्ठ पर कुछ जगह संक्षिप्त है और कुछ अक्षर बिगड़े हैं; दोनों भेद के रूप में दिखते हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 288386 of the page (the current revision that day). 70 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page transcribes scanned pages 152 to 154 of the 1910 volume. The refrain line is written out in every verse on the site; the page abbreviates it in places, and some letters on the page are garbled; both show up as differences. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २८८३८६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ७० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ १९१० की पुस्तक के स्कैन किए पृष्ठ १५२ से १५४ से टंकित है। टेक की पंक्ति साइट पर हर श्लोक में पूरी लिखी है; पृष्ठ पर कुछ जगह संक्षिप्त है और कुछ अक्षर बिगड़े हैं; दोनों भेद के रूप में दिखते हैं। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Shankaracharya-viracitani stotrani, part 2, as transcribed on Sanskrit Wikisource (year on the page: 1910)",
@@ -901,8 +901,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 32610 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page has the eight verses and the closing verse of benefit, as the site does. A different page, ‘रामाष्टकम्’, holds another hymn and was not used. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२६१० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ में आठ श्लोक और फलश्रुति का अन्तिम श्लोक हैं, जैसा साइट पर है। ‘रामाष्टकम्’ नामक दूसरे पृष्ठ पर अलग स्तोत्र है और उसे नहीं लिया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 32610 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page has the eight verses and the closing verse of benefit, as the site does. A different page, ‘रामाष्टकम्’, holds another hymn and was not used. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२६१० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ में आठ श्लोक और फलश्रुति का अन्तिम श्लोक हैं, जैसा साइट पर है। ‘रामाष्टकम्’ नामक दूसरे पृष्ठ पर अलग स्तोत्र है और उसे नहीं लिया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "dakshinamurti-stotram": {
@@ -920,8 +920,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 31234 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३१२३४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 31234 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३१२३४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "bhaja-govindam": {
@@ -939,8 +939,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 368051 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page's heading links to a lyrics website, so the page may itself have been typed from a website; it also has the Hare Krishna mahamantra line, which is not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३६८०५१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का शीर्षक एक गीत-शब्द वेबसाइट से जुड़ा है, इसलिए सम्भव है कि पृष्ठ स्वयं किसी वेबसाइट से टंकित हो; पृष्ठ पर हरे कृष्ण महामन्त्र की पंक्ति भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 368051 of the page (the current revision that day). 10 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page's heading links to a lyrics website, so the page may itself have been typed from a website; it also has the Hare Krishna mahamantra line, which is not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३६८०५१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १० वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का शीर्षक एक गीत-शब्द वेबसाइट से जुड़ा है, इसलिए सम्भव है कि पृष्ठ स्वयं किसी वेबसाइट से टंकित हो; पृष्ठ पर हरे कृष्ण महामन्त्र की पंक्ति भी है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "ganapati-atharvashirsha": {
@@ -964,8 +964,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 415703 of the page (the current revision that day). 3 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds section headings (such as ‘स्वरूपतत्त्व’, ‘फलश्रुति’) and a closing line. A second Wikisource page, ‘गणपत्यथर्वशीर्षोपनिषत्’ (revision 100769), reads differently in 17 places and in its opening and closing mantras; the site follows the first page, not this one. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५७०३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ३ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर खण्डों के शीर्षक (जैसे ‘स्वरूपतत्त्व’, ‘फलश्रुति’) और एक समापन-पंक्ति जोड़ी गई है। दूसरा विकिस्रोत पृष्ठ ‘गणपत्यथर्वशीर्षोपनिषत्’ (संशोधन १००७६९) १७ स्थानों पर और आरम्भ व अन्त के मन्त्रों में भिन्न पढ़ता है; साइट पहले पृष्ठ का अनुसरण करती है, इसका नहीं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 415703 of the page (the current revision that day). 3 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds section headings (such as ‘स्वरूपतत्त्व’, ‘फलश्रुति’) and a closing line. A second Wikisource page, ‘गणपत्यथर्वशीर्षोपनिषत्’ (revision 100769), reads differently in 17 places and in its opening and closing mantras; the site follows the first page, not this one. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१५७०३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ३ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर खण्डों के शीर्षक (जैसे ‘स्वरूपतत्त्व’, ‘फलश्रुति’) और एक समापन-पंक्ति जोड़ी गई है। दूसरा विकिस्रोत पृष्ठ ‘गणपत्यथर्वशीर्षोपनिषत्’ (संशोधन १००७६९) १७ स्थानों पर और आरम्भ व अन्त के मन्त्रों में भिन्न पढ़ता है; साइट पहले पृष्ठ का अनुसरण करती है, इसका नहीं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "shri-suktam": {
@@ -975,8 +975,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -1008,8 +1008,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 417938 of the page (the current revision that day). 8 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page begins with an extra opening mantra (‘ॐ तच्छंयोरावृणीमहे…’) which is not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१७९३८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ८ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के आरम्भ में एक अतिरिक्त मन्त्र (‘ॐ तच्छंयोरावृणीमहे…’) है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 417938 of the page (the current revision that day). 8 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page begins with an extra opening mantra (‘ॐ तच्छंयोरावृणीमहे…’) which is not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१७९३८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ८ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के आरम्भ में एक अतिरिक्त मन्त्र (‘ॐ तच्छंयोरावृणीमहे…’) है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "gita-chapter-15": {
@@ -1027,8 +1027,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 371660 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The verses match the page word for word when spelling is ignored (no differences at all apart from the following); the page adds the opening ‘ॐ श्रीपरमात्मने नमः’ and the closing chapter colophon, which are not on the site. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३७१६६० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। श्लोकों में कोई भेद नहीं; पृष्ठ पर आरम्भ का ‘ॐ श्रीपरमात्मने नमः’ और अन्त की अध्याय-पुष्पिका अतिरिक्त है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 371660 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The verses match the page word for word when spelling is ignored (no differences at all apart from the following); the page adds the opening ‘ॐ श्रीपरमात्मने नमः’ and the closing chapter colophon, which are not on the site. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३७१६६० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। श्लोकों में कोई भेद नहीं; पृष्ठ पर आरम्भ का ‘ॐ श्रीपरमात्मने नमः’ और अन्त की अध्याय-पुष्पिका अतिरिक्त है, जो साइट पर नहीं है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "vishnu-sahasranama": {
@@ -1046,8 +1046,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 413443 of the page (the current revision that day). 2 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: the page reads ‘विरजो विरतो मार्गो’ where the site reads ‘विरजो मार्गो’; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The site shows only the opening dialogue, the dhyana, the 108 verses of names and the closing verses. The page also has the sage-metre-deity nyasa (anga-nyasa) section and further closing verses (‘आपदामपहर्तारम्…’ and others), which are not on the site; the speaker line ‘भीष्म उवाच’ and the title line on the site are not on the page. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१३४४३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। २ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: पृष्ठ पर ‘विरजो विरतो मार्गो’ है जहाँ साइट पर ‘विरजो मार्गो’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। साइट पर केवल आरम्भिक संवाद, ध्यान, नामों के १०८ श्लोक और समापन के श्लोक दिए गए हैं। पृष्ठ पर ऋषि-छन्द-देवता न्यास (अंगन्यास) का भाग और समापन के और श्लोक (‘आपदामपहर्तारम्…’ आदि) भी हैं, जो साइट पर नहीं हैं; साइट की ‘भीष्म उवाच’ की पंक्ति और शीर्षक-पंक्ति पृष्ठ पर नहीं हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 413443 of the page (the current revision that day). 2 spelling differences (vowel length, nasal or anusvara, conjunct, visarga) and 1 difference of wording: the page reads ‘विरजो विरतो मार्गो’ where the site reads ‘विरजो मार्गो’; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The site shows only the opening dialogue, the dhyana, the 108 verses of names and the closing verses. The page also has the sage-metre-deity nyasa (anga-nyasa) section and further closing verses (‘आपदामपहर्तारम्…’ and others), which are not on the site; the speaker line ‘भीष्म उवाच’ and the title line on the site are not on the page. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१३४४३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। २ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग) और १ शब्द-भेद: पृष्ठ पर ‘विरजो विरतो मार्गो’ है जहाँ साइट पर ‘विरजो मार्गो’; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। साइट पर केवल आरम्भिक संवाद, ध्यान, नामों के १०८ श्लोक और समापन के श्लोक दिए गए हैं। पृष्ठ पर ऋषि-छन्द-देवता न्यास (अंगन्यास) का भाग और समापन के और श्लोक (‘आपदामपहर्तारम्…’ आदि) भी हैं, जो साइट पर नहीं हैं; साइट की ‘भीष्म उवाच’ की पंक्ति और शीर्षक-पंक्ति पृष्ठ पर नहीं हैं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "shiva-mahimna-stotram": {
@@ -1065,8 +1065,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 320011 of the page (the current revision that day). 6 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२००११ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ६ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 320011 of the page (the current revision that day). 6 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३२००११ (उस दिन का वर्तमान संशोधन) से मिलाया गया। ६ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   },
   "edition": {
    "en": "Brihat Stotra Ratnakara, part 1, as transcribed on Sanskrit Wikisource (year on the page: 1953)",
@@ -1289,8 +1289,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 37761 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३७७६१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 37761 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ३७७६१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "mandukya-upanishad": {
@@ -1314,8 +1314,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 414993 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds its title and closing lines. A second Wikisource page, ‘माण्डुक्योपनिषद्’ (revision 41448), reads differently in 9 places (mostly typing slips, and an added peace mantra); the site follows the first page. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१४९९३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर उसका शीर्षक और समापन की पंक्तियाँ जोड़ी गई हैं। दूसरा विकिस्रोत पृष्ठ ‘माण्डुक्योपनिषद्’ (संशोधन ४१४४८) ९ स्थानों पर भिन्न पढ़ता है (अधिकतर टंकण-भूलें और एक अतिरिक्त शान्ति-मन्त्र); साइट पहले पृष्ठ का अनुसरण करती है। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 414993 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. No difference of wording. The page adds its title and closing lines. A second Wikisource page, ‘माण्डुक्योपनिषद्’ (revision 41448), reads differently in 9 places (mostly typing slips, and an added peace mantra); the site follows the first page. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१४९९३ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। शब्दों में कोई भेद नहीं। पृष्ठ पर उसका शीर्षक और समापन की पंक्तियाँ जोड़ी गई हैं। दूसरा विकिस्रोत पृष्ठ ‘माण्डुक्योपनिषद्’ (संशोधन ४१४४८) ९ स्थानों पर भिन्न पढ़ता है (अधिकतर टंकण-भूलें और एक अतिरिक्त शान्ति-मन्त्र); साइट पहले पृष्ठ का अनुसरण करती है। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "nasadiya-sukta": {
@@ -1333,8 +1333,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 402226 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Vedic accents are not shown. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४०२२२६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। वैदिक स्वर-चिह्न नहीं दिखाए गए हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 402226 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Vedic accents are not shown. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४०२२२६ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। वैदिक स्वर-चिह्न नहीं दिखाए गए हैं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "devi-sukta-rigveda": {
@@ -1352,8 +1352,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 400730 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Vedic accents are not shown. Not checked against a printed edition.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४००७३० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। वैदिक स्वर-चिह्न नहीं दिखाए गए हैं। छपे संस्करण से नहीं मिलाया गया।"
+   "en": "Compared on 7 December 2026 with revision 400730 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Vedic accents are not shown. Not checked against a printed edition.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४००७३० (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। वैदिक स्वर-चिह्न नहीं दिखाए गए हैं। छपे संस्करण से नहीं मिलाया गया।"
   }
  },
  "shiva-sankalpa-sukta": {
@@ -1390,8 +1390,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 224201 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The editor's section markers {1} to {6} on the page are removed on the site. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२४२०१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के सम्पादक के खण्ड-चिह्न {१} से {६} साइट पर हटा दिए गए हैं। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
+   "en": "Compared on 7 December 2026 with revision 224201 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The editor's section markers {1} to {6} on the page are removed on the site. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २२४२०१ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ के सम्पादक के खण्ड-चिह्न {१} से {६} साइट पर हटा दिए गए हैं। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
   }
  },
  "agni-sukta": {
@@ -1409,8 +1409,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 410218 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page's leading ‘ॐ’ is not on the site. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१०२१८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का आरम्भिक ‘ॐ’ साइट पर नहीं है। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
+   "en": "Compared on 7 December 2026 with revision 410218 of the page (the current revision that day). 1 spelling differences (vowel length, nasal or anusvara, conjunct, visarga); no difference of wording; the page's title and closing lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. The page's leading ‘ॐ’ is not on the site. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन ४१०२१८ (उस दिन का वर्तमान संशोधन) से मिलाया गया। १ वर्तनी-भेद (ह्रस्व-दीर्घ, अनुस्वार या पञ्चमाक्षर, संयुक्ताक्षर, विसर्ग); शब्दों में कोई भेद नहीं; पृष्ठ की शीर्षक और समापन की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का आरम्भिक ‘ॐ’ साइट पर नहीं है। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
   }
  },
  "sanjnana-sukta": {
@@ -1428,8 +1428,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 208444 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. All four verses of the hymn are on the site (verse 1 is the Agni verse, verses 2 to 4 the Samjnana verses). The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २०८४४४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। सूक्त के चारों मन्त्र साइट पर हैं (पहला मन्त्र अग्नि का है, दूसरे से चौथे संज्ञान के)। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
+   "en": "Compared on 7 December 2026 with revision 208444 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. All four verses of the hymn are on the site (verse 1 is the Agni verse, verses 2 to 4 the Samjnana verses). The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २०८४४४ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। सूक्त के चारों मन्त्र साइट पर हैं (पहला मन्त्र अग्नि का है, दूसरे से चौथे संज्ञान के)। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
   }
  },
  "samaveda-agna-ayahi": {
@@ -1447,8 +1447,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   ],
   "checked": [],
   "how": {
-   "en": "Compared on 7 December 2026 with revision 274559 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page in an earlier session and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Only the first mantra of the page (Samaveda 1.1.1.1) is kept. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
-   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २७४५५९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले के कार्य-सत्र में इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का केवल पहला मन्त्र (सामवेद १.१.१.१) रखा गया है। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
+   "en": "Compared on 7 December 2026 with revision 274559 of the page (the current revision that day). The verses match the page word for word when spelling is ignored; the page's title and closing (colophon) lines are not on the site. The text was copied from this page earlier by the site’s editors and typo-corrected then (the corrections are listed in the build scripts under tools/); the revision copied then was not recorded. Only the first mantra of the page (Samaveda 1.1.1.1) is kept. The wording was not proof-read word by word against a printed edition. The site's builder replaces the Vedic anusvara sign (U+A8F3) with the ordinary anusvara because many fonts cannot draw it. The text was fetched with the page's URL, not by revision, so the revision copied was not recorded.",
+   "hi": "७ दिसम्बर २०२६ को पृष्ठ के संशोधन २७४५५९ (उस दिन का वर्तमान संशोधन) से मिलाया गया। श्लोक वर्तनी को छोड़कर पृष्ठ से शब्दशः मिलते हैं; पृष्ठ की शीर्षक और समापन (पुष्पिका) की पंक्तियाँ साइट पर नहीं हैं। पाठ पहले साइट के सम्पादकों द्वारा इसी पृष्ठ से लिया गया और तब टंकण की भूलें सुधारी गईं (सुधार निर्माण-स्क्रिप्टों में दर्ज हैं); तब कौन-सा संशोधन लिया गया, यह दर्ज नहीं किया गया। पृष्ठ का केवल पहला मन्त्र (सामवेद १.१.१.१) रखा गया है। पाठ छपे संस्करण से शब्द-शब्द नहीं मिलाया गया। साइट की निर्माण-स्क्रिप्ट वैदिक अनुस्वार-चिह्न (यू+ए८एफ३) को साधारण अनुस्वार से बदलती है क्योंकि अनेक फ़ॉन्ट उसे नहीं दिखा पाते। पाठ पृष्ठ के पते से लिया गया था, संशोधन-संख्या से नहीं, इसलिए तब का संशोधन दर्ज नहीं है।"
   }
  },
  "bhajan-payoji-maine": {
@@ -1458,15 +1458,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "bhajan-mere-to-giridhar": {
@@ -1476,15 +1476,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "bhajan-maiya-mori": {
@@ -1494,8 +1494,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -1507,8 +1507,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "bhajan-prabhu-more-avagun": {
@@ -1518,8 +1518,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -1531,8 +1531,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "bhajan-thumak-chalat": {
@@ -1542,15 +1542,15 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं।"
   }
  },
  "bhajan-vaishnav-jan": {
@@ -1560,8 +1560,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -1573,8 +1573,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The poem is Gujarati; the site shows it in Devanagari script, which is the site's own rendering.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पद गुजराती है; साइट पर वह देवनागरी लिपि में दिखाया गया है, जो साइट का अपना रूपान्तर है।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The poem is Gujarati; the site shows it in Devanagari script, which is the site's own rendering.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पद गुजराती है; साइट पर वह देवनागरी लिपि में दिखाया गया है, जो साइट का अपना रूपान्तर है।"
   }
  },
  "bhajan-sundar-te-dhyan": {
@@ -1584,23 +1584,23 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
   },
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
   "checked": [],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The abhang is Marathi, shown in Devanagari.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। अभंग मराठी में है और देवनागरी में दिखाया गया है।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The abhang is Marathi, shown in Devanagari.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। अभंग मराठी में है और देवनागरी में दिखाया गया है।"
   }
  },
  "bhajan-raghupati-raghav": {
   "author": null,
   "text": [
    {
-    "en": "Popular traditional version, typed in an earlier session; where it came from was not recorded (no free source is known for this wording)",
-    "hi": "प्रचलित पारम्परिक रूप, पहले के कार्य-सत्र में टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
+    "en": "Popular traditional version, typed earlier by the site’s editors; where it came from was not recorded (no free source is known for this wording)",
+    "hi": "प्रचलित पारम्परिक रूप, पहले साइट के सम्पादकों द्वारा टंकित; यह कहाँ से लिया गया, दर्ज नहीं है (इस पाठ का कोई मुक्त स्रोत ज्ञात नहीं)",
     "lic": "unknown"
    }
   ],
@@ -1612,8 +1612,8 @@ window.CREDITS = Object.assign(window.CREDITS || {}, {
    }
   ],
   "how": {
-   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed in an earlier session; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The text names no author. English Wikipedia says its origin is not clear: it is variously said to come from Tulsidas or from a 17th-century prayer by Ramdas, and Gandhi's version added lines; the tune is by Vishnu Digambar Paluskar. The site shows a short three-line version.",
-   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले के कार्य-सत्र में टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है। अंग्रेज़ी विकिपीडिया के अनुसार इसका उद्गम स्पष्ट नहीं है: कहीं तुलसीदास से, कहीं रामदास की सत्रहवीं सदी की प्रार्थना से बताया जाता है, और गांधीजी के रूप में पंक्तियाँ जोड़ी गई थीं; धुन विष्णु दिगम्बर पलुस्कर की है। साइट पर तीन पंक्तियों का छोटा रूप है।"
+   "en": "No free source was found for this wording: Hindi and Sanskrit Wikisource were searched on 7 December 2026 and have no page of it. Gita Press booklets and bhakti websites are copyrighted or unlicensed and were not copied. The site's text is a popular version typed earlier by the site’s editors; where it came from was not recorded, so it was not compared with any printed edition and its verse count was not checked against a source. The wording varies from region to region and between booklets. The text names no author. English Wikipedia says its origin is not clear: it is variously said to come from Tulsidas or from a 17th-century prayer by Ramdas, and Gandhi's version added lines; the tune is by Vishnu Digambar Paluskar. The site shows a short three-line version.",
+   "hi": "इस पाठ का कोई मुक्त स्रोत नहीं मिला: ७ दिसम्बर २०२६ को हिन्दी और संस्कृत विकिस्रोत में खोजा गया, वहाँ इसका कोई पृष्ठ नहीं है। गीता प्रेस की पुस्तिकाएँ और भक्ति-वेबसाइटें कॉपीराइट या बिना अनुमति की हैं, इसलिए उनसे नकल नहीं की गई। साइट का पाठ पहले साइट के सम्पादकों द्वारा टंकित प्रचलित रूप है; वह कहाँ से लिया गया, दर्ज नहीं है, इसलिए उसे किसी छपे संस्करण से नहीं मिलाया गया और उसकी श्लोक-संख्या किसी स्रोत से नहीं जाँची गई। शब्द क्षेत्र-क्षेत्र और पुस्तिका-पुस्तिका में बदलते हैं। पाठ में कोई रचयिता नहीं है। अंग्रेज़ी विकिपीडिया के अनुसार इसका उद्गम स्पष्ट नहीं है: कहीं तुलसीदास से, कहीं रामदास की सत्रहवीं सदी की प्रार्थना से बताया जाता है, और गांधीजी के रूप में पंक्तियाँ जोड़ी गई थीं; धुन विष्णु दिगम्बर पलुस्कर की है। साइट पर तीन पंक्तियों का छोटा रूप है।"
   }
  }
 });
