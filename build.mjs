@@ -56,7 +56,7 @@ const NUMBERED = { chaupai: 1, shloka: 1, chhand: 1 };
 const BOOK_OF = {};
 for (const b of BOOKS) for (const id of b.texts || []) if (!BOOK_OF[id]) BOOK_OF[id] = b;
 const LIVING = BOOKS.find((b) => b.id === "living-tradition");
-for (const t of ALL) if (!BOOK_OF[t.id] && (t.kind === "aarti" || t.kind === "chalisa")) BOOK_OF[t.id] = LIVING;
+for (const t of ALL) if (!BOOK_OF[t.id] && (t.kind === "aarti" || t.kind === "chalisa") && (!t.src || t.src === "trad")) BOOK_OF[t.id] = LIVING; // texts taken from a named source are not "living tradition"
 
 /* ---------------- helpers ---------------- */
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
