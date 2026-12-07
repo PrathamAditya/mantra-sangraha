@@ -1,0 +1,169 @@
+{
+ "venkateshwara-suprabhatam": [
+  {
+   "title": "श्रीवेङ्कटेशसुप्रभातम्",
+   "revid": 302875
+  }
+ ],
+ "venkateshwara-stotram": [
+  {
+   "title": "श्रीवेङ्कटेशस्तोत्रम्",
+   "revid": 47069
+  },
+  {
+   "title": "वेङ्कटेशस्तोत्रम्",
+   "revid": 32351,
+   "role": "check"
+  }
+ ],
+ "venkateshwara-prapatti": [
+  {
+   "title": "श्रीवेङ्कटेशप्रपत्तिः",
+   "revid": 47067
+  }
+ ],
+ "venkateshwara-mangalashasanam": [
+  {
+   "title": "श्रीवेङ्कटेशमङ्गलाशासनम्",
+   "revid": 47068
+  }
+ ],
+ "kunti-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः १/अध्यायः ८",
+   "revid": 196197,
+   "verses": "18-43"
+  }
+ ],
+ "bhishma-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः १/अध्यायः ९",
+   "revid": 330834,
+   "verses": "32-42"
+  }
+ ],
+ "dhruva-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः ४/अध्यायः ९",
+   "revid": 367143,
+   "verses": "6-17"
+  }
+ ],
+ "prahlada-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः ७/अध्यायः ९",
+   "revid": 333788,
+   "verses": "8-50"
+  }
+ ],
+ "narasimha-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः ७/अध्यायः ८",
+   "revid": 333787,
+   "verses": "40-56"
+  }
+ ],
+ "gopi-gita": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः ३१",
+   "revid": 97350,
+   "verses": "1-19"
+  }
+ ],
+ "venu-gita": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः २१",
+   "revid": 97307,
+   "verses": "1-20"
+  }
+ ],
+ "brahma-stuti": [
+  {
+   "title": "श्रीमद्भागवतपुराणम्/स्कन्धः १०/पूर्वार्धः/अध्यायः १४",
+   "revid": 200066,
+   "verses": "1-40"
+  }
+ ],
+ "lakshmi-nrisimha-karavalambam": [
+  {
+   "title": "लक्ष्मीनृसिंहस्तोत्रम्",
+   "revid": 32686
+  },
+  {
+   "title": "लक्ष्मीनृसिंहकरुणारसस्तोत्र",
+   "revid": 32670,
+   "role": "same text"
+  }
+ ],
+ "lakshmi-nrisimha-panchratnam": [
+  {
+   "title": "लक्ष्मीनृसिंहपञ्चरत्न",
+   "revid": 32677
+  }
+ ],
+ "krishnashtakam-chaturmukhadi": [
+  {
+   "title": "श्रीकृष्णाष्टकम्",
+   "revid": 32391
+  }
+ ],
+ "vishnu-shatpadi": [
+  {
+   "title": "विष्णुषट्पदी",
+   "revid": 32666
+  }
+ ],
+ "hari-stotram": [
+  {
+   "title": "हरिस्तोत्रम्",
+   "revid": 368510
+  }
+ ],
+ "narayana-ashtakam": [
+  {
+   "title": "नारायणाष्टकम्",
+   "revid": 92984
+  }
+ ],
+ "gopala-stotram": [
+  {
+   "title": "गोपालस्तोत्रम्",
+   "revid": 92894
+  }
+ ],
+ "gopala-stuti": [
+  {
+   "title": "गोपालस्तुतिः",
+   "revid": 92893
+  }
+ ],
+ "balamukundashtakam": [
+  {
+   "title": "बालमुकुन्दाष्टकम्",
+   "revid": 410397
+  }
+ ],
+ "rama-bhujangaprayata": [
+  {
+   "title": "श्रीरामभुजङ्गप्रयातस्तोत्रम्",
+   "revid": 32606
+  }
+ ],
+ "sitaramashtakam": [
+  {
+   "title": "सीतारामाष्टकम्",
+   "revid": 32696
+  }
+ ],
+ "vishnu-shatanama": [
+  {
+   "title": "विष्णोः शतनामस्तोत्रम्",
+   "revid": 32654
+  },
+  {
+   "title": "विष्णुशतनामस्तोत्रम्",
+   "revid": 47063,
+   "role": "second witness, read only"
+  }
+ ]
+}
