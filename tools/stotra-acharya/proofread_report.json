@@ -1,0 +1,113 @@
+{
+ "soundarya-lahari": {
+  "verses": 100,
+  "word_diffs": 30,
+  "declared_fixes": 30,
+  "by_cause": {
+   "missing virama at word end": 13,
+   "letter slip": 15,
+   "visarga missing": 2
+  },
+  "colon_to_visarga": 42,
+  "hyphen_joins": 31,
+  "unexplained": []
+ },
+ "shivananda-lahari": {
+  "verses": 100,
+  "word_diffs": 10,
+  "declared_fixes": 11,
+  "by_cause": {
+   "letter slip": 10,
+   "word spacing": 1
+  },
+  "colon_to_visarga": 31,
+  "hyphen_joins": 39,
+  "unexplained": []
+ },
+ "dashashloki-stuti": {
+  "verses": 10,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 4,
+  "hyphen_joins": 7,
+  "unexplained": []
+ },
+ "narmadashtakam": {
+  "verses": 9,
+  "word_diffs": 2,
+  "declared_fixes": 2,
+  "by_cause": {
+   "letter slip": 2
+  },
+  "colon_to_visarga": 0,
+  "hyphen_joins": 0,
+  "unexplained": []
+ },
+ "yamunashtakam-murarikaya": {
+  "verses": 8,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 0,
+  "unexplained": []
+ },
+ "yamunashtakam-kripaparavara": {
+  "verses": 9,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 0,
+  "unexplained": []
+ },
+ "kashi-panchakam": {
+  "verses": 5,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 3,
+  "unexplained": []
+ },
+ "shikshashtakam": {
+  "verses": 8,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 4,
+  "unexplained": []
+ },
+ "gangashtakam-valmiki": {
+  "verses": 9,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 37,
+  "unexplained": []
+ },
+ "ganga-stotram-shankara": {
+  "verses": 14,
+  "word_diffs": 0,
+  "declared_fixes": 0,
+  "by_cause": {},
+  "colon_to_visarga": 0,
+  "hyphen_joins": 0,
+  "unexplained": []
+ },
+ "hastamalaka-stotram": {
+  "verses": 14,
+  "word_diffs": 3,
+  "declared_fixes": 3,
+  "by_cause": {
+   "word spacing": 2,
+   "missing virama at word end": 1
+  },
+  "colon_to_visarga": 0,
+  "hyphen_joins": 6,
+  "unexplained": []
+ }
+}
