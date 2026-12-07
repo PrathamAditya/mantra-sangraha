@@ -11,13 +11,16 @@ def wsurl(title, rev=None, wiki="sa"):
     return "https://%s/w/index.php?title=%s&oldid=%s" % (host, t, rev) if rev else "https://%s/wiki/%s" % (host, t)
 
 def halves(lines):
-    """printed lines of a verse -> two half-verse lines. Pairs (0,1),(2,3); a line-end hyphen means the word continues."""
+    """printed lines of a verse -> lines of the site verse. One printed line per pada is kept as one line (4 lines); when a word is
+    split by a line-end hyphen the lines are joined, and a verse that is then left with 3 lines is set as 2 (pairs of padas)."""
     ls = [l.strip() for l in lines if l.strip()]
-    if len(ls) == 2: ls = [ls[0], ls[1]]
-    elif len(ls) == 4: ls = [join2(ls[0], ls[1]), join2(ls[2], ls[3])]
-    elif len(ls) == 1: ls = [ls[0]]
-    else: raise ValueError("odd line count %d: %r" % (len(ls), ls))
-    return ls
+    merged = []
+    for l in ls:
+        if merged and merged[-1].endswith("-"): merged[-1] = merged[-1][:-1] + l
+        else: merged.append(l)
+    if len(merged) in (2, 4, 1): return merged
+    if len(ls) == 4: return [join2(ls[0], ls[1]), join2(ls[2], ls[3])]
+    raise ValueError("odd line count %d: %r" % (len(ls), ls))
 
 def join2(a, b):
     a = a.rstrip()
@@ -46,9 +49,9 @@ class Text:
             self.V.append(hv)
         return self
     def x(self, i):
-        hv = self.V[i]
-        hv = [re.sub(r"[\s।॥|!,.\-]+$", "", h).strip() for h in hv]
-        return "\n".join(h + (" ॥" if k == len(hv) - 1 else " ।") for k, h in enumerate(hv))
+        hv = [re.sub(r"[\s।॥|!,.\-]+$", "", h).strip() for h in self.V[i]]
+        n = len(hv); mid = 1 if n == 4 else 0     # 4 padas: danda after the 2nd; 2 lines: danda after the 1st
+        return "\n".join(h + (" ॥" if k == n - 1 else " ।" if (n > 1 and k == mid) else "") for k, h in enumerate(hv))
     def fix(self, n, old, new, cause, whole=True):
         """replace `old` by `new` in verse n (1-based). whole: old must be a whole space-delimited token run. Must match exactly once."""
         s = "\n".join(self.V[n - 1])
