@@ -1,0 +1,332 @@
+{
+ "dwadasha-jyotirlinga-stotram": {
+  "verses": 13,
+  "tail": "इति श्रीद्वादशज्योतिर्लिङ्गस्तोत्रं संपूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/२५४"
+  ]
+ },
+ "shiva-raksha-stotram": {
+  "verses": 12,
+  "tail": "इति श्रीयाज्ञवल्क्यप्रोक्तं श्रीशिवरक्षास्तोत्रम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/४२३"
+  ]
+ },
+ "shiva-mangalashtakam": {
+  "verses": 9,
+  "tail": "इति श्रीशिवमङ्गलाष्टकम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/४८०"
+  ]
+ },
+ "vishveshvarashtakam": {
+  "verses": 9,
+  "tail": "श्रीविश्वेश्वराष्टकं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/३७०"
+  ]
+ },
+ "daridrya-dahana-shiva-stotram": {
+  "verses": 8,
+  "tail": "वसिष्ठेन कृतं स्तोत्रं सर्वरोगनिवारणम् ।\nसर्वसंपत्करं शीघ्रं पुत्रपौत्राभिवर्धनम् ।\nत्रिसन्ध्यं यः पठेन्नित्यं स हि स्वर्गमवाप्नुयात् ॥\n॥ इति श्रीवसिष्ठविरचितं ",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/३५९"
+  ]
+ },
+ "ardhanarishvara-stotram": {
+  "verses": 9,
+  "tail": "॥ इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य श्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छंकरभगवतः कृतौ अर्धनारीश्वरस्तोत्रम् सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/अर्धनारीश्वरस्तोत्रम्"
+  ]
+ },
+ "shankara-stotram": {
+  "verses": 9,
+  "tail": "इति श्री प. प. श्रीवासुदेवानन्दसरस्वतीविरचितं शंकरस्तोत्रं संपूर्णम्।।",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/शंकरस्तोत्रम्"
+  ]
+ },
+ "datta-stava-stotram": {
+  "verses": 9,
+  "tail": "।। इति श्री प. प. श्रीवासुदेवानन्दसरस्वतिविरचितं दत्तस्तवस्तोत्रं संपूर्णम् ।।",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/श्रीदत्तस्तवस्तोत्रम्"
+  ]
+ },
+ "ganapati-stotram-vasudevananda": {
+  "verses": 8,
+  "tail": "इति श्री प. प. श्रीवासुदेवानन्दसरस्वतीविरचितं गणपतिस्तोत्रं संपूर्णम्।।",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/श्रीगणपतिस्तोत्रम्"
+  ]
+ },
+ "ganesha-ashtakam-sankashtaharana": {
+  "verses": 8,
+  "tail": "॥ इति सङ्कष्टहरणं गणेशाष्टकं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/गणेशाष्टकम्"
+  ]
+ },
+ "ganesha-bhujangam": {
+  "verses": 9,
+  "tail": "",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/गणेशभुजङ्गम्"
+  ]
+ },
+ "rinamochana-mahaganapati-stotram": {
+  "verses": 10,
+  "tail": "इति श्रीब्रह्मांडपुराणे ॠणमोचनमहागणपतिस्तोत्रं संपूर्णम् |",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/ॠणमोचनमहागणपतिस्तोत्रम्"
+  ]
+ },
+ "ganesha-kavacham": {
+  "verses": 27,
+  "tail": "इति श्रीगणेशपुराणे उत्तरखण्डे बालक्रीडायां \nषडशीतितमेऽध्याये गणेशकवचं सम्पूर्णम्",
+  "anomalies": [
+   [
+    19,
+    18
+   ]
+  ],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/श्रीगणेशकवचम्"
+  ]
+ },
+ "haramba-stotram-gauri": {
+  "verses": 14,
+  "tail": "पार्वत्याः स्तवनं श्रुत्वा गजाननः समाययौ ।\nइति मुद्गलपुराणोक्तं हेरम्बस्तोत्रं सम्पूर्णम् ।",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/हेरम्बस्तोत्रं_गौरिकृतम्"
+  ]
+ },
+ "subrahmanya-bhujangam": {
+  "verses": 33,
+  "tail": "॥ श्रीसुब्रह्मण्यभुजङ्गं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/सुब्रह्मण्यभुजङ्गम्"
+  ]
+ },
+ "vibhishana-krita-hanuman-stotram": {
+  "verses": 24,
+  "tail": "इति श्रीसुदर्शनसंहितायां विभीषणगरुडसंवादे\nविभीषणकृतं हनुमत्स्तोत्रं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/विभीषणकृतं_हनुमत्स्तोत्रम्"
+  ]
+ },
+ "hanumat-stavaraja": {
+  "verses": 13,
+  "tail": "॥ इति हनुमत्कल्पे श्रीहनुमन्मन्त्रराजात्मकस्तवराजः सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/हनुमत्स्तवराजः"
+  ]
+ },
+ "hanuman-dvadasha-nama-stotram": {
+  "verses": 4,
+  "tail": "॥ ॐ तत्सत् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/हनूमत्स्तुतिः"
+  ]
+ },
+ "ekadashamukha-hanuman-kavacham": {
+  "verses": 27,
+  "tail": "॥ इत्यगस्त्यसारसंहितायामेकादशमुखहनुमत्कवचं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/एकादशमुखहनुमत्कवचम्"
+  ]
+ },
+ "anjaneya-ashtottara-shatanama-stotram": {
+  "verses": 22,
+  "tail": "॥ इति श्रीमदाञ्जनेयाष्टोत्तरशतनामस्तोत्रं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/श्रीमदाञ्जनेयाष्टोत्तरशतनामस्तोत्रम्_कालिकारहस्यतः"
+  ]
+ },
+ "aditya-stotra-ratnam": {
+  "verses": 14,
+  "tail": "॥ इति श्रीमदप्पय्यदीक्षितविरचितश्रीमदादित्यस्तोत्ररत्नम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/महामहिमान्वितं_आदित्यस्तोत्रम्"
+  ]
+ },
+ "kalabhairavashtakam": {
+  "verses": 9,
+  "tail": "इति श्रीमत्परमहंसपरिव्राजकाचार्यस्य\nश्रीगोविन्दभगवत्पूज्यपादशिष्यस्य श्रीमच्छङ्करभगवतः कृतौ\n॥ कालभैरवाष्टकं सम्पूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/पृष्ठम्:बृहत्स्तोत्ररत्नाकरः_(प्रथमः_भागः).pdf/२६५"
+  ]
+ },
+ "bhairava-stava-abhinavagupta": {
+  "verses": 10,
+  "tail": "समाप्तम् स्तवम् इदम् अभिनवाख्यम् पद्यनवकम् ।।",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/भैरवस्तवम्"
+  ]
+ },
+ "angaraka-stotram": {
+  "verses": 7,
+  "tail": "॥ इति श्रीस्कन्दपुराणे अङ्गारकस्तोत्रं संपूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/अङ्गारकस्तोत्रम्"
+  ]
+ },
+ "shani-vajra-panjara-kavacham": {
+  "verses": 12,
+  "tail": "॥ इति श्रीब्रह्माण्डपुराणे ब्रह्मनारदसंवादे शनिवज्रपंजरकवचं संपूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/शनिवज्रपंजरकवचम्"
+  ]
+ },
+ "dattatreya-stotram-narada": {
+  "verses": 19,
+  "tail": "॥ इति श्रीनारदपुराणे नारदविरचितं\nदत्तात्रेयस्तोत्रं सुसंपूर्णम् ॥",
+  "anomalies": [],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/दत्तात्रेयस्तोत्रम्_(नारदपुराणम्)"
+  ]
+ },
+ "dattatreya-vajra-kavacham": {
+  "verses": 77,
+  "tail": "॥ इति श्रीरुद्रयामले हिमवत्खण्डे उमामहेश्वरसंवादे श्रीदत्तात्रेयवज्रकवचस्तोत्रं सम्पूर्णम् ॥",
+  "anomalies": [
+   [
+    51,
+    52
+   ],
+   [
+    52,
+    53
+   ],
+   [
+    53,
+    54
+   ],
+   [
+    54,
+    55
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    56,
+    57
+   ],
+   [
+    57,
+    58
+   ],
+   [
+    58,
+    59
+   ],
+   [
+    59,
+    60
+   ],
+   [
+    60,
+    61
+   ],
+   [
+    61,
+    62
+   ],
+   [
+    62,
+    63
+   ],
+   [
+    63,
+    64
+   ],
+   [
+    64,
+    65
+   ],
+   [
+    65,
+    66
+   ],
+   [
+    66,
+    67
+   ],
+   [
+    67,
+    68
+   ],
+   [
+    68,
+    69
+   ],
+   [
+    69,
+    70
+   ],
+   [
+    70,
+    71
+   ],
+   [
+    71,
+    72
+   ],
+   [
+    72,
+    73
+   ],
+   [
+    73,
+    74
+   ],
+   [
+    74,
+    75
+   ],
+   [
+    75,
+    76
+   ],
+   [
+    76,
+    77
+   ],
+   [
+    77,
+    78
+   ]
+  ],
+  "credit_urls": [
+   "https://sa.wikisource.org/wiki/दत्तात्रेयवज्रकवचम्"
+  ]
+ }
+}
