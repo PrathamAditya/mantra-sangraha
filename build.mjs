@@ -428,7 +428,7 @@ for (const t of ALL) { const body = t.v.map((v) => v.x).join(" ");
 GITA_TEXT.forEach((c, i) => { const body = c.v.map((v) => v.x).join(" ");
   INDEX.push({ u: url.gita(c.n), k: "gita", g: "krishna", en: `Gita ch. ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}`, x: [c.name, body, translit(body, "sa"), GITA_META[i].s.en, GITA_META[i].s.hi].join(" ") }); });
 for (const id of Object.keys(GOD_PROFILES)) { const p = GOD_PROFILES[id];
-  INDEX.push({ u: url.god(id), k: "god", g: id, en: GODS[id].en, hi: GODS[id].hi, x: [GODS[id].alias, p.about.en, p.about.hi, ...p.stories.map((s) => s.t.en + " " + s.t.hi + " " + s.d.en)].join(" ") }); }
+  INDEX.push({ u: url.god(id), k: "god", g: id, en: GODS[id].en, hi: GODS[id].hi, x: [GODS[id].alias, p.about.en, p.about.hi, ...p.stories.map((s) => s.t.en + " " + s.t.hi + " " + s.d.en), ...(p.avatarStories || []).map((s) => s.t.en + " " + s.t.hi + " " + s.d.en)].join(" ") }); }
 for (const f of FESTIVALS) INDEX.push({ u: `/festivals/#${f.id}`, k: "festival", g: f.god, en: f.t.en, hi: f.t.hi, x: [f.when.en, f.when.hi, f.d.en, f.d.hi].join(" ") });
 
 /* ================= PAGES ================= */
@@ -615,9 +615,9 @@ for (const t of ALL) {
   </div>
   ${playAllBtn([...TEXT_KINDS.flatMap((k) => gt.filter((t) => t.kind === k).map((t) => t.id)), ...gm.map((m) => m.id)], { en: `Play all for ${GODS[id].en}`, hi: `${GODS[id].hi}, सब चलाएँ` })}</div>
   </section>
-  ${p.avatars ? `<section><h2 class="sec-title">${L("The ten avatars (Dashavatara)", "दशावतार")}</h2>${list(p.avatars)}</section>` : ""}
+  ${p.avatars ? `<section><h2 class="sec-title">${L("The ten avatars (Dashavatara)", "दशावतार")}</h2><p class="muted">${L("Bhagavata Purana 1.3 lists the Lord's avatars and says they are innumerable (1.3.26). The ten names here are the familiar Dashavatara list; below is a short story for each, with its source.", "भागवत पुराण १.३ भगवान के अवतारों की सूची देता है और कहता है कि वे अगणित हैं (१.३.२६)। यहाँ दिए दस नाम परिचित दशावतार सूची के हैं; नीचे हर एक की छोटी कथा उसके स्रोत के साथ है।")}</p>${list(p.avatars)}<div class="stories">${(p.avatarStories || []).map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p>${s.href ? `<p><a class="linkbtn" href="${s.href}">${L("Read more", "और पढ़ें")} →</a></p>` : ""}</article>`).join("")}</div></section>` : ""}
   ${p.forms ? `<section><h2 class="sec-title">${id === "durga" ? L("Nine forms (Navadurga)", "नवदुर्गा") : L("Eight forms (Ashta-Lakshmi)", "अष्टलक्ष्मी")}</h2>${list(p.forms)}</section>` : ""}
-  <section><h2 class="sec-title">${L("Stories from the scriptures", "शास्त्रों की कथाएँ")}</h2>
+  <section id="stories"><h2 class="sec-title">${L("Stories from the scriptures", "शास्त्रों की कथाएँ")}</h2>
   <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p></article>`).join("")}</div></section>
   ${byKind}
   ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3>${gm.some((m) => m.type === "beej") ? `<p class="small"><a href="/beej/${id === "navagraha" ? "#navagraha" : ""}">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}<div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}

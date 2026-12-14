@@ -3,7 +3,7 @@
 Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
-Phase 3, 4, 5 pending hain.
+Phase 3a (Dashavatara cards) bhi done; Phase 3b, 4, 5 pending hain.
 
 Feedback this roadmap covers, 7-8 Dec 2026:
 
@@ -227,6 +227,17 @@ sankhyaein wahi rahengi, phir bhi ek kundli Swiss Ephemeris jaanch (AGENTS
 me di hui) se mila lo agar kuch engine me badla ho.
 
 ## Phase 3: Avatar aur deity kathaein (deity pages par hi)
+
+Phase 3a done, 14 Dec 2026: Vishnu page par Dashavatara ke 10 sourced
+story cards hain (src/gods.js avatarStories, build.mjs Dashavatara
+section). Matsya (Bhagavata 8.24), Kurma (8.7), Varaha (3.13) aur
+Parashurama (9.16) ki kathaein granth se verify karke likhi hain;
+Narasimha/Vamana/Rama/Krishna ke cards unki maujooda kathaon/pages se
+link karte hain. Buddha/Balarama wala card dono paramparaen saaf likhta
+hai (Bhagavata 1.3.23 naam deta hai 19vein/20vein ke roop me, 1.3.24
+Buddha ka), aur Kalki card sirf wahi kehta hai jo 1.3.25 me hai ki woh
+aane wale hain. Search index me naye cards jude hain. Phase 3b (Ganesh,
+Shiv, Durga aadi par aur kathaein) pending hai.
 
 ### 3a. Vishnu Dashavatara vistar (pehle)
 
