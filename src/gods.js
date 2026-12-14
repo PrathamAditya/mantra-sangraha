@@ -231,7 +231,11 @@ window.GOD_PROFILES = {
       { t: { en: "Born of the ocean", hi: "समुद्र से प्राकट्य" },
         d: { en: "Among the treasures that rose from the churning of the ocean came Shri herself, radiant on a lotus. The elephants of the quarters bathed her, the ocean gave her garments and jewels, and she chose Vishnu, placing the garland of victory around his neck.",
              hi: "समुद्र-मन्थन से निकले रत्नों के बीच स्वयं श्री कमल पर दीप्तिमान प्रकट हुईं। दिग्गजों ने उनका अभिषेक किया, समुद्र ने वस्त्र और आभूषण दिए, और उन्होंने विष्णु का वरण कर उनके गले में वरमाला डाली।" },
-        src: { en: "Bhagavata Purana, Book 8, ch. 8", hi: "श्रीमद्भागवत पुराण, स्कन्ध ८, अध्याय ८" } }
+        src: { en: "Bhagavata Purana, Book 8, ch. 8", hi: "श्रीमद्भागवत पुराण, स्कन्ध ८, अध्याय ८" } },
+      { t: { en: "When Lakshmi left Indra", hi: "जब लक्ष्मी ने इन्द्र को छोड़ा" },
+        d: { en: "Durvasa came upon a fragrant garland culled from the trees of heaven. When Indra passed on his elephant Airavata, the sage threw the garland to him. Indra hung it on the elephant's brow, and the elephant drew it down with his trunk and threw it on the ground. Durvasa cursed him: the garland was the dwelling of Shri, and for setting it aside his rule over the three worlds would fall. With Shri gone the gods lost strength and were oppressed by the Danavas, until Vishnu counselled the churning of the ocean, from which Shri rose again.",
+             hi: "दुर्वासा को स्वर्गीय वृक्षों के सुगन्धित फूलों की माला मिली थी। जब इन्द्र अपने हाथी ऐरावत पर आए, तो ऋषि ने माला उन्हें फेंक दी। इन्द्र ने उसे हाथी के माथे पर टाँग दिया, और हाथी ने सूँड़ से खींचकर नीचे गिरा दिया। दुर्वासा ने शाप दिया: यह माला श्री का निवास थी, और इसका अनादर करने से इन्द्र का तीनों लोकों का राज्य नष्ट होगा। श्री के जाने से देवता निर्बल हो गए और दानवों ने उन्हें दबाया, तब विष्णु ने समुद्र-मन्थन का उपाय बताया, जिससे श्री फिर प्रकट हुईं।" },
+        src: { en: "Vishnu Purana, Book 1, ch. 9", hi: "विष्णु पुराण, प्रथम अंश, अध्याय ९" } }
     ],
     forms: { en: ["Adi Lakshmi", "Dhana Lakshmi (wealth)", "Dhanya Lakshmi (grain)", "Gaja Lakshmi", "Santana Lakshmi (children)", "Veera Lakshmi (courage)", "Vijaya Lakshmi (victory)", "Vidya Lakshmi (knowledge)"],
              hi: ["आदि लक्ष्मी", "धन लक्ष्मी", "धान्य लक्ष्मी", "गज लक्ष्मी", "सन्तान लक्ष्मी", "वीर लक्ष्मी", "विजय लक्ष्मी", "विद्या लक्ष्मी"] }
@@ -319,7 +323,11 @@ window.GOD_PROFILES = {
       { t: { en: "Agastya’s secret", hi: "अगस्त्य का उपदेश" },
         d: { en: "Exhausted before the final battle with Ravana, Rama stood lost in thought. Sage Agastya came to the battlefield and taught him the Aditya Hridayam, praising the Sun as all the gods in one. Rama recited it three times, regained his strength and won.",
              hi: "रावण से अन्तिम युद्ध से पहले थके हुए राम चिन्ता में खड़े थे। महर्षि अगस्त्य रणभूमि में आए और उन्हें आदित्यहृदय सिखाया, जिसमें सूर्य को सब देवताओं का स्वरूप कहा गया है। राम ने तीन बार उसका जप किया, बल पाया और विजयी हुए।" },
-        src: { en: "Valmiki Ramayana, Yuddha Kanda", hi: "वाल्मीकि रामायण, युद्धकाण्ड" } }
+        src: { en: "Valmiki Ramayana, Yuddha Kanda", hi: "वाल्मीकि रामायण, युद्धकाण्ड" } },
+      { t: { en: "The first hearer of the Gita", hi: "गीता के प्रथम श्रोता" },
+        d: { en: "Krishna says in the Gita that he taught this imperishable yoga to Vivasvan, the Sun. Vivasvan spoke it to Manu, and Manu to Ikshvaku. Lost over the long ages that followed, he says, he teaches that same ancient yoga again to Arjuna.",
+             hi: "कृष्ण गीता में कहते हैं कि उन्होंने यह अविनाशी योग विवस्वान (सूर्य) को बताया था। विवस्वान ने मनु से कहा, मनु ने इक्ष्वाकु से। लम्बे काल में वह ज्ञान लुप्त हो गया, इसलिए कृष्ण कहते हैं कि वही पुरातन योग वे अर्जुन को फिर बता रहे हैं।" },
+        src: { en: "Bhagavad Gita 4.1–3", hi: "भगवद्गीता ४.१–३" } }
     ]
   },
   gayatri: {
@@ -375,7 +383,11 @@ window.GOD_PROFILES = {
       { t: { en: "Neither man nor beast", hi: "न नर, न पशु" },
         d: { en: "Hiranyakashipu had a boon that he could be killed by neither man nor beast, by day nor night, indoors nor outdoors, on earth nor in the sky, by no weapon. When he struck a pillar mocking his son Prahlada’s faith, Vishnu burst out as Narasimha, half man and half lion, and at dusk, on the threshold, held him on his lap and tore him with his claws.",
              hi: "हिरण्यकशिपु को वर था कि उसे न नर मार सके न पशु, न दिन में न रात में, न भीतर न बाहर, न पृथ्वी पर न आकाश में, न किसी अस्त्र से। जब उसने पुत्र प्रह्लाद की आस्था का उपहास करते हुए खम्भे पर प्रहार किया, तो विष्णु नरसिंह, आधे नर, आधे सिंह, बनकर प्रकट हुए, और सन्ध्या के समय, देहरी पर, उसे अपनी गोद में रखकर नखों से उसका वध किया।" },
-        src: { en: "Bhagavata Purana, Book 7, ch. 8", hi: "श्रीमद्भागवत पुराण, स्कन्ध ७, अध्याय ८" } }
+        src: { en: "Bhagavata Purana, Book 7, ch. 8", hi: "श्रीमद्भागवत पुराण, स्कन्ध ७, अध्याय ८" } },
+      { t: { en: "The attempts that failed", hi: "असफल प्रयास" },
+        d: { en: "Before the pillar incident, Hiranyakashipu had his servants try every means of killing his son. They struck Prahlada, sitting in meditation, with tridents, and the weapons had no effect on him. He was put under elephants' feet and among serpents, thrown from a hill, given poison, starved, exposed to cold, wind, fire and water, and crushed under heavy stones. None of it harmed the sinless boy, and his father was left anxious, not knowing what to do next.",
+             hi: "खम्भे की घटना से पहले हिरण्यकशिपु ने पुत्र को मारने के सब उपाय करवाए। ध्यान में बैठे प्रह्लाद पर त्रिशूलों से प्रहार हुआ, पर अस्त्रों का उन पर कोई प्रभाव न हुआ। उन्हें हाथियों के पैरों तले और सर्पों के बीच डाला गया, पर्वत से फेंका गया, विष दिया गया, भूखा रखा गया, ठण्ड, वायु, अग्नि और जल का सामना कराया गया, और भारी पत्थरों से कुचलने का प्रयत्न हुआ। निष्पाप बालक को किसी से हानि न हुई, और पिता चिन्तित रह गया कि अब क्या करे।" },
+        src: { en: "Bhagavata Purana, Book 7, ch. 5 (7.5.39–44)", hi: "श्रीमद्भागवत पुराण, स्कन्ध ७, अध्याय ५ (७.५.३९–४४)" } }
     ]
   },
   shani: {
@@ -430,7 +442,11 @@ window.GOD_PROFILES = {
       { t: { en: "Aruni at the dyke", hi: "आरुणि की गुरुभक्ति" },
         d: { en: "Sage Dhaumya sent his student Aruni to stop water breaking through a field’s embankment. Unable to block it any other way, Aruni lay down in the breach himself all night. Finding him there, the teacher blessed him, and all the Vedas shone in his mind without study.",
              hi: "महर्षि धौम्य ने शिष्य आरुणि को खेत की टूटी मेड़ से बहता पानी रोकने भेजा। और कोई उपाय न मिलने पर आरुणि रात भर स्वयं मेड़ में लेटे रहे। गुरु ने उन्हें वहाँ पाकर आशीर्वाद दिया, और बिना पढ़े ही सारे वेद उनके मन में प्रकाशित हो गए।" },
-        src: { en: "Mahabharata, Adi Parva (Paushya Parva)", hi: "महाभारत, आदि पर्व (पौष्य पर्व)" } }
+        src: { en: "Mahabharata, Adi Parva (Paushya Parva)", hi: "महाभारत, आदि पर्व (पौष्य पर्व)" } },
+      { t: { en: "Dattatreya, teacher of kings", hi: "दत्तात्रेय, राजाओं के गुरु" },
+        d: { en: "Dattatreya was born to the sage Atri and Anasuya, who had prayed for such a son. The Bhagavata counts him among Vishnu's incarnations and says he spoke on transcendence, the science of the Self, to Alarka, Prahlada and Yadu.",
+             hi: "दत्तात्रेय महर्षि अत्रि और माता अनुसूया के पुत्र थे, जिन्होंने ऐसे पुत्र की प्रार्थना की थी। भागवत उन्हें विष्णु के अवतारों में गिनता है और कहता है कि उन्होंने अलर्क, प्रह्लाद, यदु आदि को आत्मविद्या का उपदेश दिया।" },
+        src: { en: "Bhagavata Purana 1.3.11", hi: "श्रीमद्भागवत पुराण १.३.११" } }
     ]
   },
   navagraha: {

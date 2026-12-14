@@ -4,7 +4,9 @@ Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
 Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
-Phase 5 done hai; Phase 3c (baaki deityein) pending hai. Phase 4 hunt done hai
+Phase 5 done hai; Phase 3c ka pehla round (Lakshmi, Narasimha, Surya, Guru par
+ek-ek nayi sourced katha) done hai, baaki deityo par katha-vistar pending hai
+(sirf checked granth milne par). Phase 4 hunt done hai
 (katha wording sahi ki gayi, kathaein padhne yogya text ke saath pending).
 
 Feedback this roadmap covers, 7-8 Dec 2026:
@@ -242,7 +244,17 @@ aane wale hain. Search index me naye cards jude hain. Phase 3b done,
 14 Dec 2026: Ganesh par Siddhivinayaka katha (Vrataraja 1897, usi caveat
 ke saath jo festival guide par hai), Shiv par Sati-Daksha (Bhagavata 4.4),
 Durga par Shumbha vadh (Devi Mahatmya 10) se ek-ek nayi katha jodi hai.
-Baaki 13 deityo par aur kathaein (3c) pending hain.
+Phase 3c, pehla round, 14 Dec 2026: Lakshmi par Durvasa ki mala-wali katha
+(elephant dwara phenki gayi mala, Indra ko shrap; Vishnu Purana, Pratham Ansh
+9, Wilson 1840 anuvad se verify), Narasimha par khambe se pehle Prahlada par
+hue asafal prayas (trident, hathi, sarp, vish, agni, jal, pathar aadi;
+Bhagavata 7.5.39–44), Surya par Gita ki pratham kadi (Vivasvan ko updesh,
+phir Manu, phir Ikshvaku; Gita 4.1–3, repo ke Gita path se verify), Guru par
+Dattatreya (Atri-Anasuya putra, Alarka-Prahlada-Yadu ko atmavidya;
+Bhagavata 1.3.11). Baaki ek-katha wali 8 deityo (Saraswati, Kali, Gayatri,
+Kartikeya, Shani, Brahma, Navagraha, Ganga) par aage kathaein sirf tab
+judengi jab unki granth-katha checked text me milegi; unverified lok-kathaein
+(jaise Shani-Hanuman takraav, Palani parampara) nahi jodi gayi hain.
 
 ### 3a. Vishnu Dashavatara vistar (pehle)
 
