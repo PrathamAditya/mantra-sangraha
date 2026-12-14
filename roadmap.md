@@ -4,7 +4,8 @@ Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
 Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
-Phase 3c (baaki deityein), 4, 5 pending hain.
+Phase 3c (baaki deityein) aur 5 pending hain; Phase 4 hunt done hai
+(katha wording sahi ki gayi, kathaein padhne yogya text ke saath pending).
 
 Feedback this roadmap covers, 7-8 Dec 2026:
 
@@ -284,6 +285,23 @@ Check: har deity page build; search me nayi katha title aana chahiye
 (INDEX khud judega); screenshots EN/HI.
 
 ## Phase 4: Vrat kathaein poori (source hunt)
+
+Phase 4 hunt done, 14 Dec 2026 (kathaein abhi pending): Vrataraja (1897
+print, archive.org) ka poora OCR text dhoondha gaya. Karva Chauth (चौथ
+0 hits; करवा ke hits phoolon aur naamon ki list me nikle, Vrataraja me
+nahi), Ahoi Ashtami (0), Veeravati (0), Solah Somvar (षोडश ke hits kewal
+षोडशोपचार aur taul me), Guruvar (गुरुवार 0) — inke liye Vrataraja me
+katha nahi mili, nokatha wording wahi imaandar rahegi. Vrataraja ki
+soochi (p.341–346) me Ravivar, Mangalvar, Shukravar (Varadalakshmi) aur
+Shanivar (Shanaishchar) ki kathaein listed hain, par 1897 print ka OCR
+itna garbled hai (conjunct toote hue) ki unhe surakshit roop se sunaya
+nahi ja sakta; in chaaron pages ki nokatha wording sahi sthiti wali kar
+di hai. Vinayaka Chaturthi page ab Ganesh Chaturthi guide ki
+Siddhivinayaka katha ki ore ishara karta hai. Chhath ke liye Vrataraja ke
+षष्ठी sections doosre Shashthi vrats hain (Kartik ka Chhath nahi), isliye
+Chhath ki nokatha waisi hi hai. Agla kadam: Vrataraja p.341–346 ki PDF
+page-tasveerein padhkar (pandit-proofread charan me) weekday kathaein
+nikalna.
 
 Ye "likhne" ka kaam nahi hai, "dhundhne" ka hai. Sourced-only faisla hai.
 

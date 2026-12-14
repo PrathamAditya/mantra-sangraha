@@ -260,7 +260,7 @@
       ],
       recite: ["ganesha-om-gam", "ganesh-chalisa", "jai-ganesh-deva", "ganapati-atharvashirsha", "ganesha-vakratunda"],
       fest: ["ganesh-chaturthi"],
-      nokatha: T("No katha is given in the text we read.", "जो ग्रन्थ हमने पढ़ा उसमें कथा नहीं दी गई।"),
+      nokatha: T("The Siddhivinayaka katha is on the Ganesh Chaturthi guide page.", "सिद्धिविनायक कथा गणेश चतुर्थी गाइड पृष्ठ पर है।"),
       sources: [
         Object.assign(T("Bhavishya Purana, Uttara Parva 33 (Sanskrit Wikisource)", "भविष्य पुराण, उत्तर पर्व ३३ (संस्कृत विकिस्रोत)"), { url: WS + "भविष्यपुराणम्_/पर्व_४_(उत्तरपर्व)/अध्यायः_०३३" }),
         Object.assign(T("Dates checked against Drik Panchang’s Vinayaka Chaturthi list for New Delhi, 2026 (all 12 agree)", "तिथियाँ दृक् पंचांग की नई दिल्ली की २०२६ की विनायक चतुर्थी सूची से मिलाई गईं (सभी १२ मेल खाती हैं)"), { url: DRIK + "vrats/vinayaka-chaturthi-dates.html" })
@@ -396,7 +396,7 @@
       when: T("Every Tuesday; often for 21 or 45 Tuesdays at a stretch (popular practice).", "हर मंगलवार; प्रायः लगातार २१ या ४५ मंगलवार (लोक-प्रचलित परम्परा)।"),
       about: [T("A popular weekly vrat for Hanuman, also kept for the planet Mangala. Many eat one meal, often without salt, and read the Hanuman Chalisa or the Sundar Kand (popular practice).", "हनुमानजी का लोक-प्रचलित साप्ताहिक व्रत, जो मंगल ग्रह के लिए भी रखा जाता है। अनेक लोग एक समय भोजन करते हैं, प्रायः बिना नमक, और हनुमान चालीसा या सुन्दरकाण्ड पढ़ते हैं (लोक-प्रचलित परम्परा)।")],
       steps: [{ t: T("Puja", "पूजा"), d: T("Red flowers, sindoor and a lamp of ghee or oil before Hanuman; the Hanuman Chalisa (popular practice).", "हनुमानजी के सामने लाल फूल, सिन्दूर और घी या तेल का दीपक; हनुमान चालीसा (लोक-प्रचलित परम्परा)।") }],
-      nokatha: T("The Mangalvar vrat katha is a popular katha, not found in the Puranas; it is not included yet.", "मंगलवार व्रत कथा लोक-प्रचलित कथा है, पुराणों में नहीं मिलती; अभी शामिल नहीं की गई।"),
+      nokatha: T("A katha for this vrat is in the Vrataraja (1897 print), but it is not retold here yet: its text could not be read reliably enough. Popular booklet kathas are not included.", "इस व्रत की एक कथा व्रतराज (१८९७ संस्करण) में है, पर वह यहाँ अभी नहीं कही गई: उसका पाठ इतनी विश्वसनीयता से नहीं पढ़ा जा सका। लोक-प्रचलित पुस्तिका-कथाएँ शामिल नहीं की गईं।"),
       kw: "mangalvar vrat tuesday fast hanuman मंगलवार व्रत हनुमान"
     },
     {
@@ -423,7 +423,7 @@
       when: T("Every Friday (popular practice).", "हर शुक्रवार (लोक-प्रचलित परम्परा)।"),
       about: [T("A popular weekly vrat for Lakshmi and the Goddess. Two well-known Friday vrats are the Santoshi Mata vrat, in which nothing sour is eaten, and the Vaibhav Lakshmi vrat; both are modern popular practice with their own booklets, not found in the Puranas.", "लक्ष्मी और देवी का लोक-प्रचलित साप्ताहिक व्रत। दो प्रसिद्ध शुक्रवार व्रत हैं: सन्तोषी माता व्रत, जिसमें खट्टा नहीं खाया जाता, और वैभव लक्ष्मी व्रत; दोनों आधुनिक लोक-प्रचलित परम्पराएँ हैं जिनकी अपनी पुस्तिकाएँ हैं, पुराणों में ये नहीं मिलते।")],
       steps: [{ t: T("Puja", "पूजा"), d: T("Worship Lakshmi with a lamp, white or red flowers and a sweet; one meal (popular practice).", "दीपक, सफ़ेद या लाल फूल और मिठाई से लक्ष्मी-पूजा; एक समय भोजन (लोक-प्रचलित परम्परा)।") }],
-      nokatha: T("The Friday vrat kathas are popular kathas, not found in the Puranas; they are not included yet.", "शुक्रवार की व्रत कथाएँ लोक-प्रचलित हैं, पुराणों में नहीं मिलतीं; अभी शामिल नहीं की गईं।"),
+      nokatha: T("A katha for this vrat is in the Vrataraja (1897 print), but it is not retold here yet: its text could not be read reliably enough. Popular booklet kathas are not included.", "इस व्रत की एक कथा व्रतराज (१८९७ संस्करण) में है, पर वह यहाँ अभी नहीं कही गई: उसका पाठ इतनी विश्वसनीयता से नहीं पढ़ा जा सका। लोक-प्रचलित पुस्तिका-कथाएँ शामिल नहीं की गईं।"),
       kw: "shukravar vrat friday fast lakshmi santoshi mata vaibhav lakshmi शुक्रवार व्रत लक्ष्मी सन्तोषी माता वैभव लक्ष्मी"
     },
     {
@@ -433,7 +433,7 @@
       about: [T("A popular weekly vrat for Shani, the planet Saturn, and for Hanuman. Mustard or sesame oil, black sesame, black cloth and a lamp under a pipal tree in the evening are common (popular practice).", "शनि ग्रह और हनुमानजी का लोक-प्रचलित साप्ताहिक व्रत। सरसों या तिल का तेल, काले तिल, काला वस्त्र और सायंकाल पीपल के नीचे दीपक आम हैं (लोक-प्रचलित परम्परा)।")],
       steps: [{ t: T("Puja", "पूजा"), d: T("Offer oil and black sesame to Shani, read the Hanuman Chalisa, light a lamp under a pipal tree at dusk; one meal (popular practice).", "शनिदेव को तेल और काले तिल अर्पित करें, हनुमान चालीसा पढ़ें, सन्ध्या को पीपल के नीचे दीपक जलाएँ; एक समय भोजन (लोक-प्रचलित परम्परा)।") }],
       related: ["pradosh"],
-      nokatha: T("The Shanivar vrat katha is a popular katha, not found in the Puranas; it is not included yet.", "शनिवार व्रत कथा लोक-प्रचलित कथा है, पुराणों में नहीं मिलती; अभी शामिल नहीं की गई।"),
+      nokatha: T("A katha for this vrat is in the Vrataraja (1897 print), but it is not retold here yet: its text could not be read reliably enough. Popular booklet kathas are not included.", "इस व्रत की एक कथा व्रतराज (१८९७ संस्करण) में है, पर वह यहाँ अभी नहीं कही गई: उसका पाठ इतनी विश्वसनीयता से नहीं पढ़ा जा सका। लोक-प्रचलित पुस्तिका-कथाएँ शामिल नहीं की गईं।"),
       kw: "shanivar vrat saturday fast shani hanuman शनिवार व्रत शनि हनुमान"
     },
     {
@@ -442,7 +442,7 @@
       when: T("Every Sunday (popular practice).", "हर रविवार (लोक-प्रचलित परम्परा)।"),
       about: [T("A popular weekly vrat for Surya. Water is offered to the rising Sun from a copper vessel, and many eat one meal before sunset, without salt (popular practice).", "सूर्यदेव का लोक-प्रचलित साप्ताहिक व्रत। उगते सूर्य को ताँबे के पात्र से जल अर्पित किया जाता है, और अनेक लोग सूर्यास्त से पहले बिना नमक एक समय भोजन करते हैं (लोक-प्रचलित परम्परा)।")],
       steps: [{ t: T("Arghya", "अर्घ्य"), d: T("Offer water with red flowers and rice to the rising Sun; recite the Aditya Hridayam or the Surya mantra (popular practice).", "उगते सूर्य को लाल फूल और अक्षत सहित जल अर्पित करें; आदित्यहृदय या सूर्य मन्त्र पढ़ें (लोक-प्रचलित परम्परा)।") }],
-      nokatha: T("The Ravivar vrat katha is a popular katha, not found in the Puranas; it is not included yet.", "रविवार व्रत कथा लोक-प्रचलित कथा है, पुराणों में नहीं मिलती; अभी शामिल नहीं की गई।"),
+      nokatha: T("A katha for this vrat is in the Vrataraja (1897 print), but it is not retold here yet: its text could not be read reliably enough. Popular booklet kathas are not included.", "इस व्रत की एक कथा व्रतराज (१८९७ संस्करण) में है, पर वह यहाँ अभी नहीं कही गई: उसका पाठ इतनी विश्वसनीयता से नहीं पढ़ा जा सका। लोक-प्रचलित पुस्तिका-कथाएँ शामिल नहीं की गईं।"),
       kw: "ravivar vrat sunday fast surya arghya रविवार व्रत सूर्य अर्घ्य"
     },
     /* ================= through the year (dates of festivals come from the festival calendar) ================= */
