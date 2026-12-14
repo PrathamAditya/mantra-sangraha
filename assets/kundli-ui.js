@@ -94,7 +94,15 @@
       ${card(Lh(`Moon in ${K.SIGNS[mo.sign][0]}`, `${K.SIGNS[mo.sign][2]} राशि में चन्द्र`), Lh(`Brihat Jataka ${TX.rashi[mo.sign][2]}`, `बृहज्जातक ${devNum(TX.rashi[mo.sign][2])}`), tx(TX.rashi[mo.sign]))}
       ${card(Lh(`Lagna lord in the ${ordEn(lh)} house`, `लग्नेश ${ho(lh)} भाव में`), Lh(`BPHS ${TX.lagnesha[lh - 1][2]}`, `बृ.पा.हो. ${devNum(TX.lagnesha[lh - 1][2])}`), lgText + lgNote)}
     </div>`;
+    // plain-language narration of the running dasha (dates already computed above; no new phala)
+    const nextAD = curMD ? curMD.sub.find((x) => x.start > Date.now()) : null;
+    const dashaLine = curMD && curAD
+      ? Lh("Right now ", "अभी ") + pName(curMD.lord) + Lh(" mahadasha is running; inside it, ", " महादशा चल रही है; उसके अंदर ") + pName(curAD.lord) + Lh(` antardasha runs until ${fDate(curAD.end, off)}.`, ` अन्तर्दशा ${fDate(curAD.end, off)} तक है।`)
+        + (nextAD ? Lh(" After that, ", " इसके बाद ") + pName(nextAD.lord) + Lh(` antardasha will run until ${fDate(nextAD.end, off)}.`, ` अन्तर्दशा ${fDate(nextAD.end, off)} तक चलेगी।`) : "")
+        + ` <a href="#kdasha">${Lh("All dasha dates", "दशा की सारी तिथियाँ")}</a>`
+      : "";
     return `<section class="ksec ksum" id="ksum"><h2>${Lh("Summary", "सार")}</h2>${keys}
+      ${dashaLine ? `<p class="ksum-now">${dashaLine}</p>` : ""}
       <ul class="ksum-facts">${facts}</ul>
       <h3>${Lh("What the classical texts say", "शास्त्र क्या कहते हैं")}</h3>${reads}
       <p class="muted small">${Lh("These are the general descriptions the texts give for one factor at a time, in plain words. Varahamihira says they hold fully only when the Moon, its sign and the sign’s lord are strong (Brihat Jataka 17.13), and the rest of the chart can change them. Wording is gender-neutral, and a few remarks about other people’s spouses are left out. Sources are on the <a href=\"/kundli/method/#summary\">method page</a>.",

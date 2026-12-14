@@ -223,7 +223,7 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .sky-dome { position: absolute; left: max(24px, calc(50% - 540px)); right: max(24px, calc(50% - 540px)); top: 6px; bottom: 0; pointer-events: none; }
 .sky-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .sky-arc path { fill: none; stroke: var(--sky-orn); stroke-opacity: .45; stroke-width: 1.2; stroke-dasharray: 1 7; stroke-linecap: round; }
-.sky-body { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; pointer-events: none; }
+.sky-body { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; pointer-events: none; transition: left 300s linear, top 300s linear; }
 .sky-body.sun { background: var(--sky-sun); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sky-sun) 18%, transparent); }
 .sky-body.moon { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .sky-body svg { display: block; width: 100%; height: 100%; }
@@ -236,6 +236,8 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .tday-samvat:not(:empty)::before { content: " · "; }
 .sky-diya { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); line-height: 0; z-index: 2; }
 .diya { display: block; }
+.diya-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: diya-flicker 3.4s ease-in-out infinite alternate; }
+@keyframes diya-flicker { from { transform: scale(1, 1) skewX(0deg); } to { transform: scale(1.04, 1.07) skewX(-2deg); } }
 .home-wrap { padding-top: 56px; }
 .leaf { position: relative; max-width: 940px; margin: 0 auto; background: var(--leaf); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 20px 28px 16px;
   outline: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); outline-offset: -7px; }
@@ -873,6 +875,7 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .ksum-facts { margin: 16px 0 6px; padding: 0; list-style: none; display: grid; gap: 6px; }
 .ksum-facts li { position: relative; padding-left: 18px; }
 .ksum-facts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.ksum-now { margin: 16px 0 0; font-size: 1.02rem; line-height: 1.6; }
 .ksum h3 { margin: 22px 0 10px; }
 .ksum-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 860px) { .ksum-cards { grid-template-columns: 1fr; } }

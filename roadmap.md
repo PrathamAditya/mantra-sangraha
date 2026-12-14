@@ -1,0 +1,480 @@
+# Mantra Sangraha Roadmap
+
+Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
+listed at the end are not decided yet. Implementation started 14 Dec 2026:
+Phase 1, Phase 6 aur Phase 2a done, build check ke saath live. Phase 2b
+(upay sources), Phase 3, 4, 5 pending hain.
+
+Feedback this roadmap covers, 7-8 Dec 2026:
+
+- Owner: religion stories on the site, like Vishnu ke avatar, Ganesh ji,
+  Shiv ji, aur baki. Kundli banne par saral pandit-style summary: kaun sa grah
+  kab se kab tak bhari hai, uska upay kya hoga, kaun si dasha kab tak hai.
+  Normal bande ko kundli padhna nahi aata.
+- Kanan: thoda animation sun-dial par, diya me aag wala motion type, ya
+  floating/live content updates of upcoming events.
+- Sameer Goyal: har god ke naam ke saath "Ji" lagao.
+- Pratham: Wikipedia jaisi "Who?" search list ho, kaun kisse judta hai.
+  Ramayana aur Mahabharata ke har character ka yogdaan bhi ho.
+- Owner: vrat ki kahaniya poori karo.
+
+## Owner decisions, 14 Dec 2026
+
+| Sawaal | Faisla |
+| --- | --- |
+| Animation kitna? | Halka subtle: sirf diya flame ki halki flicker aur sooraj ka slow arc movement. Reduced-motion par bilkul band. Calm feel rakho. |
+| "Ji" kahan lage? | Visible naam har jagah: English me "Shiva Ji", Hindi me "शिव जी", har title/list me. Andar ka data/search naam purana hi rahega. |
+| Katha kahan rahegi? | Deity pages expand karo. Alag hub nahi. |
+| Character "Who?" scope? | Visual graph pehle: pehle rishton ka map/graph banao, text baad me. |
+| Kundli summary had? | Saral bhasha + dates + sourced upay. Nayi bhavishyavaani (phala) nahi. Upay sirf jahan granth/commentary/popular source mile, tag ke saath. |
+| Vrat katha source? | Sourced hi rakho. Jahan granth mila wahi katha; jahan nahi mila saaf likho. |
+| Priority | Phase 1 me sab chuna: Ji suffix, Kundli pandit summary, avatar/katha vistar, character "Who?" list, vrat kathaein poori, animation + live events. |
+
+Order neeche dependency aur risk se rakha hai, isliye "sab Phase 1" ka matlab
+hai sab isi round me, ek ke baad ek, har ek build karke check karke.
+
+## Pakki baatein (AGENTS.md rules, in par koi kaam nahi tod sakta)
+
+1. Hindi mode me Devanagari hi: koi roman letter nahi. "Ji" Hindi me "जी"
+   likha jayega. Har naya text English + Hindi dono me (L / Lh).
+2. Design shaant rahega: flat, koi gimmick animation nahi, sky ke bahar
+   gradients/shadows nahi. Upar wala subtle animation iska ek chhota
+   exception hai, owner ke faisle se.
+3. Har religious/astrological claim ke saath source. Source na mile to page
+   par saaf likho, yaad se mat bharo.
+4. Header me 7 items hi rahenge. Naya page menu group me jayega, header me nahi.
+5. Kundli par naya "phala" nahi banta jab tak uski kitab aur chapter/verse
+   check na ho. /kundli/method/ page har badlav ke saath update hoga.
+6. Privacy vaisi ki vaisi: koi third-party request nahi, koi nayi library nahi.
+7. Commit/push sirf owner bole tab. Owner ne 14 Dec 2026 ko bola hai
+   ki is kaam ko GitHub par push karke live bhi rakhna hai; uske steps aur
+   key wala hissa neeche "GitHub push aur live deploy" me hai.
+
+## Abhi kya hai (baseline, file ke saath)
+
+### Deity kathaein
+
+- 20 deity profiles, kul 31 chhoti kathaein, har katha ke saath src
+  (src/gods.js). Ganesh 3, Shiv 3, Vishnu 2, Krishna 3, Rama 2, Hanuman 3,
+  Durga 2. Baaki 13 deityo par sirf 1-1 katha hai.
+- Vishnu page par Dashavatara ke sirf naam list hain, 10 naam: Matsya, Kurma,
+  Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna, "Buddha / Balarama",
+  Kalki (src/gods.js:83, render build.mjs:618). Owner ne 9 avatar kaha tha;
+  list me 9va number do paramparaon me alag hai (Buddha ya Balarama), isliye
+  slot ek saath dikhta hai.
+- Kathaein deity page par "Stories" section me aati hain (build.mjs:621) aur
+  search index me unke title/shabd jude hain (build.mjs:431).
+
+### Kundli
+
+- Summary pehle se hai (assets/kundli-ui.js:55): key facts (lagna, rashi,
+  janm nakshatra, chalti dasha), phir 3 cards: Brihat Jataka 16 (Chandr
+  nakshatra), Brihat Jataka 17 (Chandr rashi), BPHS 24 (lagna lord ka bhav),
+  shart check ke saath (assets/kundli-text.js).
+- Dasha ki saari dates table/bar me hain (assets/kundli-ui.js:220), pehle 100
+  saal ki mahadasha line ke saath.
+- Sade Sati aur dhaiya ki saari dates (100 saal) pehle se hain
+  (assets/kundli-ui.js:134), aur summary me ek line bhi hai (line 104):
+  abhi chal rahi hai ya nahi, agli kab hai.
+- Gochar (transit) ek date ke liye table me hai (assets/kundli-ui.js:117).
+  Usme grah ki apni ashtakavarga bindu dikhti hai: 5 ya zyada aam taur par
+  shubh mana jata hai, 4 madhyam, kam par nirbal (line 44). Ye engine ka
+  hissa hai, naya phala nahi.
+- Upay abhi sirf kundli matching page par hai, tag system ke saath: text /
+  commentary / popular tradition / no remedy found
+  (assets/kundli-match.js:177). Kundli page par upay section nahi hai.
+- Matlab: owner jo mang raha hai ("kon si dasha kab tak", "kaun sa grah kab
+  se kab tak bhari") uski dates engine pehle se nikaalti hai. Gap sirf itna
+  hai: ye sab aam bande ki bhasha me ek jagah, upar, nahi kaha gaya; aur
+  "bhari" avadhi ke liye koi upay section Kundli page par nahi hai.
+
+### Vrat kathaein
+
+- /vrat/ par sourced kathaein kai vrats ki hain (pages/vrat.mjs:37 render
+  karta hai; src/vrat.js). 13 jagah nokatha saaf likha hai:
+  vinayaka-chaturthi (vrat page par; festival guide par Vrataraja wali
+  Siddhivinayak katha hai, src/festivals-more.js me), amavasya (apni koi
+  katha nahi), masik-shivratri (katha Mahashivratri page par hai),
+  mangalvar, budhvar, guruvar, shukravar, shanivar, ravivar (weekday vrats:
+  katha lok-prachalit hai, Puranon me nahi milti), karva-chauth (Veeravati
+  katha lok-prachalit), ahoi-ashtami (lok-prachalit), chhath (verify karne
+  layak katha nahi mili), solah-somvar (lok-prachalit).
+- Festival guides (/festivals/<guide>/) par kuch aur kathaein sourced hain,
+  jaise Holi ki Dhundha (Bhavishya Purana), Diwali ki Bali raat, Onam ki
+  Vamana-Mahabali (Bhagavata 8.18-23). Ye pattern vrat page par bhi chalega.
+
+### Home: sooraj, diya, upcoming events
+
+- Home masthead me sooraj apne asal arc par real samay se chalta hai
+  (assets/app.js:403 placeSun). Position har 5 minute me dobara nikalti hai
+  (assets/app.js:431), beech me koi smooth movement nahi hai.
+- Diya ka SVG flat hai, flame still hai (build.mjs:181 DIYA, comment me
+  likha hai "the flame is still"). Home masthead par dikhta hai
+  (build.mjs:474, css assets/style.css:237).
+- Upcoming events home par pehle se hain: panchang leaf (aaj ki tithi,
+  nakshatra, vrat/panchang) aur agle 5 festival, saved place ke hisaab se
+  (assets/panchang-ui.js:54, 75, 183). Sadhana widget me bhi upcoming hai.
+  Matlab "live updates" ka matlab naya floating widget nahi banna chahiye;
+  inhi cards ko sahi samay par refresh rakhna hai (dekho Phase 5).
+
+### Characters / "Who?"
+
+- Characters ke alag pages nahi hain. Rama, Krishna, Hanuman aadi ke deity
+  pages hain (20 deities), aur search index me "god" kind hai
+  (assets/app.js:435 KIND). Arjun, Yudhishthir aadi ki entry search me nahi
+  aati, kyunki unke page hi nahi hain.
+- Rishton ki jankari deity profiles me look/about me bikhri hai (consort,
+  vahana, abode), koi ek jankari-structure nahi hai jisse graph ban sake.
+
+## Phase 1: "Ji" suffix (chhota, pehle) — done, 14 Dec 2026
+
+Ho gaya: src/data.js ke GODS naam badle (EN me " Ji", HI me " जी") —
+18 deityo par. Navagraha (samuh naam) aur universal (ॐ seal) par jaan-bujh
+kar nahi lagaya. Yahi ek source har page, title, chip, search index aur
+home weekday card ko chalata hai, isliye sab jagah apne aap badal gaya.
+URL/id wahi hain; search me "Shiva" aur "Shiva Ji" dono milte hain.
+Khula roop chuna hai: "शिव जी" (chipka nahi).
+
+Kaam:
+
+- [ ] Ek display helper banao jo deity naam ke aage " Ji" / " जी" jode.
+      Data (src/data.js GODS en/hi) purana hi rahega, taaki search, URL aur
+      id na badlein. Search me "Shiva" aur "Shiva Ji" dono milein, iske
+      liye alias me Ji wala roop jodo.
+- [ ] Jin jagahon par deity ka naam dikhta hai wahan helper lagao: /gods/
+      list, deity page ka heading, home "aaj ke devta" card
+      (assets/app.js:417 W.week ke naam), weekday map, related links/pills,
+      festival/vrat cards me devta ka naam jahan aata hai.
+- [ ] Jahan naam sentence ke beech me aata hai wahan vyakaran check karo:
+      English "About Shiva" ab "About Shiva Ji" hoga; Hindi me
+      "शिव का दिन" ab "शिव जी का दिन" hoga. Hindi me naam ke saath "जी"
+      aam taur par naam se chipka ya alag dono chalta hai; baaki kathao me
+      "पार्वतीजी", "शिवजी" pehle se chipka hai. Ek roop chuno aur sab jagah
+      wahi rakho (khula sawal O1).
+- [ ] Exceptions list owner se confirm karke rakho (O1): universal (ॐ seal),
+      navagraha (samuh naam hai), gayatri (chhand/devi dono), ganga (nadi
+      aur devi dono). Default: in par bhi lagao, jab tak owner na bole.
+
+Check: node build.mjs; English/Hindi, desktop/mobile screenshots; Hindi mode
+me koi roman akshar leak na ho; search me "Shiva" aur "Shiva Ji" dono chalein.
+
+## Phase 2: Kundli pandit-style summary
+
+Phase 2a done, 14 Dec 2026: Summary ke top par saral narration joda —
+abhi kaun si mahadasha/antardasha chal rahi hai, kab tak, uske baad kaun si
+antardasha kab tak (assets/kundli-ui.js sectionSummary, class ksum-now).
+Dates engine se hi aati hain, koi naya phala nahi. Phase 2b (upay section,
+source check ke saath) pending hai.
+
+Engine ko haath nahi lagana hai is phase me. Dates pehle se nikalti hain.
+Sirf upar ek saral narration aur ek upay section jodna hai.
+
+### 2a. "Abhi kya chal raha hai" narration (Summary ke top par)
+
+Teen dated paratein pehle se hain. Inko aam bhasha me, ek-ek line me kaho,
+har line ke aakhir me section ka link (Dasha, Sade Sati, Gochar):
+
+1. Dasha: "Abhi X mahadasha ke andar Y antardasha chal rahi hai, Z tareekh
+   tak. Iske baad W antardasha aayegi, (uski tareekh) tak."
+   (chalti dasha aur uski end date summary keys me pehle se hai,
+   assets/kundli-ui.js:62; agli antardasha dasha table se milegi.)
+2. Shani parat: "Shani ki Sade Sati abhi chal rahi hai (dates) / nahi chal
+   rahi; agli Sade Sati (dates) se hai." Dhaiya ho to uski dates.
+   (satSummary line 104 pehle se aisi line banati hai; narration me use
+   poori tarah likho, chhota nahi.)
+3. Gochar parat ("grah bhari" ka teesra matlab): "Is samay falane grah
+   falani rashi me hai; us rashi me uski bindu (number) kam/zyada hai."
+   Ye sirf bindu wala purana niyam hai (5+ shubh mana, 4 madhyam, kam nirbal),
+   koi naya phala nahi. Kaun sa grah "bhari" hai, ye upar wali do parato
+   (dasha + Sade Sati) se hi kaho; gochar sirf us samay ka haal batayega.
+
+Har line ke neeche chhota note: "Ye tareekhein is kundli ki dasha/ganit se
+nikli hain. Naukri, shaadi ya dhan kab hoga, ye is page par nahi kaha gaya;
+uske liye shastra ke aur ang dekhne hote hain." (Aisi hi maryada matching
+page par pehle se hai, assets/kundli-match.js:156.)
+
+### 2b. Upay section (Kundli page par naya, Summary ke baad)
+
+- Sirf un avadhiyo ke liye jo abhi chal rahi hain ya jo narration me aayi
+  hain (chalti dasha, chalti Sade Sati/dhaiya). Har grah ke liye upay list
+  mat banao.
+- Har upay ke saath wahi tag jo matching page par hai: text / commentary /
+  popular tradition / no remedy found. Tag ke bina koi upay nahi.
+- Pehle source check karne ki list (yaad se mat likho):
+  - BPHS me graha-shanti / upay par kya hai, asal adhyay/shlok dekh kar.
+  - Sade Sati ke liye jo lok-upay chale aate hain (jaise Hanuman Chalisa,
+    Shani stotra ka paath), unhe "popular tradition" tag do aur site ke
+    maujooda paath pages se link karo. Ye granth ka upay hai, aisa mat likho
+    jab tak granth me na mile.
+  - Jahan kuch na mile, wahan wahi likho jo matching page par hai:
+    "Hamare dekhe hue granthon me iska koi upay nahi diya gaya."
+- /kundli/method/ page me naya section jodo: upay kahan se liye, kaun se
+  granth check kiye, kahan upay nahi mila. Bina iske Phase 2 shuru nahi hoga.
+- Print me Summary aur upay pehle aayein (details open karne wala
+  beforeprint logic line 365 maujood hai).
+
+Check: 3-4 asal janm-kundliyo par narration ki tareekhein dasha/Sade Sati
+tables se mila kar dekho; English/Hindi dono me; engine na chhoone se
+sankhyaein wahi rahengi, phir bhi ek kundli Swiss Ephemeris jaanch (AGENTS
+me di hui) se mila lo agar kuch engine me badla ho.
+
+## Phase 3: Avatar aur deity kathaein (deity pages par hi)
+
+### 3a. Vishnu Dashavatara vistar (pehle)
+
+- Vishnu page ki naam-list (build.mjs:618) ko har avatar ki chhoti katha
+  card me badlo: naam, 4-6 line ki katha, src. Vamana ki katha pehle se hai
+  (teen pag), Narasimha/Rama/Krishna ki kathaein unki apni deity pages par
+  hain; wahin se link karo, dohrao mat.
+- Bina deity page wale avatar (Matsya, Kurma, Varaha, Parashurama, Kalki):
+  inke liye card Vishnu page par hi rahega ya chhota deity page banega,
+  ye O2 hai. Default card hi rakho, header/menu bhaari nahi hoga.
+- 9va slot: ek card me dono parampara likho. Bhagavata 1.3.24 me Buddha
+  avatar hai (site par festivals-more.js me pehle se cite hai); kuch
+  liston me Balarama hai. Card me ye farq saaf likho, ek ko chup-chaap
+  sahi mat thahrao.
+- Kalki: "aane wala hai" katha nahi hoti. Card me sirf itna likho ki
+  granthon me uska varnan kya hai, jis granth ko padha ho uske saath.
+- Har avatar ke liye pehle asal granth padho (Bhagavata 1.3 aur 2.7 me
+  avatar list hai; Matsya/Kurma/Varaha ki pramukh kathaein Bhagavata aur
+  Mahabharata me milengi, par jo padha ho wahi cite karo). Wikisource /
+  public-domain print hi source banege, bhakti sites nahi.
+
+### 3b. Ganesh, Shiv, aur baki deityein
+
+- Tranche 1 (naam confirm karna hai, O3): Ganesh (abhi 3 kathaein; Moon ke
+  shraap wali katha Shani profile me hai src/gods.js:338, use Ganesh page
+  se link karo), Shiv (abhi 3; Tripurasura, Daksha-yagya jaise pramukh
+  prasang, jo granth padha jaye usi se), Durga (2 kathaein; Mahishasura
+  vadh Devi Mahatmya se, site par pehle se hai), Rama/Krishna (Ramayana/
+  Bhagavata links pehle se hain), Hanuman (3).
+- Tranche 2: baaki 13 deityein jahan sirf 1 katha hai (Lakshmi, Saraswati,
+  Kali, Surya, Gayatri, Kartikeya, Narasimha, Shani, Brahma, Guru, Navagraha,
+  Ganga). Har par 1-2 aur sourced katha, jab granth mile tab hi.
+- Har nayi katha purani format me: title EN/HI, d EN/HI, src EN/HI.
+  "Popular tradition" wali baat katha ke andar alag se likho, jaise Rama
+  page par jhoothe-ber wali tip hai (src/gods.js:128-130).
+- Nayi tasveer is phase me nahi. Agar kabhi lage to sirf Wikimedia Commons
+  public-domain/CC0, aankh se dekh kar (AGENTS deity paintings wala hissa).
+
+Check: har deity page build; search me nayi katha title aana chahiye
+(INDEX khud judega); screenshots EN/HI.
+
+## Phase 4: Vrat kathaein poori (source hunt)
+
+Ye "likhne" ka kaam nahi hai, "dhundhne" ka hai. Sourced-only faisla hai.
+
+- [ ] Har nokatha vrat ke liye granthon ki list check karo jo site pehle se
+      istemal karti hai: Vrataraja (1897 print, archive.org), Dharmasindhu,
+      Nirnaya Sindhu, Padma, Skanda, Shiva, Bhagavata, Mahabharata, Ganesha
+      Purana. Jo na mile uspar nokatha wala saaf vakya hi rahega, bas
+      wording ek jaisi rakho.
+- [ ] Kaam ki ummeed imandari se likho: weekday vrats (Mangal/Budh/Guru/
+      Shukra/Shani/Ravi), Karva Chauth, Ahoi Ashtami, Solah Somvar ki
+      kathaein lok-prachalit hain; inke granth milne ki ummeed kam hai.
+      In par "poora" ka matlab hoga: ek baar asal granthon me dhoondha,
+      na mila to saaf likha. (O6 me confirm karna hai ki ye manzoor hai.)
+- [ ] Chhath aur Vinayaka Chaturthi (vrat page) pehle check karo, in par
+      granth milne ke chance zyada hain. Satyanarayan ki Skanda attribution
+      abhi bhi unverified hai; naya daava mat jodo.
+- [ ] Amavasya aur Masik Shivratri par katha dhundhna hi nahi hai: page
+      pehle se samjhata hai ki katha dusre page par hai / apni katha nahi.
+
+Format wahi: katha { t, p[], src, url } (src/festivals-more.js wala
+pattern), render pages/vrat.mjs:37.
+
+## Phase 5: Character "Who?" graph + list
+
+Owner ka faisla: visual graph pehle. Isliye data model aur graph pehle,
+lambe text baad me.
+
+### 5a. Data (graph ka aadhaar)
+
+- Ek nayi data file, jaise src/characters.js: har character ka id, naam
+  EN/HI, epic (ramayana/mahabharata/shared), graph me x,y, aur edges:
+  { to, type, src }. Edge type sirf ye: pita/mata, pati-patni, bhai-behen,
+  guru, devta-avatar, bhakt, shatru, sahayak. Har edge ke saath granth
+  (Valmiki Ramayana kaand, Mahabharata parva, Bhagavata skandh) jo asal me
+  padha gaya ho. Yaad se edge nahi.
+- Pehla graph 20-25 node ka rakho (default list, O4 par cut confirm karo):
+  Ramayana: Rama, Sita, Lakshmana, Bharata, Hanuman, Dasharatha, Ravana,
+  Vibhishana, Kumbhakarna. Mahabharata: Krishna, Yudhishthira, Bhima,
+  Arjuna, Nakula, Sahadeva, Draupadi, Bhishma, Drona, Karna, Duryodhana,
+  Kunti. Shared/devta: Vishnu (Rama/Krishna avatar link), Shiv (Hanuman
+  parampara, "lok-parampara" tag ke saath), Vyasa, Valmiki.
+  Ye list site ki maujooda granth-seema se badi hai: Mahabharata ke asal
+  granth site par abhi Gita aur kuchh kathaon tak seemit hain, Ramayana
+  par Sundarkand (Manas) aur Valmiki uddharan hain. Isliye har edge ka
+  source check is phase ka asal kaam hai, graph banana uske baad aasaan hai.
+
+### 5b. Page (naya, menu group me)
+
+- Slug O4 par: /who/ ya /characters/. Header ke 7 items me nahi jayega;
+  GROUPS (build.mjs:135) me Prayers/Worship group me jayega, menu/footer/
+  home khud uthayenge.
+- Page ka upari hissa graph: build time par static inline SVG, koi JS
+  library nahi, koi third-party nahi. Node dabane par usi page par
+  character ke hisse par scrolle, jahan 3-5 line ka yogdaan aur uske
+  rishton ki list text me hai. Mobile par SVG chhota hoga, isliye text
+  list hi asal cheez hogi; SVG ko aria-hidden rakh kar list ko screen
+  reader ke liye primary rakho. (Ye design rule se thoda alag hai:
+  site flat hai; graph me sirf patli line aur naam, koi shadow/gradient
+  nahi.)
+- Har character ki list entry: naam, epic, 3-5 line yogdaan (EN/HI),
+  "judta hai" links (upar wale edges, ulta bhi dikhega), aur maujooda
+  pages ke links (deity page ho to /gods/<id>/, Gita ho to /gita/, Sundarkand
+  ho to uska read page).
+- Search me jodo: build INDEX me nayi rows (kind "character"), app.js KIND
+  me naya label (assets/app.js:435). "Arjun" type karne par entry mile.
+
+Check: graph ke har node/edge ki sochi samjhi jaanch source list se;
+360px aur 1280px par bina horizontal scroll; EN/HI; bina JS ke bhi list
+padhni chahiye (SVG static hai to ye khud hoga).
+
+## Phase 6: Subtle animation + live updates — done, 14 Dec 2026
+
+Ho gaya: diya flame (build.mjs DIYA me .diya-flame group + style.css me
+halki 3.4s flicker), sooraj ka arc (assets/style.css .sky-body par 300s
+linear transition, taaki har 5-minute update par gliden kare), aur
+panchang-ui.js me midnight/visibility refresh (date badle to home leaf
+dobara bane). Reduced-motion par global rule sab band kar deta hai.
+
+Owner ka faisla: halka subtle, isliye is phase ka matlab hai sirf ye teen
+cheezein. Isse zyada kuch nahi.
+
+1. Diya flame: DIYA SVG (build.mjs:181) me flame wale dono path ko ek
+   group me class do. CSS me ek slow, chhoti harkat: scale/skew 1-2%
+   ka farq, 3-4 second, ease-in-out, infinite alternate. Sirf ye diya
+   (home sky band). Reduced-motion par global rule
+   (assets/style.css:955) ise band kar dega, wahi kaafi hai. Aakhri
+   nazar me owner dekhega ki flame "jal rahi" lage ya "hil rahi" lage; zyada lage to kam kar dena (O8).
+2. Sun-dial slow movement: placeSun (assets/app.js:403) har 5 minute me
+   sooraj ki nayi jagah rakhta hai. Us element par CSS transition
+   (left/top par, lagbhag 60 second linear) laga do, taaki sooraj jump ki
+   jagah dheere ghumta lage. rAF/animation loop nahi chalana: battery aur
+   shaanti dono ke liye bekaar hai. Raat me Moon waisa hi sthir rahega.
+3. Live upcoming updates: floating widget nahi banna hai. Ye teen sudhaar
+   kaafi hain:
+   - Aadhi raat badalne par Today card, panchang leaf aur agle festival
+     apne aap naye din ke ho jayein (abhi refresh suntimes/skychange par
+     hai, assets/app.js:429; panchang-ui ka leaf render bhi check karo).
+   - Tab wapas lane par (visibilitychange) bhi ek baar refresh ho.
+   - "Now" wala hissa pehle se har 5 minute refresh hota hai (line 431),
+     wahi rakho.
+
+Check: ?sky=dawn|day|dusk|night chaaron par screenshots (sky band ke
+rang nahi badlne chahiye); reduced-motion on karke dekho ki flame aur
+sooraj dono sthir hain; koi nayi animation style.css ke global reduced
+rule ko na tode.
+
+## Har phase ka aam check (AGENTS wala tareeka)
+
+1. `node build.mjs` chalao, error 0 ho.
+2. Headless Chrome: har badla page 1280px aur 360-390px, English aur Hindi,
+   light aur dark: HTTP 200, JS error nahi, horizontal scroll nahi.
+3. Screenshots aankh se dekho, khaas kar Hindi mode me roman leak aur
+   Devanagari ank (Tiro font wala purana dikkat dhyaan me rakho).
+4. Kundli engine chhooa ho to Swiss Ephemeris jaanch dobara (120 random
+   charts, AGENTS me hai). Is roadmap me engine badalne ka koi kaam nahi hai.
+5. Push aur live deploy neeche wale section ke steps se hoga: pehle
+   `node build.mjs`, phir GitHub push, phir laptop se `wrangler deploy`,
+   aakhir me live site par spot-check.
+
+## Khule sawal (inhe pehle confirm karo, roadmap me "default" sirf chalne
+ke liye likha hai)
+
+- O1 "Ji": Hindi me chipka roop ("शिवजी", jaise kathaon me hai) ya khula
+  roop ("शिव जी")? universal, navagraha, gayatri, ganga par lagega ya
+  nahi? Page ke <title> me bhi lagega ya sirf dikhne wale naam me?
+- O2 Avatar: Matsya, Kurma, Varaha, Parashurama, Kalki ke alag chhote
+  deity pages banain (20 se upar deityein ho jayengi, sab jagah list
+  badlegi) ya cards Vishnu page par hi rahein? (Default: cards.)
+- O3 Katha gintee: pehle tranche me har bade devta par kitni nayi kathaein?
+  (Default: Ganesh/Shiv/Durga/Rama/Krishna/Hanuman par 2-2 aur, baaki
+  baad me.) Aur "aur baki" me kaun se devta pehle aayein?
+- O4 Who page: slug /who/ ya /characters/? 20-25 node ki upar wali list
+  me kaun rahe, kaun kate? Graph chhoti screen par dikhe ya sirf list
+  dikhe aur graph bada screen par? (Default: graph sab par, list neeche
+  primary text.)
+- O5 Kundli upay: shuru me upay sirf chalti dasha aur chalti Sade Sati/
+  dhaiya ke liye ho, ya agli avadhi ke liye bhi list ho? (Default: sirf
+  chalti hui. Agli ke liye baad me.) BPHS graha-shanti wala hissa asal me
+  padh kar hi cite hoga; agar granth me na mile to popular tag hi lagega.
+- O6 Vrat: weekday vrats aur Karva Chauth/Ahoi par expected natija ye hai
+  ki katha nahi milegi aur page par saaf likha rahega. Ye "poora" maana
+  jayega ya in par lok-katha label ke saath deni hai? (Faisla 14 Dec ko
+  sourced-only raha hai; ye sirf usi ki pushti hai.)
+- O7 Kanan ka "floating": is roadmap me floating overlay ki jagah Today
+  card ka auto-refresh rakha hai. Kanan ko ye manzoor hai ya uska matlab
+  kuch aur tha?
+- O8 Animation ki matra: flame flicker ka prototype dekh kar owner
+  batayega ki sahi hai, kam karein ya band karein. Ye Phase 6 ke baad ka
+  chhota check hai, pehle se pakka nahi.
+- O9 Push/deploy kab aur kaise: har phase ke baad turant push + live
+  (default yahi rakha hai), ya saare phases khatm karke ek baar? Aur push
+  HTTPS se hi hoga ya SSH remote par switch karna hai (neeche dekho)?
+
+## GitHub push aur live deploy (har phase ke baad)
+
+Owner ne 14 Dec 2026 ko kaha hai: code GitHub par push ho aur live bhi rahe.
+Isliye har phase ke check poore hone par ye steps chalenge (O9 par confirm
+hoga ki har phase par hi ho ya aakhir me ek baar; default har phase par hai,
+taaki kharabi chhoti rahe):
+
+1. `git status` aur `git diff` dekho; sirf is phase ki files stage karo.
+   `.stats-key`, `.dev.vars` aur koi key file kabhi commit nahi hogi
+   (ye .gitignore me hain, phir bhi status par nazar rakho).
+2. Chhota commit, repo ki purani style me message (jaise "Round 3: ...").
+3. `node build.mjs` dobara chalao (service-worker cache version naye date
+   se stamp hoga), phir push karo.
+4. Wrangler laptop se hi chalega (AGENTS: GitHub Actions minute khatm hone
+   par hain, naya workflow mat banao). Owner ki machine par wrangler ka
+   path: `/home/amoeba/Downloads/amoebax-outreach/tools/node_modules/.bin/wrangler`.
+   Command: seedha, `wrangler deploy` is folder se (Worker + public/).
+5. Live check: https://mantra.amoebax.in par badla hua page English aur
+   Hindi me kholo (HOME, aur jo page badla ho). Purana cache dikhe to
+   service-worker version naya hai ya nahi dekho.
+
+Key wala hissa, 14 Dec ko check karke likha hai:
+
+- Remote abhi HTTPS hai: `https://github.com/PrathamAditya/mantra-sangraha.git`.
+  Is par SSH key apne aap nahi lagegi; push HTTPS credential se hoga.
+  Agar HTTPS credential na chale, tabhi SSH remote par switch karne ka
+  faisla owner se poochh kar hoga (O9).
+- Owner ne jo path diya: `../run/media/amoeba/HDD/Software/ssh-key-2026-11-02.key(1).pub`.
+  Ye relative path is folder se nahi milta. Sahi absolute path hai:
+  `/run/media/amoeba/HDD/Software/ssh-key-2026-11-02.key(1).pub`.
+  Lekin `.pub` file public key hai; isse login/push nahi hota.
+- Usi folder me private key file bhi maujood hai:
+  `ssh-key-2026-11-02_main.key` (perms 600, sahi hai). Ise padhna ya repo me
+  copy karna kabhi nahi hai. Agar SSH switch ho to sirf ek baar ke liye
+  command me deni hai, jaise `GIT_SSH_COMMAND="ssh -i /run/media/amoeba/HDD/Software/ssh-key-2026-11-02_main.key" git push`.
+- Abhi ki sthiti (14 Dec 2026): branch `main`, origin/main ke saath
+  up-to-date, working tree me sirf ye `roadmap.md` untracked hai. Is file
+  ke push/deploy se live site par koi farq nahi padega, kyunki roadmap
+  public/ me nahi jata. Push/deploy asal me har phase ke code ke liye hai.
+
+## Is round me jo nahi hoga
+
+- Nayi bhavishyavaani, janm-kundli ke bahar koi phala, grah-nimitta upay
+  bina source ke.
+- Folk vrat kathaein bina label ke, ya label ke saath bhi (faisla sourced
+  hi hai).
+- Alag /stories/ hub, header me naya item, floating widget, koi JS
+  animation library, koi third-party request.
+- Mahabharata/Ramayana ke sab characters. Pehla graph core characters tak
+  hi rahega; baaki tab badhenge jab unke granth asal me padhe honge.
+- Bina owner ke confirm kiye push/deploy nahi hoga. Har phase ke baad
+  upar wale "GitHub push aur live deploy" steps se hi hoga.
+
+## Kaam ka kram (ek nazar me)
+
+1. Phase 1 "Ji" suffix: sabse chhota, sabse pehle khatm hoga.
+2. Phase 2 Kundli summary: engine taiyaar hai, sirf bhasha aur upay jodna hai.
+3. Phase 6 animation/live: chhota hai, isliye pehle karne par final feel
+   jaldi dikhegi. (Kram me Phase 2 ke baad rakha hai taaki ek baar me ek
+   hi badlaav check ho.)
+4. Phase 3 avatar/kathaein: sabse zyada padhne-likhne wala kaam.
+5. Phase 4 vrat katha hunt: source milne par hi line badlegi.
+6. Phase 5 Who graph: sabse bada; data (edges ke sources) pehle, graph
+   uske baad, lambe text sabse aakhir me.

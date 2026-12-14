@@ -178,9 +178,9 @@ const ICON = {
 };
 // a small lotus, drawn in gold between sections
 const LOTUS = `<svg viewBox="0 0 48 26" width="40" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M24 3c3.6 4.2 3.6 11.4 0 17.5c-3.6-6.1-3.6-13.3 0-17.5z"/><path d="M24 20.5c-1.2-5.4-5.6-9.4-11-10.2c.6 5.6 5 9.6 11 10.2z"/><path d="M24 20.5c1.2-5.4 5.6-9.4 11-10.2c-.6 5.6-5 9.6-11 10.2z"/><path d="M24 20.5c-4.4-2.6-10-3.4-15.5-1.6c4 3.2 10 3.6 15.5 1.6z"/><path d="M24 20.5c4.4-2.6 10-3.4 15.5-1.6c-4 3.2-10 3.6-15.5 1.6z"/><path d="M15 23.5h18" stroke-linecap="round"/></g></svg>`;
-// a lit diya (oil lamp), drawn flat; the flame is still
+// a lit diya (oil lamp), drawn flat; the flame flickers very subtly (see .diya-flame in style.css, off with reduced motion)
 const DIYA = `<svg class="diya" viewBox="0 0 120 80" width="96" height="64" aria-hidden="true" focusable="false">
-<path d="M60 6C66.5 17 68 26 60 39C52 26 53.5 17 60 6Z" fill="#e8892a"/><path d="M60 19C62.6 24 62.8 29 60 36C57.2 29 57.4 24 60 19Z" fill="#fde7a6"/>
+<g class="diya-flame"><path d="M60 6C66.5 17 68 26 60 39C52 26 53.5 17 60 6Z" fill="#e8892a"/><path d="M60 19C62.6 24 62.8 29 60 36C57.2 29 57.4 24 60 19Z" fill="#fde7a6"/></g>
 <path d="M60 38v6" stroke="#3a2410" stroke-width="2" stroke-linecap="round"/>
 <path d="M14 44C36 49 84 49 106 44C100 64 82 74 60 74C38 74 20 64 14 44Z" fill="#a8692a"/>
 <path d="M14 44C36 50 84 50 106 44" fill="none" stroke="#e7b864" stroke-width="2"/>

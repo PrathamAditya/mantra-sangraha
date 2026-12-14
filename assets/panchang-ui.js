@@ -179,6 +179,7 @@
       el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";
     } catch (e) { /* no moon then */ }
   }
+  let homeDay = "", homeSr = null, homeSs = null, homeTimer = false;
   function home() {
     const leaf = $(".leaf[data-panchang]"); if (!leaf) return;
     const pd = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return {}; } })();
@@ -220,7 +221,15 @@
         return `<li><a href="${e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id}"><span class="cdate"><b>${Lh(e.d, N(e.d))}</b><span>${Lh(MON[e.m - 1][0], MON[e.m - 1][1])}</span><span>${Lh(WD[dt.wd][0], WD[dt.wd][1])}</span></span><span class="cname"><b>${evName(e, names)}</b><small>${kindL(e.kind)} · ${dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`)}</small></span></a></li>`; }).join("");
     }
     placeMoon(sr, ss);
-    setInterval(() => placeMoon(sr, ss), 5 * 60000);
+    homeDay = `${l.y}-${l.m}-${l.d}`; homeSr = sr; homeSs = ss;
+    // live refresh: when the place's date rolls over (or the tab becomes visible again on a new day), redraw the leaf;
+    // otherwise just keep the Moon placed. Registered once, however often home() runs.
+    if (!homeTimer) {
+      homeTimer = true;
+      const refresh = () => { const nl = P.local(place(), Date.now()); if (`${nl.y}-${nl.m}-${nl.d}` !== homeDay) home(); else placeMoon(homeSr, homeSs); };
+      setInterval(refresh, 60000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+    }
   }
 
   const page = $("[data-panchang]");
