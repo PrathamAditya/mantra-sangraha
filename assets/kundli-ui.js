@@ -119,6 +119,40 @@
     return n ? Lh(`No Sade Sati now. The next one: ${span(n)}.`, `अभी साढ़ेसाती नहीं। अगली: ${span(n)}।`) : Lh("No Sade Sati now.", "अभी साढ़ेसाती नहीं।");
   }
 
+  /* ---------- upayas for periods running now: every item tagged text / commentary / popular / none, as on the matching page ---------- */
+  const UTAG = { text: ["In the text", "मूल पाठ में"], comm: ["Commentary", "टीका में"], trad: ["Popular tradition", "लोक-परम्परा"], none: ["No remedy found", "कोई उपाय नहीं मिला"] };
+  const uit = (tag, en, hi) => `<li><span class="mtag mtag-${tag}">${Lh(UTAG[tag][0], UTAG[tag][1])}</span> ${Lh(en, hi)}</li>`;
+  const ublk = (title, items) => items.length ? `<div class="mupaya"><h3>${title}</h3><ul>${items.join("")}</ul></div>` : "";
+  function satUpaya(r, off) {
+    if (!current || !current.sat) return `<p class="muted">${Lh("Sade Sati: working it out…", "साढ़ेसाती: गणना हो रही है…")}</p>`;
+    const now = Date.now(), { cycles, dhaiya } = current.sat;
+    const isC = cycles.find((x) => x.start <= now && now < x.end), isD = !isC && dhaiya.find((x) => x.start <= now && now < x.end);
+    if (!isC && !isD) return `<p>${Lh('Sade Sati or dhaiya is not running now, so no remedy is listed for it. Their dates are in the <a href="#ksade">Sade Sati section</a>.', 'अभी साढ़ेसाती या ढैय्या नहीं चल रही, इसलिए उसके लिए कोई उपाय नहीं दिया गया। उनकी तिथियाँ <a href="#ksade">साढ़ेसाती-अनुभाग</a> में हैं।')}</p>`;
+    const title = isC ? Lh("Sade Sati is running", "साढ़ेसाती चल रही है") : Lh("Saturn's dhaiya is running", "शनि की ढैय्या चल रही है");
+    return ublk(title, [
+      uit("text", "Brihat Parashara Hora Shastra chapter 84 describes graha shanti: an image of the planet, its mantra, havan and feeding Brahmins.", "बृहत्पाराशर होराशास्त्र का अध्याय ८४ ग्रह-शान्ति बताता है: ग्रह की प्रतिमा, उसका मन्त्र, हवन और ब्राह्मण-भोजन।"),
+      uit("trad", "Popular practice while Sade Sati runs includes reading the <a href='/read/hanuman-chalisa/'>Hanuman Chalisa</a> and Shani prayers such as the <a href='/read/shani-dev-aarti/'>Shani aarti</a> on this site. Sade Sati itself is later practice, not BPHS, and we found no classical text prescribing these readings for it.", "साढ़ेसाती के समय लोक-प्रचलन में <a href='/read/hanuman-chalisa/'>हनुमान चालीसा</a> और शनि-प्रार्थनाएँ, जैसे इस साइट पर <a href='/read/shani-dev-aarti/'>शनि आरती</a>, पढ़ी जाती हैं। साढ़ेसाती स्वयं बाद की परम्परा है, बृ.पा.हो. से नहीं, और इसके लिए इन पाठों को बताने वाला शास्त्रीय ग्रन्थ हमें नहीं मिला।")
+    ]);
+  }
+  function sectionUpaya(r, curMD, curAD, off) {
+    const blocks = [];
+    if (curMD && curAD) blocks.push(ublk(Lh("Running dasha — ", "चल रही दशा — ") + pName(curMD.lord) + Lh(" – ", " – ") + pName(curAD.lord), [
+      uit("text", "Brihat Parashara Hora Shastra chapter 84 describes graha shanti for a planet: an image of the planet, its mantra, havan and feeding Brahmins. That is the general shanti rite the text gives.", "बृहत्पाराशर होराशास्त्र का अध्याय ८४ किसी ग्रह की शान्ति बताता है: ग्रह की प्रतिमा, उसका मन्त्र, हवन और ब्राह्मण-भोजन। यही सामान्य शान्ति-विधि ग्रन्थ देता है।"),
+      uit("none", "For this dasha lord specifically, the texts checked for this site give no further remedy, so none is listed here.", "इस दशा-स्वामी के लिए विशेष रूप से, इस साइट के लिए देखे गए ग्रन्थों में और कोई उपाय नहीं मिलता, इसलिए यहाँ कोई और उपाय नहीं दिया गया।")
+    ]));
+    const mg = r.manglik, mgOn = mg && (mg.lagna || mg.moon || mg.venus);
+    if (mgOn) blocks.push(ublk(Lh("Mangal dosha", "मंगल दोष"), [
+      uit("text", "BPHS 80.47 calls Mars in the 1st, 4th, 7th, 8th or 12th from the Lagna, unjoined and unaspected by benefics, a widowhood yoga; 80.49 cancels it when the partner has the matching yoga. Counting from the Moon or Venus is later practice (the matching page gives the full note).", "बृ.पा.हो. ८०.४७ लग्न से १, ४, ७, ८ या १२वें भाव में, बिना शुभ युति-दृष्टि के मंगल को वैधव्य योग कहता है; ८०.४९ जोड़ीदार में वैसा ही योग होने पर उसे भंग करता है। चन्द्र या शुक्र से गणना बाद की परम्परा है (पूरी टिप्पणी मिलान पृष्ठ पर है)।"),
+      uit("text", "Muhurta Chintamani 6.7 prescribes, for such a yoga, Savitri or Pippala vrata, or first marrying the girl to an image of Vishnu, a pipal tree or a water pot, and then to the groom.", "मुहूर्तचिन्तामणि ६.७ ऐसे योग में सावित्री या पैप्पल व्रत, या कन्या का पहले विष्णु की मूर्ति, पीपल या कुम्भ से विवाह कराकर फिर वर को देना बताता है।"),
+      uit("trad", "Tuesday fasts, Hanuman worship, the Mars mantra, and gifts of red lentils, red cloth or coral are widely practised. We found no classical text for these.", "मंगलवार का व्रत, हनुमान जी की उपासना, मंगल का मन्त्र, और मसूर, लाल वस्त्र या मूँगे का दान बहुत किया जाता है। इनके लिए हमें कोई शास्त्रीय ग्रन्थ नहीं मिला।")
+    ]));
+    return `<section class="ksec" id="kupaya"><h2>${Lh("Upayas (remedies)", "उपाय")}</h2>
+      <p class="muted small">${Lh('Remedies are listed only for periods running now. Each item says whether it is in the text, only in a commentary, or popular tradition, as on the matching page. These are devotional practices, not guarantees, and nothing here is a prediction. Sources are on the <a href="/kundli/method/#upaya">method page</a>.', 'उपाय केवल अभी चल रही अवधियों के लिए दिए हैं। हर बिन्दु बताता है कि वह मूल पाठ में है, केवल टीका में, या लोक-परम्परा है, जैसे मिलान पृष्ठ पर। ये भक्ति-परक आचार हैं, कोई गारण्टी नहीं, और यह कोई भविष्यवाणी नहीं है। स्रोत <a href="/kundli/method/#upaya">विधि-पृष्ठ</a> पर हैं।')}</p>
+      ${blocks.join("")}
+      <span data-kupaya-sat>${satUpaya(r, off)}</span>
+      </section>`;
+  }
+
   function dayStart(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d, 12, 0, 0).getTime(); }
   const isoToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 
@@ -187,7 +221,7 @@
         <a class="btn ghost" href="/kundli/match/#p=${C.b64(JSON.stringify(C.slim(d)))}">${Lh("Match with another kundli", "दूसरी कुण्डली से मिलाएँ")}</a>
         <button type="button" class="btn ghost" data-kprint>${Lh("Print", "प्रिंट")}</button>
       </div></header>
-      <nav class="ktoc noprint" aria-label="Sections">${[["ksum", "Summary", "सार"], ["kbirth", "Birth details", "जन्म विवरण"], ["kcharts", "Charts", "चक्र"], ["kplanets", "Planets", "ग्रह"], ["khouses", "Houses", "भाव"], ["kdasha", "Dasha", "दशा"], ["kyogas", "Yogas", "योग"], ["kav", "Ashtakavarga", "अष्टकवर्ग"], ["ktransit", "Transits", "गोचर"], ["ksade", "Sade Sati", "साढ़ेसाती"], ["kmatch", "For matching", "मिलान"]].map(([id, en, h]) => `<a href="#${id}">${Lh(en, h)}</a>`).join("")}</nav>`;
+      <nav class="ktoc noprint" aria-label="Sections">${[["ksum", "Summary", "सार"], ["kupaya", "Upayas", "उपाय"], ["kbirth", "Birth details", "जन्म विवरण"], ["kcharts", "Charts", "चक्र"], ["kplanets", "Planets", "ग्रह"], ["khouses", "Houses", "भाव"], ["kdasha", "Dasha", "दशा"], ["kyogas", "Yogas", "योग"], ["kav", "Ashtakavarga", "अष्टकवर्ग"], ["ktransit", "Transits", "गोचर"], ["ksade", "Sade Sati", "साढ़ेसाती"], ["kmatch", "For matching", "मिलान"]].map(([id, en, h]) => `<a href="#${id}">${Lh(en, h)}</a>`).join("")}</nav>`;
 
     const basics = `<section class="ksec" id="kbirth"><h2>${Lh("Birth details", "जन्म विवरण")}</h2><div class="facts">
       ${fact(Lh("Lagna (ascendant)", "लग्न"), `${sFull(r.lagna)} ${dms(r.asc.deg)}`)}
@@ -250,7 +284,7 @@
 
     const foot = `<p class="muted small kfoot">${Lh(`Calculated in your browser for latitude ${(+d.lat).toFixed(4)}, longitude ${(+d.lon).toFixed(4)}, ${inp.manual ? "UTC offset entered by hand" : "UTC offset from the time zone " + esc(d.tz)}. <a href="/kundli/method/">How this kundli is calculated</a>.`, `आपके ब्राउज़र में गणना, अक्षांश ${devNum((+d.lat).toFixed(4))}, देशान्तर ${devNum((+d.lon).toFixed(4))}। <a href="/kundli/method/">यह कुण्डली कैसे बनती है</a>।`)}</p>`;
 
-    out.innerHTML = head + sectionSummary(r, curMD, curAD, off) + basics + charts + planets + houses + dasha + yogas + sectionAshtakavarga(r).replace('<section class="ksec">', '<section class="ksec" id="kav">')
+    out.innerHTML = head + sectionSummary(r, curMD, curAD, off) + sectionUpaya(r, curMD, curAD, off) + basics + charts + planets + houses + dasha + yogas + sectionAshtakavarga(r).replace('<section class="ksec">', '<section class="ksec" id="kav">')
       + sectionTransits(r, inp) + sectionSaturn(r, inp).replace('<section class="ksec">', '<section class="ksec" id="ksade">') + match + foot;
     out.hidden = false;
     // following Saturn for a hundred years takes a moment, so it is filled in after the rest is on screen
@@ -259,6 +293,7 @@
       c.sat = K.saturnTransits(r.planets.Mo.sign, r.utc, Math.min(r.utc + 100 * YEAR, Date.UTC(2100, 11, 31)));
       const el = $("#ksade", out); if (el) el.outerHTML = sectionSaturn(r, inp).replace('<section class="ksec">', '<section class="ksec" id="ksade">');
       const sum = $("[data-ksat-sum]", out); if (sum) sum.innerHTML = satSummary(r, off);
+      const up = $("[data-kupaya-sat]", out); if (up) up.innerHTML = satUpaya(r, off);
     }, 30); }
   }
   // a life-line of the mahadashas from birth to 100 years, with today marked

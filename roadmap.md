@@ -2,8 +2,8 @@
 
 Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
-Phase 1, Phase 6 aur Phase 2a done, build check ke saath live. Phase 2b
-(upay sources), Phase 3, 4, 5 pending hain.
+Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
+Phase 3, 4, 5 pending hain.
 
 Feedback this roadmap covers, 7-8 Dec 2026:
 
@@ -163,8 +163,16 @@ me koi roman akshar leak na ho; search me "Shiva" aur "Shiva Ji" dono chalein.
 Phase 2a done, 14 Dec 2026: Summary ke top par saral narration joda —
 abhi kaun si mahadasha/antardasha chal rahi hai, kab tak, uske baad kaun si
 antardasha kab tak (assets/kundli-ui.js sectionSummary, class ksum-now).
-Dates engine se hi aati hain, koi naya phala nahi. Phase 2b (upay section,
-source check ke saath) pending hai.
+Dates engine se hi aati hain, koi naya phala nahi. Phase 2b done, 14 Dec
+2026: Kundli page par "Upayas (उपाय)" section joda (id kupaya) — sirf abhi
+chal rahi dasha, chalti Sade Sati/dhaiya, aur Mangal dosha ke liye, matching
+page wale hi tagged items (text/commentary/popular/no remedy found) ke
+saath. Text items wahi hain jo matching ke liye pehle se source-checked
+hain: BPHS 84 graha-shanti, BPHS 80.47-49, MC 6.7. Dasha-swaami ke liye
+khaas upay "none" tag ke saath saaf likha hai; Sade Sati ke Hanuman
+Chalisa/Shani aarti paath "popular tradition" tag ke saath, site ke maujooda
+paath pages se link karke. Method page me #upaya subsection aur BPHS
+adhyay 80/84 Sources me jode hain.
 
 Engine ko haath nahi lagana hai is phase me. Dates pehle se nikalti hain.
 Sirf upar ek saral narration aur ek upay section jodna hai.
