@@ -876,6 +876,20 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .ksum-facts li { position: relative; padding-left: 18px; }
 .ksum-facts li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
 .ksum-now { margin: 16px 0 0; font-size: 1.02rem; line-height: 1.6; }
+.who-fig { margin: 0; }
+.who-graph { width: 100%; height: auto; display: block; }
+.who-edge { stroke: var(--gold); stroke-width: 1; opacity: .5; }
+.who-node circle { fill: var(--accent); }
+.who-node text { fill: var(--ink); font-size: 15px; }
+.who-node:hover text { fill: var(--accent); }
+.who-cluster { fill: var(--muted); font-size: 17px; letter-spacing: .06em; }
+.who-list { display: grid; gap: 10px; margin-top: 18px; }
+.who-card { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 6px 16px; }
+.who-card summary { cursor: pointer; padding: 8px 0; font-size: 1.05rem; }
+.who-epic { color: var(--muted); font-size: .85rem; margin-left: 8px; }
+.who-rel { color: var(--muted); font-size: .95rem; }
+.who-rel-l { color: var(--ink); }
+.who-rel-i { margin-right: 14px; white-space: nowrap; }
 .ksum h3 { margin: 22px 0 10px; }
 .ksum-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 860px) { .ksum-cards { grid-template-columns: 1fr; } }

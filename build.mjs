@@ -148,6 +148,7 @@ const GROUPS = [
   { id: "books", t: { en: "Scriptures", hi: "ग्रन्थ" }, items: [
     ["/gita/", { en: "Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, { en: "All 700 verses, chapter by chapter", hi: "सभी ७०० श्लोक, अध्याय के अनुसार" }],
     ["/veda/", KINDS.veda.pl, { en: "Hymns of the four Vedas and Upanishads", hi: "चारों वेदों के सूक्त और उपनिषद्" }],
+    ["/who/", { en: "Who is who", hi: "कौन कौन है" }, { en: "Ramayana and Mahabharata characters, and how they connect", hi: "रामायण और महाभारत के पात्र, और उनके सम्बन्ध" }],
     ["/granth/", { en: "Library", hi: "ग्रन्थ-सूची" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
   { id: "worship", t: { en: "Worship", hi: "पूजा" }, items: [
     ["/puja/", { en: "Worship: start here", hi: "पूजा: यहाँ से आरम्भ" }, { en: "Puja, vrat, festivals and tirtha on one page", hi: "पूजा, व्रत, पर्व और तीर्थ एक पृष्ठ पर" }],

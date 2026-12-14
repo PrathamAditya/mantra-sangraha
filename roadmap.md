@@ -4,7 +4,7 @@ Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
 Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
-Phase 3c (baaki deityein) aur 5 pending hain; Phase 4 hunt done hai
+Phase 5 done hai; Phase 3c (baaki deityein) pending hai. Phase 4 hunt done hai
 (katha wording sahi ki gayi, kathaein padhne yogya text ke saath pending).
 
 Feedback this roadmap covers, 7-8 Dec 2026:
@@ -325,6 +325,20 @@ Format wahi: katha { t, p[], src, url } (src/festivals-more.js wala
 pattern), render pages/vrat.mjs:37.
 
 ## Phase 5: Character "Who?" graph + list
+
+Phase 5 done, 14 Dec 2026: /who/ page banaya (pages/who.mjs, data
+src/characters.js) — 24 characters (Ramayana 10, Mahabharata 12,
+Vishnu-Shiv shared). Static SVG graph pehle (build-time bana, koi JS
+library nahi; node dabane par us character ki entry par jad), neeche poori
+text list: har entry me yogdaan (EN/HI), typed sambandh (parent, spouse,
+sibling, guru, devotee, avatar, enemy, helped, author, elder) ulte-seedhe
+dono dikhte hain, aur maujooda deity pages, Sundarkand aur Gita se links.
+Menu me Scriptures group me juda hai, header ke 7 items nahi badle.
+Search me "character" kind ke 24 entries hain. Srot page par saaf likhe
+hain (Valmiki Ramayana; Mahabharata Adi/Bhishma Parva; Bhagavata 1.3
+avatar links); shlok-star ke sandarbh granth-shodhan ke saath judenge,
+jo site-vyapi khula kaam hai. List bina JS ke bhi padhi ja sakti hai
+(details/summary), graph chhoti screen par bhi wahi SVG hai.
 
 Owner ka faisla: visual graph pehle. Isliye data model aur graph pehle,
 lambe text baad me.
