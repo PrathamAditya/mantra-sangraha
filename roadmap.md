@@ -3,7 +3,8 @@
 Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
-Phase 3a (Dashavatara cards) bhi done; Phase 3b, 4, 5 pending hain.
+Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
+Phase 3c (baaki deityein), 4, 5 pending hain.
 
 Feedback this roadmap covers, 7-8 Dec 2026:
 
@@ -236,8 +237,11 @@ Narasimha/Vamana/Rama/Krishna ke cards unki maujooda kathaon/pages se
 link karte hain. Buddha/Balarama wala card dono paramparaen saaf likhta
 hai (Bhagavata 1.3.23 naam deta hai 19vein/20vein ke roop me, 1.3.24
 Buddha ka), aur Kalki card sirf wahi kehta hai jo 1.3.25 me hai ki woh
-aane wale hain. Search index me naye cards jude hain. Phase 3b (Ganesh,
-Shiv, Durga aadi par aur kathaein) pending hai.
+aane wale hain. Search index me naye cards jude hain. Phase 3b done,
+14 Dec 2026: Ganesh par Siddhivinayaka katha (Vrataraja 1897, usi caveat
+ke saath jo festival guide par hai), Shiv par Sati-Daksha (Bhagavata 4.4),
+Durga par Shumbha vadh (Devi Mahatmya 10) se ek-ek nayi katha jodi hai.
+Baaki 13 deityo par aur kathaein (3c) pending hain.
 
 ### 3a. Vishnu Dashavatara vistar (pehle)
 

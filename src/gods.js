@@ -26,7 +26,11 @@ window.GOD_PROFILES = {
       { t: { en: "The scribe of the Mahabharata", hi: "महाभारत के लेखक" },
         d: { en: "Vyasa needed someone to write down the Mahabharata as he composed it. Ganesha agreed on one condition: Vyasa must never pause. Vyasa replied that Ganesha must understand every verse before writing it, and slipped in knotty verses whenever he needed time to think.",
              hi: "व्यासजी को महाभारत लिखने के लिए किसी की आवश्यकता थी। गणेशजी इस शर्त पर तैयार हुए कि व्यास बोलते समय कभी रुकेंगे नहीं। व्यासजी ने कहा कि गणेश हर श्लोक समझकर ही लिखेंगे, और सोचने का समय चाहिए होने पर वे कठिन श्लोक बोल देते थे।" },
-        src: { en: "Mahabharata, Adi Parva (in some recensions)", hi: "महाभारत, आदि पर्व (कुछ पाठों में)" } }
+        src: { en: "Mahabharata, Adi Parva (in some recensions)", hi: "महाभारत, आदि पर्व (कुछ पाठों में)" } },
+      { t: { en: "Krishna's answer before the war", hi: "युद्ध से पहले कृष्ण का उत्तर" },
+        d: { en: "Before the war, the Pandavas asked Krishna which god to worship so that their work would succeed without obstacles. Krishna told Yudhishthira to worship Ganesha on Bhadrapada Shukla Chaturthi: bathe in the morning, make an image as one can afford, and worship at midday with the sixteen offerings, twenty-one blades of durva and twenty-one modakas.",
+             hi: "युद्ध से पहले पाण्डवों ने कृष्ण से पूछा कि किस देवता की पूजा करें कि कार्य निर्विघ्न सिद्ध हो। कृष्ण ने युधिष्ठिर से कहा कि भाद्रपद शुक्ल चतुर्थी को गणेश की पूजा करें: सुबह स्नान करें, सामर्थ्य के अनुसार प्रतिमा बनाएँ, और मध्याह्न में षोडशोपचार, इक्कीस दूर्वा और इक्कीस मोदकों से पूजा करें।" },
+        src: { en: "Vrataraja of Vishvanatha (1897 print), Siddhivinayaka vrata katha, credited there to the Skanda Purana; not found in a printed Skanda Purana", hi: "विश्वनाथ का व्रतराज (१८९७ संस्करण), सिद्धिविनायक व्रत कथा, जिसे वहाँ स्कन्द पुराण का बताया गया है; मुद्रित स्कन्द पुराण में यह नहीं मिली" } }
     ]
   },
   shiva: {
@@ -54,7 +58,11 @@ window.GOD_PROFILES = {
       { t: { en: "The pillar of fire", hi: "ज्योतिर्लिंग का प्राकट्य" },
         d: { en: "Brahma and Vishnu argued over who was greater. A boundless pillar of fire appeared between them. Vishnu, as a boar, dug down to find its base; Brahma, as a swan, flew up to find its top. Neither succeeded. Vishnu admitted it; Brahma did not. Shiva emerged from the pillar, the first Linga.",
              hi: "ब्रह्मा और विष्णु में श्रेष्ठता पर विवाद हुआ। तभी उनके बीच अनन्त अग्नि-स्तम्भ प्रकट हुआ। विष्णु वराह बनकर उसका मूल खोजने नीचे गए, ब्रह्मा हंस बनकर शिखर खोजने ऊपर। दोनों असफल रहे, विष्णु ने यह मान लिया, ब्रह्मा ने नहीं। उस स्तम्भ से शिव प्रकट हुए, यही प्रथम लिंग है।" },
-        src: { en: "Shiva Purana, Vidyeshvara Samhita", hi: "शिव पुराण, विद्येश्वर संहिता" } }
+        src: { en: "Shiva Purana, Vidyeshvara Samhita", hi: "शिव पुराण, विद्येश्वर संहिता" } },
+      { t: { en: "Sati at Daksha's sacrifice", hi: "दक्ष यज्ञ में सती" },
+        d: { en: "Daksha held a great sacrifice and invited the gods, but not Shiva. Sati went to her father's house with Shiva's attendants. Her mother and sisters welcomed her, but Daksha would not speak to her, and there was no offering for Shiva in the sacrifice. Sati rebuked her father before the assembly, then sat facing north and, meditating on Shiva's lotus feet within her, gave up her body in a blazing fire born of her own yoga. The worlds roared in astonishment at her voluntary death.",
+             hi: "दक्ष ने एक बड़ा यज्ञ किया और देवताओं को बुलाया, पर शिव को नहीं। सती शिव के अनुचरों के साथ पिता के घर गईं। माता और बहनों ने उनका स्वागत किया, पर दक्ष ने उनसे बात नहीं की, और यज्ञ में शिव के लिए कोई आहुति नहीं थी। सती ने सभा के सामने पिता को फटकारा, फिर उत्तर दिशा की ओर बैठकर, भीतर शिव के चरणकमलों का ध्यान करते हुए, अपने योग की अग्नि में शरीर त्याग दिया। उनके स्वेच्छा-मरण पर तीनों लोकों में हाहाकार हो गया।" },
+        src: { en: "Bhagavata Purana, Book 4, ch. 4", hi: "श्रीमद्भागवत पुराण, स्कन्ध ४, अध्याय ४" } }
     ]
   },
   vishnu: {
@@ -248,7 +256,11 @@ window.GOD_PROFILES = {
       { t: { en: "Raktabija", hi: "रक्तबीज" },
         d: { en: "The demon Raktabija had a boon: every drop of his blood that touched the ground became another Raktabija. Kali spread her tongue across the battlefield and drank every drop, until he fell.",
              hi: "रक्तबीज को वर था कि उसके रक्त की हर बूँद भूमि पर गिरते ही नया रक्तबीज बन जाएगी। काली ने रणभूमि में अपनी जिह्वा फैलाकर हर बूँद पी ली, जब तक वह गिर न पड़ा।" },
-        src: { en: "Devi Mahatmya, ch. 8", hi: "देवी माहात्म्य, अध्याय ८" } }
+        src: { en: "Devi Mahatmya, ch. 8", hi: "देवी माहात्म्य, अध्याय ८" } },
+      { t: { en: "Shumbha, the last asura", hi: "शुम्भ का वध" },
+        d: { en: "Shumbha and Nishumbha had driven the gods from heaven. When Nishumbha fell, Shumbha accused the Goddess of fighting with the strength of others. She answered: 'I am alone here; who is second to me?' The Shaktis, Brahmani and the rest, entered her body, leaving Ambika alone. The two fought with weapons and then hand to hand, and she killed Shumbha with her spear.",
+             hi: "शुम्भ और निशुम्भ ने देवताओं को स्वर्ग से निकाल दिया था। निशुम्भ के गिरने पर शुम्भ ने देवी पर आरोप लगाया कि वे दूसरों के बल पर लड़ रही हैं। देवी ने उत्तर दिया: ‘मैं यहाँ अकेली हूँ; मेरा दूसरा कौन है?’ ब्रह्माणी आदि शक्तियाँ उनके शरीर में समा गईं और अम्बिका अकेली रह गईं। दोनों शस्त्रों से और फिर हाथों से लड़े, और देवी ने शूल से शुम्भ का वध किया।" },
+        src: { en: "Devi Mahatmya, ch. 10", hi: "देवी माहात्म्य, अध्याय १०" } }
     ],
     forms: { en: ["Shailaputri", "Brahmacharini", "Chandraghanta", "Kushmanda", "Skandamata", "Katyayani", "Kalaratri", "Mahagauri", "Siddhidatri"],
              hi: ["शैलपुत्री", "ब्रह्मचारिणी", "चन्द्रघण्टा", "कूष्माण्डा", "स्कन्दमाता", "कात्यायनी", "कालरात्रि", "महागौरी", "सिद्धिदात्री"] }
