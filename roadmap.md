@@ -4,9 +4,10 @@ Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
 Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
-Phase 5 done hai; Phase 3c ka pehla round (Lakshmi, Narasimha, Surya, Guru par
-ek-ek nayi sourced katha) done hai, baaki deityo par katha-vistar pending hai
-(sirf checked granth milne par). Phase 4 hunt done hai
+Phase 5 done hai; Phase 3c ke do round done hain (Lakshmi, Narasimha, Surya,
+Guru, Kali, Shani, Brahma, Ganga par nayi sourced kathaein); Saraswati,
+Gayatri, Kartikeya aur Navagraha par katha-vistar pending hai (sirf checked
+granth milne par). Phase 4 hunt done hai
 (katha wording sahi ki gayi, kathaein padhne yogya text ke saath pending).
 
 Feedback this roadmap covers, 7-8 Dec 2026:
@@ -251,10 +252,18 @@ hue asafal prayas (trident, hathi, sarp, vish, agni, jal, pathar aadi;
 Bhagavata 7.5.39–44), Surya par Gita ki pratham kadi (Vivasvan ko updesh,
 phir Manu, phir Ikshvaku; Gita 4.1–3, repo ke Gita path se verify), Guru par
 Dattatreya (Atri-Anasuya putra, Alarka-Prahlada-Yadu ko atmavidya;
-Bhagavata 1.3.11). Baaki ek-katha wali 8 deityo (Saraswati, Kali, Gayatri,
-Kartikeya, Shani, Brahma, Navagraha, Ganga) par aage kathaein sirf tab
-judengi jab unki granth-katha checked text me milegi; unverified lok-kathaein
-(jaise Shani-Hanuman takraav, Palani parampara) nahi jodi gayi hain.
+Bhagavata 1.3.11). Phase 3c, dusra round, 14 Dec 2026: Kali par Madhu-Kaitabha
+prasang me Mahamaya dwara moha (Devi Mahatmya 1, repo ke apne path se verify;
+Vishnu ne panch sahasra varsh yuddh ke baad asuro ko god par rakhkar chhed
+diya), Shani par Sanjna-Chhaya katha (Sanjna tej seh na saki, chhaya ko apne
+sthan par rakha, Savarni-Shani-Tapati janm; Markandeya Purana 77 aur 106,
+Pargiter anuvad se verify), Brahma par jal me do akshar sunne aur sahasra-varsh
+tap ki katha (Bhagavata 2.9), Ganga par Shantanu-vivah, aath vasu-putra aur
+Devavrat janm (Mahabharata, Adi Parva, Sambhava Parva khand 96–100, Ganguli
+anuvad, Wikisource). Baaki chaar deityo (Saraswati, Gayatri, Kartikeya,
+Navagraha) par aage kathaein sirf tab judengi jab unki granth-katha checked
+text me milegi; unverified lok-kathaein (jaise Shani-Hanuman takraav, Palani
+parampara) nahi jodi gayi hain.
 
 ### 3a. Vishnu Dashavatara vistar (pehle)
 

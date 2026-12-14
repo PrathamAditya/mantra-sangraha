@@ -304,7 +304,11 @@ window.GOD_PROFILES = {
       { t: { en: "Chamunda", hi: "चामुण्डा" },
         d: { en: "When the generals Chanda and Munda attacked the Goddess, her face darkened with anger and Kali sprang from her forehead, gaunt and roaring, wearing a garland of skulls. She slew both, and the Goddess named her Chamunda.",
              hi: "जब चण्ड और मुण्ड ने देवी पर आक्रमण किया तो क्रोध से उनका मुख श्याम हो गया और उनके ललाट से काली प्रकट हुईं, कृशकाय, गर्जन करती, मुण्डमाला पहने। उन्होंने दोनों का वध किया और देवी ने उन्हें चामुण्डा नाम दिया।" },
-        src: { en: "Devi Mahatmya, ch. 7", hi: "देवी माहात्म्य, अध्याय ७" } }
+        src: { en: "Devi Mahatmya, ch. 7", hi: "देवी माहात्म्य, अध्याय ७" } },
+      { t: { en: "The Goddess deludes Madhu and Kaitabha", hi: "देवी ने मधु और कैटभ को मोहा" },
+        d: { en: "At the end of a kalpa, two asuras born from the ear-wax of the sleeping Vishnu rose to kill Brahma on his lotus. Brahma praised the Goddess Yoganidra, dwelling in Vishnu's eyes, to wake him and delude the two. She went to Vishnu, he woke, and fought them for five thousand years with his arms alone. Deluded by the Goddess's Mahamaya, the asuras offered him a boon. Vishnu asked only that they be slain by him. Seeing the whole world covered with water, they begged to be killed where the earth was not flooded; Vishnu laid them across his lap and cut off their heads with his discus.",
+             hi: "कल्प के अन्त में, सोते हुए विष्णु के कर्णमल से उत्पन्न दो असुर कमल पर स्थित ब्रह्मा को मारने उठे। ब्रह्मा ने विष्णु के नेत्रों में स्थित योगनिद्रा देवी की स्तुति की, ताकि वे विष्णु को जगाएँ और दोनों को मोहें। देवी विष्णु के पास गईं, वे जागे, और पाँच हज़ार वर्ष तक केवल भुजाओं से दोनों से लड़े। देवी की महामाया से मोहित असुरों ने वर देने को कहा। विष्णु ने केवल यही माँगा कि वे उनके हाथों मारे जाएँ। सारा जगत जल से ढका देखकर उन्होंने कहा कि जहाँ भूमि जल में न डूबी हो वहाँ मारें; विष्णु ने उन्हें अपनी गोद पर रखकर चक्र से उनके सिर काट दिए।" },
+        src: { en: "Devi Mahatmya, ch. 1", hi: "देवी माहात्म्य, अध्याय १" } }
     ]
   },
   surya: {
@@ -406,7 +410,11 @@ window.GOD_PROFILES = {
       { t: { en: "Shani’s glance", hi: "शनि की दृष्टि" },
         d: { en: "Cursed so that his gaze would harm whatever it fell on, Shani kept his eyes lowered at baby Ganesha’s naming celebration. Parvati insisted that he look; when he did, the child’s head was lost. In this telling, that is how Ganesha came to have an elephant’s head.",
              hi: "शाप के कारण शनि की दृष्टि जिस पर पड़ती, उसका अनिष्ट होता; इसलिए बालक गणेश के उत्सव में वे दृष्टि नीची किए रहे। पार्वतीजी के आग्रह पर उन्होंने देखा तो बालक का सिर अलग हो गया, इस कथा के अनुसार इसी कारण गणेशजी को गज का मुख मिला।" },
-        src: { en: "Brahmavaivarta Purana, Ganapati Khanda (also retold in the Ganesh Chalisa)", hi: "ब्रह्मवैवर्त पुराण, गणपति खण्ड (गणेश चालीसा में भी वर्णित)" } }
+        src: { en: "Brahmavaivarta Purana, Ganapati Khanda (also retold in the Ganesh Chalisa)", hi: "ब्रह्मवैवर्त पुराण, गणपति खण्ड (गणेश चालीसा में भी वर्णित)" } },
+      { t: { en: "The son of the shadow", hi: "छाया-पुत्र शनि" },
+        d: { en: "Sanjna, wife of Surya, could not endure his splendour. She left her own shadow, Chhaya, in her place and went to her father's house, and then, as a mare, to the Northern Kurus, where she practised austerities. Surya, taking Chhaya for Sanjna, had by her Savarni Manu, Shani, who became the planet Saturn, and Tapati. When Chhaya cursed Yama, Surya understood the deception.",
+             hi: "सूर्य की पत्नी संज्ञा उनके तेज को सहन न कर सकीं। उन्होंने अपनी छाया, छाया को, अपने स्थान पर रखकर पिता के घर चली गईं, और फिर घोड़ी के रूप में उत्तर कुरु जाकर वहाँ तप किया। सूर्य ने छाया को ही संज्ञा समझकर उनसे सावर्णि मनु, शनि, जो शनि ग्रह बने, और तपती को जन्म दिया। जब छाया ने यम को शाप दिया, तो सूर्य को छल समझ में आया।" },
+        src: { en: "Markandeya Purana 77 and 106", hi: "मार्कण्डेय पुराण ७७ और १०६" } }
     ]
   },
   brahma: {
@@ -425,7 +433,11 @@ window.GOD_PROFILES = {
       { t: { en: "Why Brahma has few temples", hi: "ब्रह्मा के मन्दिर कम क्यों" },
         d: { en: "In the contest of the pillar of fire (see Shiva), Brahma claimed falsely that he had seen its top, with the ketaki flower as his witness. Shiva declared that Brahma would not be widely worshipped, and that the ketaki would not be offered to him.",
              hi: "अग्नि-स्तम्भ की कथा में (देखें शिव) ब्रह्मा ने केतकी पुष्प को साक्षी बनाकर झूठ कहा कि उन्होंने उसका शिखर देख लिया है। तब शिव ने कहा कि ब्रह्मा की व्यापक पूजा नहीं होगी और केतकी उन्हें अर्पित नहीं की जाएगी।" },
-        src: { en: "Shiva Purana, Vidyeshvara Samhita", hi: "शिव पुराण, विद्येश्वर संहिता" } }
+        src: { en: "Shiva Purana, Vidyeshvara Samhita", hi: "शिव पुराण, विद्येश्वर संहिता" } },
+      { t: { en: "Two syllables from the water", hi: "जल से दो अक्षर" },
+        d: { en: "Brahma, born on the lotus from Vishnu's navel, could not find the source of his seat or the way to create. In the water he heard two joined syllables spoken twice. Searching, he found no one, so he sat firmly on the lotus and did penance for a thousand years. Pleased, the Lord showed him Vaikuntha and his own form, shook hands with him as a friend, and taught him how creation is done; that knowledge Brahma later told to his son Narada.",
+             hi: "विष्णु की नाभि से निकले कमल पर उत्पन्न ब्रह्मा अपने आसन का मूल और सृष्टि की विधि न जान सके। जल में उन्होंने दो जुड़े अक्षर दो बार सुने। ढूँढने पर कोई न मिला, तो वे कमल पर दृढ़ बैठकर सहस्र वर्ष तप करने लगे। प्रसन्न होकर भगवान ने उन्हें वैकुण्ठ और अपना स्वरूप दिखाया, मित्र की तरह हाथ मिलाया, और सृष्टि-विद्या दी; वही ज्ञान ब्रह्मा ने बाद में अपने पुत्र नारद को बताया।" },
+        src: { en: "Bhagavata Purana, Book 2, ch. 9", hi: "श्रीमद्भागवत पुराण, स्कन्ध २, अध्याय ९" } }
     ]
   },
   guru: {
@@ -481,7 +493,11 @@ window.GOD_PROFILES = {
       { t: { en: "Bhagiratha’s penance", hi: "भगीरथ का तप" },
         d: { en: "The sixty thousand sons of King Sagara were burnt to ash by sage Kapila. Only the waters of the heavenly Ganga could free their souls. Generations later, their descendant Bhagiratha’s penance brought her down (Shiva broke her fall), and she followed his chariot to the sea, purifying the ashes. Hence she is also called Bhagirathi.",
              hi: "राजा सगर के साठ हज़ार पुत्र कपिल मुनि के तेज से भस्म हो गए। केवल स्वर्ग की गंगा का जल ही उनका उद्धार कर सकता था। कई पीढ़ियों बाद उनके वंशज भगीरथ के तप से गंगा उतरीं, शिव ने उनका वेग थामा, और भगीरथ के रथ के पीछे-पीछे समुद्र तक जाकर भस्म को पावन किया। इसीलिए वे भागीरथी भी कहलाती हैं।" },
-        src: { en: "Valmiki Ramayana, Bala Kanda", hi: "वाल्मीकि रामायण, बालकाण्ड" } }
+        src: { en: "Valmiki Ramayana, Bala Kanda", hi: "वाल्मीकि रामायण, बालकाण्ड" } },
+      { t: { en: "Ganga and the eight Vasus", hi: "गंगा और आठ वसु" },
+        d: { en: "King Shantanu met a radiant woman on the Ganga's bank and married her on one condition: whatever she did, he must not question her. She bore eight sons and, as each was born, threw him into the river, saying this was for his good, and the king said nothing. When the eighth was about to be thrown, Shantanu stopped her. She revealed herself as Ganga, daughter of Jahnu: the children were the eight Vasus, cursed by Vasishtha to be born as men, and she had agreed to free each of them at birth; one son, in whom the Vasus all shared, was to live, and she left that child with the king to rear, as Devavrata.",
+             hi: "राजा शान्तनु गंगातट पर एक तेजस्विनी स्त्री से मिले और उनसे विवाह किया, एक शर्त पर: वे जो भी करें, राजा उनसे प्रश्न न करें। उनके आठ पुत्र हुए, और हर पुत्र के जन्मते ही वे उसे नदी में डाल देतीं, कहते हुए कि यह उसके भले के लिए है, और राजा कुछ न कहते। जब आठवें पुत्र को डालने चलीं तो शान्तनु ने उन्हें रोक दिया। उन्होंने स्वयं को जह्नु की पुत्री गंगा बताया: बच्चे आठ वसु थे, जिन्हें वसिष्ठ ने मनुष्य के रूप में जन्म लेने का शाप दिया था, और उन्होंने जन्म के समय ही हर एक को मुक्त करने का वचन दिया था; एक पुत्र, जिसमें सब वसुओं का अंश था, जीवित रहना था, और वह बालक वे राजा के पास देवव्रत के नाम से पालने के लिए छोड़ गईं।" },
+        src: { en: "Mahabharata, Adi Parva, Sambhava Parva (sections 96–100)", hi: "महाभारत, आदि पर्व, सम्भव पर्व (खण्ड ९६–१००)" } }
     ]
   },
   universal: {
