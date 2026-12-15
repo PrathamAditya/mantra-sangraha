@@ -7,8 +7,11 @@ Phase 3a (Dashavatara cards) aur 3b (Ganesh/Shiv/Durga nayi kathaein) done;
 Phase 5 done hai; Phase 3c ke do round done hain (Lakshmi, Narasimha, Surya,
 Guru, Kali, Shani, Brahma, Ganga par nayi sourced kathaein); Saraswati,
 Gayatri, Kartikeya aur Navagraha par katha-vistar pending hai (sirf checked
-granth milne par). Phase 4 hunt done hai
-(katha wording sahi ki gayi, kathaein padhne yogya text ke saath pending).
+granth milne par). Phase 4 done hai (Mangalvar, Shukravar aur Shanivar
+ki sourced kathaein Vrataraja ke OCR path se jodi hain; Ravivar par sirf
+frame spasht likha hai, prasang scan-seema ke karan pending; Budhvar,
+Guruvar, Karva Chauth, Ahoi Ashtami, Chhath aur Solah Somvar par imandaar
+nokatha wording hi hai).
 
 Feedback this roadmap covers, 7-8 Dec 2026:
 
@@ -320,9 +323,18 @@ nahi ja sakta; in chaaron pages ki nokatha wording sahi sthiti wali kar
 di hai. Vinayaka Chaturthi page ab Ganesh Chaturthi guide ki
 Siddhivinayaka katha ki ore ishara karta hai. Chhath ke liye Vrataraja ke
 षष्ठी sections doosre Shashthi vrats hain (Kartik ka Chhath nahi), isliye
-Chhath ki nokatha waisi hi hai. Agla kadam: Vrataraja p.341–346 ki PDF
-page-tasveerein padhkar (pandit-proofread charan me) weekday kathaein
-nikalna.
+Chhath ki nokatha waisi hi hai. Phase 4 poora, 15 Dec 2026: printed
+page-tasveerein is model ke liye padhna sambhav nahi tha (image input
+support nahi), isliye weekday-khand ka OCR path dhyaan se padha gaya aur jo
+prasang usme spasht the wahi jode hain — Mangalvar (Padma Purana,
+Bhaumavar-katha: Nandak ki poshya putri, pati ka punarjeevan vardaan,
+21 Mangalvar ka phal), Shukravar (Bhavishyottara Purana, Varada-Lakshmi:
+Chitranemi ka kushta-mukti aur Kailasa/Vaikuntha vardaan), Shanivar
+(Skanda Purana: Dasharath dwara Rohini-bhed rokna, 12-varshiya akal se
+mukti, shani-stotra). Ravivar me Mandhata–Vasishth aur Samba–Krishna ka
+frame spasht hai par beech ke katha-shlok aspasht rahe, isliye prasang nahi
+joda gaya; nokatha wording me seema saaf likh di hai. Ye kathaein abhi
+pandit-proofread charan se guzregi (poore set ke liye AGENTS open item).
 
 Ye "likhne" ka kaam nahi hai, "dhundhne" ka hai. Sourced-only faisla hai.
 
