@@ -134,7 +134,7 @@ ${method}
     const months = Ds.map((D, i) => `<div class="cl-minibox" data-cl-mini="${i + 1}">${CV.miniMonth(D, N)}</div>`).join("");
     const isIndex = at === "/calendar/";
     page({
-      path: at, title: isIndex ? { en: `Hindu Calendar ${y}`, hi: `हिन्दू कैलेंडर ${devNum(y)}` } : t, desc, active: "/panchang/", bodyClass: "cl-page cl-page-year", scripts,
+      path: at, title: isIndex ? { en: "Hindu Calendar", hi: "हिन्दू कैलेंडर" } : t, desc, active: "/panchang/", bodyClass: "cl-page cl-page-year", scripts,
       body: `<div class="wrap cl" data-cl="year" data-y="${y}" data-mode="purnimanta" data-view="glance">
 ${crumbs(isIndex ? [[null, { en: "Hindu calendar", hi: "हिन्दू कैलेंडर" }]] : [["/calendar/", { en: "Hindu calendar", hi: "हिन्दू कैलेंडर" }], [null, { en: String(y), hi: devNum(y) }]])}
 <header class="page-head"><h1>${L(esc(t.en), esc(t.hi))}</h1><p>${L(`The Hindu calendar for ${y} at a glance: every month with its tithis, Purnima and Amavasya, the festivals and vrats, and the year arranged by Hindu month.`, `${y} का हिन्दू कैलेंडर एक दृष्टि में: हर महीना अपनी तिथियों, पूर्णिमा और अमावस्या, व्रत-पर्व सहित, और हिन्दू मासों के क्रम में पूरा वर्ष।`)}</p></header>

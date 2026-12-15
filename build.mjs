@@ -1104,7 +1104,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
 </div>
 <form id="reset" class="acc-form" hidden novalidate><h2>${L("Reset your password", "पासवर्ड फिर से बनाएँ")}</h2>
   <p class="small muted">${L("This site does not send emails. Use the recovery code you were shown when you created the account.", "यह साइट ईमेल नहीं भेजती। खाता बनाते समय दिखाया गया रिकवरी कोड प्रयोग करें।")}</p>
-  ${inp("email", "email", "Email", "ईमेल", 'autocomplete="username" required')}${inp("recovery", "text", "Recovery code", "रिकवरी कोड", 'autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX"')}${inp("password", "password", "New password", "नया पासवर्ड", 'autocomplete="new-password" minlength="8" required')}
+  ${inp("email", "email", "Email", "ईमेल", 'autocomplete="username" required')}${inp("recovery", "text", "Recovery code", "रिकवरी कोड", 'autocomplete="off" spellcheck="false" placeholder="---- ---- ---- ----"')}${inp("password", "password", "New password", "नया पासवर्ड", 'autocomplete="new-password" minlength="8" required')}
   ${errP}<button type="submit" class="btn primary">${L("Set new password", "नया पासवर्ड रखें")}</button></form>
 </section>
 <section data-view="code" class="acc-view" hidden>
