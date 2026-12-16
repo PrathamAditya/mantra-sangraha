@@ -655,3 +655,16 @@ bacha sirf jaan-bujh kar chhoda hua:
   hai; Playwright ke Firefox/WebKit builds bhi nahi).
 - `build.mjs.orig` (195 KB purana backup) ka kya karna hai, owner ka faisla.
 - Chhota model / TTS: upar "Chhota model (Modal par)" dekhein.
+
+## Round: 16 Dec 2026, fourth pass (sharing, previews, Who)
+
+- Share button ab us shlok ka link deta hai jo screen par chal raha hai
+  (#vN ke saath), warna pura page.
+- Open Graph/Twitter meta tags: WhatsApp aadi par link bhejne se pehle ek
+  sada preview aayega (title, description, site icon).
+- Who is who me Sanjaya aur Dhritarashtra jode: rishta (duryodhana ke pita,
+  sanjaya ne raja ki seva) aur varnan Gita 1.1 aur 18.75 ke aadhaar par.
+- Gita ke har adhyay ke ant me "Also listed for" ki pills - us adhyay ke
+  shlok kin mood lists me hain, seedha /gita/#topic-... par.
+- Kisi bhi band <details> ka anchor ab use khol kar us tak scroll karta hai
+  (app.js), taaki search se aaya link kaam kare.

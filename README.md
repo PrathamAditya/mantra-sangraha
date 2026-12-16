@@ -6,7 +6,7 @@ Live: https://mantra.amoebax.in (also https://mantra-sangraha.prathamadityasalho
 ## What's in it (340 pages)
 - **Deities** (20): colour theme + generated mandala, iconography, day, festivals, offerings, stories with the book each comes from
 - **Mantra** 83 · **Chalisa** 4 · **Aarti** 36 · **Stotra** 84 · **Stuti** 17 · **Paath** 26 · **Veda & Upanishad** 9 · **Bhajans** of the saints 10
-- **Bhagavad Gita**: all 18 chapters / 700 verses, chapter guides, 18 famous verses with meaning, verse of the day
+- **Bhagavad Gita**: all 18 chapters / 700 verses, chapter guides, 18 famous verses with meaning, verse of the day, and verses by what you feel (18 moods, each linking into the chapters)
 - **Granth library** (old books → texts), **festival calendar**, **puja vidhi** + shlokas through the day, **japa mala** with 7-day log,
   **reading Devanagari** guide, search, saved/progress page
 - Every page carries English + हिन्दी; the toggle switches instantly (Hindi = Devanagari only). Reader: A−/A+, auto-scroll,
@@ -52,6 +52,7 @@ Live: https://mantra.amoebax.in (also https://mantra-sangraha.prathamadityasalho
 ## Sources
 Sanskrit texts: Sanskrit Wikisource (public domain), typo-corrected. Hindi chalisas/aartis/bhajans: popular traditional versions
 (vary by region). Stories are short retellings with citations. See /about/ on the site.
+Corrections and contributions: prathamadityasalhotra@gmail.com; every reader page ends with a prefilled correction mail.
 
 ## Visitor counter (private)
 `worker/index.js` serves the site and counts page views + daily unique visitors on the server — no cookies, no client script.

@@ -1019,3 +1019,6 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 /* the magnifier is the search form's submit button */
 .search .sgo { border: 0; background: none; color: inherit; padding: 0; display: inline-flex; align-items: center; cursor: pointer; }
 .search .sgo:hover { color: var(--accent); }
+/* Gita chapter: the mood lists this chapter appears in */
+.gita-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 6px; }
+.gita-topics .eyebrow { margin: 0 4px 0 0; }

@@ -680,6 +680,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
   ${GITA_HI ? `<label class="rtoggle ghi-toggle"><input type="checkbox" data-ghi checked> ${L("Hindi meaning", "हिन्दी अर्थ")}</label>` : ""}
   <ol class="verses">${versesHTML(c.v, "sa", { gita: c.n })}</ol>
   ${readerEnd("gita-" + c.n, url.gita(c.n), { en: `Bhagavad Gita, chapter ${c.n}`, hi: `श्रीमद्भगवद्गीता, अध्याय ${devNum(c.n)}` })}
+  ${(() => { const here = GITA_TOPICS.filter((tp) => tp.v.some(([cc]) => cc === c.n)); return here.length ? `<p class="gita-topics"><span class="eyebrow">${L("Also listed for", "इन सूचियों में भी")}</span> ${here.map((tp) => `<a class="pill" href="/gita/#topic-${tp.id}">${Lo(tp.t)}</a>`).join(" ")}</p>` : ""; })()}
   ${hasAudio(c.n) ? GPLAYER : ""}
   <nav class="prevnext" aria-label="Previous and next">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
 </article>` });
