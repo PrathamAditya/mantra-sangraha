@@ -668,3 +668,21 @@ bacha sirf jaan-bujh kar chhoda hua:
   shlok kin mood lists me hain, seedha /gita/#topic-... par.
 - Kisi bhi band <details> ka anchor ab use khol kar us tak scroll karta hai
   (app.js), taaki search se aaya link kaam kare.
+
+## Round: 17 Dec 2026 (account API tested, more mood lists, check tools in the repo)
+
+- Kundli ke mood lists 21 ho gayi: "Ghar aur parivar" (1.28, 3.20, 3.21),
+  "Safalta aur asafalta" (2.38, 2.48, 2.50), "Vishram aur neend"
+  (6.16, 6.17). Sab shlok site ke Gita path me maujood hain aur link bhi
+  jaanche gaye.
+- Account/API ka poora test local `wrangler dev` (local D1) par hua:
+  signup, session, me, state PUT/GET, kundli PUT/GET, logout, galat
+  password, login, password badalna, recovery code, reset, galat origin
+  (403), galat content-type (415), Geo proxy, delete account. Sab pass.
+  Account page ka UI bhi: signup → recovery code → "I have saved it" →
+  signed-in state, reload par session bana rahta hai, logout, login.
+- `tools/check/` repo me joda gaya: page-check (200, JS error, horizontal
+  scroll, Hindi roman leak), axe-check (WCAG 2.1 AA + best practice) aur
+  html-audit (links, alt, duplicate ids, labels, heading order). README me
+  setup aur options hain. Yahi scripts is raat ke audits me istemal hue.
+- /search/ ke input par aria-label.
