@@ -405,6 +405,7 @@ function readerTools(id, isAarti) {
   <span class="sep" aria-hidden="true"></span>
   <button type="button" class="tbtn" data-r="copy">${L("Copy", "कॉपी")}</button>
   <button type="button" class="tbtn" data-r="share">${L("Share", "साझा करें")}</button>
+  <button type="button" class="tbtn" data-r="print">${L("Print", "छापें")}</button>
   <button type="button" class="tbtn" data-fav="${id}">${L("Save", "सहेजें")}</button>
   <button type="button" class="tbtn" data-sadhana-add='{"kind":"text","id":"${id}"}'></button>
   <label class="rtoggle l-en"><input type="checkbox" data-roman> Roman</label>
@@ -435,6 +436,14 @@ GITA_TEXT.forEach((c, i) => { const body = c.v.map((v) => v.x).join(" ");
 for (const id of Object.keys(GOD_PROFILES)) { const p = GOD_PROFILES[id];
   INDEX.push({ u: url.god(id), k: "god", g: id, en: GODS[id].en, hi: GODS[id].hi, x: [GODS[id].alias, p.about.en, p.about.hi, ...p.stories.map((s) => s.t.en + " " + s.t.hi + " " + s.d.en), ...(p.avatarStories || []).map((s) => s.t.en + " " + s.t.hi + " " + s.d.en)].join(" ") }); }
 for (const f of FESTIVALS) INDEX.push({ u: `/festivals/#${f.id}`, k: "festival", g: f.god, en: f.t.en, hi: f.t.hi, x: [f.when.en, f.when.hi, f.d.en, f.d.hi].join(" ") });
+// pages that are otherwise only reachable from the menu, and the Gita's verse lists by mood
+for (const [u, en, hi, x] of [
+  ["/", "Today: panchang, prayers, the Gita verse of the day", "आज: पंचांग, पाठ, आज का गीता श्लोक", "home today panchang prayer gita verse deity weekday sun moon आज पंचांग पाठ गीता देवता वार सूर्य चन्द्र"],
+  ["/about/", "About: sources, privacy and how to reach me", "परिचय: स्रोत, निजता और मुझ तक कैसे पहुँचें", "about source licence privacy contact email feedback write to me परिचय स्रोत लाइसेंस निजता सम्पर्क ईमेल सुझाव"],
+  ["/learn/", "Reading Devanagari aloud", "देवनागरी पढ़ना", "devanagari alphabet letters vowels consonants learn pronunciation read hindi sanskrit देवनागरी अक्षर स्वर व्यंजन उच्चारण सीखें"],
+  ["/credits/", "Credits for every text: author, source, licence", "हर पाठ का श्रेय: रचयिता, स्रोत, लाइसेंस", "credits author composer source licence wikisource श्रेय रचयिता स्रोत लाइसेंस"]
+]) INDEX.push({ u, k: "page", g: "", en, hi, x: en + " " + hi + " " + x });
+for (const tp of GITA_TOPICS) INDEX.push({ u: `/gita/#topic-${tp.id}`, k: "gita", g: "krishna", en: `Gita verses: ${tp.t.en}`, hi: `गीता श्लोक: ${tp.t.hi}`, x: `${tp.t.en} ${tp.t.hi} ${tp.id} gita verses by mood ${tp.v.map(([c, n]) => c + "." + n).join(" ")}` });
 
 /* ================= PAGES ================= */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -636,7 +645,7 @@ for (const t of ALL) {
 /* ---- Gita ---- */
 const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title">${L("By what you feel", "मन की स्थिति से")}</h2>
 <p class="muted">${L("Short lists of verses for a mood or a moment, from across the eighteen chapters. Each verse opens its chapter at that verse, with the Hindi meaning beside it.", "मन की किसी स्थिति या अवसर के लिए अठारह अध्यायों से चुने श्लोक। हर श्लोक अपने अध्याय में उसी श्लोक पर खुलता है, साथ में हिन्दी अर्थ।")}</p>
-<div class="gtopics">${GITA_TOPICS.map((tp) => `<details class="gtopic"><summary><b>${Lo(tp.t)}</b><span class="gtn">${Ln(tp.v.length)}</span></summary><ul>${tp.v.map(([c, n]) => { const v = GITA_TEXT[c - 1].v[n - 1]; const line = v.x.split("\n")[0]; const cut = line.length > 56 ? line.slice(0, 56).replace(/\s+\S*$/, "") + " …" : line; return `<li><a href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span> <span class="sa small" lang="sa">${nl(cut)}</span></a></li>`; }).join("")}</ul></details>`).join("")}</div></section>`;
+<div class="gtopics">${GITA_TOPICS.map((tp) => `<details class="gtopic" id="topic-${tp.id}"><summary><b>${Lo(tp.t)}</b><span class="gtn">${Ln(tp.v.length)}</span></summary><ul>${tp.v.map(([c, n]) => { const v = GITA_TEXT[c - 1].v[n - 1]; const line = v.x.split("\n")[0]; const cut = line.length > 56 ? line.slice(0, 56).replace(/\s+\S*$/, "") + " …" : line; return `<li><a href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span> <span class="sa small" lang="sa">${nl(cut)}</span></a></li>`; }).join("")}</ul></details>`).join("")}</div></section>`;
 {
   page({ path: "/gita/", title: { en: "Shrimad Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, active: "/gita/", desc: "The whole Bhagavad Gita: 700 verses in Sanskrit with Hindi meaning, chapter guides, famous verses, and verses by mood.", theme: ["#1e3a8a", "#f59e0b"], body: `
 <div class="wrap">${crumbs([[null, { en: "Gita", hi: "गीता" }]])}

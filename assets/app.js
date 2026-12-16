@@ -248,6 +248,7 @@
         const txt = title + "\n\n" + $$(".vx", rw).map((x) => x.innerText).join("\n\n") + "\n\nMantra Sangraha";
         toast((await copyText(txt)) ? T("Copied", "कॉपी हुआ") : "…");
       } else if (act === "share") share(rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")], "", location.origin + location.pathname);
+      else if (act === "print") window.print();
       else if (act === "done") {
         paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
         const goal = +(store.json("goals", {})[id] || 0);
@@ -440,6 +441,7 @@
   const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); }); return rows; }));
   const sform = $("[data-search-form]");
   if (sform) {
+    loadIndex(); // start fetching while the visitor reads or types
     const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]");
     input.value = new URLSearchParams(location.search).get("q") || "";
     sform.addEventListener("submit", (e) => e.preventDefault());

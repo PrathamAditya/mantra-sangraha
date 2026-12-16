@@ -633,3 +633,25 @@ bacha sirf jaan-bujh kar chhoda hua:
   hai (JS band ho to kaam ke nahi), 6 radio-group form-dup-name (false
   positive), beej page ka ARIA list, aur kundli-match ke do form jinke
   submit button bahar hain.
+
+## Round: 16 Dec 2026, third pass (search, print, docs)
+
+- Search index me kuch pramukh pages jode jo pehle search me nahi aate the:
+  home, /about/, /learn/, /credits/, aur har Gita mood-list
+  (/gita/#topic-...), taaki "grief" ya "शोक" par seedha wahi list mile.
+- Reader tools me Print button (print CSS pehle se tha).
+- Search page par index pichhle se load hota hai (type karte hi nahi).
+
+## Aage ke liye ideas (16 Dec 2026 se abhi tak nahi kiye)
+
+- Search index abhi ek hi file me 2.4 MB (gzip 676 KB) hai; ise do hisson me
+  baantna: pehle halka title/alias index, phir poora text background me.
+- Muhurta finder (vivah, griha pravesh, naya kaam): engine ke paas tithi,
+  nakshatra aur vara pehle se hain; Muhurta Chintamani ke niyam ek-ek karke
+  source-check karne padenge, isliye abhi nahi.
+- Sanskrit shabd-glossary (नमः, स्वाहा, हुं, फट् aadi) har granth ke hawale se.
+- Who graph me Sanjaya, Dhritarashtra aur Vyasa: parva/chapter padh kar hi.
+- Firefox aur Safari par cross-browser check (is machine par sirf Chrome
+  hai; Playwright ke Firefox/WebKit builds bhi nahi).
+- `build.mjs.orig` (195 KB purana backup) ka kya karna hai, owner ka faisla.
+- Chhota model / TTS: upar "Chhota model (Modal par)" dekhein.
