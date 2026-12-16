@@ -130,9 +130,11 @@ ${method}
     const sv = [Ds[0].sv[0], Ds[11].sv[1], Ds[0].sv[2], Ds[11].sv[3]];
     const svL = L(`Vikram Samvat ${sv[0]}–${sv[1]} · Shaka ${sv[2]}–${sv[3]}`, `विक्रम संवत् ${sv[0]}–${sv[1]} · शक ${sv[2]}–${sv[3]}`);
     const yrs = `<p class="cl-years noprint">${YEARS.map((z) => (z === y ? `<b>${L(z, z)}</b>` : `<a href="${url.year(z)}">${L(z, z)}</a>`)).join(" · ")}</p>`;
-    const desc = `Hindu calendar ${y} (Hindi calendar) with every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. Vikram Samvat ${sv[0]}–${sv[1]}, Shaka ${sv[2]}–${sv[3]}. For New Delhi, or your own city. ${t.hi}: पूरे वर्ष के व्रत-त्योहार, हिन्दू मास, तिथियाँ और क्षेत्रीय पंचांग।`;
-    const months = Ds.map((D, i) => `<div class="cl-minibox" data-cl-mini="${i + 1}">${CV.miniMonth(D, N)}</div>`).join("");
     const isIndex = at === "/calendar/";
+    const desc = isIndex
+      ? `The Hindu calendar: every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. For New Delhi, or your own city. ${t.hi}: पूरे वर्ष के व्रत-त्योहार, हिन्दू मास, तिथियाँ और क्षेत्रीय पंचांग।`
+      : `Hindu calendar ${y} (Hindi calendar) with every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. Vikram Samvat ${sv[0]}–${sv[1]}, Shaka ${sv[2]}–${sv[3]}. For New Delhi, or your own city. ${t.hi}: पूरे वर्ष के व्रत-त्योहार, हिन्दू मास, तिथियाँ और क्षेत्रीय पंचांग।`;
+    const months = Ds.map((D, i) => `<div class="cl-minibox" data-cl-mini="${i + 1}">${CV.miniMonth(D, N)}</div>`).join("");
     page({
       path: at, title: isIndex ? { en: "Hindu Calendar", hi: "हिन्दू कैलेंडर" } : t, desc, active: "/panchang/", bodyClass: "cl-page cl-page-year", scripts,
       body: `<div class="wrap cl" data-cl="year" data-y="${y}" data-mode="purnimanta" data-view="glance">

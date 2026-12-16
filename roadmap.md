@@ -566,3 +566,50 @@ Key wala hissa, 14 Dec ko check karke likha hai:
 5. Phase 4 vrat katha hunt: source milne par hi line badlegi.
 6. Phase 5 Who graph: sabse bada; data (edges ke sources) pehle, graph
    uske baad, lambe text sabse aakhir me.
+
+## Round: 16 Dec 2026 (accessibility, Gita index, reaching the owner)
+
+Is round me site ki poore 340 built pages par programmatic jaanch hui: 1280px
+aur 390px, English aur Hindi, light aur dark (no JS error, no horizontal
+scroll, Hindi mode me koi roman leak nahi), 320px par bhi. axe-core se WCAG
+2.1 AA + best-practice audit hui. Jo sudhaar hue:
+
+- **Accessible names**: brand link par aria-label hata diya (visible text hi
+  naam hai), menu button ka naam dono bhashaon me ("Menu / मेन्यू"), A−/A+
+  buttons me chhupa hua "smaller text" / "छोटा अक्षर" joda, YouTube play
+  button ka "Play video" label hata kar video ke asli title ko naam banaya,
+  calendar ke chhote mahine ke din-link aur din-number links par
+  aria-label (dono ank-roop: "10 १० January 2026").
+- **Heading order**: credits ka heading h3 se h2, puja steps ke h3 se h2,
+  tirtha ke verse-heading h3 se h2, listing pages par ek chhupa h2.
+- **Tables**: kundli method ke har table ke khali corner header me chhupa
+  label; scroll karne wale .tscroll par tabindex (app.js, sirf jab asli me
+  scroll ho) taaki keyboard se padha ja sake.
+- **Naya: Gita "By what you feel"** (/gita/ par): 18 man ki sthiti
+  (shok, bhay, krodh, chinta, mana, mrityu, bhakti, karm, sanshay, shanti,
+  jnan, ahar, daan, ahankar, kaal, kathin log, dhyan, shuruaat) ke liye
+  chune shlok, src/library.js GITA_TOPICS. Har shlok apne adhyay ke usi
+  shlok par khulta hai. Sab shlok is site ke Gita path se jode gaye hain.
+- **Owner tak pahunchna**: /about/#feedback par "This address reaches me,
+  Pratham Aditya Salhotra" aur "Write to me"; reader ke ant me "A word
+  wrong, a verse missing? Tell me" jo page, text id aur title ke saath
+  mail draft kholta hai; 404 aur khali search par bhi "Tell me what you
+  were looking for" link.
+- Check: build 340 pages; poore matrix par 0 bad; axe 340 pages EN aur HI
+  dark 390 par 0 violation; menu/paath/tala/keyboard/search ke interaction
+  test pass.
+
+## Aage ke liye (16 Dec 2026 ko owner ne kaha)
+
+- **Chhota model (Modal par)**: abhi sirf modal CLI hai, Modal MCP is
+  session me connected nahi tha. Aage jab MCP ho, site ke liye chhota model
+  banaya/treated ja sakta hai (jaise TTS ke liye uccharan ya panchang ka
+  koi hissa), par pehle owner ke Modal/HF secrets aur GPU budget chahiye.
+  Yahan tak is round me kuch nahi kiya gaya.
+
+Khule kaam is round se:
+- `build.mjs.orig` repo root me pada hai (195 KB purana backup jaisa);
+  owner se poochhe bina nahi hataya.
+- 239 pages ka meta description 165 aksharon se lamba hai (Google kaat
+  deta hai); chhota karna baki.
+- Sanskar aur vrat kathaon ka pandit-proofread abhi bhi baki (AGENTS).

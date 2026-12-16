@@ -212,6 +212,7 @@ function skyWrap(body) {
 }
 function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, data, scripts = [] }) {
   const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Today’s panchang, prayers, Gita";
+  const clampDesc = (s) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.length <= 160) return s; return s.slice(0, 157).replace(/[\s,;:·–-]+\S*$/, "") + "…"; };
   const on = NAV_OF[active] || active;
   const nav = NAV.map(([h, o]) => `<a href="${h}"${on === h ? ' aria-current="page"' : ""}>${Lo(o)}</a>`).join("");
   const html = `<!doctype html>
@@ -220,7 +221,7 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t)}</title>
-<meta name="description" content="${esc(desc || "Today’s panchang, mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies.")}">
+<meta name="description" content="${esc(clampDesc(desc || "Today’s panchang, mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies."))}">
 ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
 `}<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1119" media="(prefers-color-scheme: dark)">
@@ -529,7 +530,7 @@ function listing(kind, items, cardFn) {
   <div class="bar"><span data-count-shown></span>${kind === "mantra" ? `<label class="toggle l-en"><input type="checkbox" data-roman> Show roman letters</label>` : ""}</div>
   <h2 class="vh">${L("All " + KINDS[kind].pl.en.toLowerCase(), "सभी " + KINDS[kind].pl.hi)}</h2>
   <div class="grid" data-list>${items.map(cardFn).join("\n")}</div>
-  <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a></p>
+  <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a> · <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20a%20text%20I%20could%20not%20find">${L("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>
 </div>
 `, data: kind === "mantra" ? { mantras: Object.fromEntries(MANTRAS.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
 }
@@ -593,7 +594,7 @@ for (const t of ALL) {
 /* ---- gods ---- */
 {
   const ids = Object.keys(GOD_PROFILES);
-  page({ path: "/gods/", title: { en: "Gods & Goddesses", hi: "देवी-देवता" }, active: "/gods/", body: `
+  page({ path: "/gods/", title: { en: "Gods & Goddesses", hi: "देवी-देवता" }, active: "/gods/", desc: "Twenty Hindu deities: forms, festivals, offerings and sourced stories, with the mantras and prayers for each.", body: `
 <div class="wrap">${crumbs([[null, { en: "Gods", hi: "देवता" }]])}
 <header class="page-head"><h1>${L("Gods & Goddesses", "देवी-देवता")}</h1><p>${L("Iconography, festivals, offerings and stories for each deity, with the source of each story.", "हर देवता का स्वरूप, पर्व, भोग और कथाएँ, हर कथा के स्रोत सहित।")}</p></header>
 <div class="gtiles big">${ids.map((id) => { const p = GOD_PROFILES[id];
@@ -637,7 +638,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
 <p class="muted">${L("Short lists of verses for a mood or a moment, from across the eighteen chapters. Each verse opens its chapter at that verse, with the Hindi meaning beside it.", "मन की किसी स्थिति या अवसर के लिए अठारह अध्यायों से चुने श्लोक। हर श्लोक अपने अध्याय में उसी श्लोक पर खुलता है, साथ में हिन्दी अर्थ।")}</p>
 <div class="gtopics">${GITA_TOPICS.map((tp) => `<details class="gtopic"><summary><b>${Lo(tp.t)}</b><span class="gtn">${Ln(tp.v.length)}</span></summary><ul>${tp.v.map(([c, n]) => { const v = GITA_TEXT[c - 1].v[n - 1]; const line = v.x.split("\n")[0]; const cut = line.length > 56 ? line.slice(0, 56).replace(/\s+\S*$/, "") + " …" : line; return `<li><a href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span> <span class="sa small" lang="sa">${nl(cut)}</span></a></li>`; }).join("")}</ul></details>`).join("")}</div></section>`;
 {
-  page({ path: "/gita/", title: { en: "Shrimad Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, active: "/gita/", theme: ["#1e3a8a", "#f59e0b"], body: `
+  page({ path: "/gita/", title: { en: "Shrimad Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, active: "/gita/", desc: "The whole Bhagavad Gita: 700 verses in Sanskrit with Hindi meaning, chapter guides, famous verses, and verses by mood.", theme: ["#1e3a8a", "#f59e0b"], body: `
 <div class="wrap">${crumbs([[null, { en: "Gita", hi: "गीता" }]])}
 <header class="page-head"><h1>${L("Shrimad Bhagavad Gita", "श्रीमद्भगवद्गीता")}</h1><p>${L("700 verses · 18 chapters · Mahabharata, Bhishma Parva 25–42", "७०० श्लोक · १८ अध्याय · महाभारत, भीष्म पर्व २५–४२")}</p></header>
 <p class="gita-intro">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. Every verse is given in Sanskrit with its Hindi meaning from Lokmanya Tilak’s Gita Rahasya (Hindi translation by Madhavrao Sapre, 1917)." + (ANY_AUDIO_FN() ? " Each chapter can also be heard verse by verse." : ""), "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं: कर्म, ज्ञान, ध्यान और भक्ति। हर श्लोक संस्कृत में है, साथ में लोकमान्य तिलक के गीतारहस्य से हिन्दी अर्थ (हिन्दी अनुवाद माधवराव सप्रे, १९१७)।" + (ANY_AUDIO_FN() ? " हर अध्याय श्लोक-दर-श्लोक सुना भी जा सकता है।" : ""))}</p>
@@ -667,7 +668,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
 }
 
 /* ---- library (granth) ---- */
-page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्थालय" }, active: "/granth/", body: `
+page({ path: "/granth/", title: { en: "The Granth Library", hi: "ग्रन्थालय" }, active: "/granth/", desc: "The books behind every text on Mantra Sangraha: Vedas, Puranas, Ramayana, Mahabharata, tantras and the works of the saints.", body: `
 <div class="wrap">${crumbs([[null, { en: "Library", hi: "ग्रन्थ" }]])}
 <header class="page-head"><h1>${L("The Granth Library", "ग्रन्थालय")}</h1><p>${L("The books and traditions the texts on this site come from, with links to those texts.", "वे ग्रन्थ और परम्पराएँ जिनसे इस साइट के पाठ लिए गए हैं, उन पाठों के लिंक सहित।")}</p></header>
 <div class="timeline-books">${BOOKS.map((b) => {
@@ -685,7 +686,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 {
   const MONTHS = [["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]];
   const byMonth = MONTHS.map(([en, hi], i) => ({ en, hi, m: i + 1, fs: FESTIVALS.filter((f) => f.m[0] === i + 1) })).filter((x) => x.fs.length);
-  page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेण्डर" }, active: "/festivals/", body: `
+  page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेण्डर" }, active: "/festivals/", desc: "Hindu festival dates for your city, worked out from the Moon and Sun, with what to read and puja guides for each.", body: `
 <div class="wrap">${crumbs([[null, { en: "Festivals", hi: "पर्व" }]])}
 <header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेण्डर")}</h1><p>${L("Most Hindu festivals follow the lunar calendar, and the regional new years and harvest festivals the solar one, so their dates move every year. The dates below are worked out in your browser from the positions of the Sun and Moon, for the place you choose. What to read is listed with each festival.", "अधिकतर हिन्दू पर्व चान्द्र पंचांग से, और क्षेत्रीय नववर्ष व फ़सल-पर्व सौर पंचांग से चलते हैं, इसलिए उनकी तिथियाँ हर वर्ष बदलती हैं। नीचे की तिथियाँ आपके ब्राउज़र में सूर्य और चन्द्रमा की स्थिति से, आपके चुने स्थान के लिए निकाली गई हैं। हर पर्व के साथ पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
 <p class="small"><a href="/calendar/">${L("The whole year as a Hindu calendar, with Tamil, Malayalam, Bengali and Odia months", "पूरा वर्ष हिन्दू कैलेंडर के रूप में, तमिल, मलयालम, बांग्ला और ओड़िया महीनों सहित")} →</a></p>
@@ -710,7 +711,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 {
   const saBlock = (s) => s ? `<p class="sa" lang="sa">${nl(s)}</p><p class="rom">${nl(translit(s, "sa"))}</p>` : "";
   const link = (l) => !l ? "" : l.type === "mantra" ? `<a class="linkbtn" href="${url.mantra(l.id)}">${Lo(MANTRA[l.id].t)} →</a>` : `<a class="linkbtn" href="/aarti/">${L("Choose an aarti →", "आरती चुनें →")}</a>`;
-  page({ path: "/puja-vidhi/", title: { en: "Puja Vidhi", hi: "पूजा विधि" }, active: "/puja-vidhi/", body: `
+  page({ path: "/puja-vidhi/", title: { en: "Puja Vidhi", hi: "पूजा विधि" }, active: "/puja-vidhi/", desc: "A simple daily puja, step by step with the verses: preparing the space, lamp, offerings, japa, aarti and prasad.", body: `
 <div class="wrap">${crumbs([[null, { en: "Puja Vidhi", hi: "पूजा विधि" }]])}
 <header class="page-head"><h1>${L("Daily home puja", "दैनिक गृह पूजा")}</h1><p>${L("A simple panchopachara puja anyone can do, step by step. Tick the steps as you go; ticks reset each day.", "सरल पंचोपचार पूजा, क्रम से, जिसे कोई भी कर सकता है। हर चरण पूरा होने पर टिक करें; टिक हर दिन नए सिरे से शुरू होते हैं।")}</p></header>
 <section class="vidhi-block"><div class="v-prog"><i></i></div><p class="meta" data-steps-done></p>
@@ -754,7 +755,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
   const vowels = "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ".split(" ");
   const vargas = [["क ख ग घ ङ", { en: "Throat (velar)", hi: "कण्ठ्य" }], ["च छ ज झ ञ", { en: "Palate (palatal)", hi: "तालव्य" }], ["ट ठ ड ढ ण", { en: "Roof of mouth (retroflex)", hi: "मूर्धन्य" }], ["त थ द ध न", { en: "Teeth (dental)", hi: "दन्त्य" }], ["प फ ब भ म", { en: "Lips (labial)", hi: "ओष्ठ्य" }], ["य र ल व", { en: "Semi-vowels", hi: "अन्तःस्थ" }], ["श ष स ह", { en: "Sibilants & h", hi: "ऊष्म" }]];
   const cell = (c) => `<span class="lc"><b lang="sa">${c}</b><small class="l-en">${esc(translit(c, "sa"))}</small></span>`;
-  page({ path: "/learn/", title: { en: "Reading Devanagari Aloud", hi: "देवनागरी पढ़ना" }, body: `
+  page({ path: "/learn/", title: { en: "Reading Devanagari Aloud", hi: "देवनागरी पढ़ना" }, desc: "How to read Devanagari aloud: the letters, vowels, conjuncts and the sounds of Sanskrit, Hindi and Marathi.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }]])}
 <header class="page-head"><h1>${L("Reading Devanagari aloud", "देवनागरी उच्चारण")}</h1><p>${L("Sanskrit is written exactly as it is spoken. Learn these few dozen sounds and you can read any shloka on this site.", "संस्कृत जैसे बोली जाती है वैसे ही लिखी जाती है। ये कुछ दर्जन ध्वनियाँ सीख लें, तो इस साइट का कोई भी श्लोक पढ़ सकेंगे।")}</p></header>
 <section class="learn"><h2>${L("Vowels (svara)", "स्वर")}</h2><div class="lgrid">${vowels.map(cell).join("")}</div>
@@ -789,7 +790,7 @@ ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</sp
     if (!list.length) return "";
     return `<section class="listen-god" id="${g}" style="--god:${p.color};--god2:${p.color2}"><header><div><h2><a href="${url.god(g)}">${Lo(GODS[g])}</a></h2>${playAllBtn(list, { en: "Play all", hi: "सब चलाएँ" })}</div></header><ol class="tracks">${list.map(track).join("")}</ol></section>`; }).join("");
   const gitaIds = GITA_TEXT.map((c) => "gita-" + c.n).filter((id) => VID[id]);
-  page({ path: "/listen/", title: { en: "Listen", hi: "सुनें" }, active: "/listen/", body: `
+  page({ path: "/listen/", title: { en: "Listen", hi: "सुनें" }, active: "/listen/", desc: "Recitations and playlists for each deity, from YouTube, played only when you press play.", body: `
 <div class="wrap">${crumbs([[null, { en: "Listen", hi: "सुनें" }]])}
 <header class="page-head"><h1>${L("Listen", "सुनें")}</h1><p>${L("One YouTube recording for most texts on this site. The player loads only when you press play. Recordings may differ slightly from the printed text.", "इस साइट के अधिकांश पाठों की एक यूट्यूब रिकॉर्डिंग। प्लेयर तभी लोड होता है जब आप प्ले दबाते हैं। रिकॉर्डिंग के शब्द छपे पाठ से थोड़े भिन्न हो सकते हैं।")}</p></header>
 <div id="listen-today"></div>
@@ -804,19 +805,19 @@ ${groups}
 KUNDLI_PAGES();
 
 /* ---- search, saved, about, 404 ---- */
-page({ path: "/search/", title: { en: "Search", hi: "खोज" }, bodyClass: "search-page", body: `
+page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search every mantra, stotra, aarti, story and Gita line on Mantra Sangraha, in English or Hindi.", bodyClass: "search-page", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Search", hi: "खोज" }]])}
 <header class="page-head"><h1>${L("Search", "खोज")}</h1><p>${L("Any god, title or line, in Devanagari or in roman letters.", "कोई भी देवता, पाठ का नाम या पंक्ति, देवनागरी या रोमन अक्षरों में।")}</p></header>
 <form class="search big" role="search" data-search-form><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg><input name="q" type="search" autocomplete="off" autofocus data-ph-en="Search everything, gods, mantras, chalisa lines, Gita verses…" data-ph-hi="सब कुछ खोजें, देवता, मन्त्र, चालीसा की पंक्ति, गीता…" placeholder="Search everything…"></form>
 <p class="meta" data-search-status></p><div class="results" data-results></div></div>` });
-page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, body: `
+page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, desc: "Your saved texts, bookmarks and paath count, kept in your browser or synced to your account.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
 <header class="page-head"><h1>${L("Saved & your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
 <h2 class="sec-title">${L("Paath completed", "पूर्ण पाठ")}</h2><div class="results" data-paathlist></div></div>` });
-page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व परिचय" }, body: `
+page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व परिचय" }, desc: "Where every text comes from, the sources and licences, how your data is treated, and how to reach me.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "About", hi: "परिचय" }]])}
 <header class="page-head"><h1>${L("About Mantra Sangraha", "मन्त्र संग्रह के बारे में")}</h1></header>
 <div class="prose">
@@ -863,7 +864,8 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 </div></div>` });
 page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ नहीं मिला" }, body: `<div class="wrap narrow">${crumbs([[null, { en: "Page not found", hi: "पृष्ठ नहीं मिला" }]])}
 <header class="page-head"><h1>${L("Page not found", "पृष्ठ नहीं मिला")}</h1><p>${L("This address has no page. It may have moved.", "इस पते पर कोई पृष्ठ नहीं है। हो सकता है वह कहीं और चला गया हो।")}</p></header>
-<p class="center"><a class="btn" href="/">${L("Today", "आज")}</a> <a class="btn" href="/prayers/">${L("Prayers", "पाठ")}</a> <a class="btn" href="/search/">${L("Search", "खोजें")}</a></p></div>` });
+<p class="center"><a class="btn" href="/">${L("Today", "आज")}</a> <a class="btn" href="/prayers/">${L("Prayers", "पाठ")}</a> <a class="btn" href="/search/">${L("Search", "खोजें")}</a></p>
+<p class="center small muted">${L("If a link on this site brought you here, tell me where it was and I will fix it.", "यदि इस साइट की किसी कड़ी से आप यहाँ पहुँचे हैं तो बताइए वह कहाँ थी, मैं उसे ठीक करूँगा।")} <a href="mailto:prathamadityasalhotra@gmail.com?subject=Broken%20link%20on%20Mantra%20Sangraha">${L("Write to me", "मुझे लिखें")}</a></p></div>` });
 
 /* ---------------- page modules ----------------
    Each pages/*.mjs exports default function (H) { ... } and makes its pages with H.page(...). H holds the shared helpers and data.
