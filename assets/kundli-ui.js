@@ -34,7 +34,7 @@
     const chart = `<figure class="kfig">${C.chartSVG(style, L, items, ["Sarva", "सर्व", ""])}<figcaption>${Lh("Sarvashtakavarga: bindus in each sign", "सर्वाष्टकवर्ग: हर राशि के बिन्दु")}</figcaption></figure>`;
     const hs = Array.from({ length: 12 }, (_, i) => (L + i) % 12);
     const row = (label, arr, cls = "") => `<tr class="${cls}"><th scope="row">${label}</th>${hs.map((s) => `<td class="kn${arr[s] >= 5 && !cls ? " good" : ""}">${Nn(arr[s])}</td>`).join("")}<td class="kn">${Nn(arr.reduce((a, b) => a + b, 0))}</td></tr>`;
-    const table = `<div class="tscroll"><table class="ktable kav"><thead><tr><th>${Lh("House", "भाव")}</th>${hs.map((s, i) => `<th class="kn">${Nn(i + 1)}<small>${sName(s)}</small></th>`).join("")}<th>${Lh("Total", "योग")}</th></tr></thead>
+    const table = `<div class="tscroll"><table class="ktable kav"><thead><tr><th scope="col">${Lh("House", "भाव")}</th>${hs.map((s, i) => `<th scope="col" class="kn">${Nn(i + 1)}<small>${sName(s)}</small></th>`).join("")}<th scope="col">${Lh("Total", "योग")}</th></tr></thead>
       <tbody>${SEVEN.map((p) => row(pName(p), bav[p])).join("")}${row(Lh("All (SAV)", "सर्व"), sav, "sum")}</tbody></table></div>`;
     const best = hs.map((s, i) => ({ h: i + 1, n: sav[s] })).sort((a, b) => b.n - a.n);
     return `<section class="ksec"><h2>${Lh("Ashtakavarga", "अष्टकवर्ग")}</h2>
@@ -166,7 +166,7 @@
     return `<section class="ksec" id="ktransit"><div class="ksec-h"><h2>${Lh("Transits (gochar)", "गोचर")}</h2>
       <label class="kvsel noprint">${Lh("Date", "तिथि")} <input type="date" data-ktday value="${iso}" min="1800-01-01" max="2100-12-31"> ${transitDay ? `<button type="button" class="linkbtn" data-kttoday>${Lh("Today", "आज")}</button>` : ""}</label></div>
       <div class="kav-wrap kt">${chart}<div class="tscroll"><table class="ktable">
-      <thead><tr><th>${Lh("Planet", "ग्रह")}</th><th>${Lh("Sign", "राशि")}</th><th>${Lh("From Lagna", "लग्न से")}</th><th>${Lh("From Moon", "चन्द्र से")}</th><th>${Lh("Bindus", "बिन्दु")}</th><th>${Lh("SAV", "सर्व")}</th></tr></thead>
+      <thead><tr><th scope="col">${Lh("Planet", "ग्रह")}</th><th scope="col">${Lh("Sign", "राशि")}</th><th scope="col">${Lh("From Lagna", "लग्न से")}</th><th scope="col">${Lh("From Moon", "चन्द्र से")}</th><th scope="col">${Lh("Bindus", "बिन्दु")}</th><th scope="col">${Lh("SAV", "सर्व")}</th></tr></thead>
       <tbody>${rows}</tbody></table></div></div>
       <p class="muted small">${Lh(`Positions ${transitDay ? "at noon on " : "at this moment, "}${fDate(when, -new Date(when).getTimezoneOffset())}. Transits are traditionally read from the Moon sign (${K.SIGNS[moon][0]}). “Bindus” is the planet’s own ashtakavarga in the sign it is passing through, out of 8; “SAV” is the total for that sign.`, `स्थितियाँ ${transitDay ? "दोपहर १२ बजे, " : "इस क्षण, "}${fDate(when, -new Date(when).getTimezoneOffset())}। गोचर परम्परा से चन्द्र राशि (${K.SIGNS[moon][2]}) से देखा जाता है। ‘बिन्दु’ उस राशि में ग्रह के अपने अष्टकवर्ग के ८ में से बिन्दु हैं; ‘सर्व’ उस राशि का कुल योग है।`)}</p></section>`;
   }
@@ -199,8 +199,8 @@
       <p><b>${status}</b> ${next}</p>
       <p>${Lh(`Sade Sati is the roughly seven and a half years in which Saturn passes through the sign before the Moon sign (${K.SIGNS[(moon + 11) % 12][0]}), the Moon sign itself (${K.SIGNS[moon][0]}) and the sign after it (${K.SIGNS[(moon + 1) % 12][0]}). A dhaiya is Saturn’s two and a half years in the 4th or 8th sign from the Moon.`, `साढ़ेसाती लगभग साढ़े सात वर्ष का वह समय है जब शनि चन्द्र राशि से पहले की राशि (${K.SIGNS[(moon + 11) % 12][2]}), स्वयं चन्द्र राशि (${K.SIGNS[moon][2]}) और उसके बाद की राशि (${K.SIGNS[(moon + 1) % 12][2]}) से गुज़रता है। ढैय्या चन्द्र से चौथी या आठवीं राशि में शनि के ढाई वर्ष हैं।`)}</p>
       <details class="ksat"><summary>${Lh("All periods in the first hundred years", "पहले सौ वर्षों की सभी अवधियाँ")}</summary>
-      <div class="tscroll"><table class="ktable ksat-t"><thead><tr><th colspan="2">${Lh("Sade Sati", "साढ़ेसाती")}</th><th>${Lh("Dates", "तिथियाँ")}</th></tr></thead>${rows}</table></div>
-      <div class="tscroll"><table class="ktable ksat-t"><thead><tr><th>${Lh("Dhaiya", "ढैय्या")}</th><th>${Lh("Dates", "तिथियाँ")}</th></tr></thead><tbody>${drows}</tbody></table></div></details>
+      <div class="tscroll"><table class="ktable ksat-t"><thead><tr><th scope="col" colspan="2">${Lh("Sade Sati", "साढ़ेसाती")}</th><th scope="col">${Lh("Dates", "तिथियाँ")}</th></tr></thead>${rows}</table></div>
+      <div class="tscroll"><table class="ktable ksat-t"><thead><tr><th scope="col">${Lh("Dhaiya", "ढैय्या")}</th><th scope="col">${Lh("Dates", "तिथियाँ")}</th></tr></thead><tbody>${drows}</tbody></table></div></details>
       <p class="muted small">${Lh("Saturn’s sign changes are found to the minute; when Saturn turns retrograde near the edge of a sign it can leave and re-enter, which is why some phases are listed twice. Sade Sati and dhaiya come from later practice, not from BPHS.", "शनि का राशि-परिवर्तन मिनट तक निकाला गया है; राशि की सीमा के पास वक्री होने पर शनि निकलकर फिर लौट सकता है, इसलिए कुछ चरण दो बार दिखते हैं। साढ़ेसाती और ढैय्या बाद की परम्परा से हैं, बृ.पा.हो. से नहीं।")}</p></section>`;
   }
 
@@ -248,14 +248,14 @@
       const flags = [x.retro && p !== "Ra" && p !== "Ke" ? Lh("retrograde", "वक्री") : "", x.combust ? Lh("combust", "अस्त") : ""].filter(Boolean).join(", ");
       return `<tr><th scope="row">${pName(p)}</th><td>${sName(x.sign)}</td><td class="kn">${dms(x.deg)}</td><td>${nak(x.nak)} ${Nn(x.pada)}</td><td>${pName(x.nakLord)}</td><td class="kn">${Nn(x.house)}</td><td>${x.dignity ? nm(DIGNITY[x.dignity]) : "–"}</td><td>${flags}</td></tr>`; };
     const planets = `<section class="ksec" id="kplanets"><h2>${Lh("Planets", "ग्रह स्पष्ट")}</h2><div class="tscroll"><table class="ktable">
-      <thead><tr><th>${Lh("Planet", "ग्रह")}</th><th>${Lh("Sign", "राशि")}</th><th>${Lh("Degree", "अंश")}</th><th>${Lh("Nakshatra, pada", "नक्षत्र, चरण")}</th><th>${Lh("Star lord", "नक्षत्र स्वामी")}</th><th>${Lh("House", "भाव")}</th><th>${Lh("Dignity", "अवस्था")}</th><th></th></tr></thead>
+      <thead><tr><th scope="col">${Lh("Planet", "ग्रह")}</th><th scope="col">${Lh("Sign", "राशि")}</th><th scope="col">${Lh("Degree", "अंश")}</th><th scope="col">${Lh("Nakshatra, pada", "नक्षत्र, चरण")}</th><th scope="col">${Lh("Star lord", "नक्षत्र स्वामी")}</th><th scope="col">${Lh("House", "भाव")}</th><th scope="col">${Lh("Dignity", "अवस्था")}</th><th scope="col"></th></tr></thead>
       <tbody><tr><th scope="row">${Lh("Lagna", "लग्न")}</th><td>${sName(r.lagna)}</td><td class="kn">${dms(r.asc.deg)}</td><td>${nak(r.asc.nak)} ${Nn(r.asc.pada)}</td><td>${pName(r.asc.nakLord)}</td><td class="kn">${Nn(1)}</td><td>–</td><td></td></tr>${K.P.map(prow).join("")}</tbody></table></div>
       <p class="muted small">${Lh(`Dignity follows BPHS 3.49–58: exaltation, moolatrikona and own sign first, otherwise the compound (natural + temporary) relationship with the sign’s lord. Rahu is the ${inp.node === "true" ? "true" : "mean"} node.`, `अवस्था बृ.पा.हो. ३.४९–५८ के अनुसार: पहले उच्च, मूलत्रिकोण और स्वराशि, अन्यथा राशि-स्वामी से पंचधा (नैसर्गिक + तात्कालिक) मैत्री। राहु ${inp.node === "true" ? "स्पष्ट" : "मध्यम"} पात है।`)}</p></section>`;
 
     const hrow = (h) => { const s = (r.lagna + h - 1) % 12, lord = K.LORD[s], occ = K.P.filter((p) => pl[p].sign === s);
       return `<tr><th scope="row">${Nn(h)}</th><td>${sName(s)}</td><td>${pName(lord)}</td><td>${Lh(`in the ${ordEn(pl[lord].house)}`, `${ho(pl[lord].house)} भाव में`)}</td><td>${occ.length ? list(occ) : "–"}</td><td class="kn">${Nn(r.ashtakavarga.sav[s])}</td></tr>`; };
     const houses = `<section class="ksec" id="khouses"><h2>${Lh("Houses (whole sign)", "भाव")}</h2><div class="tscroll"><table class="ktable">
-      <thead><tr><th>${Lh("House", "भाव")}</th><th>${Lh("Sign", "राशि")}</th><th>${Lh("Lord", "स्वामी")}</th><th>${Lh("Lord placed", "स्वामी की स्थिति")}</th><th>${Lh("Planets", "ग्रह")}</th><th>${Lh("Bindus", "बिन्दु")}</th></tr></thead>
+      <thead><tr><th scope="col">${Lh("House", "भाव")}</th><th scope="col">${Lh("Sign", "राशि")}</th><th scope="col">${Lh("Lord", "स्वामी")}</th><th scope="col">${Lh("Lord placed", "स्वामी की स्थिति")}</th><th scope="col">${Lh("Planets", "ग्रह")}</th><th scope="col">${Lh("Bindus", "बिन्दु")}</th></tr></thead>
       <tbody>${Array.from({ length: 12 }, (_, i) => hrow(i + 1)).join("")}</tbody></table></div></section>`;
 
     const span = (p) => `${fDate(p.start, off)} – ${fDate(p.end, off)}`;

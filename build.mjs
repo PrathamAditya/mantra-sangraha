@@ -191,7 +191,7 @@ const csec = (en, hi, sa) => `<div class="csec">${orn}${sa ? `<p class="sa-kick"
 const groupLinks = (g, withDesc = true) => g.items.map(([h, o, d]) => `<a href="${h}"><b>${Lo(o)}</b>${withDesc && d ? `<small>${Lo(d)}</small>` : ""}</a>`).join("");
 const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div class="menu-in">
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
-  <form class="search" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
+  <form class="search" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
   <div class="menu-groups">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2><div class="menu-links">${groupLinks(g)}</div></section>`).join("")}</div>
   <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
 </div></dialog>`;
@@ -271,7 +271,7 @@ ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).
 </html>`;
   const file = path.join(OUT, p, p.endsWith(".html") ? "" : "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html);
+  fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ""));
   PAGES.push(p);
 }
 const PAGES = [];
@@ -301,7 +301,7 @@ function ytBlock(id, q) {
   <p class="yt-links"><a href="${ytWatch(v.v)}" target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a> · <a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Other recordings", "अन्य रिकॉर्डिंग")}</a></p>
 </section>`;
 }
-const YT_DIALOG = `<dialog id="ytdlg" class="ytdlg"><div class="ytd-in"><button type="button" class="x close" data-yt-close aria-label="Close">×</button><b data-yt-title></b><div class="yt-frame" data-yt-dslot></div><p class="yt-links"><a data-yt-open target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a></p></div></dialog>`;
+const YT_DIALOG = `<dialog id="ytdlg" class="ytdlg" aria-labelledby="ytd-title"><div class="ytd-in"><button type="button" class="x close" data-yt-close aria-label="Close">×</button><b id="ytd-title" data-yt-title>${L("Video", "वीडियो")}</b><div class="yt-frame" data-yt-dslot></div><p class="yt-links"><a data-yt-open>${L("Open on YouTube", "यूट्यूब पर खोलें")}</a></p></div></dialog>`;
 const playAllBtn = (ids, label) => { const vs = ids.map((id) => VID[id]).filter(Boolean).map((v) => v.v).slice(0, 50);
   return vs.length ? `<button type="button" class="playall" data-yt-list="${vs.join(",")}" data-yt-label="${esc(label.en)}" data-yt-label-hi="${esc(label.hi)}">${Lo(label)} <small>${L(`${vs.length} videos`, `${devNum(vs.length)} वीडियो`)}</small></button>` : ""; };
 const godChip = (id) => `<a class="god-tag" href="${url.god(id)}" style="--god:${GOD_PROFILES[id].color}">${Lo(GODS[id])}</a>`;
@@ -389,7 +389,7 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
   ${labEn ? `<span class="vk">${L(esc(labEn), esc(labHi))}${famous ? ` <span class="star">${L("well-known verse", "प्रसिद्ध श्लोक")}</span>` : ""}</span>` : ""}
   ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
   <p class="vx" lang="${v.lang || lang}">${nl(text)}</p>
-  <button type="button" class="vmark" data-mark="${i}"></button>
+  <button type="button" class="vmark" data-mark="${i}"><span class="vh">${L("Bookmark this verse", "इस श्लोक को चिह्नित करें")}</span></button>
   <p class="rom vr">${nl(translit(text, v.lang || lang))}</p>
   ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${v.m ? `${v.m.en ? `<p class="vmeaning l-en">${esc(v.m.en)}</p>` : ""}${v.m.hi ? `<p class="vhi" lang="hi">${esc(v.m.hi)}</p>` : ""}` : ""}${ref}
 </li>`;
@@ -499,7 +499,7 @@ q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').
   </section>
   <section class="library" aria-labelledby="lib-h">
     <div class="csec">${orn}<p class="sa-kick" lang="sa">॥ अनुक्रमणिका ॥</p><h2 class="sec-title c" id="lib-h">${L("The library", "ग्रन्थालय")}</h2></div>
-    <form class="search big" action="/search/" role="search">${ICON.search}<input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
+    <form class="search big" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
     <nav class="doors" aria-label="The library">${doors}</nav>
     <p class="popular"><span>${L("Often read", "अधिक पढ़े जाने वाले")}</span>${popular}</p>
   </section>
@@ -528,7 +528,7 @@ function listing(kind, items, cardFn) {
     <div class="row"><span class="lbl">${L("God", "देवता")}</span><div class="chips">${chips}</div></div>${tags}
   </div>
   <div class="bar"><span data-count-shown></span>${kind === "mantra" ? `<label class="toggle l-en"><input type="checkbox" data-roman> Show roman letters</label>` : ""}</div>
-  <h2 class="vh">${L("All " + KINDS[kind].pl.en.toLowerCase(), "सभी " + KINDS[kind].pl.hi)}</h2>
+  <h2 class="vh">${L(esc("All " + KINDS[kind].pl.en.toLowerCase()), "सभी " + KINDS[kind].pl.hi)}</h2>
   <div class="grid" data-list>${items.map(cardFn).join("\n")}</div>
   <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a> · <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20a%20text%20I%20could%20not%20find">${L("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>
 </div>
@@ -549,7 +549,7 @@ for (const k of TEXT_KINDS) listing(k, ALL.filter((t) => t.kind === k), (t) => t
   const block = (k) => { const ids = (START[k] || []).filter((id) => TEXT[id] || MANTRA[id]);
     return `<section class="kindblock" id="${k}"><div class="kb-head"><h2><a href="${url.kind(k)}">${Lo(KINDS[k].pl)}</a></h2><span class="kb-meta">${L(`${kindCount(k)} texts · about ${TIME[k].en} each`, `${devNum(kindCount(k))} पाठ · हर एक लगभग ${TIME[k].hi}`)}</span></div>
       <p>${Lo(KINDS[k].intro)}</p>
-      <div class="kb-start">${ids.map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}<a class="kb-all" href="${url.kind(k)}">${L(`All ${KINDS[k].pl.en.toLowerCase()}`, `सभी ${KINDS[k].pl.hi}`)} →</a></div></section>`; };
+      <div class="kb-start">${ids.map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}<a class="kb-all" href="${url.kind(k)}">${L(esc(`All ${KINDS[k].pl.en.toLowerCase()}`), `सभी ${KINDS[k].pl.hi}`)} →</a></div></section>`; };
   page({ path: "/prayers/", title: { en: "Prayers", hi: "पाठ और प्रार्थना" }, active: "/prayers/", desc: "Mantras, chalisas, aartis, stotras, stutis, paath, Vedic hymns and bhajans: what each one is, how long it takes, and where to start.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Prayers", hi: "पाठ" }]])}
 <header class="page-head"><h1>${L("Prayers to recite", "पाठ और प्रार्थना")}</h1>
@@ -585,7 +585,7 @@ for (const t of ALL) {
   ${t.v.some((v) => v.h) ? `<nav class="gr-toc" aria-label="Sections"><h2>${L("Sections", "प्रसंग")}</h2><ol>${t.v.map((v, i) => v.h ? `<li><a href="#s${i + 1}">${Lo(v.h)}</a></li>` : "").join("")}</ol></nav>` : ""}
   <ol class="verses">${versesHTML(t.v, t.lang, { refrain: t.refrain, kind: t.kind })}</ol>
   ${readerEnd(t.id, url.text(t.id), t.t)}
-  <nav class="prevnext">${prev ? `<a href="${url.text(prev.id)}"><small>${L("← Previous", "← पिछला")}</small>${Lo(prev.t)}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.text(next.id)}"><small>${L("Next →", "अगला →")}</small>${Lo(next.t)}</a>` : ""}</nav>
+  <nav class="prevnext" aria-label="Previous and next">${prev ? `<a href="${url.text(prev.id)}"><small>${L("← Previous", "← पिछला")}</small>${Lo(prev.t)}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.text(next.id)}"><small>${L("Next →", "अगला →")}</small>${Lo(next.t)}</a>` : ""}</nav>
   ${more.length ? `<section><h2 class="sec-title">${L("More for", "और पाठ:")} ${Lo(GODS[t.god])}</h2><div class="grid small">${more.map((x) => textCard(x, { noAbout: true })).join("")}</div></section>` : ""}
 </article>
 ` });
@@ -596,7 +596,7 @@ for (const t of ALL) {
   const ids = Object.keys(GOD_PROFILES);
   page({ path: "/gods/", title: { en: "Gods & Goddesses", hi: "देवी-देवता" }, active: "/gods/", desc: "Twenty Hindu deities: forms, festivals, offerings and sourced stories, with the mantras and prayers for each.", body: `
 <div class="wrap">${crumbs([[null, { en: "Gods", hi: "देवता" }]])}
-<header class="page-head"><h1>${L("Gods & Goddesses", "देवी-देवता")}</h1><p>${L("Iconography, festivals, offerings and stories for each deity, with the source of each story.", "हर देवता का स्वरूप, पर्व, भोग और कथाएँ, हर कथा के स्रोत सहित।")}</p></header>
+<header class="page-head"><h1>${L("Gods &amp; Goddesses", "देवी-देवता")}</h1><p>${L("Iconography, festivals, offerings and stories for each deity, with the source of each story.", "हर देवता का स्वरूप, पर्व, भोग और कथाएँ, हर कथा के स्रोत सहित।")}</p></header>
 <div class="gtiles big">${ids.map((id) => { const p = GOD_PROFILES[id];
   const n = MANTRAS.filter((m) => m.god === id).length + ALL.filter((t) => t.god === id).length;
   return `<a class="gtile" href="${url.god(id)}" style="--god:${p.color};--god2:${p.color2}">${gpic(id, "(max-width: 560px) 45vw, 210px")}<b>${Lo(GODS[id])}</b><small>${Lo(GODS[id].tag)} · ${L(`${n} texts`, `${devNum(n)} पाठ`)}</small></a>`; }).join("")}</div></div>` });
@@ -643,7 +643,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
 <header class="page-head"><h1>${L("Shrimad Bhagavad Gita", "श्रीमद्भगवद्गीता")}</h1><p>${L("700 verses · 18 chapters · Mahabharata, Bhishma Parva 25–42", "७०० श्लोक · १८ अध्याय · महाभारत, भीष्म पर्व २५–४२")}</p></header>
 <p class="gita-intro">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. Every verse is given in Sanskrit with its Hindi meaning from Lokmanya Tilak’s Gita Rahasya (Hindi translation by Madhavrao Sapre, 1917)." + (ANY_AUDIO_FN() ? " Each chapter can also be heard verse by verse." : ""), "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं: कर्म, ज्ञान, ध्यान और भक्ति। हर श्लोक संस्कृत में है, साथ में लोकमान्य तिलक के गीतारहस्य से हिन्दी अर्थ (हिन्दी अनुवाद माधवराव सप्रे, १९१७)।" + (ANY_AUDIO_FN() ? " हर अध्याय श्लोक-दर-श्लोक सुना भी जा सकता है।" : ""))}</p>
 <div class="gplans" data-sadhana-plans><p class="eyebrow">${L("Read the Gita as a daily practice", "गीता का नित्य पाठ")}</p><div class="pills">${["plan-18", "plan-30", "plan-700"].map((x) => `<button type="button" class="btn" data-sadhana-add='{"kind":"gita","id":"${x}"}'></button>`).join("")}</div></div>
-<ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Lp(c.n)}</span><span><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></span></a></li>`).join("")}</ol>
+<ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Lp(c.n)}</span><div><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></div></a></li>`).join("")}</ol>
 <section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section>${gitaTopicIndex()}</div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
@@ -662,7 +662,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
   <ol class="verses">${versesHTML(c.v, "sa", { gita: c.n })}</ol>
   ${readerEnd("gita-" + c.n, url.gita(c.n), { en: `Bhagavad Gita, chapter ${c.n}`, hi: `श्रीमद्भगवद्गीता, अध्याय ${devNum(c.n)}` })}
   ${hasAudio(c.n) ? GPLAYER : ""}
-  <nav class="prevnext">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
+  <nav class="prevnext" aria-label="Previous and next">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
 </article>` });
   });
 }
@@ -808,11 +808,11 @@ KUNDLI_PAGES();
 page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search every mantra, stotra, aarti, story and Gita line on Mantra Sangraha, in English or Hindi.", bodyClass: "search-page", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Search", hi: "खोज" }]])}
 <header class="page-head"><h1>${L("Search", "खोज")}</h1><p>${L("Any god, title or line, in Devanagari or in roman letters.", "कोई भी देवता, पाठ का नाम या पंक्ति, देवनागरी या रोमन अक्षरों में।")}</p></header>
-<form class="search big" role="search" data-search-form><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg><input name="q" type="search" autocomplete="off" autofocus data-ph-en="Search everything, gods, mantras, chalisa lines, Gita verses…" data-ph-hi="सब कुछ खोजें, देवता, मन्त्र, चालीसा की पंक्ति, गीता…" placeholder="Search everything…"></form>
+<form class="search big" role="search" data-search-form><button type="submit" class="sgo" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg></button><input name="q" type="search" autocomplete="off" autofocus data-ph-en="Search everything, gods, mantras, chalisa lines, Gita verses…" data-ph-hi="सब कुछ खोजें, देवता, मन्त्र, चालीसा की पंक्ति, गीता…" placeholder="Search everything…"></form>
 <p class="meta" data-search-status></p><div class="results" data-results></div></div>` });
 page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, desc: "Your saved texts, bookmarks and paath count, kept in your browser or synced to your account.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
-<header class="page-head"><h1>${L("Saved & your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
+<header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
@@ -907,13 +907,13 @@ function KUNDLI_PAGES() {
   const KBASE = ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/kundli-common.js"], KSCRIPTS = KBASE.concat("/assets/kundli-text.js", "/assets/kundli-ui.js");
   // the birth-details fields, shared by the kundli and matching forms
   const birthFields = () => `
-  ${field("Name", "नाम", `<input name="name" maxlength="60" ${ph("Optional", "वैकल्पिक")}>`)}
+  ${field("Name", "नाम", `<input type="text" name="name" maxlength="60" ${ph("Optional", "वैकल्पिक")}>`)}
   <div class="krow">${field("Date of birth", "जन्म तिथि", `<input name="date" type="date" min="1800-01-01" max="2100-12-31" required>`)}${field("Time of birth", "जन्म समय", `<input name="time" type="time" step="1" required>`)}</div>
-  ${field("Place of birth", "जन्म स्थान", `<input name="place" maxlength="120" ${ph("Type a city, town or village", "नगर, कस्बा या गाँव लिखें")}><div class="kplaces" data-kplaces hidden></div>`, "kplace")}
+  ${field("Place of birth", "जन्म स्थान", `<input type="text" name="place" maxlength="120" ${ph("Type a city, town or village", "नगर, कस्बा या गाँव लिखें")}>`, "kplace")}<div class="kplaces" data-kplaces hidden></div>
   <p class="kgeo" data-kgeo></p>
   <details class="kmore"><summary>${L("More options", "और विकल्प")}</summary>
-    <div class="krow">${field("Latitude", "अक्षांश", `<input name="lat" inputmode="decimal" ${ph("31.6340 (north +)", "३१.६३४० (उत्तर +)")}>`)}${field("Longitude", "देशान्तर", `<input name="lon" inputmode="decimal" ${ph("74.8723 (east +)", "७४.८७२३ (पूर्व +)")}>`)}</div>
-    <div class="krow">${field("Time zone", "समय-क्षेत्र", `<input name="tz" ${ph("Asia/Kolkata", "एशिया/कोलकाता")}>`)}${field("UTC offset", "यूटीसी अन्तर", `<input name="off" ${ph("Automatic", "स्वतः")}>`)}</div>
+    <div class="krow">${field("Latitude", "अक्षांश", `<input type="text" name="lat" inputmode="decimal" ${ph("31.6340 (north +)", "३१.६३४० (उत्तर +)")}>`)}${field("Longitude", "देशान्तर", `<input type="text" name="lon" inputmode="decimal" ${ph("74.8723 (east +)", "७४.८७२३ (पूर्व +)")}>`)}</div>
+    <div class="krow">${field("Time zone", "समय-क्षेत्र", `<input type="text" name="tz" ${ph("Asia/Kolkata", "एशिया/कोलकाता")}>`)}${field("UTC offset", "यूटीसी अन्तर", `<input type="text" name="off" ${ph("Automatic", "स्वतः")}>`)}</div>
     <p class="small muted">${L("Leave the offset empty to take it from the time zone. This includes India’s older clock times: local times before 1906 (Madras time +05:21) and war time +06:30 in 1942–45. Type it in, for example +05:30, only if you know the birth time was noted differently.", "अन्तर खाली छोड़ें तो वह समय-क्षेत्र से लिया जाएगा, भारत के पुराने समय सहित: १९०६ से पहले के स्थानीय समय (मद्रास समय +०५:२१) और १९४२–४५ का युद्ध-समय +०६:३०। केवल तभी लिखें (जैसे +05:30) जब पता हो कि जन्म-समय किसी और घड़ी से लिखा गया था।")}</p>
     ${field("Rahu and Ketu", "राहु-केतु", `<select name="node">${opt("mean", "Mean node", "मध्यम पात", true)}${opt("true", "True node", "स्पष्ट पात")}</select>`)}
   </details>`;
@@ -984,14 +984,14 @@ function KUNDLI_PAGES() {
   const dRows = K.DASHA.map((p) => `<tr><th scope="row">${pn(p)}</th><td class="kn">${Ln(K.DASHA_YEARS[p])}</td><td>${[0, 1, 2].map((i) => L(K.NAKS[K.DASHA.indexOf(p) + 9 * i][0], K.NAKS[K.DASHA.indexOf(p) + 9 * i][1])).join(", ")}</td></tr>`).join("");
   const AVN = { Su: "Sun", Mo: "Moon", Ma: "Mars", Me: "Mercury", Ju: "Jupiter", Ve: "Venus", Sa: "Saturn" };
   const avRows = SEVEN.map((p) => `<tr><th scope="row">${pn(p)} <small class="kn">${Ln(K.AV[p].reduce((a, l) => a + l.length, 0))}</small></th>${K.AV_FROM.map((c, i) => `<td>${Ln(K.AV[p][i].join(", "))}</td>`).join("")}</tr>`).join("");
-  const avHead = K.AV_FROM.map((c) => `<th>${c === "La" ? L("Lagna", "लग्न") : pn(c)}</th>`).join("");
+  const avHead = K.AV_FROM.map((c) => `<th scope="col">${c === "La" ? L("Lagna", "लग्न") : pn(c)}</th>`).join("");
   const YO = K.YONI_ORDER, yN = (y) => L(y[0].toUpperCase() + y.slice(1), K.YONI_HI[y]);
-  const yoniHead = YO.map((y) => `<th>${yN(y)}</th>`).join("");
+  const yoniHead = YO.map((y) => `<th scope="col">${yN(y)}</th>`).join("");
   const yoniRows = YO.map((y, i) => `<tr><th scope="row">${yN(y)}</th>${K.YONI_PTS[i].map((v) => `<td class="kn">${Ln(v)}</td>`).join("")}</tr>`).join("");
   const yoniStars = YO.map((y) => `<tr><th scope="row">${yN(y)}</th><td>${K.NAKS.map((n, i) => i).filter((i) => KYONI[i] === y).map((i) => L(K.NAKS[i][0], K.NAKS[i][1])).join(", ")}</td></tr>`).join("");
   const VSN = { quad: ["Chatushpada", "चतुष्पद"], human: ["Manava", "मानव"], water: ["Jalachara", "जलचर"], wild: ["Vanachara", "वनचर"], insect: ["Keeta", "कीट"] };
   const half = (v) => (v === 0.5 ? "½" : String(v));
-  const grid = (order, names, pts) => `<div class="tscroll"><table class="ktable"><thead><tr><th>${L("Groom ↓ Bride →", "वर ↓ कन्या →")}</th>${order.map((x) => `<th>${L(names[x][0], names[x][1])}</th>`).join("")}</tr></thead><tbody>${order.map((x, i) => `<tr><th scope="row">${L(names[x][0], names[x][1])}</th>${pts[i].map((v) => `<td class="kn">${Ln(half(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const grid = (order, names, pts) => `<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Groom ↓ Bride →", "वर ↓ कन्या →")}</th>${order.map((x) => `<th scope="col">${L(names[x][0], names[x][1])}</th>`).join("")}</tr></thead><tbody>${order.map((x, i) => `<tr><th scope="row">${L(names[x][0], names[x][1])}</th>${pts[i].map((v) => `<td class="kn">${Ln(half(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const GNN = { deva: ["Deva", "देव"], manushya: ["Manushya", "मनुष्य"], rakshasa: ["Rakshasa", "राक्षस"] };
   const maitriRows = SEVEN.map((p) => `<tr><th scope="row">${pn(p)}</th>${SEVEN.map((q) => { const v = p === q ? 5 : K.MAITRI[[K.NAISARGIKA[p][q], K.NAISARGIKA[q][p]].sort((x, y) => x - y).join(",")]; return `<td class="kn">${Ln(half(v))}</td>`; }).join("")}</tr>`).join("");
   const verse = (sa, refEn, refHi) => `<blockquote class="kverse"><p lang="sa">${sa}</p><cite>${L(refEn, refHi)}</cite></blockquote>`;
@@ -1016,20 +1016,20 @@ ${verse("राशीनामुदयो लग्नं तद्वशाद
 <h2>${L("4. The sixteen divisional charts", "४. षोडश वर्ग")}</h2>
 <p>${L("BPHS chapter 6 names sixteen vargas and how each sign is divided for them:", "बृ.पा.हो. अध्याय ६ में सोलह वर्ग और उनके लिए राशि-विभाजन बताया गया है:")}</p>
 ${verse("क्षेत्रं होरा च द्रेष्काणस्तुर्यांशः सप्तमांशकः।<br>नवांशो दशमांशश्च सूर्यांशः षोडशांशकः॥<br>विंशांशो वेदबाह्वंशो भांशस्त्रिंशांशकस्ततः।<br>खवेदांशोऽक्षवेदांशः षष्ट्यंशश्च ततः परम्॥", "BPHS 6.3–4", "बृ.पा.हो. ६.३–४")}
-<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Varga", "वर्ग")}</span></th><th>${L("Name", "नाम")}</th><th>${L("Rule", "नियम")}</th><th>${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Varga", "वर्ग")}</span></th><th scope="col">${L("Name", "नाम")}</th><th scope="col">${L("Rule", "नियम")}</th><th scope="col">${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
 ${verse("नवांशेशाश्चरे तस्मात्स्थिरे तन्नवमादितः।<br>उभये तत्पंचमादेरिति चिन्त्यं विचक्षणैः॥", "BPHS 6.12, the Navamsha", "बृ.पा.हो. ६.१२, नवांश")}
 <p>${L("Each rule was coded as written and then checked against an independent formula where one exists (Navamsha, Dvadashamsha, Shashtyamsha) at every thousandth of a degree around the zodiac.", "हर नियम जैसा लिखा है वैसा कोड किया गया, और जहाँ स्वतन्त्र सूत्र उपलब्ध है (नवांश, द्वादशांश, षष्ट्यंश) वहाँ पूरे राशिचक्र में हर हज़ारवें अंश पर मिलाया गया।")}</p>
 <h2>${L("5. Dignity and friendship", "५. उच्च-नीच और मैत्री")}</h2>
 ${verse("मेषो वृषो मृगः कन्या कर्को मीनस्तथा तुला।<br>सूर्यादीनां क्रमादेते कथिता उच्चराशयः॥", "BPHS 3.49", "बृ.पा.हो. ३.४९")}
-<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th><th>${L("Exaltation", "उच्च")}</th><th>${L("Debilitation", "नीच")}</th><th>${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Exaltation", "उच्च")}</th><th scope="col">${L("Debilitation", "नीच")}</th><th scope="col">${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
 <p>${L("BPHS 3.55 gives a rule for natural friendship rather than a list: the lords of the 2nd, 4th, 5th, 8th, 9th and 12th from a planet’s moolatrikona sign, and the lord of its exaltation sign, are its friends; lords of the other signs are enemies; a planet that falls in both groups is neutral. The table below is computed from that rule, and matches the table found in almanacs.", "बृ.पा.हो. ३.५५ नैसर्गिक मैत्री की सूची नहीं, नियम देता है: ग्रह की मूलत्रिकोण राशि से दूसरे, चौथे, पाँचवें, आठवें, नौवें और बारहवें के स्वामी, और उच्च राशि का स्वामी, उसके मित्र; शेष राशियों के स्वामी शत्रु; जो दोनों में आए वह सम। नीचे की सारणी उसी नियम से गणना की गई है और पंचांगों की सारणी से मेल खाती है।")}</p>
 ${verse("त्रिकोणात्स्वात्सुखस्वान्त्यधीधर्मायुःस्वतुङ्गपाः।<br>सुहृदो रिपवश्चान्ये समाश्चोभयलक्षणाः॥", "BPHS 3.55", "बृ.पा.हो. ३.५५")}
-<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th><th>${L("Friends", "मित्र")}</th><th>${L("Neutral", "सम")}</th><th>${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Friends", "मित्र")}</th><th scope="col">${L("Neutral", "सम")}</th><th scope="col">${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
 <p>${L("Verses 3.56–57 add temporary friendship (planets in the 2nd, 3rd, 4th, 10th, 11th or 12th from each other) and combine the two into great friend, friend, neutral, enemy or great enemy. That combined relationship with the sign’s lord is what the Dignity column shows when a planet is not exalted, debilitated, in moolatrikona or in its own sign. Combustion uses the distances from the Sun found in most almanacs: Moon 12°, Mars 17°, Mercury 14° (12° when retrograde), Jupiter 11°, Venus 10° (8°), Saturn 15°.", "श्लोक ३.५६–५७ तात्कालिक मैत्री (एक-दूसरे से २, ३, ४, १०, ११ या १२वें भाव में स्थित ग्रह) जोड़ते हैं और दोनों को मिलाकर अधिमित्र, मित्र, सम, शत्रु या अधिशत्रु बनाते हैं। ग्रह उच्च, नीच, मूलत्रिकोण या स्वराशि में न हो तो ‘अवस्था’ स्तम्भ राशि-स्वामी से यही पंचधा मैत्री दिखाता है। अस्त होने के लिए सूर्य से वे दूरियाँ ली गई हैं जो अधिकतर पंचांगों में मिलती हैं: चन्द्र १२°, मंगल १७°, बुध १४° (वक्री १२°), गुरु ११°, शुक्र १०° (८°), शनि १५°।")}</p>
 <h2>${L("6. Vimshottari dasha", "६. विंशोत्तरी दशा")}</h2>
 ${verse("कृत्तिकातः समारभ्य त्रिरावृत्य दशाधिपाः।<br>आचंकुरागुशबुकेशुपूर्वा विहगाः क्रमात्॥<br>…<br>दशासमाः क्रमादेषां षड् दशाऽश्वा गजेन्दवः।<br>नृपाला नवचन्द्राश्च नवचन्द्रा नगा नखाः॥", "BPHS 46.12, 46.15", "बृ.पा.हो. ४६.१२, ४६.१५")}
 <p>${L("The nine lords rule the nakshatras in turn, three rounds from Krittika (or, counted from Ashwini, starting with Ketu). The first dasha is that of the lord of the Moon’s nakshatra; the part already passed at birth is in proportion to how far the Moon has gone through that nakshatra (46.16). Each dasha is divided into nine antardashas in the same order, starting with its own lord, each lasting dasha years × antardasha lord’s years ÷ 120 (51.1–2); pratyantardashas divide again the same way.", "नौ स्वामी क्रम से नक्षत्रों पर शासन करते हैं, कृत्तिका से तीन आवृत्तियाँ (अश्विनी से गिनें तो केतु से आरम्भ)। पहली दशा चन्द्र के नक्षत्र के स्वामी की होती है; जन्म के समय बीता भाग उतना ही है जितना चन्द्र उस नक्षत्र में चल चुका (४६.१६)। हर दशा उसी क्रम में, अपने स्वामी से आरम्भ करके, नौ अन्तर्दशाओं में बँटती है, प्रत्येक दशा-वर्ष × अन्तर्दशा-स्वामी के वर्ष ÷ १२० की (५१.१–२); प्रत्यन्तर्दशा फिर इसी प्रकार।")}</p>
-<div class="tscroll"><table class="ktable"><thead><tr><th>${L("Lord", "स्वामी")}</th><th>${L("Years", "वर्ष")}</th><th>${L("Nakshatras", "नक्षत्र")}</th></tr></thead><tbody>${dRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Lord", "स्वामी")}</th><th scope="col">${L("Years", "वर्ष")}</th><th scope="col">${L("Nakshatras", "नक्षत्र")}</th></tr></thead><tbody>${dRows}</tbody></table></div>
 <h2>${L("7. Yogas", "७. योग")}</h2>
 <p>${L("Only yogas with a clear rule in BPHS are checked: the five Mahapurusha yogas (75.1–2), Gajakesari (36.3), Amala (36.5), Adhi (37.5), Sunapha, Anapha and Durudhara (37.7), Kemadruma (37.11–12), and Veshi, Voshi and Ubhayachari (38.1). For the Moon and Sun yogas only Mars, Mercury, Jupiter, Venus and Saturn are counted. The waning Moon, and Mercury in a sign with a malefic, are treated as malefic (BPHS 3).", "केवल वे योग जाँचे जाते हैं जिनका नियम बृ.पा.हो. में स्पष्ट है: पाँच महापुरुष योग (७५.१–२), गजकेसरी (३६.३), अमल (३६.५), अधि (३७.५), सुनफा, अनफा और दुरधरा (३७.७), केमद्रुम (३७.११–१२), और वेशि, वोशि व उभयचरी (३८.१)। चन्द्र और सूर्य के योगों में केवल मंगल, बुध, गुरु, शुक्र और शनि गिने जाते हैं। क्षीण चन्द्र, और पाप ग्रह के साथ बुध, पाप माने गए हैं (बृ.पा.हो. ३)।")}</p>
 ${verse("केन्द्रे देवगुरौ लग्नाच्चन्द्राद्वा शुभदृग्युते।<br>नीचास्तारिगृहैर्हीने योगोऽयं गजकेसरी॥", "BPHS 36.3", "बृ.पा.हो. ३६.३")}
@@ -1037,7 +1037,7 @@ ${verse("केन्द्रे देवगुरौ लग्नाच्च
 <p>${L("Tithi: each 12° the Moon gains on the Sun. Yoga: the sum of the Sun’s and Moon’s longitudes in parts of 13°20′. Karana: half a tithi. Vara: the weekday, which in the Hindu reckoning begins at sunrise, so a birth before sunrise belongs to the previous day.", "तिथि: चन्द्र सूर्य से हर १२° आगे बढ़े। योग: सूर्य और चन्द्र के भोगांशों का योग, १३°२०′ के भागों में। करण: आधी तिथि। वार: दिन, जो हिन्दू गणना में सूर्योदय से आरम्भ होता है, इसलिए सूर्योदय से पहले का जन्म पिछले दिन का माना जाता है।")}</p>
 <h2>${L("9. Ashtakavarga", "९. अष्टकवर्ग")}</h2>
 <p>${L("BPHS chapter 66 lists, for each of the seven planets, the houses counted from each of eight contributors (the seven planets and the Lagna) in which that contributor gives a benefic point. The planet’s own ashtakavarga is the count in each sign (0 to 8); the seven added together are the Sarvashtakavarga, 337 points in all. The text lists the malefic places first (66.16–42) and then the benefic ones (66.43–60); the table here was checked against both. BPHS calls the benefic points rekhas and the malefic ones bindus, but most almanacs now call the benefic points bindus, and the kundli page follows that usage.", "बृ.पा.हो. अध्याय ६६ सातों ग्रहों में से हर एक के लिए आठ दाताओं (सात ग्रह और लग्न) से गिने वे भाव बताता है जिनमें वह दाता शुभ अंक देता है। ग्रह का अपना अष्टकवर्ग हर राशि में इन अंकों की गिनती है (० से ८); सातों का योग सर्वाष्टकवर्ग है, कुल ३३७। ग्रन्थ पहले अशुभ स्थान (६६.१६–४२) और फिर शुभ स्थान (६६.४३–६०) देता है; यहाँ की सारणी दोनों से मिलाई गई है। बृ.पा.हो. शुभ अंकों को रेखा और अशुभ को बिन्दु कहता है, पर आज अधिकतर पंचांग शुभ अंकों को बिन्दु कहते हैं, और कुण्डली पृष्ठ यही प्रयोग करता है।")}</p>
-<div class="tscroll"><table class="ktable"><thead><tr><th>${L("Planet (total)", "ग्रह (योग)")}</th>${avHead}</tr></thead><tbody>${avRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Planet (total)", "ग्रह (योग)")}</th>${avHead}</tr></thead><tbody>${avRows}</tbody></table></div>
 <p class="small muted">${L("Read across: in the Sun’s ashtakavarga, the Sun itself gives a point to the 1st, 2nd, 4th … houses from where it stands, the Moon to the 3rd, 6th, 10th and 11th from the Moon, and so on.", "पंक्ति पढ़ें: सूर्य के अष्टकवर्ग में सूर्य स्वयं अपने से पहले, दूसरे, चौथे … भाव को अंक देता है, चन्द्र अपने से तीसरे, छठे, दसवें और ग्यारहवें को, इसी प्रकार।")}</p>
 <h2>${L("10. Transits and Sade Sati", "१०. गोचर और साढ़ेसाती")}</h2>
 <p>${L("The transit table works out the planets’ positions for the chosen date with the same astronomy as the birth chart, and counts their houses from the Lagna and from the Moon sign, from which transits are traditionally read. Saturn’s movement is followed for a hundred years from birth; each change of sign is found to within a minute by halving the interval. Near a station Saturn moves very slowly, so a sign change then can shift by an hour or two between ephemerides; compared with the Swiss Ephemeris over 1950–2050 the largest difference was about two hours.", "गोचर सारणी चुनी गई तिथि के ग्रह उसी गणित से निकालती है जिससे जन्म कुण्डली, और उनके भाव लग्न से और चन्द्र राशि से गिनती है, जहाँ से गोचर परम्परा से देखा जाता है। शनि की गति जन्म से सौ वर्ष तक देखी जाती है; हर राशि-परिवर्तन अन्तराल को बार-बार आधा करके एक मिनट के भीतर निकाला जाता है। स्तम्भन के पास शनि बहुत धीमा चलता है, इसलिए तब राशि-परिवर्तन विभिन्न एफ़ेमेरिस में घंटे-दो घंटे आगे-पीछे हो सकता है; १९५०–२०५० में स्विस एफ़ेमेरिस से सबसे बड़ा अन्तर लगभग दो घंटे रहा।")}</p>
@@ -1057,11 +1057,11 @@ ${grid(K.VASHYA_ORDER, VSN, K.VASHYA_PTS)}
 </ul>
 <details class="kmore"><summary>${L("Yoni of each nakshatra, and the yoni table", "नक्षत्रों की योनि, और योनि सारणी")}</summary>
 <div class="tscroll"><table class="ktable"><tbody>${yoniStars}</tbody></table></div>
-<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Yoni", "योनि")}</span></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Yoni", "योनि")}</span></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
 <ul>
 <li>${L("<b>Graha maitri (5).</b> The natural friendship of the two Moon-sign lords (6.27–28, the same as BPHS 3.55): both friends 5, friend and neutral 4, both neutral 3, friend and enemy 1, neutral and enemy ½, both enemies 0.", "<b>ग्रह मैत्री (५)।</b> दोनों राशि-स्वामियों की नैसर्गिक मैत्री (६.२७–२८, बृ.पा.हो. ३.५५ के समान): दोनों मित्र ५, मित्र और सम ४, दोनों सम ३, मित्र और शत्रु १, सम और शत्रु ½, दोनों शत्रु ०।")}</li>
 </ul>
-<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th>${SEVEN.map((q) => `<th>${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th>${SEVEN.map((q) => `<th scope="col">${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
 <ul>
 <li>${L("<b>Gana (6).</b> Deva, Manushya or Rakshasa by nakshatra (6.29). The text says the same gana is best, Deva with Manushya middling, Rakshasa with Deva hostile and Rakshasa with Manushya the worst (6.30).", "<b>गण (६)।</b> नक्षत्र से देव, मनुष्य या राक्षस (६.२९)। ग्रन्थ कहता है कि एक ही गण सर्वोत्तम, देव-मनुष्य मध्यम, राक्षस-देव में वैर और राक्षस-मनुष्य सबसे बुरा (६.३०)।")}</li>
 </ul>

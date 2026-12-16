@@ -392,11 +392,11 @@
   $("[data-sd-print]").addEventListener("click", () => {
     const s = read(), td = _.today(), items = _.live(s).filter((it) => _.current(it, td));
     const days = [...Array(7)].map((_x, i) => _.addDays(td, i));
-    const head = days.map((d) => `<th>${Lh(_.WDS[_.wdOf(d)][0], _.WDS[_.wdOf(d)][1])}<br>${Lh(String(+d.slice(8)), String(+d.slice(8)))}</th>`).join("");
+    const head = days.map((d) => `<th scope="col">${Lh(_.WDS[_.wdOf(d)][0], _.WDS[_.wdOf(d)][1])}<br>${Lh(String(+d.slice(8)), String(+d.slice(8)))}</th>`).join("");
     const rows = WHEN_ORDER.flatMap((w) => items.filter((it) => it.when === w)).map((it) => `<tr><th scope="row">${titleL(it)}<small>${[it.when ? Lh(_.WHEN[it.when][0], _.WHEN[it.when][1]) : "", targetL(it), it.kind === "vrat" ? daysL(it) : ""].filter(Boolean).join(" · ")}</small></th>${days.map((d) => `<td>${it.kind === "vrat" || (!it.wd.length || it.wd.includes(_.wdOf(d))) ? "<i></i>" : ""}</td>`).join("")}</tr>`).join("");
     const vows = Object.values(s.vows).filter((v) => !v.del && v.st === "a" && s.items[v.item]).map((v) => `<li>${vowTitle(s, v)}, ${Lh("began ", "आरम्भ ")}${dateL(v.start)}</li>`).join("");
     $("[data-sd-card]").innerHTML = `<h2>${Lh("My niyam", "मेरा नियम")}</h2><p>${Lh("From ", "")}${dateL(days[0], { year: true })}${Lh(" to ", " से ")}${dateL(days[6], { year: true })}${Lh("", " तक")}</p>
-      ${rows ? `<table><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table>` : `<p>${Lh("The niyam is empty.", "नियम ख़ाली है।")}</p>`}
+      ${rows ? `<table><thead><tr><th scope="col"></th>${head}</tr></thead><tbody>${rows}</tbody></table>` : `<p>${Lh("The niyam is empty.", "नियम ख़ाली है।")}</p>`}
       ${vows ? `<h3>${Lh("Sankalp", "संकल्प")}</h3><ul>${vows}</ul>` : ""}<p class="sd-card-foot">${Lh("Mantra Sangraha · My Sadhana", "मन्त्र संग्रह · मेरी साधना")}</p>`;
     document.body.classList.add("sd-printing");
     const done = () => { document.body.classList.remove("sd-printing"); removeEventListener("afterprint", done); };

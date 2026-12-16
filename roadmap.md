@@ -613,3 +613,23 @@ Khule kaam is round se:
 - 239 pages ka meta description 165 aksharon se lamba hai (Google kaat
   deta hai); chhota karna baki.
 - Sanskar aur vrat kathaon ka pandit-proofread abhi bhi baki (AGENTS).
+
+## Round: 16 Dec 2026, second pass (HTML validity)
+
+html-validate se poore built site ki jaanch (pehle 19 177 errors thin,
+zyadatar template se aaye trailing spaces aur JS se bhare buttons). Ab
+bacha sirf jaan-bujh kar chhoda hua:
+- `<th>` sab par scope (thead me col, row-headers par row), kundli method
+  ke khali corner headers me chhupa label.
+- Har `<input>` par type; kundli/sanskar ke place-search box label ke
+  bahar (label ke andar div valid nahi hota).
+- Prev/next aur tirtha nav par aria-label (unique landmarks); YouTube
+  dialog par aria-labelledby; `<a data-yt-open>` par target/rel ab JS se
+  lagte hain; search form ke magnifier ko submit button banaya.
+- Gita chapters list me `<p>` ko span ke andar se div me rakha; raw `&`
+  (Gods &amp; Goddesses, Saved &amp; progress, All vedas &amp; upanishads)
+  encode kiya; build ab output se trailing spaces hataata hai.
+- Bacha hua (jaan-bujh kar): 417 khaali buttons jo sadhana.js JS se bharta
+  hai (JS band ho to kaam ke nahi), 6 radio-group form-dup-name (false
+  positive), beej page ka ARIA list, aur kundli-match ke do form jinke
+  submit button bahar hain.

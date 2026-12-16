@@ -69,9 +69,9 @@ ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
 <div class="pc-bar noprint">
   <div class="seg pc-views" role="group" aria-label="View"><button type="button" data-pc-view="day" aria-pressed="true">${L("Day", "दिन")}</button><button type="button" data-pc-view="month" aria-pressed="false">${L("Month", "महीना")}</button></div>
   <div class="pc-nav">
-    <button type="button" class="btn ghost pc-step" data-pc-step="-1" aria-label="Previous"><span aria-hidden="true">‹</span> <span class="pc-step-t" data-pc-prev>${L("Previous day", "पिछला दिन")}</span></button>
+    <button type="button" class="btn ghost pc-step" data-pc-step="-1"><span class="pc-step-t" data-pc-prev>${L("Previous day", "पिछला दिन")}</span></button>
     <span class="pc-datewrap"><button type="button" class="btn ghost pc-datebtn" data-pc-datebtn>${L("Choose a date", "दिनांक चुनें")}</button><input type="date" class="pc-date" data-pc-date min="1900-01-01" max="2099-12-31" tabindex="-1" aria-hidden="true"></span>
-    <button type="button" class="btn ghost pc-step" data-pc-step="1" aria-label="Next"><span class="pc-step-t" data-pc-next>${L("Next day", "अगला दिन")}</span> <span aria-hidden="true">›</span></button>
+    <button type="button" class="btn ghost pc-step" data-pc-step="1"><span class="pc-step-t" data-pc-next>${L("Next day", "अगला दिन")}</span></button>
     <button type="button" class="btn ghost" data-pc-today>${L("Today", "आज")}</button>
   </div>
   <div class="pc-place">

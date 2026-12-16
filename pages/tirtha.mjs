@@ -112,7 +112,7 @@ export default function (H) {
 </article>`;
   }
 
-  const table = (t) => `<div class="tr-scroll"><table class="tr-table"><thead><tr>${t.head.map((h) => `<th>${Lo(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${Lo(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const table = (t) => `<div class="tr-scroll"><table class="tr-table"><thead><tr>${t.head.map((h) => `<th scope="col">${Lo(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${Lo(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 
   /* ---------- sources of a page ---------- */
   function sourcesOf(set) {
@@ -156,7 +156,7 @@ export default function (H) {
     <p class="tr-note">${set.reciteNote ? Lo(set.reciteNote) : L(`Texts on this site addressed to the deity of these places. The scriptures above do not prescribe a particular text for the pilgrimage.`, `इन स्थानों के देवता के, इस साइट पर उपलब्ध पाठ। ऊपर के शास्त्र यात्रा के लिए कोई विशेष पाठ निर्धारित नहीं करते।`)}</p>` : ""}
   </section>` : ""}
   ${sourcesOf(set)}
-  <nav class="tr-next">${SETS.filter((s) => s !== set).map((s) => `<a href="/tirtha/${s.id}/"><b>${Lo(s.t)}</b><small>${Lo(s.sub)}</small></a>`).join("")}</nav>
+  <nav class="tr-next" aria-label="Other tirthas">${SETS.filter((s) => s !== set).map((s) => `<a href="/tirtha/${s.id}/"><b>${Lo(s.t)}</b><small>${Lo(s.sub)}</small></a>`).join("")}</nav>
 </div>` });
     H.INDEX.push({ u: `/tirtha/${set.id}/`, k: "page", g: set.god || "", en: `${set.t.en}: ${set.sub.en}`, hi: `${set.t.hi}: ${set.sub.hi}`, x: [set.kw || "", set.intro.en, set.intro.hi, ...set.places.map((pid) => `${P[pid].n.en} ${P[pid].n.hi} ${P[pid].where.en} ${P[pid].where.hi}`)].join(" ") });
   }

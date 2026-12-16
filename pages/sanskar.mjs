@@ -48,7 +48,7 @@ export default function (H) {
     [{ en: "Nirnaya Sindhu of Kamalakara Bhatta", hi: "कमलाकर भट्ट का निर्णयसिन्धु" }, { en: "Nirnaya Sagar Press, 5th ed. 1949, on archive.org", hi: "निर्णयसागर प्रेस, पाँचवाँ संस्करण १९४९, आर्काइव.ऑर्ग पर" }, U.ns, { en: "the tithi of death, the shraddha day, Pitru Paksha, the janma tithi", hi: "मृत्यु-तिथि, श्राद्ध का दिन, पितृपक्ष, जन्म-तिथि" }],
     [{ en: "Dharmasindhu of Kashinatha Upadhyaya", hi: "काशीनाथ उपाध्याय का धर्मसिन्धु" }, { en: "Nirnaya Sagar Press, Bombay 1888, on archive.org", hi: "निर्णयसागर प्रेस, बम्बई १८८८, आर्काइव.ऑर्ग पर" }, U.ds, { en: "the shraddha day, leap months, Mahalaya, the Hindu birthday, the four names", hi: "श्राद्ध का दिन, अधिक मास, महालय, जन्मदिन, चार नाम" }]
   ];
-  const srcTable = (rows) => `<div class="sk-tablewrap"><table class="sk-table"><thead><tr><th>${L("Text", "ग्रन्थ")}</th><th>${L("What was read", "क्या पढ़ा गया")}</th><th>${L("Used for", "किसके लिए")}</th></tr></thead><tbody>${rows.map(([t, ed, url, use]) => `<tr><td><b>${Lo(t)}</b></td><td><a href="${esc(enc(url))}" rel="noopener">${Lo(ed)}</a></td><td>${Lo(use)}</td></tr>`).join("")}</tbody></table></div>`;
+  const srcTable = (rows) => `<div class="sk-tablewrap"><table class="sk-table"><thead><tr><th scope="col">${L("Text", "ग्रन्थ")}</th><th scope="col">${L("What was read", "क्या पढ़ा गया")}</th><th scope="col">${L("Used for", "किसके लिए")}</th></tr></thead><tbody>${rows.map(([t, ed, url, use]) => `<tr><td><b>${Lo(t)}</b></td><td><a href="${esc(enc(url))}" rel="noopener">${Lo(ed)}</a></td><td>${Lo(use)}</td></tr>`).join("")}</tbody></table></div>`;
 
   page({ path: "/sanskar/", title: { en: "Sanskar: the sixteen samskaras", hi: "संस्कार: सोलह संस्कार" }, active: "/puja/",
     desc: "The sixteen samskaras from the Vyasa Smriti, with the times from Manu, the rites from the Grihya Sutras and the verses said, and tools for the shraddha date, the Hindu birthday and the name syllables of the birth star.",
@@ -107,13 +107,13 @@ ${priest}
       : ["Date of birth", "जन्म तिथि", kind === "nama" ? "Time of birth" : "Time of birth, if known", kind === "nama" ? "जन्म समय" : "जन्म समय, यदि ज्ञात हो", "Place of birth", "जन्म स्थान"];
     const btn = D ? L("Find the shraddha dates", "श्राद्ध की तिथियाँ निकालें") : kind === "janma" ? L("Find the Hindu birthday", "जन्म-तिथि निकालें") : L("Find the syllables", "अक्षर निकालें");
     return `<form class="kform sk-form" data-sk-form autocomplete="off" novalidate>
-  ${field("Name (optional)", "नाम (वैकल्पिक)", `<input name="name" maxlength="60" ${D ? ph("Whose shraddha", "किसका श्राद्ध") : ph("Optional", "वैकल्पिक")}>`)}
+  ${field("Name (optional)", "नाम (वैकल्पिक)", `<input type="text" name="name" maxlength="60" ${D ? ph("Whose shraddha", "किसका श्राद्ध") : ph("Optional", "वैकल्पिक")}>`)}
   <div class="krow">${field(lab[0], lab[1], `<input name="date" type="date" min="1800-01-01" max="2100-12-31" required>`)}${field(lab[2], lab[3], `<input name="time" type="time" step="1"${kind === "nama" ? " required" : ""}>`)}</div>
-  ${field(lab[4], lab[5], `<input name="place" maxlength="120" ${ph("Type a city, town or village", "नगर, कस्बा या गाँव लिखें")}><div class="kplaces" data-kplaces hidden></div>`, "kplace")}
+  ${field(lab[4], lab[5], `<input type="text" name="place" maxlength="120" ${ph("Type a city, town or village", "नगर, कस्बा या गाँव लिखें")}>`, "kplace")}<div class="kplaces" data-kplaces hidden></div>
   <p class="kgeo" data-kgeo></p>
   <details class="kmore"><summary>${L("More options", "और विकल्प")}</summary>
-    <div class="krow">${field("Latitude", "अक्षांश", `<input name="lat" inputmode="decimal" ${ph("28.6139 (north +)", "२८.६१३९ (उत्तर +)")}>`)}${field("Longitude", "देशान्तर", `<input name="lon" inputmode="decimal" ${ph("77.2090 (east +)", "७७.२०९० (पूर्व +)")}>`)}</div>
-    <div class="krow">${field("Time zone", "समय-क्षेत्र", `<input name="tz" ${ph("Asia/Kolkata", "एशिया/कोलकाता")}>`)}${field("UTC offset", "यूटीसी अन्तर", `<input name="off" ${ph("Automatic", "स्वतः")}>`)}</div>
+    <div class="krow">${field("Latitude", "अक्षांश", `<input type="text" name="lat" inputmode="decimal" ${ph("28.6139 (north +)", "२८.६१३९ (उत्तर +)")}>`)}${field("Longitude", "देशान्तर", `<input type="text" name="lon" inputmode="decimal" ${ph("77.2090 (east +)", "७७.२०९० (पूर्व +)")}>`)}</div>
+    <div class="krow">${field("Time zone", "समय-क्षेत्र", `<input type="text" name="tz" ${ph("Asia/Kolkata", "एशिया/कोलकाता")}>`)}${field("UTC offset", "यूटीसी अन्तर", `<input type="text" name="off" ${ph("Automatic", "स्वतः")}>`)}</div>
     <p class="small muted">${L("Leave the offset empty to take it from the time zone, including India’s older clock times. Type it in, for example +05:30, only if you know the time was noted by another clock.", "अन्तर खाली छोड़ें तो वह समय-क्षेत्र से लिया जाएगा, भारत के पुराने समय सहित। केवल तभी लिखें (जैसे +05:30) जब पता हो कि समय किसी और घड़ी से लिखा गया था।")}</p>
   </details>
   <input type="hidden" name="node" value="mean">
@@ -208,7 +208,7 @@ ${CHECK.replace("<details", "<details data-for=\"janma\"")}
     ["Swati", "स्वाति"], ["Vishakha", "विशाखा"], ["Anuradha", "अनुराधा"], ["Jyeshtha", "ज्येष्ठा"], ["Mula", "मूल"], ["Purva Ashadha", "पूर्वाषाढ़ा"], ["Uttara Ashadha", "उत्तराषाढ़ा"],
     ["Shravana", "श्रवण"], ["Dhanishta", "धनिष्ठा"], ["Shatabhisha", "शतभिषा"], ["Purva Bhadrapada", "पूर्वभाद्रपद"], ["Uttara Bhadrapada", "उत्तरभाद्रपद"], ["Revati", "रेवती"]];
   const RASHI = [["Mesha", "मेष"], ["Vrishabha", "वृषभ"], ["Mithuna", "मिथुन"], ["Karka", "कर्क"], ["Simha", "सिंह"], ["Kanya", "कन्या"], ["Tula", "तुला"], ["Vrishchika", "वृश्चिक"], ["Dhanu", "धनु"], ["Makara", "मकर"], ["Kumbha", "कुम्भ"], ["Meena", "मीन"]];
-  const table = NAMA ? `<div class="sk-tablewrap"><table class="sk-table sk-nama"><thead><tr><th>${L("Nakshatra", "नक्षत्र")}</th>${[1, 2, 3, 4].map((p) => `<th>${L(`Pada ${p}`, `${p} चरण`)}</th>`).join("")}</tr></thead><tbody>${NAKS.map((n, i) => {
+  const table = NAMA ? `<div class="sk-tablewrap"><table class="sk-table sk-nama"><thead><tr><th scope="col">${L("Nakshatra", "नक्षत्र")}</th>${[1, 2, 3, 4].map((p) => `<th scope="col">${L(`Pada ${p}`, `${p} चरण`)}</th>`).join("")}</tr></thead><tbody>${NAKS.map((n, i) => {
     const s = NAMA.syllables(i);
     return `<tr id="nk-${i}"><td><b>${L(esc(n[0]), esc(n[1]))}</b></td>${s.map((x, p) => `<td><span lang="sa" class="sk-sy">${esc(x.d)}</span> <span class="l-en sk-r">${esc(x.r)}</span><small>${L(esc(RASHI[NAMA.rashiOf(i, p + 1)][0]), esc(RASHI[NAMA.rashiOf(i, p + 1)][1]))}</small></td>`).join("")}</tr>`;
   }).join("")}</tbody></table></div>

@@ -159,7 +159,7 @@
         <td class="mpts"><b>${pts(k.score)}</b><span class="mmini"><span style="width:${(k.score / k.max * 100).toFixed(0)}%"></span></span></td></tr>
         <tr class="mwhy"><td colspan="4">${why(k)}</td></tr>`; };
     const table = `<section class="ksec"><h2>${Lh("The eight kootas", "अष्टकूट")}</h2><div class="tscroll"><table class="ktable mtable">
-      <thead><tr><th>${Lh("Koota", "कूट")}</th><th>${esc(na)}</th><th>${esc(nb)}</th><th>${Lh("Points", "गुण")}</th></tr></thead>
+      <thead><tr><th scope="col">${Lh("Koota", "कूट")}</th><th scope="col">${esc(na)}</th><th scope="col">${esc(nb)}</th><th scope="col">${Lh("Points", "गुण")}</th></tr></thead>
       <tbody>${m.kootas.map(row).join("")}</tbody>
       <tfoot><tr><th scope="row">${Lh("Total", "योग")}</th><td></td><td></td><td class="mpts"><b>${pts(total)}</b> / ${Nn(36)}</td></tr></tfoot></table></div></section>`;
 

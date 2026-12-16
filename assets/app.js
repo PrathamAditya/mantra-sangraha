@@ -540,7 +540,7 @@
     if (!ytd) return;
     $("[data-yt-title]", ytd).textContent = label || "";
     $("[data-yt-dslot]", ytd).innerHTML = ytFrame(ids);
-    $("[data-yt-open]", ytd).href = ids.length > 1 ? "https://www.youtube.com/watch_videos?video_ids=" + ids.join(",") : "https://www.youtube.com/watch?v=" + ids[0];
+    const openA = $("[data-yt-open]", ytd); openA.href = ids.length > 1 ? "https://www.youtube.com/watch_videos?video_ids=" + ids.join(",") : "https://www.youtube.com/watch?v=" + ids[0]; openA.target = "_blank"; openA.rel = "noopener";
     ytd.showModal();
   }
   if (ytd) {

@@ -255,7 +255,7 @@
 <div class="ml-stage" data-ml="stage">
   <button type="button" class="ml-tap" data-ml="tap" aria-label="${esc(T("Count a bead", "एक मनका गिनें"))}" aria-describedby="${this.uid}-now ${this.uid}-how">
     <span class="ml-art" data-ml="art"></span>
-    <span class="ml-mid" aria-hidden="true"><span class="ml-cm" data-ml="cmala"></span><span class="ml-cn" data-ml="cn">0</span><span class="ml-co">${Lh("of 108", "१०८ में से")}</span></span>
+    <span class="ml-mid" aria-hidden="true"><span class="ml-cm" data-ml="cmala"></span> <span class="ml-cn" data-ml="cn">0</span> <span class="ml-co">${Lh("of 108", "१०८ में से")}</span></span>
   </button>
   <p class="ml-msg" data-ml="msg" aria-hidden="true"></p>
   <p class="ml-vh" id="${this.uid}-now" data-ml="now"></p>
@@ -550,6 +550,8 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     this.q("now").textContent = T(`Bead ${S0.k} of 108, mala ${S0.malas + (S0.k === MALA ? 0 : 1)}.`, `माला ${devNum(S0.malas + (S0.k === MALA ? 0 : 1))}, १०८ में से ${devNum(S0.k)} मनके।`);
     this.q("undo").disabled = S0.n <= 0;
     this.q("cmala").textContent = T(`mala ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`, `माला ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`);
+    const tapBtn = this.q("tap");
+    if (tapBtn) tapBtn.setAttribute("aria-label", `${T("Count a bead", "एक मनका गिनें")}: ${T(`mala ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`, `माला ${N(S0.malas + (S0.k === MALA ? 0 : 1))}`)} ${N(S0.k)} ${T("of 108", "१०८ में से")}`);
     const tt = todayOf(this.id), ta = todayAll();
     this.q("today").innerHTML = `<b>${N(ta)}</b><small>${tt !== ta ? esc(T(`${N(tt)} of this mantra`, `इस मन्त्र के ${N(tt)}`)) : esc(T(ta === 1 ? "repetition" : "repetitions", "जप"))}</small>`;
     this.q("total").innerHTML = `<b>${N(S0.n)}</b><small>${esc(T(`${N(S0.malas)} ${S0.malas === 1 ? "mala" : "malas"} done`, `${N(S0.malas)} माला पूरी`))}</small>`;

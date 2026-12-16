@@ -1016,3 +1016,6 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .cr-row p { margin: 2px 0; font-size: .86rem; overflow-wrap: anywhere; }
 .cr-meta, .cr-by { color: var(--muted); }
 .cr-intro { max-width: 52rem; }
+/* the magnifier is the search form's submit button */
+.search .sgo { border: 0; background: none; color: inherit; padding: 0; display: inline-flex; align-items: center; cursor: pointer; }
+.search .sgo:hover { color: var(--accent); }
