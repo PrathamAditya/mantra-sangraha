@@ -247,7 +247,10 @@
         const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
         const txt = title + "\n\n" + $$(".vx", rw).map((x) => x.innerText).join("\n\n") + "\n\nMantra Sangraha";
         toast((await copyText(txt)) ? T("Copied", "कॉपी हुआ") : "…");
-      } else if (act === "share") share(rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")], "", location.origin + location.pathname);
+      } else if (act === "share") {
+        const cur = $(".verse.cur");
+        share(rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")], "", location.origin + location.pathname + (cur ? "#" + cur.id : ""));
+      }
       else if (act === "print") window.print();
       else if (act === "done") {
         paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();

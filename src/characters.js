@@ -79,7 +79,13 @@ window.CHARACTERS = [
          hi: "सबसे छोटे पाण्डव, माद्री के पुत्र, नकुल के यमज, कुन्ती द्वारा पाले गए। वे महाकाव्य में विवेक और भविष्य के संकेत पढ़ने की विद्या के लिए जाने जाते हैं।" } },
   { id: "draupadi", en: "Draupadi", hi: "द्रौपदी", epic: "mahabharata", x: 420, y: 545,
     d: { en: "Daughter of King Drupada of Panchala, born from a sacrifice, and wife of the five Pandavas. Her humiliation in the Kaurava court and her vow are among the causes the epic gives for the Kurukshetra war.",
-         hi: "पाञ्चाल देश के राजा द्रुपद की पुत्री, यज्ञ से उत्पन्न, और पाँचों पाण्डवों की पत्नी। कौरव-सभा में उनका अपमान और उनकी प्रतिज्ञा उन कारणों में है जो महाकाव्य कुरुक्षेत्र युद्ध के लिए देता है।" } }
+         hi: "पाञ्चाल देश के राजा द्रुपद की पुत्री, यज्ञ से उत्पन्न, और पाँचों पाण्डवों की पत्नी। कौरव-सभा में उनका अपमान और उनकी प्रतिज्ञा उन कारणों में है जो महाकाव्य कुरुक्षेत्र युद्ध के लिए देता है।" } },
+  { id: "dhritarashtra", en: "Dhritarashtra", hi: "धृतराष्ट्र", epic: "mahabharata", x: 735, y: 330,
+    d: { en: "The blind king of Hastinapura, father of the hundred Kauravas and of Duryodhana. The Bhagavad Gita opens with his question to Sanjaya, asking what the two armies did on the field.",
+         hi: "हस्तिनापुर के अंधे राजा, सौ कौरवों और दुर्योधन के पिता। भगवद्गीता उनके उस प्रश्न से आरम्भ होती है जो उन्होंने संजय से पूछा: युद्धभूमि में दोनों पक्षों ने क्या किया।" } },
+  { id: "sanjaya", en: "Sanjaya", hi: "संजय", epic: "mahabharata", x: 735, y: 250,
+    d: { en: "Dhritarashtra's minister, who reports the war to the blind king. The whole of the Gita reaches us through him, and at its end he says that by Vyasa's grace he heard this supreme secret (18.75).",
+         hi: "धृतराष्ट्र के मन्त्री, जो अंधे राजा को युद्ध का वर्णन सुनाते हैं। पूरी गीता उन्हीं से हम तक पहुँचती है, और उसके अन्त में वे कहते हैं कि व्यास की कृपा से उन्होंने यह परम रहस्य सुना (१८.७५)।" } }
 ];
 /* a = first character, b = second. t: parent (b is a's parent) | spouse | sibling |
    guru (b is a's guru) | devotee (b is a's deity) | avatar (b is a's deity as avatar) |
@@ -98,5 +104,6 @@ window.CHAR_EDGES = [
   { a: "arjuna", b: "drona", t: "guru" }, { a: "bhima", b: "drona", t: "guru" }, { a: "yudhishthira", b: "drona", t: "guru" }, { a: "duryodhana", b: "drona", t: "guru" },
   { a: "arjuna", b: "krishna", t: "guru" }, { a: "karna", b: "arjuna", t: "enemy" },
   { a: "duryodhana", b: "yudhishthira", t: "enemy" }, { a: "duryodhana", b: "bhima", t: "enemy" },
-  { a: "yudhishthira", b: "bhishma", t: "elder" }, { a: "duryodhana", b: "bhishma", t: "elder" }
+  { a: "yudhishthira", b: "bhishma", t: "elder" }, { a: "duryodhana", b: "bhishma", t: "elder" },
+  { a: "duryodhana", b: "dhritarashtra", t: "parent" }, { a: "sanjaya", b: "dhritarashtra", t: "helped" }
 ];

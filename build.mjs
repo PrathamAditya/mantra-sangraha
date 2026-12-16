@@ -222,6 +222,16 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t)}</title>
 <meta name="description" content="${esc(clampDesc(desc || "Today’s panchang, mantras, chalisas, aartis, stotras, the complete Bhagavad Gita, Upanishads and bhajans, in Sanskrit and Hindi with English. No ads, no cookies."))}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mantra Sangraha">
+<meta property="og:title" content="${esc(title ? title.en : "Mantra Sangraha")}">
+<meta property="og:description" content="${esc(clampDesc(desc || "Hindu prayers, the Gita, vrat and festival dates, in English and Hindi. No ads."))}">
+<meta property="og:url" content="${SITE}${p}">
+<meta property="og:image" content="${SITE}/icons/icon-512.png">
+<meta property="og:image:alt" content="Mantra Sangraha">
+<meta property="og:locale" content="en_IN">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta name="twitter:card" content="summary">
 ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
 `}<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1119" media="(prefers-color-scheme: dark)">
