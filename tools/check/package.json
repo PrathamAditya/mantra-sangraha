@@ -1,0 +1,16 @@
+{
+  "name": "mantra-sangraha-checks",
+  "private": true,
+  "type": "module",
+  "description": "Optional local checks for the built site: page errors and overflow, axe accessibility, HTML link/alt audit.",
+  "scripts": {
+    "check": "node page-check.mjs",
+    "axe": "node axe-check.mjs",
+    "audit": "node html-audit.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "html-validate": "^9.0.0",
+    "playwright-core": "^1.50.0"
+  }
+}

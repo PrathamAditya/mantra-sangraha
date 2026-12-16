@@ -91,7 +91,8 @@ Gotchas:
 ## How changes are checked
 No test suite in the repo. Changes are verified with headless Chrome (playwright-core) scripts that load every page at
 1280px and 360–390px, in English and Hindi, light and dark, and assert: HTTP 200, no JS errors, no horizontal scroll;
-then screenshots are reviewed by eye. Kundli numbers were checked against Swiss Ephemeris (pyswisseph) on 120 random
+then screenshots are reviewed by eye. The scripts now live in `tools/check/` (`page-check.mjs`, `axe-check.mjs`,
+`html-audit.mjs`; see its README; they need `npm install` there once). Kundli numbers were checked against Swiss Ephemeris (pyswisseph) on 120 random
 charts 1850–2090: planets within 12″, Moon 47″, Lagna 2″; Saturn ingresses within about 2 hours. Repeat that kind of
 check for any engine change.
 

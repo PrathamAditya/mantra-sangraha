@@ -86,9 +86,11 @@ window.GITA_TOPICS = [
   { id: "anger", t: { en: "Anger", hi: "क्रोध" }, v: [[2, 62], [2, 63], [3, 37], [5, 26], [16, 21]] },
   { id: "worry", t: { en: "Worry and restlessness", hi: "चिन्ता और बेचैनी" }, v: [[2, 56], [12, 7], [6, 35], [18, 58]] },
   { id: "mind", t: { en: "A mind that will not sit still", hi: "मन जो टिकता नहीं" }, v: [[2, 60], [6, 5], [6, 34], [6, 35]] },
+  { id: "family", t: { en: "Home and family", hi: "घर और परिवार" }, v: [[1, 28], [3, 20], [3, 21]] },
   { id: "death", t: { en: "Death and dying", hi: "मृत्यु" }, v: [[2, 13], [2, 20], [2, 22], [8, 6], [2, 27]] },
   { id: "devotion", t: { en: "Devotion", hi: "भक्ति" }, v: [[9, 22], [9, 26], [9, 34], [12, 2], [12, 13], [18, 65], [18, 66]] },
   { id: "work", t: { en: "Work and duty", hi: "कर्म और कर्तव्य" }, v: [[2, 47], [2, 48], [3, 8], [3, 19], [3, 35], [18, 46]] },
+  { id: "success", t: { en: "Success and failure", hi: "सफलता और असफलता" }, v: [[2, 38], [2, 48], [2, 50]] },
   { id: "doubt", t: { en: "Doubt", hi: "संशय" }, v: [[4, 39], [4, 40]] },
   { id: "peace", t: { en: "Peace", hi: "शान्ति" }, v: [[2, 70], [5, 24], [6, 15], [12, 12]] },
   { id: "knowledge", t: { en: "Knowledge", hi: "ज्ञान" }, v: [[4, 34], [4, 38], [13, 2], [18, 20]] },
@@ -98,6 +100,7 @@ window.GITA_TOPICS = [
   { id: "time", t: { en: "Time", hi: "काल" }, v: [[11, 32], [10, 33], [9, 7]] },
   { id: "people", t: { en: "Difficult people", hi: "कठिन लोग" }, v: [[6, 5], [12, 13], [12, 15], [5, 18]] },
   { id: "meditation", t: { en: "Meditation", hi: "ध्यान" }, v: [[6, 11], [6, 19], [6, 25], [6, 26]] },
+  { id: "rest", t: { en: "Rest and sleep", hi: "विश्राम और नींद" }, v: [[6, 16], [6, 17]] },
   { id: "start", t: { en: "Where to start", hi: "कहाँ से शुरू करें" }, v: [[2, 40], [4, 38], [6, 35], [12, 12]] }
 ];
 
