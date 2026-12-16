@@ -101,7 +101,7 @@
       const moon = isFull(x) ? `<span class="cl-moon full" title="Purnima"></span>` : isNew(x) ? `<span class="cl-moon new" title="Amavasya"></span>` : "";
       const reg = SYS.map((s) => (x.r[s] ? `<span class="cl-only cl-only-${s} cl-rg${x.r[s][1] === 1 ? " cl-rg1" : ""}">${solarL(s, x.r[s][0], N)} ${Lh(x.r[s][1], x.r[s][1])}</span>` : "")).join("");
       cells += `<td class="cl-c${k ? " cl-k" : ""}${x.wd === 0 ? " cl-su" : ""}" id="d${x.d}" data-d="${ymd(D.y, D.m, x.d)}"><div class="cl-in">`
-        + `<a class="cl-dn" href="/panchang/?d=${ymd(D.y, D.m, x.d)}" aria-label="${x.d} ${MON[D.m - 1][0]} ${D.y}, panchang">${Lh(x.d, x.d)}</a><span class="cl-wd">${Lh(WDS[x.wd][0], WDS[x.wd][1])}</span>${moon}`
+        + `<a class="cl-dn" href="/panchang/?d=${ymd(D.y, D.m, x.d)}" aria-label="${x.d} ${devNum(x.d)} ${MON[D.m - 1][0]} ${D.y}, panchang">${Lh(x.d, x.d)}</a><span class="cl-wd">${Lh(WDS[x.wd][0], WDS[x.wd][1])}</span>${moon}`
         + `<span class="cl-tt">${tithiShort(x.t)}${x.sk ? ` <span class="cl-sk">+ ${tithiShort(x.sk)}</span>` : ""}</span>`
         + (newP && x.mp >= 0 ? `<span class="cl-only cl-only-purnimanta cl-mt">${masaL(x.mp, N)}</span>` : "")
         + (newA && x.ma >= 0 ? `<span class="cl-only cl-only-amanta cl-mt">${masaL(x.ma, N)}</span>` : "") + reg
@@ -142,7 +142,7 @@
       const AB = { tamil: "ta", malayalam: "ma", bengali: "be", odia: "od" };
       let cr = `e ${x.d}` + (x.t === 15 || x.t === 30 ? "" : ` t ${x.t <= 15 ? x.t : x.t - 15}`), r1 = x.t === 15 || x.t === 30 ? " cl-nt" : "";
       for (const s of SYS) if (x.r[s]) { cr += ` ${AB[s]} ${x.r[s][1]}`; if (x.r[s][1] === 1) r1 += " r1-" + AB[s]; }
-      cells += `<td class="${cls}${r1}" style="counter-reset:${cr}"><a href="${url.month(D.y, D.m)}#d${x.d}"><b></b><i></i></a></td>`;
+      cells += `<td class="${cls}${r1}" style="counter-reset:${cr}"><a href="${url.month(D.y, D.m)}#d${x.d}" aria-label="${x.d} ${MON[D.m - 1][0]} ${D.y}"><b></b><i></i></a></td>`;
       if ((first + i) % 7 === 6 && i < D.days.length - 1) cells += "</tr><tr>";
     });
     const fest = [];
@@ -168,7 +168,7 @@
     const months = [];
     for (const r of runs) { const last = months[months.length - 1]; if (last && last.c === r.c && !last.p[r.p]) { last.p[r.p] = r; last.ev = last.ev.concat(r.ev || []); } else months.push({ c: r.c, p: { [r.p]: r }, ev: (r.ev || []).slice() }); }
     const order = rk === "amanta" ? ["S", "K"] : ["K", "S"];
-    const cell = (q) => (q ? q.map((z) => `<a class="${z.f ? "cl-hf" : z.e ? "cl-he" : ""}" href="${url.month(z.y, z.m)}#d${z.d}">${Lh(`${z.d} ${MON[z.m - 1][0].slice(0, 3)}`, `${z.d} ${MON[z.m - 1][1]}`)}</a>`).join("") : "");
+    const cell = (q) => (q ? q.map((z) => `<a class="${z.f ? "cl-hf" : z.e ? "cl-he" : ""}" href="${url.month(z.y, z.m)}#d${z.d}" aria-label="${z.d} ${MON[z.m - 1][0]} ${z.y}">${Lh(`${z.d} ${MON[z.m - 1][0].slice(0, 3)}`, `${z.d} ${MON[z.m - 1][1]}`)}</a>`).join("") : "");
     const head = `<tr><th scope="col"></th>${Array.from({ length: 15 }, (_, i) => `<th scope="col">${i === 14 ? Lh("15", "१५") : Lh(i + 1, i + 1)}</th>`).join("")}</tr>`;
     return months.filter((M) => M.c >= 0).map((M) => {
       const rows = order.filter((p) => M.p[p]).map((p) => `<tr><th scope="row">${p === "S" ? Lh("Shukla", "शुक्ल") : Lh("Krishna", "कृष्ण")}</th>${Array.from({ length: 15 }, (_, i) => `<td>${cell(M.p[p].t[i + 1])}</td>`).join("")}</tr>`).join("");
@@ -211,7 +211,7 @@
         let h = "";
         if (mode === "purnimanta" || mode === "amanta") h = g === "" || +g < 0 ? "" : masaL(+g, N);
         else if (g) { const [i, yr] = g.split("|").map(Number), era = N.solar[mode].era; h = `${solarL(mode, i, N)} <small>${Lh(esc(era[0]) + " " + yr, esc(era[1]) + " " + yr)}</small>`; }
-        html += `<li class="cl-gh" role="presentation"><h3>${h}</h3></li>`;
+        html += `<li class="cl-gh"><h3>${h}</h3></li>`;
       }
       html += li.outerHTML;
     }

@@ -28,7 +28,7 @@ export default function (H) {
   function verses(t, { title = true, id } = {}) {
     if (!t) return "";
     return `<section class="tr-text"${id ? ` id="${id}"` : ""}>
-  ${title ? `<h3 class="tr-text-h">${Lo(t.t)}</h3>` : ""}
+  ${title ? `<h2 class="tr-text-h">${Lo(t.t)}</h2>` : ""}
   <ol class="tr-verses">${t.v.map((v) => `<li><p class="sa" lang="sa">${nl(keep(v.x))}</p><p class="rom">${nl(translit(v.x, "sa"))}</p><p class="tr-tr">${Lo(v.tr)}${v.n ? ` <span class="tr-vn">(${num(v.n)})</span>` : ""}</p></li>`).join("")}</ol>
   ${srcLine(t.src, t.url)}${t.note ? `<p class="tr-note">${Lo(t.note)}</p>` : ""}
 </section>`;

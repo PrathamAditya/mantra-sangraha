@@ -119,7 +119,7 @@ ${method}
       const D = MD(y, m);
       for (const x of D.days) for (const e of x.ev) {
         if (!CV.yearFilter(e)) continue;
-        if (x.mp !== cur) { cur = x.mp; html += `<li class="cl-gh" role="presentation"><h3>${CV.masaL(x.mp, N)}</h3></li>`; }
+        if (x.mp !== cur) { cur = x.mp; html += `<li class="cl-gh"><h3>${CV.masaL(x.mp, N)}</h3></li>`; }
         html += CV.listItems({ y, m, days: [{ ...x, ev: [e] }] });
       }
     }

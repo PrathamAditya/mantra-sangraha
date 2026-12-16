@@ -25,7 +25,7 @@ const AUDIO = path.join(ROOT, "audio");
 const ANY_AUDIO_FN = () => GITA_TEXT.some((ch) => hasAudio(ch.n));
 const hasAudio = (ch) => fs.existsSync(path.join(AUDIO, "gita", `${ch}.mp3`)) && fs.existsSync(path.join(AUDIO, "gita", `${ch}.json`));
 const VID = W.VIDEOS || {};
-const { GODS, TAGS, TYPES, MANTRAS, TEXTS, VIDHI, WEEK, GITA_TEXT, VEDA_TEXTS, GOD_PROFILES, GITA_META, GITA_FAMOUS, BOOKS, FESTIVALS, MONTHLY, BHAJANS, TAG_KW } = W;
+const { GODS, TAGS, TYPES, MANTRAS, TEXTS, VIDHI, WEEK, GITA_TEXT, VEDA_TEXTS, GOD_PROFILES, GITA_META, GITA_FAMOUS, GITA_TOPICS, BOOKS, FESTIVALS, MONTHLY, BHAJANS, TAG_KW } = W;
 const VERSION = "v4-" + new Date().toISOString().slice(0, 16).replace(/[-:]/g, "");
 
 /* ---------------- data model ---------------- */
@@ -236,7 +236,7 @@ ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
 <a class="skip" href="#main">${L("Skip to content", "मुख्य सामग्री पर जाएँ")}</a>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/" aria-label="Mantra Sangraha, today"><span class="seal" aria-hidden="true">ॐ</span><b>${L("Mantra Sangraha", "मन्त्र संग्रह")}</b></a>
+    <a class="brand" href="/"><span class="seal" aria-hidden="true">ॐ</span><b>${L("Mantra Sangraha", "मन्त्र संग्रह")}</b></a>
     <nav class="mainnav" aria-label="Main sections">${nav}</nav>
     <div class="tools">
       <a class="icon" href="/search/" aria-label="Search" title="Search">${ICON.search}</a>
@@ -244,7 +244,7 @@ ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
       <a class="acct xwide-only" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a>
       <div class="seg" role="group" aria-label="Language"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="hi" lang="hi">हिं</button></div>
       <button id="theme" class="icon xwide-only" type="button" aria-label="Light or dark" title="Light or dark">${ICON.theme}</button>
-      <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="All sections">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
+      <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="Menu / मेन्यू">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
       <a class="givebtn" href="/about/#contribute">${L("Contribute", "सहयोग")}</a>
     </div>
   </div>
@@ -296,7 +296,7 @@ function ytBlock(id, q) {
   const v = VID[id];
   if (!v) return `<p class="yt-links solo"><a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Search for a recording on YouTube", "यूट्यूब पर रिकॉर्डिंग खोजें")}</a></p>`;
   return `<section class="yt" aria-label="Listen">
-  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}" aria-label="Play video"><span class="yt-btn">▶</span><span class="yt-info"><b>${ytTitle(id, v)}</b><small><span class="l-en">${esc(v.c)}${v.d ? " · " : ""}</span>${v.d ? L(esc(v.d), devNum(v.d)) : ""}</small></span></button></div>
+  <div class="yt-frame" data-yt-slot><button type="button" class="yt-play" data-yt-play="${v.v}"><span class="yt-btn" aria-hidden="true">▶</span><span class="yt-info"><b>${ytTitle(id, v)}</b><small><span class="l-en">${esc(v.c)}${v.d ? " · " : ""}</span>${v.d ? L(esc(v.d), devNum(v.d)) : ""}</small></span></button></div>
   <p class="yt-links"><a href="${ytWatch(v.v)}" target="_blank" rel="noopener">${L("Open on YouTube", "यूट्यूब पर खोलें")}</a> · <a href="${ytSearch(q)}" target="_blank" rel="noopener">${L("Other recordings", "अन्य रिकॉर्डिंग")}</a></p>
 </section>`;
 }
@@ -351,7 +351,7 @@ function creditBlock(t) {
   const c = t.credit; if (!c) return "";
   const row = (lab, html) => html ? `<dt>${lab}</dt><dd>${html}</dd>` : "";
   const list = (xs, withLic) => xs && xs.length ? `<ul>${xs.map((e) => `<li>${crSrc(e, withLic)}</li>`).join("")}</ul>` : "";
-  return `<div class="r-credit"><h3>${L("Credits", "श्रेय")}</h3><dl>
+  return `<div class="r-credit"><h2>${L("Credits", "श्रेय")}</h2><dl>
     ${row(L("Composer", "रचयिता"), c.author ? Lo(c.author) : L("anonymous, traditional", "अज्ञात, परम्परागत"))}
     ${row(L("Text taken from", "पाठ यहाँ से लिया"), list(c.text, true))}
     ${row(L("Also read to check", "जाँच के लिए भी पढ़ा"), list(c.checked, false))}
@@ -398,8 +398,8 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
 function readerTools(id, isAarti) {
   return `<div class="rtools" id="rtools">
   <button type="button" class="tbtn pm-open" data-r="paath" aria-haspopup="dialog">${ICON.paath}${L("Paath mode", "पाठ मोड")}</button>
-  <button type="button" class="tbtn" data-r="smaller" aria-label="Smaller text">${L("A−", "अ−")}</button>
-  <button type="button" class="tbtn" data-r="bigger" aria-label="Larger text">${L("A+", "अ+")}</button>
+  <button type="button" class="tbtn" data-r="smaller">${L("A−", "अ−")}<span class="vh">${L("smaller text", "छोटा अक्षर")}</span></button>
+  <button type="button" class="tbtn" data-r="bigger">${L("A+", "अ+")}<span class="vh">${L("larger text", "बड़ा अक्षर")}</span></button>
   <button type="button" class="tbtn" data-r="auto">${L("Scroll", "स्क्रॉल")}</button>
   <span class="sep" aria-hidden="true"></span>
   <button type="button" class="tbtn" data-r="copy">${L("Copy", "कॉपी")}</button>
@@ -409,7 +409,9 @@ function readerTools(id, isAarti) {
   <label class="rtoggle l-en"><input type="checkbox" data-roman> Roman</label>
 </div>`;
 }
-function readerEnd(id) {
+function readerEnd(id, path, title) {
+  const subject = encodeURIComponent("Mantra Sangraha: correction in " + title.en);
+  const body = encodeURIComponent(`Page: ${SITE}${path}\nText: ${title.en} / ${title.hi} (${id})\n\nWhat is wrong (verse number if you know it):\n\nWhat should it be:\n`);
   return `<div class="r-end" data-paath="${id}">
   <button type="button" class="done-btn" data-r="done">${L("Mark as read", "पाठ पूरा हुआ")}</button>
   <p class="meta" data-r-count></p>
@@ -417,6 +419,7 @@ function readerEnd(id) {
     <select data-r-goal><option value="0">—</option><option>11</option><option>21</option><option>40</option><option>108</option></select></label>
     <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" data-r-ring/></svg>
     <span class="meta" data-r-goaltext></span></div>
+  <p class="r-fix"><a href="mailto:prathamadityasalhotra@gmail.com?subject=${subject}&amp;body=${body}">${L("A word wrong, a verse missing? Tell me", "कोई शब्द गलत, कोई श्लोक छूटा? मुझे बताइए")}</a></p>
 </div>`;
 }
 
@@ -524,6 +527,7 @@ function listing(kind, items, cardFn) {
     <div class="row"><span class="lbl">${L("God", "देवता")}</span><div class="chips">${chips}</div></div>${tags}
   </div>
   <div class="bar"><span data-count-shown></span>${kind === "mantra" ? `<label class="toggle l-en"><input type="checkbox" data-roman> Show roman letters</label>` : ""}</div>
+  <h2 class="vh">${L("All " + KINDS[kind].pl.en.toLowerCase(), "सभी " + KINDS[kind].pl.hi)}</h2>
   <div class="grid" data-list>${items.map(cardFn).join("\n")}</div>
   <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a></p>
 </div>
@@ -579,7 +583,7 @@ for (const t of ALL) {
   ${readerTools(t.id, t.kind === "aarti")}
   ${t.v.some((v) => v.h) ? `<nav class="gr-toc" aria-label="Sections"><h2>${L("Sections", "प्रसंग")}</h2><ol>${t.v.map((v, i) => v.h ? `<li><a href="#s${i + 1}">${Lo(v.h)}</a></li>` : "").join("")}</ol></nav>` : ""}
   <ol class="verses">${versesHTML(t.v, t.lang, { refrain: t.refrain, kind: t.kind })}</ol>
-  ${readerEnd(t.id)}
+  ${readerEnd(t.id, url.text(t.id), t.t)}
   <nav class="prevnext">${prev ? `<a href="${url.text(prev.id)}"><small>${L("← Previous", "← पिछला")}</small>${Lo(prev.t)}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.text(next.id)}"><small>${L("Next →", "अगला →")}</small>${Lo(next.t)}</a>` : ""}</nav>
   ${more.length ? `<section><h2 class="sec-title">${L("More for", "और पाठ:")} ${Lo(GODS[t.god])}</h2><div class="grid small">${more.map((x) => textCard(x, { noAbout: true })).join("")}</div></section>` : ""}
 </article>
@@ -629,6 +633,9 @@ for (const t of ALL) {
 }
 
 /* ---- Gita ---- */
+const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title">${L("By what you feel", "मन की स्थिति से")}</h2>
+<p class="muted">${L("Short lists of verses for a mood or a moment, from across the eighteen chapters. Each verse opens its chapter at that verse, with the Hindi meaning beside it.", "मन की किसी स्थिति या अवसर के लिए अठारह अध्यायों से चुने श्लोक। हर श्लोक अपने अध्याय में उसी श्लोक पर खुलता है, साथ में हिन्दी अर्थ।")}</p>
+<div class="gtopics">${GITA_TOPICS.map((tp) => `<details class="gtopic"><summary><b>${Lo(tp.t)}</b><span class="gtn">${Ln(tp.v.length)}</span></summary><ul>${tp.v.map(([c, n]) => { const v = GITA_TEXT[c - 1].v[n - 1]; const line = v.x.split("\n")[0]; const cut = line.length > 56 ? line.slice(0, 56).replace(/\s+\S*$/, "") + " …" : line; return `<li><a href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span> <span class="sa small" lang="sa">${nl(cut)}</span></a></li>`; }).join("")}</ul></details>`).join("")}</div></section>`;
 {
   page({ path: "/gita/", title: { en: "Shrimad Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, active: "/gita/", theme: ["#1e3a8a", "#f59e0b"], body: `
 <div class="wrap">${crumbs([[null, { en: "Gita", hi: "गीता" }]])}
@@ -636,7 +643,7 @@ for (const t of ALL) {
 <p class="gita-intro">${L("On the battlefield of Kurukshetra, Krishna answers Arjuna’s despair with the whole of yoga: action, knowledge, meditation and devotion. Every verse is given in Sanskrit with its Hindi meaning from Lokmanya Tilak’s Gita Rahasya (Hindi translation by Madhavrao Sapre, 1917)." + (ANY_AUDIO_FN() ? " Each chapter can also be heard verse by verse." : ""), "कुरुक्षेत्र की रणभूमि में श्रीकृष्ण अर्जुन के विषाद का उत्तर सम्पूर्ण योग से देते हैं: कर्म, ज्ञान, ध्यान और भक्ति। हर श्लोक संस्कृत में है, साथ में लोकमान्य तिलक के गीतारहस्य से हिन्दी अर्थ (हिन्दी अनुवाद माधवराव सप्रे, १९१७)।" + (ANY_AUDIO_FN() ? " हर अध्याय श्लोक-दर-श्लोक सुना भी जा सकता है।" : ""))}</p>
 <div class="gplans" data-sadhana-plans><p class="eyebrow">${L("Read the Gita as a daily practice", "गीता का नित्य पाठ")}</p><div class="pills">${["plan-18", "plan-30", "plan-700"].map((x) => `<button type="button" class="btn" data-sadhana-add='{"kind":"gita","id":"${x}"}'></button>`).join("")}</div></div>
 <ol class="chapters">${GITA_TEXT.map((c, i) => `<li><a href="${url.gita(c.n)}"><span class="chn">${Lp(c.n)}</span><span><b>${Lo(GITA_META[i])}</b><small lang="sa">${esc(c.name)} · ${L(`${c.v.length} verses`, `${devNum(c.v.length)} श्लोक`)}</small><p>${Lo(GITA_META[i].s)}</p></span></a></li>`).join("")}</ol>
-<section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section></div>` });
+<section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section>${gitaTopicIndex()}</div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
     page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: [...(hasAudio(c.n) ? ["/assets/gita-audio.js"] : []), ...MALA_JS], body: `
@@ -652,7 +659,7 @@ for (const t of ALL) {
   ${readerTools("gita-" + c.n, false)}
   ${GITA_HI ? `<label class="rtoggle ghi-toggle"><input type="checkbox" data-ghi checked> ${L("Hindi meaning", "हिन्दी अर्थ")}</label>` : ""}
   <ol class="verses">${versesHTML(c.v, "sa", { gita: c.n })}</ol>
-  ${readerEnd("gita-" + c.n)}
+  ${readerEnd("gita-" + c.n, url.gita(c.n), { en: `Bhagavad Gita, chapter ${c.n}`, hi: `श्रीमद्भगवद्गीता, अध्याय ${devNum(c.n)}` })}
   ${hasAudio(c.n) ? GPLAYER : ""}
   <nav class="prevnext">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
 </article>` });
@@ -707,7 +714,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 <div class="wrap">${crumbs([[null, { en: "Puja Vidhi", hi: "पूजा विधि" }]])}
 <header class="page-head"><h1>${L("Daily home puja", "दैनिक गृह पूजा")}</h1><p>${L("A simple panchopachara puja anyone can do, step by step. Tick the steps as you go; ticks reset each day.", "सरल पंचोपचार पूजा, क्रम से, जिसे कोई भी कर सकता है। हर चरण पूरा होने पर टिक करें; टिक हर दिन नए सिरे से शुरू होते हैं।")}</p></header>
 <section class="vidhi-block"><div class="v-prog"><i></i></div><p class="meta" data-steps-done></p>
-<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Lp(i + 1)}</span></label><div class="step-body"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p>
+<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Lp(i + 1)}</span></label><div class="step-body"><h2>${Lo(s.t)}</h2><p>${Lo(s.d)}</p>
   ${s.items ? `<p class="lbl2">${L("Keep ready", "तैयार रखें")}</p><div class="pills static">${s.items.en.map((x, j) => `<span class="pill">${L(esc(x), esc(s.items.hi[j]))}</span>`).join("")}</div>` : ""}
   ${s.list ? `<ul class="offer">${s.list.en.map((x, j) => `<li>${L(esc(x), esc(s.list.hi[j]))}</li>`).join("")}</ul>` : ""}${saBlock(s.sa)}${link(s.link)}</div></li>`).join("")}</ol>
 <button type="button" class="btn" data-vidhi-reset>${L("Start again", "फिर से शुरू करें")}</button></section>
@@ -834,8 +841,17 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 <li>${L("<b>Stories</b> on the deity pages are short retellings, each with the book where the full account is found. <b>Meanings</b> and introductions are our own plain-language summaries.", "<b>देवताओं के पृष्ठों की कथाएँ</b> संक्षिप्त पुनर्कथन हैं, और हर कथा के साथ वह ग्रन्थ दिया है जहाँ पूरा वर्णन मिलता है। <b>अर्थ</b> और परिचय हमारे अपने सरल सार हैं।")}</li>
 </ul>
 <h2 id="feedback">${L("Feedback", "सुझाव और सुधार")}</h2>
-<p>${L("Found a wrong word, a missing verse or a mistake in a date or a kundli rule? Have a text you would like added? Please write. Say which page you were on, and it helps to mention whether you were using Hindi or English.", "कोई गलत शब्द, छूटा हुआ श्लोक, या तिथि या कुण्डली के नियम में भूल मिली? कोई पाठ जुड़वाना चाहते हैं? कृपया लिखें। किस पृष्ठ पर थे, यह बताएँ, और हिन्दी या अंग्रेज़ी में से क्या चुना था, यह भी लिखें तो सुविधा होगी।")}</p>
-<p class="addr-row"><a class="btn" href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20feedback">${L("Write to us", "ईमेल भेजें")}</a> <span class="addr" translate="no">prathamadityasalhotra@gmail.com</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra@gmail.com">${L("Copy address", "पता कॉपी करें")}</button></p>
+<p class="me">${L("This address reaches me, Pratham Aditya Salhotra. I build this site and I read what comes here. There is no support desk behind it.", "यह पता सीधे मुझ तक, प्रथम आदित्य सल्होत्रा तक, पहुँचता है। यह साइट मैं बनाता हूँ और यहाँ जो आता है, मैं पढ़ता हूँ। इसके पीछे कोई सहायता-केंद्र नहीं है।")}</p>
+<p>${L("Found a wrong word, a missing verse or a mistake in a date or a kundli rule? Have a text you would like added? Please write.", "कोई गलत शब्द, छूटा हुआ श्लोक, या तिथि या कुण्डली के नियम में भूल मिली? कोई पाठ जुड़वाना चाहते हैं? कृपया लिखें।")}</p>
+<p>${L("A note that helps:", "ऐसा संदेश जो काम आता है:")}</p>
+<ul class="tips">
+<li>${L("the page you were on (the address is enough);", "आप किस पृष्ठ पर थे (पता ही काफ़ी है);")}</li>
+<li>${L("what you saw, and what you expected instead;", "आपने क्या देखा, और क्या होना चाहिए था;")}</li>
+<li>${L("the verse or line, copied as it is;", "श्लोक या पंक्ति, जैसी है वैसी ही कॉपी की हुई;")}</li>
+<li>${L("your phone or browser, if something looked broken.", "यदि कुछ टूटा दिखा तो अपना फ़ोन या ब्राउज़र भी लिखें।")}</li>
+</ul>
+<p class="addr-row"><a class="btn" href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20feedback">${L("Write to me", "मुझे लिखें")}</a> <span class="addr" translate="no">prathamadityasalhotra@gmail.com</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra@gmail.com">${L("Copy address", "पता कॉपी करें")}</button></p>
+<p class="small muted">${L("What people asked for has shaped this site: the Hindi meaning of every Gita verse, “जी” after deity names, the Who is who page, and the slow flicker of the diya. A note about something that troubled you is just as welcome.", "लोगों के सुझावों से यह साइट बनी है: गीता के हर श्लोक का हिन्दी अर्थ, देवताओं के नाम के साथ ‘जी’, ‘कौन कौन है’ पृष्ठ, और दीये की धीमी लौ। किसी ऐसी बात पर भी लिखें जो आपको ठीक न लगी हो।")}</p>
 <h2 id="contribute">${L("Contribute", "सहयोग")}</h2>
 <p>${L("The site is free and has no ads, and it will stay that way. If it helps you and you wish to support the cost of keeping it running and the time that goes into proof-reading the texts, you may contribute by UPI. It is entirely optional, and no feature depends on it. Work is also welcome as contribution: if you want to add a text, correct or update something, or share your views on any page, please <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">write to me</a>.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यदि यह आपके काम आती है और आप इसे चलाए रखने के खर्च और पाठों की जाँच में लगनेवाले समय में सहयोग देना चाहें, तो यूपीआई से दे सकते हैं। यह पूरी तरह ऐच्छिक है, और कोई सुविधा इस पर निर्भर नहीं। कार्य के रूप में सहयोग भी स्वागत योग्य है: यदि आप कोई पाठ जोड़ना चाहते हैं, किसी बात को सुधारना या अद्यतन करना चाहते हैं, अथवा किसी पृष्ठ पर अपने विचार बताना चाहते हैं, तो कृपया <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">मुझे लिखें</a>।")}</p>
 <p class="addr-row"><span class="addr" translate="no">prathamadityasalhotra-1@oksbi</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra-1@oksbi">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button> <a class="btn" href="upi://pay?pa=prathamadityasalhotra-1@oksbi&amp;pn=Mantra%20Sangraha&amp;cu=INR">${L("Open in a UPI app", "यूपीआई ऐप में खोलें")}</a></p>
@@ -998,15 +1014,15 @@ ${verse("राशीनामुदयो लग्नं तद्वशाद
 <h2>${L("4. The sixteen divisional charts", "४. षोडश वर्ग")}</h2>
 <p>${L("BPHS chapter 6 names sixteen vargas and how each sign is divided for them:", "बृ.पा.हो. अध्याय ६ में सोलह वर्ग और उनके लिए राशि-विभाजन बताया गया है:")}</p>
 ${verse("क्षेत्रं होरा च द्रेष्काणस्तुर्यांशः सप्तमांशकः।<br>नवांशो दशमांशश्च सूर्यांशः षोडशांशकः॥<br>विंशांशो वेदबाह्वंशो भांशस्त्रिंशांशकस्ततः।<br>खवेदांशोऽक्षवेदांशः षष्ट्यंशश्च ततः परम्॥", "BPHS 6.3–4", "बृ.पा.हो. ६.३–४")}
-<div class="tscroll"><table class="ktable"><thead><tr><th></th><th>${L("Name", "नाम")}</th><th>${L("Rule", "नियम")}</th><th>${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Varga", "वर्ग")}</span></th><th>${L("Name", "नाम")}</th><th>${L("Rule", "नियम")}</th><th>${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
 ${verse("नवांशेशाश्चरे तस्मात्स्थिरे तन्नवमादितः।<br>उभये तत्पंचमादेरिति चिन्त्यं विचक्षणैः॥", "BPHS 6.12, the Navamsha", "बृ.पा.हो. ६.१२, नवांश")}
 <p>${L("Each rule was coded as written and then checked against an independent formula where one exists (Navamsha, Dvadashamsha, Shashtyamsha) at every thousandth of a degree around the zodiac.", "हर नियम जैसा लिखा है वैसा कोड किया गया, और जहाँ स्वतन्त्र सूत्र उपलब्ध है (नवांश, द्वादशांश, षष्ट्यंश) वहाँ पूरे राशिचक्र में हर हज़ारवें अंश पर मिलाया गया।")}</p>
 <h2>${L("5. Dignity and friendship", "५. उच्च-नीच और मैत्री")}</h2>
 ${verse("मेषो वृषो मृगः कन्या कर्को मीनस्तथा तुला।<br>सूर्यादीनां क्रमादेते कथिता उच्चराशयः॥", "BPHS 3.49", "बृ.पा.हो. ३.४९")}
-<div class="tscroll"><table class="ktable"><thead><tr><th></th><th>${L("Exaltation", "उच्च")}</th><th>${L("Debilitation", "नीच")}</th><th>${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th><th>${L("Exaltation", "उच्च")}</th><th>${L("Debilitation", "नीच")}</th><th>${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
 <p>${L("BPHS 3.55 gives a rule for natural friendship rather than a list: the lords of the 2nd, 4th, 5th, 8th, 9th and 12th from a planet’s moolatrikona sign, and the lord of its exaltation sign, are its friends; lords of the other signs are enemies; a planet that falls in both groups is neutral. The table below is computed from that rule, and matches the table found in almanacs.", "बृ.पा.हो. ३.५५ नैसर्गिक मैत्री की सूची नहीं, नियम देता है: ग्रह की मूलत्रिकोण राशि से दूसरे, चौथे, पाँचवें, आठवें, नौवें और बारहवें के स्वामी, और उच्च राशि का स्वामी, उसके मित्र; शेष राशियों के स्वामी शत्रु; जो दोनों में आए वह सम। नीचे की सारणी उसी नियम से गणना की गई है और पंचांगों की सारणी से मेल खाती है।")}</p>
 ${verse("त्रिकोणात्स्वात्सुखस्वान्त्यधीधर्मायुःस्वतुङ्गपाः।<br>सुहृदो रिपवश्चान्ये समाश्चोभयलक्षणाः॥", "BPHS 3.55", "बृ.पा.हो. ३.५५")}
-<div class="tscroll"><table class="ktable"><thead><tr><th></th><th>${L("Friends", "मित्र")}</th><th>${L("Neutral", "सम")}</th><th>${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th><th>${L("Friends", "मित्र")}</th><th>${L("Neutral", "सम")}</th><th>${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
 <p>${L("Verses 3.56–57 add temporary friendship (planets in the 2nd, 3rd, 4th, 10th, 11th or 12th from each other) and combine the two into great friend, friend, neutral, enemy or great enemy. That combined relationship with the sign’s lord is what the Dignity column shows when a planet is not exalted, debilitated, in moolatrikona or in its own sign. Combustion uses the distances from the Sun found in most almanacs: Moon 12°, Mars 17°, Mercury 14° (12° when retrograde), Jupiter 11°, Venus 10° (8°), Saturn 15°.", "श्लोक ३.५६–५७ तात्कालिक मैत्री (एक-दूसरे से २, ३, ४, १०, ११ या १२वें भाव में स्थित ग्रह) जोड़ते हैं और दोनों को मिलाकर अधिमित्र, मित्र, सम, शत्रु या अधिशत्रु बनाते हैं। ग्रह उच्च, नीच, मूलत्रिकोण या स्वराशि में न हो तो ‘अवस्था’ स्तम्भ राशि-स्वामी से यही पंचधा मैत्री दिखाता है। अस्त होने के लिए सूर्य से वे दूरियाँ ली गई हैं जो अधिकतर पंचांगों में मिलती हैं: चन्द्र १२°, मंगल १७°, बुध १४° (वक्री १२°), गुरु ११°, शुक्र १०° (८°), शनि १५°।")}</p>
 <h2>${L("6. Vimshottari dasha", "६. विंशोत्तरी दशा")}</h2>
 ${verse("कृत्तिकातः समारभ्य त्रिरावृत्य दशाधिपाः।<br>आचंकुरागुशबुकेशुपूर्वा विहगाः क्रमात्॥<br>…<br>दशासमाः क्रमादेषां षड् दशाऽश्वा गजेन्दवः।<br>नृपाला नवचन्द्राश्च नवचन्द्रा नगा नखाः॥", "BPHS 46.12, 46.15", "बृ.पा.हो. ४६.१२, ४६.१५")}
@@ -1039,11 +1055,11 @@ ${grid(K.VASHYA_ORDER, VSN, K.VASHYA_PTS)}
 </ul>
 <details class="kmore"><summary>${L("Yoni of each nakshatra, and the yoni table", "नक्षत्रों की योनि, और योनि सारणी")}</summary>
 <div class="tscroll"><table class="ktable"><tbody>${yoniStars}</tbody></table></div>
-<div class="tscroll"><table class="ktable"><thead><tr><th></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
+<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Yoni", "योनि")}</span></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
 <ul>
 <li>${L("<b>Graha maitri (5).</b> The natural friendship of the two Moon-sign lords (6.27–28, the same as BPHS 3.55): both friends 5, friend and neutral 4, both neutral 3, friend and enemy 1, neutral and enemy ½, both enemies 0.", "<b>ग्रह मैत्री (५)।</b> दोनों राशि-स्वामियों की नैसर्गिक मैत्री (६.२७–२८, बृ.पा.हो. ३.५५ के समान): दोनों मित्र ५, मित्र और सम ४, दोनों सम ३, मित्र और शत्रु १, सम और शत्रु ½, दोनों शत्रु ०।")}</li>
 </ul>
-<div class="tscroll"><table class="ktable"><thead><tr><th></th>${SEVEN.map((q) => `<th>${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
+<div class="tscroll"><table class="ktable"><thead><tr><th><span class="vh">${L("Graha", "ग्रह")}</span></th>${SEVEN.map((q) => `<th>${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
 <ul>
 <li>${L("<b>Gana (6).</b> Deva, Manushya or Rakshasa by nakshatra (6.29). The text says the same gana is best, Deva with Manushya middling, Rakshasa with Deva hostile and Rakshasa with Manushya the worst (6.30).", "<b>गण (६)।</b> नक्षत्र से देव, मनुष्य या राक्षस (६.२९)। ग्रन्थ कहता है कि एक ही गण सर्वोत्तम, देव-मनुष्य मध्यम, राक्षस-देव में वैर और राक्षस-मनुष्य सबसे बुरा (६.३०)।")}</li>
 </ul>

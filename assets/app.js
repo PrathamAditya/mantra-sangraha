@@ -710,6 +710,10 @@
     })(["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-ui.js"]);
   }
 
+  /* ---------- wide tables: let the keyboard scroll them ---------- */
+  const scrollable = () => $$(".tscroll").forEach((el) => { if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute("tabindex"); });
+  scrollable(); addEventListener("resize", scrollable, { passive: true });
+
   /* ---------- offline ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(() => {});
 })();
