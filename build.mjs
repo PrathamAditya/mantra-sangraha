@@ -214,6 +214,8 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
   const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Today’s panchang, prayers, Gita";
   const clampDesc = (s) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.length <= 160) return s; return s.slice(0, 157).replace(/[\s,;:·–-]+\S*$/, "") + "…"; };
   const on = NAV_OF[active] || active;
+  // the sadhana core binds [data-sadhana-*] elements and the sadhana widget: pages without them do not need it
+  const needSadhana = SADHANA_JS && (/data-sadhana/.test(body) || scripts.includes("/assets/sadhana.js"));
   const nav = NAV.map(([h, o]) => `<a href="${h}"${on === h ? ' aria-current="page"' : ""}>${Lo(o)}</a>`).join("");
   const html = `<!doctype html>
 <html lang="en" data-lang="en">
@@ -276,7 +278,7 @@ ${skyWrap(body)}
 ${MENU}
 ${body.includes("data-yt") ? YT_DIALOG : ""}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
-<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${SADHANA_JS ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js").map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
+<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js").map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
 </body>
 </html>`;
   const file = path.join(OUT, p, p.endsWith(".html") ? "" : "index.html");

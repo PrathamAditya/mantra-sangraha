@@ -892,3 +892,12 @@ nahi hain.
 - Govindashtakam ke verses par `lang="undefined"` tha (text me lang nahi
   diya tha); ab `lang: "sa"`.
 - 342 pages: page-check EN/HI 0 bad, axe EN 0 violation, html-audit saaf.
+
+## Round: 17 Dec 2026 (sadhana script only where used)
+
+- assets/sadhana.js (17 KB gzip) pehle har page par jata tha. Ab sirf un
+  pages par jahan [data-sadhana-*] elements hain ya page khud maangta hai:
+  342 me se 248 pages (calendar, tirtha, sanskar, kundli aadi 94 pages
+  halke). Home ka sadhana widget, vrat, japa aur reader par pehle jaisa
+  chalta hai (test kiya).
+- 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.
