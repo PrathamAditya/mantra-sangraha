@@ -34,7 +34,7 @@
 
 /* ह्रीं taken apart */
 .bj-fig { margin: 18px 0 22px; padding: 16px 14px 12px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); }
-.bj-fig-row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 8px; }
+.bj-fig-row { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .bj-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 0 1 150px; min-width: 112px; padding: 10px 8px; border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); border-radius: var(--r-sm); background: var(--leaf, var(--card)); text-align: center; }
 .bj-cell b { font-family: var(--display); font-weight: 400; font-size: 2.2rem; line-height: 1.2; color: var(--sa); }
 .bj-r1 { font-size: .9rem; }

@@ -93,11 +93,11 @@ export default function (H) {
   /* ---------- how a bija is read: ह्रीं in two readings ---------- */
   const H_ = BY.hrim;
   const fig = H_ ? `<figure class="bj-fig">
-    <div class="bj-fig-row" role="list">
+    <ul class="bj-fig-row">
       ${[["ह", "Shiva", "शिव", "Nakulisha", "नकुलीश"], ["र", "Prakriti", "प्रकृति", "fire", "अग्नि"], ["ई", "Mahamaya", "महामाया", "the left eye", "वामनेत्र"], ["ं", "nada: mother of the universe; bindu: dispeller of sorrow", "नाद: विश्वमाता; बिन्दु: दुःख हरनेवाला", "the half-moon", "अर्धचन्द्र"]]
-        .map(([l, a, ah, c, ch], i) => `${i ? `<span class="bj-plus" aria-hidden="true">+</span>` : ""}<div class="bj-cell" role="listitem"><b lang="sa">${l === "ं" ? "◌ं" : l}</b><span class="bj-r1">${L(a, ah)}</span><span class="bj-r2">${L(c, ch)}</span></div>`).join("")}
-      <span class="bj-plus" aria-hidden="true">=</span><div class="bj-cell bj-sum"><b lang="sa">ह्रीं</b></div>
-    </div>
+        .map(([l, a, ah, c, ch], i) => `${i ? `<li class="bj-plus" aria-hidden="true">+</li>` : ""}<li class="bj-cell"><b lang="sa">${l === "ं" ? "◌ं" : l}</b><span class="bj-r1">${L(a, ah)}</span><span class="bj-r2">${L(c, ch)}</span></li>`).join("")}
+      <li class="bj-plus" aria-hidden="true">=</li><li class="bj-cell bj-sum"><b lang="sa">ह्रीं</b></li>
+    </ul>
     <figcaption><span class="bj-key bj-k1"></span>${L("The Varada Tantra’s meaning of each part", "वरदा तन्त्र के अनुसार हर अंग का अर्थ")} <span class="bj-key bj-k2"></span>${L("the code word the Tantrasara uses for it", "तन्त्रसार में उसका संकेत-शब्द")}</figcaption>
   </figure>` : "";
 
