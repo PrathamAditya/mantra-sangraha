@@ -1051,3 +1051,10 @@ a, button, input, select, summary, .chip, .card, .btn, .tbtn, .vmark, .givebtn, 
 main { animation: ms-in .45s var(--ease); }
 ::selection { background: var(--accent-soft); color: var(--ink); }
 @media print { main { animation: none; } }
+/* dialogs arrive, they do not pop */
+@keyframes ms-dlg { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ms-menu { from { opacity: .5; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes ms-bd { from { opacity: 0; } to { opacity: 1; } }
+dialog[open] { animation: ms-dlg .24s var(--ease); }
+dialog[open]::backdrop { animation: ms-bd .24s var(--ease); }
+dialog.menu[open] { animation: ms-menu .28s var(--ease); }
