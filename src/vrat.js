@@ -128,7 +128,7 @@
           "स्मार्त और वैष्णव तिथि। धर्मसिन्धु दशमी के दो प्रकार के ‘वेध’ गिनाता है: सूर्योदय पर, जिसे स्मार्त छोड़ते हैं, और अरुणोदय पर, यानी सूर्योदय से पहले की चार घड़ी (९६ मिनट), जिसे वैष्णव छोड़ते हैं (परिच्छेद १)। इसलिए स्मार्त गृहस्थ उस दिन व्रत रखते हैं जिस दिन सूर्योदय पर एकादशी हो। एकादशी और द्वादशी दोनों अगले सूर्योदय तक रहें तो दूसरा दिन; केवल एकादशी रहे तो गृहस्थ पहला और संन्यासी दूसरा दिन रखते हैं (धर्मसिन्धु १; पद्म पुराण भी यही कहता है, ६२.३१–३२)। यदि अगले दिन बिल्कुल द्वादशी न हो और पारण के लिए द्वादशी न बचे, तो निर्णयसिन्धु दशमी-विद्धा होने पर भी पहले दिन व्रत रखने को कहता है। वैष्णव हरिभक्तिविलास के अनुसार अरुणोदय में दशमी से विद्ध एकादशी छोड़कर द्वादशी को व्रत रखते हैं (१२.३१९, १२.३४२); कुछ और स्थितियों में, जिन्हें महाद्वादशी कहते हैं, वे व्रत द्वादशी को करते हैं (१२.३९१–३९२)। ऐसे महीनों में दोनों तिथियाँ एक दिन अलग होती हैं; ऊपर की सूची में दोनों दी गई हैं। महाद्वादशी के लिए अपने वैष्णव पंचांग को देखें।"),
 
         T("In Maharashtra, Ashadhi (Devshayani) and Kartiki (Prabodhini) Ekadashi are the great days of the Pandharpur pilgrimage to Vitthala (regional tradition). In South India the Shukla Ekadashi that falls while the Sun is in Dhanu is kept as Vaikuntha Ekadashi (see the festival calendar).",
-          "महाराष्ट्र में आषाढ़ी (देवशयनी) और कार्तिकी (प्रबोधिनी) एकादशी पंढरपुर में विठ्ठल की यात्रा के बड़े दिन हैं (क्षेत्रीय परम्परा)। दक्षिण भारत में सूर्य के धनु राशि में रहते पड़नेवाली शुक्ल एकादशी वैकुण्ठ एकादशी के रूप में मनाई जाती है (पर्व कैलेण्डर देखें)।")
+          "महाराष्ट्र में आषाढ़ी (देवशयनी) और कार्तिकी (प्रबोधिनी) एकादशी पंढरपुर में विठ्ठल की यात्रा के बड़े दिन हैं (क्षेत्रीय परम्परा)। दक्षिण भारत में सूर्य के धनु राशि में रहते पड़नेवाली शुक्ल एकादशी वैकुण्ठ एकादशी के रूप में मनाई जाती है (पर्व कैलेंडर देखें)।")
       ],
       sources: [
         Object.assign(T("Padma Purana, Uttara Khanda 36–63 (Sanskrit Wikisource), read for every chapter cited here", "पद्म पुराण, उत्तर खण्ड ३६–६३ (संस्कृत विकिस्रोत), यहाँ उद्धृत हर अध्याय पढ़ा गया"), { url: PADMA(38) }),
@@ -304,7 +304,7 @@
         url: WS + "भविष्यपुराणम्_/पर्व_३_(प्रतिसर्गपर्व)/खण्डः_२/अध्यायः_२४"
       },
       notes: [
-        T("Named Purnimas with their own observances: Guru Purnima (Ashadha), Sharad Purnima (Ashvina), Kartika Purnima, and Holi (Phalguna); see the festival calendar.", "अपने विशेष पर्वों वाली पूर्णिमाएँ: गुरु पूर्णिमा (आषाढ़), शरद पूर्णिमा (आश्विन), कार्तिक पूर्णिमा और होली (फाल्गुन); पर्व कैलेण्डर देखें।")
+        T("Named Purnimas with their own observances: Guru Purnima (Ashadha), Sharad Purnima (Ashvina), Kartika Purnima, and Holi (Phalguna); see the festival calendar.", "अपने विशेष पर्वों वाली पूर्णिमाएँ: गुरु पूर्णिमा (आषाढ़), शरद पूर्णिमा (आश्विन), कार्तिक पूर्णिमा और होली (फाल्गुन); पर्व कैलेंडर देखें।")
       ],
       fest: ["guru-purnima", "sharad-purnima", "holi"],
       sources: [
@@ -563,7 +563,7 @@
       id: "janmashtami", group: "annual", god: "krishna", page: true, calc: { fest: ["janmashtami"] }, fest: ["janmashtami"],
       t: T("Janmashtami", "जन्माष्टमी"),
       short: T("Krishna’s birth at midnight on the Ashtami of Bhadrapada, kept with a fast until midnight.", "भाद्रपद की अष्टमी की आधी रात को श्रीकृष्ण का जन्म, आधी रात तक उपवास के साथ।"),
-      when: T("Bhadrapada Krishna Ashtami (purnimanta), taken for the night on which Ashtami holds at midnight; if it still holds at the next sunrise, householders keep the next day. Vaishnava communities sometimes keep a different day (see the festival calendar).", "भाद्रपद कृष्ण अष्टमी (पूर्णिमान्त), वह रात जिसमें निशीथ के समय अष्टमी हो; अगले सूर्योदय तक रहे तो गृहस्थ अगले दिन रखते हैं। वैष्णव सम्प्रदाय कभी-कभी अलग दिन रखते हैं (पर्व कैलेण्डर देखें)।"),
+      when: T("Bhadrapada Krishna Ashtami (purnimanta), taken for the night on which Ashtami holds at midnight; if it still holds at the next sunrise, householders keep the next day. Vaishnava communities sometimes keep a different day (see the festival calendar).", "भाद्रपद कृष्ण अष्टमी (पूर्णिमान्त), वह रात जिसमें निशीथ के समय अष्टमी हो; अगले सूर्योदय तक रहे तो गृहस्थ अगले दिन रखते हैं। वैष्णव सम्प्रदाय कभी-कभी अलग दिन रखते हैं (पर्व कैलेंडर देखें)।"),
       about: [
         T("The Bhagavata Purana tells the birth: at midnight, in deep darkness, Vishnu appeared from Devaki like the full moon rising in the east (10.3.8). The fast until midnight and the midnight puja are popular practice; we have not yet read the Purana chapters that give the vrata itself.",
           "भागवत पुराण जन्म की कथा कहता है: आधी रात को, घने अन्धकार में, विष्णु देवकी से वैसे प्रकट हुए जैसे पूर्व में पूर्ण चन्द्र उदित होता है (१०.३.८)। आधी रात तक उपवास और मध्यरात्रि पूजा लोक-प्रचलित परम्परा है; व्रत का विधान देनेवाले पुराण-अध्याय हमने अभी नहीं पढ़े।")

@@ -489,7 +489,7 @@
       ],
       sources: [] },
     { id: "shakti-peetha", god: "durga", t: { en: "Ashtadasha Shakti Peetha", hi: "अष्टादश शक्तिपीठ" }, sub: { en: "The eighteen great seats of the Goddess", hi: "देवी के अठारह महापीठ" },
-      intro: { en: "A short stotram, to be recited in the evening, names each by its place and the form of the Goddess there.", hi: "सायंकाल पढ़ा जानेवाला एक छोटा स्तोत्र हर पीठ का नाम उसके स्थान और वहाँ की देवी के साथ देता है।" },
+      intro: { en: "A short stotram, to be recited in the evening, names each one by its place and the form of the Goddess there.", hi: "सायंकाल पढ़ा जानेवाला एक छोटा स्तोत्र हर पीठ का नाम उसके स्थान और वहाँ की देवी के साथ देता है।" },
       verse: "shaktipitha-stotram", cardVerse: 0, kw: "shakti peeth shaktipeeth shakti peetha 18 shakti peethas ashtadasha 51 shakti peeth sati kamakhya jwalamukhi vishalakshi शक्तिपीठ अष्टादश शक्तिपीठ १८ शक्तिपीठ ५१ शक्तिपीठ सती कामाख्या ज्वालामुखी विशालाक्षी",
       lead: [
         { en: "Lists of the Shakti Peethas differ from text to text. The Devi Bhagavata Purana (7.30.55–84) names 108 seats with the form of the Goddess at each, and calls them “the seats that are parts of the body of Sati Devi” (7.30.85). The Pithanirnaya, which says it is a section of the Tantrachudamani, describes 51. This page gives the eighteen of the stotram and does not attempt a list of 51.", hi: "शक्तिपीठों की सूचियाँ ग्रन्थ-ग्रन्थ में भिन्न हैं। देवीभागवत पुराण (७.३०.५५–८४) १०८ पीठों के नाम हर स्थान की देवी सहित देता है और उन्हें ‘सती देवी के अंग-स्वरूप पीठ’ कहता है (७.३०.८५)। पीठनिर्णय, जो स्वयं को तन्त्रचूडामणि का अंश बताता है, ५१ पीठों का वर्णन करता है। यह पृष्ठ स्तोत्र के अठारह पीठ देता है और ५१ की कोई सूची नहीं बनाता।" },

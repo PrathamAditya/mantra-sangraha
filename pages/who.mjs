@@ -53,7 +53,7 @@ export default function (H) {
   page({ path: "/who/", title: { en: "Who is who: Ramayana and Mahabharata characters", hi: "कौन कौन है: रामायण और महाभारत के पात्र" }, active: "/granth/",
     desc: "The main characters of the Ramayana and Mahabharata, who they are, what each one does in the epic, and how they connect to one another.",
     body: `
-<div class="wrap">${crumbs([["/granth/", { en: "Library", hi: "ग्रन्थ-सूची" }], [null, WHO]])}
+<div class="wrap">${crumbs([["/granth/", { en: "Library", hi: "ग्रन्थालय" }], [null, WHO]])}
 <header class="page-head"><h1>${L("Who is who in the Ramayana and Mahabharata", "रामायण और महाभारत में कौन कौन है")}</h1>
 <p>${L("The main people of the two epics, and how they connect: who is whose parent, wife, brother, guru or enemy. Tap a name in the map to jump to its entry below, or open each entry in the list. Gods of the two epics sit between the two stories, where Vishnu descends as Rama and Krishna, and Shiva is held by later tradition to have descended as Hanuman.", "दोनों महाकाव्यों के मुख्य पात्र, और उनके आपसी सम्बन्ध: कौन किसका माता-पिता, पत्नी, भाई, गुरु या शत्रु है। नक्शे में नाम छूकर नीचे उसकी प्रविष्टि पर जाएँ, या नीचे सूची में हर प्रविष्टि खोलें। दोनों महाकाव्यों के देवता दोनों कथाओं के बीच बैठे हैं, जहाँ विष्णु राम और कृष्ण के रूप में उतरते हैं, और शिव को बाद की परम्परा हनुमान के रूप में उतरा मानती है।")}</p></header>
 <figure class="who-fig">${graph}<figcaption>${L("The map. The list below the map is the full version, in words.", "नक्शा। नक्शे के नीचे सूची ही पूरी जानकारी है, शब्दों में।")}</figcaption></figure>

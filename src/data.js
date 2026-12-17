@@ -19,7 +19,7 @@ window.GODS = {
   narasimha: { en: "Narasimha Ji", hi: "नृसिंह जी",    tag: { en: "Man-lion avatar of Vishnu", hi: "विष्णु का नृसिंह अवतार" }, alias: "narsingh narasingha nrisimha" },
   shani:     { en: "Shani Ji", hi: "शनि जी",       tag: { en: "Lord of Saturn", hi: "शनिदेव" }, alias: "shanaishchara shanidev saturn sade sati" },
   brahma:    { en: "Brahma Ji", hi: "ब्रह्मा जी",    tag: { en: "The creator", hi: "सृष्टिकर्ता" }, alias: "chaturmukha" },
-  guru:      { en: "Guru Ji", hi: "गुरु जी",      tag: { en: "The teacher", hi: "गुरु-वन्दना" }, alias: "guru purnima teacher" },
+  guru:      { en: "Guru Ji", hi: "गुरु जी",      tag: { en: "The teacher", hi: "गुरु" }, alias: "guru purnima teacher" },
   navagraha: { en: "Navagraha", hi: "नवग्रह",   tag: { en: "The nine planets", hi: "नौ ग्रह" }, alias: "nine planets graha rahu ketu mangal budh guru shukra chandra" },
   ganga:     { en: "Ganga Ji", hi: "गंगा जी",      tag: { en: "Mother Ganga, the holy river", hi: "पतितपावनी माँ गंगा" }, alias: "gange ganges river haridwar varanasi" },
   universal: { en: "Om & Shanti", hi: "ॐ व शान्ति", tag: { en: "Universal prayers for peace", hi: "सर्वकल्याण की प्रार्थनाएँ" }, alias: "om aum omkar shanti peace universal vedic upanishad" }

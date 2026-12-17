@@ -270,7 +270,7 @@
     const bound = form && KC ? KC.bindForm(form) : null;
     const pad = (n) => String(n).padStart(2, "0");
     const MON = [["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"],
-      ["September", "सितंबर"], ["October", "अक्तूबर"], ["November", "नवंबर"], ["December", "दिसंबर"]];
+      ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]];
     const WD = [["Sunday", "रविवार"], ["Monday", "सोमवार"], ["Tuesday", "मंगलवार"], ["Wednesday", "बुधवार"], ["Thursday", "गुरुवार"], ["Friday", "शुक्रवार"], ["Saturday", "शनिवार"]];
     const N = NAMA;
     const fdate = (o) => Lh(`${WD[o.wd][0]}, ${o.d} ${MON[o.m - 1][0]} ${o.y}`, `${WD[o.wd][1]}, ${o.d} ${MON[o.m - 1][1]} ${o.y}`);
@@ -383,7 +383,7 @@
 
     /* ---------- results ---------- */
     let last = null, lastEvents = null, lastSeed = "";   // lastEvents: () => events, in the language of the moment
-    const actions = (withIcs) => `<div class="sk-actions noprint">${withIcs ? `<button type="button" class="btn" data-sk-ics>${Lh("Add to calendar (.ics)", "कैलेण्डर में जोड़ें")}</button>` : ""}<button type="button" class="btn ghost" data-sk-copy>${Lh("Copy link", "लिंक कॉपी करें")}</button><button type="button" class="btn ghost" data-sk-print>${Lh("Print", "प्रिंट करें")}</button></div>`;
+    const actions = (withIcs) => `<div class="sk-actions noprint">${withIcs ? `<button type="button" class="btn" data-sk-ics>${Lh("Add to calendar (.ics)", "कैलेंडर में जोड़ें")}</button>` : ""}<button type="button" class="btn ghost" data-sk-copy>${Lh("Copy link", "लिंक कॉपी करें")}</button><button type="button" class="btn ghost" data-sk-print>${Lh("Print", "प्रिंट करें")}</button></div>`;
     const priest = tool === "nama" ? `<p class="sk-priest">${Lh("Families and regions follow different tables and customs. Please follow your family priest.", "कुलों और क्षेत्रों में भिन्न सारणियाँ और रीतियाँ हैं। कृपया अपने कुल-पुरोहित का मार्गदर्शन लें।")}</p>`
       : `<p class="sk-priest">${Lh("Customs differ between families and regions. Please confirm the day with your family priest.", "कुल और क्षेत्र के अनुसार रीतियाँ भिन्न होती हैं। कृपया दिन की पुष्टि अपने कुल-पुरोहित से कर लें।")}</p>`;
     const whoLine = (d, en, h) => d.name ? `<p class="sk-who">${Lh(`${en} <b>${esc(d.name)}</b>`, `${h} <b>${esc(d.name)}</b>`)}</p>` : "";

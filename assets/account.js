@@ -60,7 +60,7 @@
     $("[data-synced]").innerHTML = Lh(`${favs} saved prayers, ${paath} paath completed, ${japa} japa counted.`, `${MS.devNum(favs)} सहेजे पाठ, ${MS.devNum(paath)} पूर्ण पाठ, ${MS.devNum(japa)} जप।`);
     const kEl = $("[data-kcount]");
     try { const r = await api("/api/kundli"); const n = r.items.length;
-      kEl.innerHTML = n ? Lh(`${n} saved ${n === 1 ? "kundli" : "kundlis"}:`, `${MS.devNum(n)} सहेजी गई कुण्डलियाँ:`) + ` ${r.items.slice(0, 20).map((k) => `<a href="/kundli/#id=${esc(k.id)}">${esc(k.data.name || MS.T("Unnamed", "बिना नाम"))}</a>`).join(", ")}` : Lh(`No saved kundlis yet. <a href="/kundli/">Make one</a>.`, `अभी कोई कुण्डली सहेजी नहीं। <a href="/kundli/">कुण्डली बनाएँ</a>।`);
+      kEl.innerHTML = n ? Lh(`${n} saved ${n === 1 ? "kundli" : "kundlis"}:`, `${MS.devNum(n)} ${n === 1 ? "सहेजी गई कुण्डली" : "सहेजी गई कुण्डलियाँ"}:`) + ` ${r.items.slice(0, 20).map((k) => `<a href="/kundli/#id=${esc(k.id)}">${esc(k.data.name || MS.T("Unnamed", "बिना नाम"))}</a>`).join(", ")}` : Lh(`No saved kundlis yet. <a href="/kundli/">Make one</a>.`, `अभी कोई कुण्डली सहेजी नहीं। <a href="/kundli/">कुण्डली बनाएँ</a>।`);
     } catch (e) { if (e.status === 401) { MS.setUser(null); view("out"); } }
   }
   $("#name").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target;

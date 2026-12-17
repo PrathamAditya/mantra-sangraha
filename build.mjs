@@ -149,7 +149,7 @@ const GROUPS = [
     ["/gita/", { en: "Bhagavad Gita", hi: "श्रीमद्भगवद्गीता" }, { en: "All 700 verses, chapter by chapter", hi: "सभी ७०० श्लोक, अध्याय के अनुसार" }],
     ["/veda/", KINDS.veda.pl, { en: "Hymns of the four Vedas and Upanishads", hi: "चारों वेदों के सूक्त और उपनिषद्" }],
     ["/who/", { en: "Who is who", hi: "कौन कौन है" }, { en: "Ramayana and Mahabharata characters, and how they connect", hi: "रामायण और महाभारत के पात्र, और उनके सम्बन्ध" }],
-    ["/granth/", { en: "Library", hi: "ग्रन्थ-सूची" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
+    ["/granth/", { en: "Library", hi: "ग्रन्थालय" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
   { id: "worship", t: { en: "Worship", hi: "पूजा" }, items: [
     ["/puja/", { en: "Worship: start here", hi: "पूजा: यहाँ से आरम्भ" }, { en: "Puja, vrat, festivals and tirtha on one page", hi: "पूजा, व्रत, पर्व और तीर्थ एक पृष्ठ पर" }],
     ["/gods/", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Stories, festivals and offerings for 20 deities", hi: "२० देवताओं की कथाएँ, पर्व और भोग" }],
@@ -706,9 +706,9 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 {
   const MONTHS = [["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]];
   const byMonth = MONTHS.map(([en, hi], i) => ({ en, hi, m: i + 1, fs: FESTIVALS.filter((f) => f.m[0] === i + 1) })).filter((x) => x.fs.length);
-  page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेण्डर" }, active: "/festivals/", desc: "Hindu festival dates for your city, worked out from the Moon and Sun, with what to read and puja guides for each.", body: `
+  page({ path: "/festivals/", title: { en: "Festival Calendar", hi: "पर्व कैलेंडर" }, active: "/festivals/", desc: "Hindu festival dates for your city, worked out from the Moon and Sun, with what to read and puja guides for each.", body: `
 <div class="wrap">${crumbs([[null, { en: "Festivals", hi: "पर्व" }]])}
-<header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेण्डर")}</h1><p>${L("Most Hindu festivals follow the lunar calendar, and the regional new years and harvest festivals the solar one, so their dates move every year. The dates below are worked out in your browser from the positions of the Sun and Moon, for the place you choose. What to read is listed with each festival.", "अधिकतर हिन्दू पर्व चान्द्र पंचांग से, और क्षेत्रीय नववर्ष व फ़सल-पर्व सौर पंचांग से चलते हैं, इसलिए उनकी तिथियाँ हर वर्ष बदलती हैं। नीचे की तिथियाँ आपके ब्राउज़र में सूर्य और चन्द्रमा की स्थिति से, आपके चुने स्थान के लिए निकाली गई हैं। हर पर्व के साथ पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
+<header class="page-head"><h1>${L("Festival Calendar", "पर्व कैलेंडर")}</h1><p>${L("Most Hindu festivals follow the lunar calendar, and the regional new years and harvest festivals the solar one, so their dates move every year. The dates below are worked out in your browser from the positions of the Sun and Moon, for the place you choose. What to read is listed with each festival.", "अधिकतर हिन्दू पर्व चान्द्र पंचांग से, और क्षेत्रीय नववर्ष व फ़सल-पर्व सौर पंचांग से चलते हैं, इसलिए उनकी तिथियाँ हर वर्ष बदलती हैं। नीचे की तिथियाँ आपके ब्राउज़र में सूर्य और चन्द्रमा की स्थिति से, आपके चुने स्थान के लिए निकाली गई हैं। हर पर्व के साथ पढ़ने योग्य पाठ दिए गए हैं।")}</p></header>
 <p class="small"><a href="/calendar/">${L("The whole year as a Hindu calendar, with Tamil, Malayalam, Bengali and Odia months", "पूरा वर्ष हिन्दू कैलेंडर के रूप में, तमिल, मलयालम, बांग्ला और ओड़िया महीनों सहित")} →</a></p>
 <div class="ftools" data-panchang="festivals"><label>${L("Dates for", "तिथियाँ किस स्थान के लिए")} <select data-place aria-label="Place"></select></label><p class="fnow" data-pnow></p></div>
 <div class="ftimeline"></div>
@@ -795,7 +795,7 @@ ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</sp
   <div><b lang="sa">क्ष ज्ञ त्र श्र</b> ${L("Common conjuncts: ksha, gya (jña), tra, shra", "सामान्य संयुक्ताक्षर: क्ष, ज्ञ, त्र, श्र")}</div>
 </div>
 <h2>${L("How to recite a shloka", "श्लोक कैसे पढ़ें")}</h2>
-<ol class="tips"><li>${L("Read it slowly once, syllable by syllable, before reciting at speed.", "तेज़ पढ़ने से पहले एक बार धीरे-धीरे, अक्षर-अक्षर पढ़ें।")}</li><li>${L("Breathe at the danda (।), not in the middle of a word.", "साँस दण्ड (।) पर लें, शब्द के बीच में नहीं।")}</li><li>${L("Long compounds are one word: keep the flow and don’t stop between parts.", "लम्बे समास एक ही शब्द हैं, प्रवाह बनाए रखें, बीच में न रुकें।")}</li><li>${L("Use the A+ button in the reader to enlarge the text, Scroll to move at a steady pace, and Paath mode to read one stanza at a time in large type.", "रीडर में ‘अ+’ बटन से अक्षर बड़े करें, ‘स्क्रॉल’ बटन से पाठ एक-सी गति से आगे बढ़ाएँ, और ‘पाठ मोड’ में एक बार में एक पद बड़े अक्षरों में पढ़ें।")}</li></ol></section></div>` });
+<ol class="tips"><li>${L("Read it slowly once, syllable by syllable, before reciting at speed.", "तेज़ पढ़ने से पहले एक बार धीरे-धीरे, अक्षर-अक्षर पढ़ें।")}</li><li>${L("Breathe at the danda (।), not in the middle of a word.", "साँस दण्ड (।) पर लें, शब्द के बीच में नहीं।")}</li><li>${L("Long compounds are one word: keep the flow and don’t stop between parts.", "लम्बे समास एक ही शब्द हैं, प्रवाह बनाए रखें, बीच में न रुकें।")}</li><li>${L("Use the A+ button in the reader to enlarge the text, “Scroll” to move at a steady pace, and “Paath mode” to read one stanza at a time in large type.", "रीडर में ‘अ+’ बटन से अक्षर बड़े करें, ‘स्क्रॉल’ बटन से पाठ एक-सी गति से आगे बढ़ाएँ, और ‘पाठ मोड’ में एक बार में एक पद बड़े अक्षरों में पढ़ें।")}</li></ol></section></div>` });
 }
 
 /* ---- listen ---- */
@@ -816,7 +816,7 @@ ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</sp
 <div id="listen-today"></div>
 ${gitaIds.length ? `<section class="listen-god" style="--god:#1e3a8a;--god2:#f59e0b"><header><div><h2><a href="/gita/">${L("Bhagavad Gita", "श्रीमद्भगवद्गीता")}</a></h2>${playAllBtn(gitaIds, { en: "All 18 chapters", hi: "सभी १८ अध्याय" })}</div></header><ol class="tracks">${gitaIds.map(track).join("")}</ol></section>` : ""}
 ${groups}
-<p class="note">${L("All videos belong to their creators and are played from YouTube. If a video disappears, use “More versions” on the text’s page.", "सभी वीडियो उनके निर्माताओं के हैं और यूट्यूब से चलते हैं। कोई वीडियो हट जाए तो पाठ के पृष्ठ पर “और संस्करण” देखें।")}</p></div>`,
+<p class="note">${L("All videos belong to their creators and are played from YouTube. If a video disappears, use “Other recordings” on the text’s page.", "सभी वीडियो उनके निर्माताओं के हैं और यूट्यूब से चलते हैं। कोई वीडियो हट जाए तो पाठ के पृष्ठ पर “अन्य रिकॉर्डिंग” देखें।")}</p></div>`,
     data: { weekLists: WEEK.map((w) => ({ en: w.en, hi: w.hi, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color,
       vids: [...w.texts, ...w.mantras, ...ALL.filter((t) => t.god === w.god).map((t) => t.id)].filter((id, i, a) => VID[id] && a.indexOf(id) === i).map((id) => VID[id].v).slice(0, 25) })) } });
 }
@@ -847,7 +847,7 @@ page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व
 <div class="wrap narrow">${crumbs([[null, { en: "About", hi: "परिचय" }]])}
 <header class="page-head"><h1>${L("About Mantra Sangraha", "मन्त्र संग्रह के बारे में")}</h1></header>
 <div class="prose">
-<p>${L("Mantra Sangraha is a free, ad-free library of Hindu prayers. It has no ads and no third-party trackers. Unless you sign in, there are no cookies and saved items, paath counts, japa logs and kundlis are stored only in your own browser.", "मन्त्र संग्रह हिन्दू प्रार्थनाओं का निःशुल्क, विज्ञापन-रहित पुस्तकालय है। इसमें कोई विज्ञापन या बाहरी ट्रैकर नहीं है। साइन इन न करें तो कोई कुकी नहीं, और सहेजे पाठ, पाठ-गिनती, जप-लॉग व कुण्डलियाँ केवल आपके ब्राउज़र में रहती हैं।")}</p>
+<p>${L("Mantra Sangraha is a free, ad-free library of Hindu prayers. It has no ads and no third-party trackers. Unless you sign in, there are no cookies, and saved items, paath counts, japa logs and kundlis are stored only in your own browser.", "मन्त्र संग्रह हिन्दू प्रार्थनाओं का निःशुल्क, विज्ञापन-रहित पुस्तकालय है। इसमें कोई विज्ञापन या बाहरी ट्रैकर नहीं है। साइन इन न करें तो कोई कुकी नहीं, और सहेजे पाठ, पाठ-गिनती, जप-लॉग व कुण्डलियाँ केवल आपके ब्राउज़र में रहती हैं।")}</p>
 <h2>${L("Accounts", "खाते")}</h2>
 <p>${L("An account is optional. It stores your email, an optional name, your password as a salted PBKDF2 hash, the birth details of kundlis you save, and your saved prayers, paath counts, japa counts, bookmarks and My Sadhana (niyam, sankalps and the record of days), so they appear on every device. Signing in sets one cookie that keeps you signed in for 30 days. Nothing is shared with anyone. You can delete the account and all of this from the Account page at any time.", "खाता वैकल्पिक है। उसमें आपका ईमेल, वैकल्पिक नाम, पासवर्ड (नमक-मिश्रित पीबीकेडीएफ़२ हैश के रूप में), आपकी सहेजी कुण्डलियों का जन्म-विवरण, और सहेजे पाठ, पाठ-गिनती, जप-गिनती, बुकमार्क और ‘मेरी साधना’ (नियम, संकल्प और दिनों का लेखा) रखे जाते हैं, ताकि वे हर डिवाइस पर दिखें। साइन इन करने पर एक कुकी लगती है जो ३० दिन तक साइन इन रखती है। किसी से कुछ साझा नहीं किया जाता। खाता और यह सब कभी भी ‘खाता’ पृष्ठ से हटाया जा सकता है।")}</p>
 <h2>${L("Reminders", "व्रत-पर्व सूचना")}</h2>
@@ -1161,7 +1161,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
 <p><button type="button" class="btn" data-rc-copy>${L("Copy", "कॉपी करें")}</button> <button type="button" class="btn primary" data-rc-done>${L("I have saved it", "मैंने सहेज लिया")}</button></p>
 </section>
 <section data-view="in" class="acc-view" hidden>
-<h2>${L("Your account", "आपका खाता")}</h2><p>${L("Signed in as", "साइन इन:")} <b data-who></b></p>
+<h2>${L("Your account", "आपका खाता")}</h2><p>${L("Signed in as", "साइन इन हैं:")} <b data-who></b></p>
 <div class="facts"><div class="fact"><span>${L("Kundlis", "कुण्डलियाँ")}</span><b data-kcount>…</b></div><div class="fact"><span>${L("Synced progress", "सिंक प्रगति")}</span><b data-synced></b></div></div>
 <p class="small muted">${L("Saved prayers, paath counts and the japa log are synced when you use the site while signed in.", "साइन इन रहकर साइट प्रयोग करने पर सहेजे पाठ, पाठ-गिनती और जप-लॉग सिंक होते हैं।")}</p>
 <p><button type="button" class="btn" data-logout>${L("Sign out", "साइन आउट")}</button></p>

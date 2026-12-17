@@ -144,7 +144,7 @@ ${crumbs([[null, { en: "Reminders", hi: "व्रत-पर्व सूचन�
 <fieldset class="rm-lang"><legend>${L("Language of the calendar", "कैलेंडर की भाषा")}</legend>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="en" data-rm-cal-lang> ${L("English", "अंग्रेज़ी")}</label>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="hi" data-rm-cal-lang> ${L("Hindi", "हिन्दी")}</label></fieldset>
-<div class="rm-link"><label class="kf l-en"><span>Calendar link</span><input type="text" readonly data-rm-url spellcheck="false"></label>
+<div class="rm-link"><label class="kf"><span>${L("Calendar link", "कैलेंडर लिंक")}</span><input type="text" readonly data-rm-url spellcheck="false"></label>
 <button type="button" class="btn" data-rm-copy>${L("Copy link", "लिंक कॉपी करें")}</button></div>
 <p class="rm-apps"><a class="btn primary" data-rm-google href="#" target="_blank" rel="noopener">${L("Add to Google Calendar", "गूगल कैलेंडर में जोड़ें")}</a>
 <a class="btn" data-rm-webcal href="#">${L("Apple Calendar (iPhone, Mac)", "एप्पल कैलेंडर (आईफ़ोन, मैक)")}</a>

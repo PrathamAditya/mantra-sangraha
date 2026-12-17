@@ -20,7 +20,7 @@
     if (s === 60) { s = 0; m++; } if (m === 60) { m = 0; d++; }
     return Nn(`${d}°${pad(m)}′${pad(s)}″`);
   }
-  const MON = [["Jan", "जनवरी"], ["Feb", "फ़रवरी"], ["Mar", "मार्च"], ["Apr", "अप्रैल"], ["May", "मई"], ["Jun", "जून"], ["Jul", "जुलाई"], ["Aug", "अगस्त"], ["Sep", "सितंबर"], ["Oct", "अक्तूबर"], ["Nov", "नवंबर"], ["Dec", "दिसंबर"]];
+  const MON = [["Jan", "जनवरी"], ["Feb", "फ़रवरी"], ["Mar", "मार्च"], ["Apr", "अप्रैल"], ["May", "मई"], ["Jun", "जून"], ["Jul", "जुलाई"], ["Aug", "अगस्त"], ["Sep", "सितम्बर"], ["Oct", "अक्टूबर"], ["Nov", "नवम्बर"], ["Dec", "दिसम्बर"]];
   const shift = (ms, off) => new Date(ms + off * 60000);
   const fDate = (ms, off) => { const d = shift(ms, off); return Lh(`${d.getUTCDate()} ${MON[d.getUTCMonth()][0]} ${d.getUTCFullYear()}`, `${devNum(d.getUTCDate())} ${MON[d.getUTCMonth()][1]} ${devNum(d.getUTCFullYear())}`); };
   const fMonth = (ms, off) => { const d = shift(ms, off); return Lh(`${MON[d.getUTCMonth()][0]} ${d.getUTCFullYear()}`, `${MON[d.getUTCMonth()][1]} ${devNum(d.getUTCFullYear())}`); };

@@ -6,7 +6,7 @@
   const root = document.querySelector("[data-pc]");
   if (!root) return;
   const MS = window.MS, P = window.Panchang, out = root.querySelector("[data-pc-out]");
-  if (!MS || !P || !P.day) { if (out) out.innerHTML = "<p>The panchang could not be loaded. Please reload the page.</p>"; return; }
+  if (!MS || !P || !P.day) { if (out) out.innerHTML = MS ? `<p>${MS.Lh("The panchang could not be loaded. Please reload the page.", "पंचांग लोड नहीं हो सका। पृष्ठ फिर से लोड करें।")}</p>` : "<p>The panchang could not be loaded. Please reload the page.</p>"; return; }
   const { Lh, devNum, esc, store, api, lang } = MS;
   const $ = (s, r = root) => r.querySelector(s), $$ = (s, r = root) => [...r.querySelectorAll(s)];
   const DAY = 86400000, pad = (n) => String(n).padStart(2, "0");

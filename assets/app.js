@@ -489,7 +489,7 @@
       }
       if (my !== seq) return;
       const total = res.length + verses.length;
-      status.innerHTML = Lh(`${total} results`, `${devNum(total)} परिणाम`);
+      status.innerHTML = Lh(`${total} ${total === 1 ? "result" : "results"}`, `${devNum(total)} परिणाम`);
       const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
       out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
         + (verses.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + verses.slice(0, 30).map(vrow).join("") + (verses.length > 30 ? `<p class="empty">${Lh(`${verses.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(verses.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
