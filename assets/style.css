@@ -276,6 +276,10 @@ a.pill:hover { border-color: var(--accent); color: var(--accent); }
 .now-what p { margin: 0 0 8px; }
 .now-what .sa { font-size: 1.32rem; margin: 10px 0 4px; padding-left: 16px; border-left: 2px solid color-mix(in srgb, var(--rule) 55%, transparent); text-align: left; }
 .now-what .rom { padding-left: 18px; }
+.now-keep { display: inline-block; margin: 0 14px 0 0; padding: 4px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent); cursor: pointer; }
+.now-keep:hover { color: var(--accent); }
+.now-keep[aria-pressed="true"] { color: var(--muted); text-decoration: none; }
+[data-lang="hi"] .now-keep { font-family: var(--dev); font-size: .98rem; }
 @media (max-width: 760px) { .now { grid-template-columns: 1fr; margin-top: 28px; gap: 6px; } .now-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; } .now .eyebrow { margin: 0; } .now h2 { font-size: 1.25rem; } .now .when { font-size: .88rem; } }
 .recent { max-width: 940px; margin: 26px auto 0; font-size: .94rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .recent span { color: var(--muted); }
@@ -425,6 +429,10 @@ a.card:hover h3 { color: var(--accent); }
 .verse .vmeaning { font-family: var(--serif); font-size: calc(1.06rem * var(--rscale)); }
 [data-lang="hi"] .verse .vmeaning { font-family: var(--dev); font-size: calc(1rem * var(--rscale)); }
 .noghi .vhi { display: none; }
+/* straight reading (the reader tools toggle, kept in localStorage "straight"): verses without meanings or roman lines;
+   the class stays on <html> in print, so a printed page shows the same choice */
+.straight .read-wrap .vhi, .straight .read-wrap .vmeaning, .straight .read-wrap .rom,
+.straight .pm-v .vhi, .straight .pm-v .vmeaning, .straight .pm-v .rom { display: none; }
 .k-refrain .vx { color: var(--kumkum); }
 .k-phala .vx { font-size: calc(1.2rem * var(--rscale)); color: var(--muted); }
 .vmark { display: inline-flex; align-items: center; gap: 5px; margin: 6px auto 0; border: 0; background: transparent; color: var(--muted); font-size: .8rem; padding: 6px 10px; border-radius: var(--r-sm); opacity: .55; }

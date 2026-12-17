@@ -356,6 +356,14 @@
       }
     };
     showResume();
+    // straight reading: the verses run on without meanings or roman lines; the choice is kept for the next visit
+    const straightBtn = $('[data-r="straight"]');
+    let straight = store.get("straight") === "1";
+    const paintStraight = () => {
+      root.classList.toggle("straight", straight);
+      if (straightBtn) straightBtn.setAttribute("aria-pressed", String(straight));
+    };
+    paintStraight();
     // tools
     document.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-r]"); if (!b) return;
@@ -364,6 +372,7 @@
         scale = Math.min(1.9, Math.max(0.8, +(scale + (act === "bigger" ? 0.1 : -0.1)).toFixed(2)));
         root.style.setProperty("--rscale", scale); store.set("rscale", scale);
       } else if (act === "auto") setAuto((auto + 1) % SPEEDS.length);
+      else if (act === "straight") { straight = !straight; store.set("straight", straight ? "1" : "0"); paintStraight(); }
       else if (act === "copy") {
         const title = rw.dataset["title" + (lang() === "hi" ? "Hi" : "En")];
         const txt = title + "\n\n" + $$(".vx", rw).map((x) => x.innerText).join("\n\n") + "\n\nMantra Sangraha";
@@ -563,9 +572,14 @@
     }
     function renderNow() {
       const now = Date.now(), s = sunToday(now), part = dayPart(now, s), slot = slotFor(part[0]);
+      // the moment's shloka can be kept in My Sadhana when the puja vidhi gives it a real text or mantra id;
+      // otherwise the action is the puja vidhi page for the hour (the link below), never a made-up item
+      const keep = slot.link && slot.link.id && (slot.link.type === "mantra" || slot.link.type === "text")
+        ? `<button type="button" class="now-keep" data-sadhana-add='${JSON.stringify({ kind: slot.link.type, id: slot.link.id })}'></button>` : "";
       $("#now").innerHTML = `<div class="now-when"><p class="eyebrow">${Lh("Now", "अभी")}</p><h2>${Lh(part[1], part[2])}</h2><p class="when">${H12(now)}${s.real ? "" : ` · ${Lh("approximate", "अनुमानित")}`}</p></div>
         <div class="now-what"><h3>${Lh(esc(slot.en), esc(slot.hi))}</h3><p>${Lh(esc(slot.dEn), esc(slot.dHi))}</p>${slot.sa ? `<p class="sa" lang="sa">${nl(slot.sa)}</p><p class="rom">${nl(slot.rom)}</p>` : ""}
-        <a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas through the day", "दिन भर के श्लोक")}</a></div>`;
+        ${keep}<a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas through the day", "दिन भर के श्लोक")}</a></div>`;
+      if (window.Sadhana && Sadhana.paint) Sadhana.paint();   // a re-render makes a new button: paint its kept state
     }
     // the sun on its arc across the masthead, from sunrise (left) to sunset (right)
     function placeSun() {
