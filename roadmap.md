@@ -977,6 +977,15 @@ case the state files (this file, PROGRESS_LOG.md, RESEARCH.md) let the next
 session carry on at the same wave number. Nothing is marked DONE without the
 check evidence in PROGRESS_LOG.md.
 
+Successor rule (owner: "fire another agent or session before you know the
+session is going to die"): at every wave boundary run
+`node tools/loop/checkpoint.mjs "<what finished, what is running>"`, which
+rewrites HANDOFF.md with the git state, open worktrees, open roadmap lines
+and the last log lines. Before ending a response while work remains, fire the
+next wave's agent(s) first, so they keep running if this session dies; the
+successor reads HANDOFF.md, roadmap.md and PROGRESS_LOG.md and continues at
+the same wave. HANDOFF.md is a snapshot, never the plan.
+
 ## Next ten cycles (plan, 17 Dec 2026)
 
 Built from RESEARCH.md (pain points, search architecture, sources, habit brief)
@@ -994,14 +1003,14 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
   the public-domain Sanskrit witness with the Ganguli English of Anushasana
   Parva as reference, the verse count checked (1000 names + 108), credit block
   and honest OCR notes.
-- [NEXT] Cycle 9 (C9): private verse notes - a note under any verse, stored in
+- [RUNNING] Cycle 9 (C9): private verse notes - a note under any verse, stored in
   this browser and synced with the account (a new SYNC_KEYS entry), never public.
 - [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
   card that writes to My Sadhana, and a "read straight" toggle that hides
   meanings in the reader.
-- [NEXT] Cycle 11 (C11): a printable one-page panchang sheet for any date and
+- [RUNNING] Cycle 11 (C11): a printable one-page panchang sheet for any date and
   place (print CSS plus a button), tested in print emulation.
-- [NEXT] Cycle 12 (C12): source catalog, second batch - the gaps the research
+- [RUNNING] Cycle 12 (C12): source catalog, second batch - the gaps the research
   named (Virashaiva/Lingayat, Kerala/Tamil Shaiva Siddhanta aadheenams, more
   Dvaita mathas, audio archives), with the same per-URL verification.
 - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
