@@ -74,6 +74,7 @@ ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
     <span class="pc-datewrap"><button type="button" class="btn ghost pc-datebtn" data-pc-datebtn>${L("Choose a date", "दिनांक चुनें")}</button><input type="date" class="pc-date" data-pc-date min="1900-01-01" max="2099-12-31" tabindex="-1" aria-hidden="true"></span>
     <button type="button" class="btn ghost pc-step" data-pc-step="1"><span class="pc-step-t" data-pc-next>${L("Next day", "अगला दिन")}</span></button>
     <button type="button" class="btn ghost" data-pc-today>${L("Today", "आज")}</button>
+    <button type="button" class="btn ghost pc-printbtn" data-pc-printbtn>${L("Print", "छापें")}</button>
   </div>
   <div class="pc-place">
     <label class="kf"><span>${L("Place", "स्थान")}</span><select data-pc-places aria-label="Place"></select></label>
