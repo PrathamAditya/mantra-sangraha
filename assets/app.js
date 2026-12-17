@@ -481,6 +481,12 @@
         || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")} <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20search">${Lh("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>`;
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+    // "/" jumps to the search box; Escape clears it and leaves
+    document.addEventListener("keydown", (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); input.focus(); input.select(); }
+      else if (e.key === "Escape" && document.activeElement === input) { input.value = ""; run(); input.blur(); }
+    });
     run();
   }
 

@@ -686,3 +686,61 @@ bacha sirf jaan-bujh kar chhoda hua:
   html-audit (links, alt, duplicate ids, labels, heading order). README me
   setup aur options hain. Yahi scripts is raat ke audits me istemal hue.
 - /search/ ke input par aria-label.
+
+## Backlog (idea bank, 17 Dec 2026)
+
+Neeche sab kuch nahi karna hai; har line ke saath hai ki rok kya hai.
+Kram ka matlab priority nahi.
+
+### Content (source ya aankh chahiye)
+- Baaki Gita adhyayon ka audio: TTS pipeline (tools/tts, Modal + HF secret)
+  taiyaar hai, par Modal MCP is session me nahi tha.
+- Gita adhyay 1-3 ki insaani recitations Wikimedia Commons par CC BY-SA
+  me hain (AGENTS me likha hai, abhi istemal nahi hui).
+- 1888 Aarti-Sangraha scan se baaki ~55 aartiyon ko type karna: scan
+  padhna padta hai, isliye kisi aadmi ka kaam hai.
+- Saraswati, Gayatri, Kartikeya, Navagraha ki aur kathaein: sirf checked
+  granth milne par.
+- Jo texts abhi nahi hain (Vishnu Sahasranama ka pakka source, Lalita
+  Trishati, Hanuman Bahuk, Bajrang Baan, Vinaya Patrika, Mukunda Mala,
+  Govindashtakam): pehle public-domain source dhoondhna hoga.
+- Ramayana/Mahabharata ke characters ke apne pages (Who abhi list+graph hai).
+- Poore text-set ka pandit-proofread: AGENTS ka khula kaam.
+- Hindi aartis/meanings: koi mukt source nahi mila; na mile to jaan-bujh kar
+  khaali rahega.
+
+### Tools
+- Muhurta finder (vivah, griha pravesh, naya kaam): engine ke paas tithi,
+  nakshatra, vara pehle se hain, par har niyam Muhurta Chintamani se
+  source-check karna hoga. Bada kaam.
+- My pothi: bookmarked shlokon ko ek print-karne-yogya page me jama karna.
+- Sadhana ka saal-bhar heatmap / streak (pehle dekhna hai abhi kya hai).
+- Search: kind ke filter chips, "/" shortcut, index ko do hisson me baantna
+  (2.4 MB raw / 676 KB gzip abhi ek hi file me).
+- Kundli: Lagna-swami ke aage BPHS ke ghar-swami vachan; gochar ki aaj wali
+  line; punji ki sarl bhasha (phala bina).
+- Panchang: Drik se mel khate Ekadashi ke do din theek karna.
+- Calendar: Bengali/Odia/Assamese month-start ki jaanch, Bohag Bihu ka
+  Drik reference.
+- Offline: "is text ko offline rakho" button (SW pehle se network-first
+  cache karta hai, par iski koi visible khaas suvidha nahi).
+- Har page par print button (abhi reader aur calendar par hai).
+- Share-as-image (canvas) - halka, par zaroori nahi.
+
+### Engineering / quality
+- build.mjs (215 KB) ko modules me todna: sabse bada maintenance sudhaar,
+  dheere-dheere karna hoga (har step ke baad poora check).
+- CSS/JS minify build me (comments aur extra whitespace hataana).
+- Noto font ko aur subset karna (127 KB).
+- Firefox/Safari par cross-browser check: is machine par sirf Chrome hai.
+- Push reminders ka local test script.
+- D1 ka backup/export tareeka likhna.
+- `build.mjs.orig` (195 KB) hatana ya rakhna: owner ka faisla.
+- Forced-colors mode aur ek manual screen-reader check.
+- Service worker: offline page aur version ka behaviour.
+
+### Reach / contribution
+- Feedback form jo D1 me jaye aur /stats dashboard me dikhe (owner ne
+  abhi email chuna hai).
+- Ek public changelog page: kya badla, kis ke kehne par.
+- "Reader notes se kya badla" page, naam lene ki anumati ke saath.
