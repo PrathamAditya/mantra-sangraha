@@ -911,3 +911,11 @@ nahi hain.
   jate hain, isliye kuch toota nahi (god page par mala khulti hai, /japa/
   par ginti chalti hai, reader par 43 shlok poore).
 - 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.
+
+## Round: 17 Dec 2026 (/saved/ reading history)
+
+- /saved/ par "हाल में पढ़े" (Recently read): jo pages is browser me padhe
+  gaye (localStorage "recent", pehle sirf home par dikhta tha), unke saath
+  wahi shlok jahan reader ruka tha (pos:<id>), taaki aage wahin se khule.
+  Koi nayi storage nahi.
+- 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.

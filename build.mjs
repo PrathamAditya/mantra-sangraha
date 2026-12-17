@@ -847,7 +847,8 @@ page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे �
 <p class="pothi-acts"><button type="button" class="btn" data-pothi-make>${L("Gather my verses", "मेरे पद जमा करें")}</button> <button type="button" class="btn ghost" data-pothi-print disabled>${L("Print", "छापें")}</button></p>
 <article class="pothi" data-pothi></article>
 </section>
-<h2 class="sec-title">${L("Paath completed", "पूर्ण पाठ")}</h2><div class="results" data-paathlist></div></div>` });
+<h2 class="sec-title">${L("Paath completed", "पूर्ण पाठ")}</h2><div class="results" data-paathlist></div>
+<h2 class="sec-title">${L("Recently read", "हाल में पढ़े")}</h2><div class="results" data-recentlist></div></div>` });
 page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व परिचय" }, desc: "Where every text comes from, the sources and licences, how your data is treated, and how to reach me.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "About", hi: "परिचय" }]])}
 <header class="page-head"><h1>${L("About Mantra Sangraha", "मन्त्र संग्रह के बारे में")}</h1></header>

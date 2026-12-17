@@ -560,6 +560,15 @@
       }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+      const recentEl = $("[data-recentlist]");
+      if (recentEl) {
+        const rec = store.json("recent", []);
+        recentEl.innerHTML = rec.map((r) => {
+          const id = r.u.startsWith("/gita/") ? "gita-" + r.u.split("/")[2] : r.u.startsWith("/read/") ? r.u.split("/")[2] : "";
+          const pos = id ? +store.get("pos:" + id, "-1") : -1;
+          return `<a class="result" href="${r.u}"><span class="rk">${Lh("Read", "पाठ")}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${pos >= 0 ? `<span class="rn">${Lh(`verse ${pos + 1}`, `पद ${devNum(pos + 1)}`)}</span>` : ""}</a>`;
+        }).join("") || `<p class="empty">${Lh("Nothing read yet.", "अभी कुछ नहीं पढ़ा।")}</p>`;
+      }
       /* My pothi: the bookmarked verses, fetched from their own pages and put on one leaf */
       const pothi = $("[data-pothi]"), mk = $("[data-pothi-make]"), pr = $("[data-pothi-print]");
       if (pothi && mk) {
