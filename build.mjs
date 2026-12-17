@@ -437,7 +437,16 @@ function readerEnd(id, path, title) {
     <select data-r-goal><option value="0">—</option><option value="11" data-en="11" data-hi="११">11</option><option value="21" data-en="21" data-hi="२१">21</option><option value="40" data-en="40" data-hi="४०">40</option><option value="108" data-en="108" data-hi="१०८">108</option></select></label>
     <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" data-r-ring/></svg>
     <span class="meta" data-r-goaltext></span></div>
-  <p class="r-fix"><a href="mailto:prathamadityasalhotra@gmail.com?subject=${subject}&amp;body=${body}">${L("A word wrong, a verse missing? Tell me", "कोई शब्द गलत, कोई श्लोक छूटा? मुझे बताइए")}</a></p>
+  <details class="r-fix">
+    <summary>${L("A word wrong, a verse missing? Tell me", "कोई शब्द गलत, कोई श्लोक छूटा? मुझे बताइए")}</summary>
+    <div class="r-fixform" data-fix data-page="${esc(SITE + path)}" data-text="${esc(id)}" data-title-en="${esc(title.en)}" data-title-hi="${esc(title.hi)}">
+      <label class="kf"><span>${L("What is wrong? (the verse number helps)", "क्या गलत है? (श्लोक का नम्बर हो तो और अच्छा)")}</span><textarea rows="3" data-fix-wrong></textarea></label>
+      <label class="kf"><span>${L("What should it be?", "क्या होना चाहिए?")}</span><textarea rows="2" data-fix-right></textarea></label>
+      <label class="kf"><span>${L("Source or link (optional)", "स्रोत या कड़ी (वैकल्पिक)")}</span><input type="text" data-fix-src></label>
+      <a class="btn" data-fix-send href="mailto:prathamadityasalhotra@gmail.com?subject=${subject}&amp;body=${body}">${L("Open the mail draft", "ईमेल का मसौदा खोलें")}</a>
+      <p class="small muted">${L("Nothing is sent from this page: your mail app opens with the draft, and you send it.", "इस पृष्ठ से कुछ नहीं भेजा जाता: आपका ईमेल ऐप मसौदे के साथ खुलता है, भेजना आपके हाथ में है।")}</p>
+    </div>
+  </details>
 </div>`;
 }
 

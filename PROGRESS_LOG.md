@@ -78,3 +78,12 @@ need the owner's eye (see roadmap.md).
 - After the merge: 343 pages 0 bad (EN 1280, HI dark 390), axe EN 0
   violations, contrast exit 0.
 Status: RUNNING (next: U2 or C1).
+
+## Cycle 5 - 17 Dec 2026
+
+- C1 (contribution): DONE - the reader correction link opens a quiet form
+  (what is wrong, what should it be, source or link); the fields fill the
+  mailto draft, nothing is sent from the page. Tested in Chrome (the draft
+  carries the page URL, text id and the typed fields). 343 pages 0 bad,
+  axe 0 violations in EN and HI dark.
+Status: DONE; next in the backlog: U2, C2, verse-level search records.

@@ -43,6 +43,17 @@
     if (await copyText((text ? text + "\n" : "") + url)) toast(T("Link copied", "लिंक कॉपी हुआ"));
   }
 
+  /* ---------- a correction mail draft: the fields fill the mailto link, nothing is sent from here ---------- */
+  $$("[data-fix]").forEach((f) => {
+    const a = f.querySelector("[data-fix-send]");
+    const upd = () => {
+      const w = f.querySelector("[data-fix-wrong]").value.trim(), r = f.querySelector("[data-fix-right]").value.trim(), src = f.querySelector("[data-fix-src]").value.trim();
+      const body = `Page: ${f.dataset.page}\nText: ${f.dataset.titleEn} / ${f.dataset.titleHi} (${f.dataset.text})\n\nWhat is wrong:\n${w}\n\nWhat should it be:\n${r}\n${src ? "\nSource or link:\n" + src + "\n" : ""}`;
+      a.href = "mailto:prathamadityasalhotra@gmail.com?subject=" + encodeURIComponent("Correction: " + f.dataset.titleEn) + "&body=" + encodeURIComponent(body);
+    };
+    f.addEventListener("input", upd); upd();
+  });
+
   /* ---------- language, theme, roman ---------- */
   function placeholders() {
     $$("[data-ph-en]").forEach((i) => { i.placeholder = lang() === "hi" ? i.dataset.phHi : i.dataset.phEn; });

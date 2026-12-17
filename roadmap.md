@@ -947,8 +947,8 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
 - [DONE] U1: seven-day practice mark under the home sadhana widget (marks only dated records, no streak, hideable, restored from /sadhana/).
 - [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
-- [NEXT] C1: correction form with a source field (page, verse, what is wrong), after the
-  builder's sources page has the "suggest a source" path.
+- [DONE] C1: the reader correction link is now a small form (what is wrong, what it
+  should be, source or link) that fills a mail draft; nothing is sent from the page.
 - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
 
 ## Cycle 3 (17 Dec 2026): UI redesign - design system and motion
