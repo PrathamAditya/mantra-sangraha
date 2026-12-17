@@ -924,10 +924,19 @@ nahi hain.
 
 Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
 PROGRESS_LOG.md.
-- [RUNNING] R1: community pain points, verified links (RESEARCH.md)
+- [DONE] R1: community pain points, verified links (RESEARCH.md)
 - [RUNNING] R2: source catalog, data/sources_catalog.json
 - [RUNNING] R3: search architecture, ARCHITECTURE_SEARCH.md
 - [NEXT] B1: a searchable page for the verified sources (after R2)
 - [NEXT] B2: search MVP (Sanskrit/IAST/Devanagari normalization and a verse jump) (after R3)
 - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
 - [NEXT] X1: daily-habit and contribution research, then one small loop built from it
+
+From the pain-point report (17 Dec, all URLs in RESEARCH.md):
+- [NEXT] P1: a short panchang glossary (tithi, nakshatra, yoga, karana, muhurta)
+  where the terms are used.
+- [NEXT] P2: check that /panchang/ says which reckoning is used (Lahiri) and why,
+  and that tithi start/end times are shown.
+- [NEXT] P3: kundli - name the rule behind each dosha label next to it.
+- [NEXT] P4: About - a line on self-hosted fonts and the nine-script reader.
+- [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
