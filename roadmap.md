@@ -878,3 +878,17 @@ nahi hain.
   Naya query likhne par filter apne aap "सभी" par laut jata hai.
   Screen reader ke liye chip par aria-pressed hai.
 - 341 pages: page-check EN/HI 0 bad, axe EN 0 violation.
+
+## Round: 17 Dec 2026 (Mukunda Mala added)
+
+- Naya paath: मुकुन्दमाला (34 shlok), Vishnu ke pृष्ठ par,
+  src/stotra-manual-mukunda.js. Srot: sa.wikisource `मुकुन्दमाला (कुलशेखररचिता)`
+  revision 313736, 1929 Kavyamala edition (pratham gucchaka) ka
+  transcription, CC BY-SA 4.0 (kaam public domain). Ek hi srot - chhape
+  page se nahi milaya; credit.how me har asamnjh (jaise १८ 'अन्तर्योर्ति',
+  २२ 'प्राप्ता वाञ्छितं') aur har sudhaar likha hai. Ye संस्करण की
+  recension hai (Kashmir manuscript): footnotes kehti hain ki doosre
+  mudrit sanskaranon me kuch shlok zyada hain.
+- Govindashtakam ke verses par `lang="undefined"` tha (text me lang nahi
+  diya tha); ab `lang: "sa"`.
+- 342 pages: page-check EN/HI 0 bad, axe EN 0 violation, html-audit saaf.
