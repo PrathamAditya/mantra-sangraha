@@ -156,3 +156,12 @@ Status: RUNNING (next: C10, C14, and the rest of the 50-wave plan).
   a SHA-256 manifest of all 539 files under public/ (build stamp normalised)
   is empty when diffed. On main after merge: build 343 pages, search eval
   unchanged (P@5 .250, 20/20, MRR .892), html-audit clean.
+
+## C10 - 17 Dec 2026
+
+- Daily practice finish: DONE - the Now card gets a sadhana button only
+  when the shloka really has a mantra id (no invented items; otherwise the
+  puja-vidhi link stays), and the reader gets a persisted "read straight"
+  toggle that hides meanings (print keeps the state). 22 Playwright checks
+  pass on main after the merge.
+Status: wave 4 DONE (C10, C14).

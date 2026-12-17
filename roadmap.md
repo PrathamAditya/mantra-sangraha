@@ -1005,7 +1005,7 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
   and honest OCR notes.
 - [DONE] Cycle 9 (C9): private verse notes - a note under any verse, stored in
   this browser and synced with the account (a new SYNC_KEYS entry), never public.
-- [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
+- [DONE] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
   card that writes to My Sadhana, and a "read straight" toggle that hides
   meanings in the reader.
 - [DONE] Cycle 11 (C11): a printable one-page panchang sheet for any date and
