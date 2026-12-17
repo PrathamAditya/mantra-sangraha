@@ -894,6 +894,7 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 <h2>${L("A request", "एक निवेदन")}</h2>
 <p>${L("Please confirm with your family tradition or guru before formal use, especially for beej mantras and diksha mantras. If you find a mistake, it is our mistake, not the tradition’s.", "विधिवत उपयोग से पहले, विशेषकर बीज मन्त्रों और दीक्षा मन्त्रों के लिए, कृपया अपनी कुल-परम्परा या गुरु से पुष्टि कर लें। कोई त्रुटि मिले तो वह हमारी है, परम्परा की नहीं।")}</p>
 <p>${L("Roman letters are a reading aid only; they do not mark long vowels or retroflex sounds. See <a href=\"/learn/\">Reading Devanagari aloud</a>.", "रोमन लिपि केवल पढ़ने में सहायता के लिए है; उसमें दीर्घ स्वर या मूर्धन्य ध्वनियाँ नहीं दिखतीं। देखें <a href=\"/learn/\">देवनागरी उच्चारण</a>।")}</p>
+<p>${L("All fonts are served from this site itself, never from a font service, and any verse can be read in nine Indian scripts or in IAST from the script menu beside the text.", "सभी फ़ॉन्ट इसी साइट से आते हैं, किसी फ़ॉन्ट-सेवा से नहीं, और हर श्लोक को पाठ के पास की लिपि-सूची से नौ भारतीय लिपियों में या रोमन में पढ़ा जा सकता है।")}</p>
 </div></div>` });
 page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ नहीं मिला" }, body: `<div class="wrap narrow">${crumbs([[null, { en: "Page not found", hi: "पृष्ठ नहीं मिला" }]])}
 <header class="page-head"><h1>${L("Page not found", "पृष्ठ नहीं मिला")}</h1><p>${L("This address has no page. It may have moved.", "इस पते पर कोई पृष्ठ नहीं है। हो सकता है वह कहीं और चला गया हो।")}</p></header>

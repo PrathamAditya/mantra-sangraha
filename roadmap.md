@@ -937,12 +937,13 @@ PROGRESS_LOG.md.
 - [DONE] X1: daily-habit and contribution research (RESEARCH.md); build tasks below
 
 From the pain-point report (17 Dec, all URLs in RESEARCH.md):
-- [NEXT] P1: a short panchang glossary (tithi, nakshatra, yoga, karana, muhurta)
-  where the terms are used.
-- [NEXT] P2: check that /panchang/ says which reckoning is used (Lahiri) and why,
-  and that tithi start/end times are shown.
+- [DONE] P1: a one-line plain-words gloss at the top of /panchang/ (tithi, nakshatra,
+  yoga, karana, vara, muhurta); the sourced detail is already under "How this is calculated".
+- [DONE] P2: the gloss says the Lahiri ayanamsa (Drik Panchang’s reckoning); tithi
+  end times were already shown. A Vakya note was left out (no source in the repo).
 - [NEXT] P3: kundli - name the rule behind each dosha label next to it.
-- [NEXT] P4: About - a line on self-hosted fonts and the nine-script reader.
+- [DONE] P4: About now says fonts come from the site itself and verses can be read
+  in nine scripts (or roman).
 - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
 - [NEXT] U1: seven-day practice mark under the sadhana widget, hideable (no streak).
 - [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
