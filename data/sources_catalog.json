@@ -1,0 +1,772 @@
+[
+  {
+    "id": "arsha-vidya-youtube",
+    "name": "Arsha Vidya Gurukulam (YouTube)",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "classes",
+      "video"
+    ],
+    "url": "https://youtube.com/@ArshaVidyaGurukulam",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Gurukulam classes and temple programmes on video."
+  },
+  {
+    "id": "arsha-vidya-anaikatti",
+    "name": "Arsha Vidya Gurukulam, Anaikatti",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "sanskrit",
+      "classes",
+      "audio"
+    ],
+    "url": "https://arshavidya.in/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Vedanta and Sanskrit gurukulam; course info, articles and audio."
+  },
+  {
+    "id": "arsha-vidya-saylorsburg",
+    "name": "Arsha Vidya Gurukulam, Saylorsburg",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "sanskrit",
+      "classes",
+      "video"
+    ],
+    "url": "https://arshavidya.org/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Vedanta courses, temple live streams and a bookstore."
+  },
+  {
+    "id": "chinmaya-mission",
+    "name": "Chinmaya Mission",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "gita",
+      "upanishad",
+      "classes"
+    ],
+    "url": "https://chinmayamission.com/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Vedanta centres worldwide; classes, events and publications."
+  },
+  {
+    "id": "chinmaya-youtube",
+    "name": "Chinmaya Mission (YouTube)",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "gita",
+      "bhajan",
+      "video"
+    ],
+    "url": "https://youtube.com/@ChinmayaChannel",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Mission talks, Gita series and bhajans."
+  },
+  {
+    "id": "sringeri",
+    "name": "Dakshinamnaya Sri Sharada Peetham, Sringeri",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "advaita",
+      "vedanta",
+      "stotra",
+      "pdf",
+      "audio"
+    ],
+    "url": "https://www.sringeri.net/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Resources, stotras, panchangam, e-books and event news from the Peetham."
+  },
+  {
+    "id": "badari-jyotirmath",
+    "name": "Jagadguru Shankaracharya Uttaramnaya Badari Jyotirmath",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "advaita",
+      "vedanta",
+      "guru-parampara",
+      "publications"
+    ],
+    "url": "https://badarijyotirmath.org/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Site of the Badari Jyotirmath Seva Samiti; Guru Parampara, publications and Yatra information."
+  },
+  {
+    "id": "belur-math-youtube",
+    "name": "Ramakrishna Math and Ramakrishna Mission (YouTube)",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "ramakrishna",
+      "lectures",
+      "video"
+    ],
+    "url": "https://youtube.com/user/belurmathorg",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Talks, aratrikam and documentaries from Belur Math."
+  },
+  {
+    "id": "belur-math",
+    "name": "Ramakrishna Math and Ramakrishna Mission, Belur Math",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "ramakrishna",
+      "publications",
+      "video"
+    ],
+    "url": "https://belurmath.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Ramakrishna Order headquarters; publications, videos and branch directory."
+  },
+  {
+    "id": "kanchi-kamakoti",
+    "name": "Shri Kanchi Kamakoti Peetham",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "advaita",
+      "vedanta",
+      "dharma",
+      "books",
+      "audio"
+    ],
+    "url": "https://www.kamakoti.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Books, shlokas, newsletters and audio/video from the Peetham."
+  },
+  {
+    "id": "jyotirmath-hindi",
+    "name": "Sri Jyotirmath, Badarikashram (Hindi site)",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "advaita",
+      "vedanta",
+      "pravachan",
+      "publications"
+    ],
+    "url": "https://shreejyotirmathah.org/",
+    "type": "commentary",
+    "licence": "Unknown",
+    "verified": false,
+    "checked": "2026-12-17",
+    "note": "did not load on 2026-12-17"
+  },
+  {
+    "id": "ramanasramam",
+    "name": "Sri Ramanasramam",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "advaita",
+      "self-inquiry",
+      "books",
+      "audio",
+      "video"
+    ],
+    "url": "https://sriramana.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Publications, audios, videos and the Mountain Path archive."
+  },
+  {
+    "id": "divine-life-society",
+    "name": "The Divine Life Society",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "yoga",
+      "books",
+      "discourses"
+    ],
+    "url": "https://www.dlshq.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Swami Sivananda's teachings, books and discourses."
+  },
+  {
+    "id": "vedanta-ny",
+    "name": "Vedanta Society of New York",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "lectures",
+      "podcast",
+      "books"
+    ],
+    "url": "https://vedantany.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Lectures, podcasts and publications from the 1894 centre."
+  },
+  {
+    "id": "vedanta-socal",
+    "name": "Vedanta Society of Southern California",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "vedanta",
+      "lectures",
+      "audio",
+      "video"
+    ],
+    "url": "https://vedanta.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Talks, classes, live streams and audio recordings."
+  },
+  {
+    "id": "vignanam",
+    "name": "Vaidika Vignanam",
+    "tradition": "General (Sanatana Dharma)",
+    "topics": [
+      "stotra",
+      "veda",
+      "upanishad",
+      "multi-script"
+    ],
+    "url": "https://vignanam.org/",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Stotras and Vedic texts in many scripts and languages."
+  },
+  {
+    "id": "vignanam-youtube",
+    "name": "Vaidika Vignanam (YouTube)",
+    "tradition": "General (Sanatana Dharma)",
+    "topics": [
+      "stotra",
+      "vedic-chanting",
+      "video"
+    ],
+    "url": "https://youtube.com/@vignanam",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Vedic chanting and stotra recitations."
+  },
+  {
+    "id": "bn-wikisource",
+    "name": "Bengali Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "bengali"
+    ],
+    "url": "https://bn.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Bangla source texts; public-domain scans with proofreading."
+  },
+  {
+    "id": "en-wikisource",
+    "name": "English Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "translations"
+    ],
+    "url": "https://en.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "English source texts and translations; public-domain scans."
+  },
+  {
+    "id": "gretil",
+    "name": "GRETIL - Göttingen Register of Electronic Texts in Indian Languages",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "sanskrit",
+      "research"
+    ],
+    "url": "https://gretil.sub.uni-goettingen.de/",
+    "type": "text",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Machine-readable Sanskrit and Indic e-texts for scholarship."
+  },
+  {
+    "id": "hi-wikisource",
+    "name": "Hindi Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "hindi"
+    ],
+    "url": "https://hi.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Hindi source texts; public-domain scans with proofreading."
+  },
+  {
+    "id": "hinduonline",
+    "name": "HinduOnline.co",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "purana",
+      "veda",
+      "upanishad",
+      "sanskrit"
+    ],
+    "url": "https://hinduonline.co/",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Puranas, Vedas, Upanishads and Darshanas in Sanskrit and translation."
+  },
+  {
+    "id": "internet-archive",
+    "name": "Internet Archive",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "archive",
+      "books",
+      "audio",
+      "manuscripts"
+    ],
+    "url": "https://archive.org/",
+    "type": "archive",
+    "licence": "Mixed - per item",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Scanned books, audio and manuscripts; per-item licences."
+  },
+  {
+    "id": "sacred-texts",
+    "name": "Internet Sacred Text Archive",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "archive",
+      "translations",
+      "public-domain"
+    ],
+    "url": "https://sacred-texts.com/",
+    "type": "text",
+    "licence": "Public domain texts - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Public-domain translations of Hindu scriptures and classics."
+  },
+  {
+    "id": "muktabodha",
+    "name": "Muktabodha Digital Library",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "archive",
+      "tantra",
+      "shaiva",
+      "manuscripts"
+    ],
+    "url": "https://muktabodha-digital-library.org/",
+    "type": "archive",
+    "licence": "CC BY-NC 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Searchable Tantric and Shaiva e-texts; manuscript collections."
+  },
+  {
+    "id": "sanskritdocuments",
+    "name": "Sanskrit Documents Collection",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "stotra",
+      "sanskrit",
+      "multi-script"
+    ],
+    "url": "https://sanskritdocuments.org/",
+    "type": "text",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Large stotra and scripture text collection in multiple scripts."
+  },
+  {
+    "id": "sa-wikisource",
+    "name": "Sanskrit Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "sanskrit"
+    ],
+    "url": "https://sa.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Sanskrit source texts; public-domain scans with proofreading."
+  },
+  {
+    "id": "ta-wikisource",
+    "name": "Tamil Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "tamil"
+    ],
+    "url": "https://ta.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Tamil source texts; public-domain scans with proofreading."
+  },
+  {
+    "id": "te-wikisource",
+    "name": "Telugu Wikisource",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "public-domain",
+      "telugu"
+    ],
+    "url": "https://te.wikisource.org/",
+    "type": "text",
+    "licence": "CC BY-SA 4.0",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Telugu source texts; public-domain scans with proofreading."
+  },
+  {
+    "id": "wisdomlib",
+    "name": "Wisdom Library",
+    "tradition": "General (Text Archives)",
+    "topics": [
+      "texts",
+      "translations",
+      "encyclopedia"
+    ],
+    "url": "https://www.wisdomlib.org/",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Hindu texts with translations, glossary and encyclopedia entries."
+  },
+  {
+    "id": "lakshmanjoo-academy",
+    "name": "Lakshmanjoo Academy",
+    "tradition": "Shaiva (Kashmir)",
+    "topics": [
+      "kashmir-shaivism",
+      "tantra",
+      "courses",
+      "books"
+    ],
+    "url": "https://lakshmanjooacademy.org/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Kashmir Shaivism teachings, courses and publications of Swami Lakshmanjoo."
+  },
+  {
+    "id": "himalayan-academy",
+    "name": "Kauai's Hindu Monastery (Himalayan Academy)",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "shaiva-siddhanta",
+      "master-course",
+      "publications"
+    ],
+    "url": "https://www.himalayanacademy.com/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Saiva Siddhanta publications and the Master Course, free online."
+  },
+  {
+    "id": "shaiva-lahari-radio",
+    "name": "Shaiva Lahari Radio",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "audio",
+      "shaiva",
+      "devotional"
+    ],
+    "url": "https://shaivam.org/radio",
+    "type": "audio",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "24x7 Shaiva devotional radio stream."
+  },
+  {
+    "id": "shaivam",
+    "name": "Shaivam.org",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "shaiva",
+      "agama",
+      "thirumurai",
+      "audio",
+      "video"
+    ],
+    "url": "https://shaivam.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Shaiva texts, temple directory, audio and video in many languages."
+  },
+  {
+    "id": "shaivam-youtube",
+    "name": "Shaivam.org (YouTube)",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "shaiva",
+      "discourses",
+      "video"
+    ],
+    "url": "https://youtube.com/shaivamorg",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Shaiva discourses and devotional programmes on video."
+  },
+  {
+    "id": "dakshineswar",
+    "name": "Dakshineswar Kali Temple",
+    "tradition": "Shakta",
+    "topics": [
+      "shakta",
+      "temple",
+      "ramakrishna"
+    ],
+    "url": "https://dakshineswarkalitemple.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Temple history, timings and Sri Ramakrishna's association."
+  },
+  {
+    "id": "devi-mandir",
+    "name": "Devi Mandir (Shree Maa)",
+    "tradition": "Shakta",
+    "topics": [
+      "shakta",
+      "tantra",
+      "classes",
+      "audio",
+      "books"
+    ],
+    "url": "https://shreemaa.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Shree Maa's temple; free texts, classes, podcasts and mantras."
+  },
+  {
+    "id": "kamakhya-temples",
+    "name": "Kamakhya Temples' Complex information site",
+    "tradition": "Shakta",
+    "topics": [
+      "shakta",
+      "tantra",
+      "temple",
+      "research"
+    ],
+    "url": "https://kamakhya.org/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Information site by a hereditary priest family of the Kamakhya temples."
+  },
+  {
+    "id": "kamakhya-devalaya",
+    "name": "Maa Kamakhya Devalaya",
+    "tradition": "Shakta",
+    "topics": [
+      "shakta",
+      "temple",
+      "festivals"
+    ],
+    "url": "https://www.maakamakhya.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Official temple site: history, festivals, administration and darshan."
+  },
+  {
+    "id": "iskcon",
+    "name": "International Society for Krishna Consciousness (ISKCON)",
+    "tradition": "Vaishnava (Gaudiya)",
+    "topics": [
+      "vaishnava",
+      "bhakti",
+      "temples",
+      "news"
+    ],
+    "url": "https://www.iskcon.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Global ISKCON portal: centres, philosophy, news and media."
+  },
+  {
+    "id": "iskcon-youtube",
+    "name": "International Society for Krishna Consciousness (YouTube)",
+    "tradition": "Vaishnava (Gaudiya)",
+    "topics": [
+      "vaishnava",
+      "kirtan",
+      "video"
+    ],
+    "url": "https://youtube.com/channel/UCvGFcGHY8-m3Dp-l5InP67g",
+    "type": "video",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Official ISKCON video channel."
+  },
+  {
+    "id": "gita-press",
+    "name": "Gita Press, Gorakhpur",
+    "tradition": "Vaishnava (General)",
+    "topics": [
+      "scriptures",
+      "purana",
+      "gita",
+      "pdf",
+      "audio"
+    ],
+    "url": "https://gitapress.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Publisher of Hindu scriptures; catalogue, e-books and audio."
+  },
+  {
+    "id": "palimaru-matha",
+    "name": "Sri Palimaru Matha",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "vedanta",
+      "dvaita",
+      "pravachan"
+    ],
+    "url": "https://sripalimarumatha.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "One of Udupi's Ashta Mathas; Guru Parampara, news and pravachanas."
+  },
+  {
+    "id": "udupi-krishna-matha",
+    "name": "Udupi Shri Krishna Matha",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "temples",
+      "rituals"
+    ],
+    "url": "https://shrikrishnamatha.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Udupi Krishna temple; darshan timings, Ashta Matha information and pooja details."
+  },
+  {
+    "id": "jet",
+    "name": "Jeeyar Educational Trust (JET)",
+    "tradition": "Vaishnava (Sri Vaishnava)",
+    "topics": [
+      "sri-vaishnava",
+      "ramanuja",
+      "education",
+      "service"
+    ],
+    "url": "https://chinnajeeyar.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Sri Vaishnava educational and service trust under HH Chinna Jeeyar Swami."
+  },
+  {
+    "id": "ahobila-matha",
+    "name": "Sri Ahobila Matha",
+    "tradition": "Vaishnava (Sri Vaishnava)",
+    "topics": [
+      "sri-vaishnava",
+      "vedanta-desika",
+      "divya-prabandham"
+    ],
+    "url": "https://www.sriahobilamath.org/",
+    "type": "commentary",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Sri Vaishnava matha; publications, branches and temple information."
+  }
+]

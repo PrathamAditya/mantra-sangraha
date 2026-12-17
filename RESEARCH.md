@@ -77,9 +77,18 @@ could do.
 ## Sources catalog
 
 The catalog lives in `data/sources_catalog.json`. Fields per entry: name,
-tradition, topics, url, type (text/audio/video/commentary/archive), licence or
-access note, verified (true/false), checked (date). Only entries whose URL was
-fetched in the session are `verified: true`.
+tradition, topics, url, type (text/audio/video/commentary/archive/mixed),
+licence, verified, checked, note. Only entries whose URL was fetched in the
+session are `verified: true`.
+
+First batch, 17 Dec 2026 (@research-sources): 46 entries, every URL fetched;
+45 loaded, 1 did not (https://shreejyotirmathah.org/, TLS error, kept as
+`verified: false`). By type: mixed 17, text 12, commentary 8, video 6,
+archive 2, audio 1. By tradition: Advaita (Smarta) 15, general text
+archives 13, Shaiva (Siddhanta) 4, Shakta 4, Vaishnava (Gaudiya/Madhva/Sri
+Vaishnava/General) 7, Shaiva (Kashmir) 1, general Sanatana Dharma 2.
+Known gaps: Virashaiva/Lingayat sources, Kerala and Tamil Shaiva Siddhanta
+aadheenams, more Dvaita mathas beyond Udupi, and audio archives.
 
 ## Search architecture
 

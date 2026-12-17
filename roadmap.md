@@ -925,7 +925,7 @@ nahi hain.
 Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
 PROGRESS_LOG.md.
 - [DONE] R1: community pain points, verified links (RESEARCH.md)
-- [RUNNING] R2: source catalog, data/sources_catalog.json
+- [DONE] R2: source catalog, data/sources_catalog.json (46 entries, 45 verified)
 - [RUNNING] R3: search architecture, ARCHITECTURE_SEARCH.md
 - [NEXT] B1: a searchable page for the verified sources (after R2)
 - [NEXT] B2: search MVP (Sanskrit/IAST/Devanagari normalization and a verse jump) (after R3)
