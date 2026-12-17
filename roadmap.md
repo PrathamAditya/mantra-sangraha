@@ -744,3 +744,15 @@ Kram ka matlab priority nahi.
   abhi email chuna hai).
 - Ek public changelog page: kya badla, kis ke kehne par.
 - "Reader notes se kya badla" page, naam lene ki anumati ke saath.
+
+## Round: 17 Dec 2026 (My pothi, search shortcut)
+
+- /saved/ par "My pothi": bookmarked shlok ek hi pothi-leaf par ikatthe
+  hote hain (har text ka shirshak, shlok, Hindi arth), aur Print button
+  sirf pothi chhapta hai. Data bookmarks se aata hai, page apne aap se
+  fetch hota hai (offline me SW cache se, jo nahi mila wo chhoot jata
+  hai). Koi nayi storage nahi.
+- /search/ par "/" dabane se search box par focus, Esc se saaf ho kar
+  bahar.
+- Is round ke baad: 340 pages par page-check 0 bad, /saved/ par axe
+  (EN light, HI dark) 0 violation.

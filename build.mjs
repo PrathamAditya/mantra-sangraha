@@ -836,6 +836,12 @@ page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे �
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
+<section data-pothi-sec>
+<h2 class="sec-title">${L("My pothi", "मेरी पोथी")}</h2>
+<p class="small muted">${L("Gather every bookmarked verse onto one leaf, to read again or to print.", "सभी चिह्नित पद एक ही पत्ते पर जमा करें, दोबारा पढ़ने या छापने के लिए।")}</p>
+<p class="pothi-acts"><button type="button" class="btn" data-pothi-make>${L("Gather my verses", "मेरे पद जमा करें")}</button> <button type="button" class="btn ghost" data-pothi-print disabled>${L("Print", "छापें")}</button></p>
+<article class="pothi" data-pothi></article>
+</section>
 <h2 class="sec-title">${L("Paath completed", "पूर्ण पाठ")}</h2><div class="results" data-paathlist></div></div>` });
 page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व परिचय" }, desc: "Where every text comes from, the sources and licences, how your data is treated, and how to reach me.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "About", hi: "परिचय" }]])}

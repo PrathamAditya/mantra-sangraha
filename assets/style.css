@@ -1022,3 +1022,16 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 /* Gita chapter: the mood lists this chapter appears in */
 .gita-topics { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 16px 0 6px; }
 .gita-topics .eyebrow { margin: 0 4px 0 0; }
+/* /saved/: My pothi - bookmarked verses on one leaf */
+.pothi-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.pothi-t { margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line2); font-size: 1.12rem; }
+.pothi-t:first-child { margin-top: 0; }
+.pothi-v { margin: 12px 0 16px; }
+.pothi-v .vx { font-size: 1.15rem; line-height: 1.7; }
+.pothi-v .vk { display: block; text-align: center; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--kumkum); }
+@media print {
+  body.printing-pothi .wrap > *:not([data-pothi-sec]) { display: none !important; }
+  body.printing-pothi .pothi-acts { display: none !important; }
+  body.printing-pothi .pothi-t { break-after: avoid; }
+  body.printing-pothi .pothi-v { break-inside: avoid; }
+}

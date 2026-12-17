@@ -507,6 +507,41 @@
       }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+      /* My pothi: the bookmarked verses, fetched from their own pages and put on one leaf */
+      const pothi = $("[data-pothi]"), mk = $("[data-pothi-make]"), pr = $("[data-pothi-print]");
+      if (pothi && mk) {
+        pr.addEventListener("click", () => {
+          document.body.classList.add("printing-pothi");
+          addEventListener("afterprint", () => document.body.classList.remove("printing-pothi"), { once: true });
+          print();
+        });
+        mk.addEventListener("click", async () => {
+          mk.disabled = true;
+          pothi.innerHTML = `<p class="muted">${Lh("Gathering…", "जमा कर रहे हैं…")}</p>`;
+          const byPage = new Map();
+          for (const [id, m] of ml) {
+            const u = id.startsWith("gita-") ? "/gita/" + id.slice(5) + "/" : "/read/" + id + "/";
+            if (!byPage.has(u)) byPage.set(u, []);
+            byPage.get(u).push(m.n);
+          }
+          const parts = [];
+          for (const [u, ns] of byPage) {
+            try {
+              const doc = new DOMParser().parseFromString(await (await fetch(u)).text(), "text/html");
+              const h1 = doc.querySelector("h1"), tEn = h1?.querySelector(".l-en")?.textContent || h1?.textContent || u, tHi = h1?.querySelector(".l-hi")?.textContent || tEn;
+              const vs = [...new Set(ns)].sort((a, b) => a - b).map((n) => {
+                const v = doc.querySelector("#v" + (n + 1)); if (!v) return "";
+                const vk = v.querySelector(".vk")?.outerHTML || "", vx = v.querySelector(".vx")?.outerHTML || "", mean = v.querySelector(".vhi")?.outerHTML || v.querySelector(".vmeaning")?.outerHTML || "";
+                return vx ? `<div class="pothi-v">${vk}${vx}${mean}</div>` : "";
+              }).filter(Boolean);
+              if (vs.length) parts.push(`<h3 class="pothi-t">${Lh(esc(tEn), esc(tHi))}</h3>` + vs.join(""));
+            } catch (e) { /* offline and not cached: that text is skipped */ }
+          }
+          pothi.innerHTML = parts.join("") || `<p class="empty">${Lh("Nothing to gather yet: bookmark a verse first.", "अभी जमा करने को कुछ नहीं: पहले किसी पद पर चिह्न लगाएँ।")}</p>`;
+          pr.disabled = !parts.length;
+          mk.disabled = false;
+        });
+      }
     });
   }
 
