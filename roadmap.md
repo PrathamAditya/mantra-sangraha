@@ -966,3 +966,37 @@ so every change must stay measurable and reversible):
   0 failures; the horizon colour rows are printed but not gated). One colour
   changed: day --sky-orn #8a5714 -> #875513 for AA (4.39 -> 4.54).
 - [DONE] D4: DESIGN.md records the colour, type, rhythm and motion rules.
+
+## Next ten cycles (plan, 17 Dec 2026)
+
+Built from RESEARCH.md (pain points, search architecture, sources, habit brief)
+and the backlog. Each cycle is one bounded deliverable, checked before deploy.
+
+- [RUNNING] Cycle 6 (C6): search stage 2 - synonym groups (mangal/manglik,
+  shiv/mahadev, gita/bhagavadgita) and a verse citation (chapter.verse + link)
+  in Gita verse results. Eval must beat P@5 .240 / hit@5 20/20.
+- [RUNNING] Cycle 7 (C7): keep a text offline on purpose - a "keep offline"
+  button on reader pages that asks the service worker to cache the page, and
+  an offline list on /saved/ with a way to remove it.
+- [RUNNING] Cycle 8 (C8): Vishnu Sahasranama - integrate the 1000 names from
+  the public-domain Sanskrit witness with the Ganguli English of Anushasana
+  Parva as reference, the verse count checked (1000 names + 108), credit block
+  and honest OCR notes.
+- [NEXT] Cycle 9 (C9): private verse notes - a note under any verse, stored in
+  this browser and synced with the account (a new SYNC_KEYS entry), never public.
+- [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
+  card that writes to My Sadhana, and a "read straight" toggle that hides
+  meanings in the reader.
+- [NEXT] Cycle 11 (C11): a printable one-page panchang sheet for any date and
+  place (print CSS plus a button), tested in print emulation.
+- [NEXT] Cycle 12 (C12): source catalog, second batch - the gaps the research
+  named (Virashaiva/Lingayat, Kerala/Tamil Shaiva Siddhanta aadheenams, more
+  Dvaita mathas, audio archives), with the same per-URL verification.
+- [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
+  is really needed offline and measure the first-visit bytes before and after.
+- [NEXT] Cycle 14 (C14): build.mjs, first split - move the page shell and
+  helpers into one module with no behaviour change (build output must be
+  byte-identical apart from the version stamp).
+- [NEXT] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
+  (installed on this machine) for the main page types, or a documented reason
+  why it cannot be done here, plus a push-reminder test script.

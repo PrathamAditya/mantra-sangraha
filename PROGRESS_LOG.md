@@ -87,3 +87,13 @@ Status: RUNNING (next: U2 or C1).
   carries the page URL, text id and the typed fields). 343 pages 0 bad,
   axe 0 violations in EN and HI dark.
 Status: DONE; next in the backlog: U2, C2, verse-level search records.
+
+## Cycle 6-15 plan started - 17 Dec 2026
+
+The owner asked for the next ten cycles, researched and started with several
+agents. The plan is in roadmap.md ("Next ten cycles"). Dispatched in parallel:
+- C6 search stage 2 (synonym groups + full Gita verse citations), rd/search2
+- C7 keep a text offline on purpose + a list on /saved/, rd/offline
+- C8 Vishnu Sahasranama from public-domain witnesses (may end [BLOCKED] if
+  the Sanskrit witnesses are not trustworthy - that is allowed), rd/vs
+Status: RUNNING (three agents).
