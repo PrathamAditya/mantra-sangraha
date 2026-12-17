@@ -127,5 +127,26 @@ test("keys: a two-word mixed string keeps the words apart", () => {
   assert.equal(k.fold, "gayatri mantr");
 });
 
+/* ---------- synonyms: same-deity / same-text name groups (assets/search-synonyms.js) ---------- */
+const SY = require("../assets/search-synonyms.js");
+test("synonyms: shiv, mahadev, rudra and शिव share one group", () => {
+  const want = SK.fold("mahadev");
+  for (const form of ["shiv", "shiva", "शिव", "mahadev", "rudra"]) assert.ok(SY.variants(SK.fold(form)).includes(want), `${form} does not reach ${want}`);
+});
+test("synonyms: gita reaches bhagavadgita and geeta", () => {
+  const v = SY.variants(SK.fold("gita"));
+  for (const form of ["bhagavadgita", "geeta", "गीता"]) assert.ok(v.includes(SK.fold(form)), `gita does not reach ${form}`);
+});
+test("synonyms: mangal reaches manglik and angarak", () => {
+  const v = SY.variants(SK.fold("mangal"));
+  for (const form of ["manglik", "angarak", "मंगल"]) assert.ok(v.includes(SK.fold(form)), `mangal does not reach ${form}`);
+});
+test("synonyms: a word outside every group is only itself", () => {
+  assert.deepEqual(SY.variants(SK.fold("quantum")), [SK.fold("quantum")]);
+});
+test("synonyms: groups do not overlap (hanuman does not reach shiv)", () => {
+  assert.ok(!SY.variants(SK.fold("hanuman")).includes(SK.fold("shiv")));
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

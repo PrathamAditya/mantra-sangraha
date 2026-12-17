@@ -1,7 +1,8 @@
 // Search evaluation (the first task of the search MVP, see ARCHITECTURE_SEARCH.md section 8).
 // Runs the 20 queries against the built indexes in Node, exactly as /search/ ranks them.
 // Default: the SearchKey ranking (assets/search-key.js: title exact 8, title fold 5, text exact 2, text fold 1,
-// +2 for a deity page, all tokens must match), then the Gita verse section.
+// +2 for a deity page, all tokens must match; synonyms from assets/search-synonyms.js are tried on fold keys only),
+// with the Gita verses ranked together with the entries (same weights, a verse scores like a title).
 // --baseline: the old norm()/noA() ranking (title 6, text 1, no-a fallback 3), so the two can be compared.
 // Run `node build.mjs` first. Usage: node tools/search-eval.mjs [--baseline] [--verbose]
 import { readFileSync } from "node:fs";
@@ -10,6 +11,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const SK = require("../assets/search-key.js");
+const SYN = require("../assets/search-synonyms.js");
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PUB = join(ROOT, "public", "assets");
@@ -88,24 +90,32 @@ function searchBaseline(q) {
 
 /* ---- the SearchKey ranking now in assets/app.js ---- */
 function searchKey(q) {
-  const toks = SK.tokens(q), res = [];
+  const toks = SK.tokens(q), hits = [];
+  // synonyms are compared against fold keys only, after the token itself found nothing exact
+  const foldHit = (key, t) => SYN.variants(t.fold).some((f) => key.includes(f));
   for (const r of rows) {
     let sc = 0, ok = true;
     for (const t of toks) {
       if (r._k.exact.includes(t.exact)) sc += 8;
-      else if (r._k.fold.includes(t.fold)) sc += 5;
+      else if (foldHit(r._k.fold, t)) sc += 5;
       else if (r._xk.exact.includes(t.exact)) sc += 2;
-      else if (r._xk.fold.includes(t.fold)) sc += 1;
+      else if (foldHit(r._xk.fold, t)) sc += 1;
       else { ok = false; break; }
     }
-    if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
+    if (ok) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
   }
-  res.sort((a, b) => b[0] - a[0]);
-  const vs = [];
   if (toks.some((t) => t.raw.length >= 3)) for (const v of verses) {
-    if (toks.every((t) => v._k.exact.includes(t.exact) || v._k.fold.includes(t.fold))) vs.push(v);
+    let sc = 0, ok = true;
+    for (const t of toks) {
+      if (v._k.exact.includes(t.exact)) sc += 8;
+      else if (foldHit(v._k.fold, t)) sc += 5;
+      else { ok = false; break; }
+    }
+    if (ok) hits.push({ s: sc, v });
   }
-  return [...res.map(([, r]) => r.u), ...vs.map((v) => `/gita/${v[0]}/#v${v[1]}`)];
+  // one ranked list, entries and verses by score; on a tie an entry comes first
+  hits.sort((a, b) => b.s - a.s || (a.v ? 1 : 0) - (b.v ? 1 : 0));
+  return hits.map((h) => (h.v ? `/gita/${h.v[0]}/#v${h.v[1]}` : h.r.u));
 }
 
 const search = BASELINE ? searchBaseline : searchKey;

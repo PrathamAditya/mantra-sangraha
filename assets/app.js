@@ -501,7 +501,11 @@
     input.value = new URLSearchParams(location.search).get("q") || "";
     sform.addEventListener("submit", (e) => e.preventDefault());
     let timer, seq = 0, kindSel = "all", lastQ = null;
+    const gitaMeta = (() => { try { return JSON.parse(out.dataset.gitaMeta || "[]"); } catch (e) { return []; } })();
     if (chipsBox) chipsBox.addEventListener("click", (e) => { const c = e.target.closest("[data-skind]"); if (!c) return; kindSel = c.dataset.skind; run(); });
+    // A token that found nothing exact may also match another name of the same deity or text
+    // (assets/search-synonyms.js). The group is compared against fold keys only, never exact ones.
+    const foldHit = (key, t) => SearchSynonyms.variants(t.fold).some((f) => key.includes(f));
     const run = async () => {
       const q = input.value.trim();
       if (q !== lastQ) { kindSel = "all"; lastQ = q; }
@@ -513,47 +517,65 @@
       if (my !== seq) return;
       mergeText(rows);
       // one key per query token; a row scores title exact 8 > title fold 5 > text exact 2 > text fold 1, and every
-      // token must match (the sort keeps exact matches above fold ones)
-      const toks = SearchKey.tokens(q), res = [];
+      // token must match. A Gita verse is scored on its own text (the verse is the record's title) with the same
+      // weights and ranked together with the rows, so an exact verse can come first; on a tie a row comes first.
+      const toks = SearchKey.tokens(q), hits = [];
       for (const r of rows) {
         if (r._tk == null) r._tk = SearchKey.keys(r.en + " " + r.hi);
         const xk = r.x == null ? null : (r._xk || (r._xk = SearchKey.keys(r.x)));
         let sc = 0, ok = true;
         for (const t of toks) {
           if (r._tk.exact.includes(t.exact)) sc += 8;
-          else if (r._tk.fold.includes(t.fold)) sc += 5;
+          else if (foldHit(r._tk.fold, t)) sc += 5;
           else if (xk && xk.exact.includes(t.exact)) sc += 2;
-          else if (xk && xk.fold.includes(t.fold)) sc += 1;
+          else if (xk && foldHit(xk.fold, t)) sc += 1;
           else { ok = false; break; }
         }
-        if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
+        if (ok) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
       }
-      res.sort((a, b) => b[0] - a[0]);
       // single verses of the Gita (loaded once, when a search is first typed)
-      let verses = [];
       if (toks.some((t) => t.raw.length >= 3)) {
         try {
-          for (const v of await loadVerses()) { if (toks.every((t) => v._k.exact.includes(t.exact) || v._k.fold.includes(t.fold))) verses.push(v); }
-        } catch (e) { verses = []; }
+          for (const v of await loadVerses()) {
+            let sc = 0, ok = true;
+            for (const t of toks) {
+              if (v._k.exact.includes(t.exact)) sc += 8;
+              else if (foldHit(v._k.fold, t)) sc += 5;
+              else { ok = false; break; }
+            }
+            if (ok) hits.push({ s: sc, v });
+          }
+        } catch (e) {}
       }
       if (my !== seq) return;
-      const total = res.length + verses.length;
+      hits.sort((a, b) => b.s - a.s || (a.v ? 1 : 0) - (b.v ? 1 : 0));
+      const total = hits.length;
       status.innerHTML = Lh(`${total} ${total === 1 ? "result" : "results"}`, `${devNum(total)} परिणाम`);
       // one chip per kind of result, so a broad query can be narrowed
       const counts = {};
-      for (const [, r] of res) counts[r.k] = (counts[r.k] || 0) + 1;
-      if (verses.length) counts.gita = (counts.gita || 0) + verses.length;
+      for (const h of hits) if (h.r) counts[h.r.k] = (counts[h.r.k] || 0) + 1;
+      const nVerses = hits.filter((h) => h.v).length;
+      if (nVerses) counts.gita = (counts.gita || 0) + nVerses;
       const kinds = Object.entries(counts).sort((a, b) => b[1] - a[1]);
       if (kindSel !== "all" && !counts[kindSel]) kindSel = "all";
       if (chipsBox) {
         chipsBox.innerHTML = `<button type="button" class="chip" data-skind="all" aria-pressed="${kindSel === "all"}">${Lh("All", "सभी")} <span>${total}</span></button>` + kinds.map(([k, n]) => `<button type="button" class="chip" data-skind="${k}" aria-pressed="${kindSel === k}">${kindL(k)} <span>${n}</span></button>`).join("");
         chipsBox.hidden = kinds.length < 2;
       }
-      const shown = kindSel === "all" ? res : res.filter(([, r]) => r.k === kindSel);
-      const sv = kindSel === "all" || kindSel === "gita" ? verses : [];
-      const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
-      out.innerHTML = shown.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
-        + (sv.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + sv.slice(0, 30).map(vrow).join("") + (sv.length > 30 ? `<p class="empty">${Lh(`${sv.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(sv.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
+      const visible = hits.filter((h) => kindSel === "all" || (kindSel === "gita" ? (h.v || h.r.k === "gita") : (!h.v && h.r.k === kindSel)));
+      const list = [];
+      let nRow = 0, nVerse = 0;
+      for (const h of visible) {
+        if (h.v) { if (nVerse >= 30) continue; nVerse++; } else { if (nRow >= 80) continue; nRow++; }
+        list.push(h);
+      }
+      const extraVerses = visible.filter((h) => h.v).length - nVerse;
+      const vrow = (v) => {
+        const m = gitaMeta[v[0] - 1] || ["", ""];
+        return `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)} · ${Lh(esc(m[0]), esc(m[1]))}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
+      };
+      out.innerHTML = list.map((h) => h.v ? vrow(h.v) : `<a class="result" href="${h.r.u}"><span class="rk">${kindL(h.r.k)}</span><b>${Lh(esc(h.r.en), esc(h.r.hi))}</b></a>`).join("")
+        + (extraVerses > 0 ? `<p class="empty">${Lh(`${extraVerses} more verses match. Add a word to narrow them down.`, `${devNum(extraVerses)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "")
         || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")} <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20search">${Lh("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>`;
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 120); });
