@@ -410,6 +410,7 @@
   root.addEventListener("change", (e) => {
     const t = e.target;
     if (t.matches("[data-sd-tick]")) return edit((s) => _.tick(s, t.dataset.sdTick, t.dataset.sdD, t.checked));
+    if (t.matches("[data-sd-weekmark]")) { if (t.checked) _.ls.del("weekmark"); else _.ls.set("weekmark", "off"); return; }
     if (t.matches("[data-sd-wd]")) {
       const id = t.dataset.sdWd, wd = $$(`[data-sd-wd="${id}"]:checked`).map((x) => +x.value);
       if (!wd.length) { t.checked = true; toast(T("Keep at least one day.", "कम से कम एक दिन रखें।")); return; }
@@ -461,6 +462,7 @@
   optText(root); fixNums(); showKind();
   if (!_.live(read()).length) $("[data-sd-addbox]").open = true;
   { const d = $("[data-sd-vdate]"); d.value = _.today(); d.min = _.addDays(_.today(), -30); }
+  $("[data-sd-weekmark]").checked = _.ls.get("weekmark") !== "off";
   // the add-to-practice links on other pages arrive with #sd-niyam: open the item list there
   computeVrat();
 })();

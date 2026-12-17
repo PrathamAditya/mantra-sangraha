@@ -139,6 +139,10 @@ ${crumbs([[null, { en: "My Sadhana", hi: "मेरी साधना" }]])}
   <h3 class="sd-h3">${L("Each practice, last 30 days", "हर नियम, पिछले ३० दिन")}</h3>
   <div class="sd-hist" data-sd-hist></div>
   </div>
+  <div class="sd-weekopt">
+    <label class="sd-check"><input type="checkbox" data-sd-weekmark checked> ${L("Show the seven-day mark on the home page", "मुख्य पृष्ठ पर सात दिन का चिह्न दिखाएँ")}</label>
+    <p class="small muted">${L("A plain row of the last seven days under your practice on Today. A missed day is only left unmarked.", "आज पर आपकी साधना के नीचे पिछले सात दिनों की सादी पंक्ति। छूटा हुआ दिन बस बिना चिह्न रहता है।")}</p>
+  </div>
 </section>
 
 <section class="sd-sec" id="sd-data" aria-labelledby="sd-data-h">

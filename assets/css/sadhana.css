@@ -209,5 +209,20 @@ button.sd-c:hover { border-color: var(--ink); }
 .sd-w-vow, .sd-w-vrat { margin: 8px 0 0; font-size: .88rem; }
 .sd-w-vrat a { font-weight: 600; }
 
+/* seven-day practice mark under the home widget: a plain row, no streak number */
+.sd-week { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line2); }
+.sd-week-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.sd-week-l { font-size: .8rem; color: var(--muted); letter-spacing: .03em; }
+[data-lang="hi"] .sd-week-l { font-family: var(--dev); letter-spacing: 0; }
+.sd-week-hide { border: 0; background: none; padding: 0 2px; font: inherit; font-size: .8rem; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.sd-week-hide:hover { color: var(--accent); }
+.sd-week-row { display: flex; align-items: center; gap: 9px; list-style: none; margin: 8px 0 1px; padding: 0; }
+.sd-week-d { display: flex; }
+.sd-week-m { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line); background: transparent; }
+.sd-week-d.is-on .sd-week-m { background: var(--gold); border-color: var(--gold); }
+.sd-week-d.is-today .sd-week-m { outline: 1px solid var(--line2); outline-offset: 2px; }
+.sd-weekopt { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+.sd-weekopt .sd-check { margin-bottom: 4px; }
+
 /* add-to-practice buttons on other pages: shared button look, a quiet state once added */
 [data-sadhana-add].sd-in { color: var(--muted); }

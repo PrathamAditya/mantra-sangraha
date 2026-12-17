@@ -592,6 +592,39 @@
 
   /* ---------- the home widget ---------- */
   function ctxNow(vr) { const e = ext(); return { td: today(), japalog: e.japalog, japadays: e.japadays, vrat: vr || null }; }
+
+  // The seven-day mark. A day is marked only from records that carry a date: our own days (a tick that is done,
+  // a count, a paath or japa logged there), the japa log and the mala's per-day log. `paath` is a running total
+  // per text with no date, so it cannot mark a day; a vrat entry says the vrat fell, not that it was kept.
+  function practiced(s, d, cx) {
+    const e = s.days[d] || {};
+    for (const k in e) {
+      const v = e[k][0];
+      if (k[0] === "v") continue;
+      if (k[0] === "d" ? v === 1 : v > 0) return true;
+    }
+    const jl = (cx && cx.japalog) || {}, jd = (cx && cx.japadays) || {};
+    if (num(jl[d]) > 0) return true;
+    if (jd[d] && typeof jd[d] === "object") for (const id in jd[d]) if (num(jd[d][id]) > 0) return true;
+    return false;
+  }
+  // A plain row of the last seven days (today last): no streak number, and a missed day is only left unmarked.
+  // Hidden when "weekmark" is "off"; the way back is on /sadhana/ (Record).
+  function weekHTML(s, cx, onlyIfAny) {
+    if (ls.get("weekmark") === "off") return "";
+    const td = cx.td, days = [];
+    for (let i = 6; i >= 0; i--) days.push(addDays(td, -i));
+    const on = days.map((d) => practiced(s, d, cx));
+    if (onlyIfAny && !on.some(Boolean)) return "";
+    const marks = days.map((d, i) => {
+      const w = wdOf(d), isTd = d === td;
+      const en = `${WD[w][0]}${isTd ? ", today" : ""}, ${on[i] ? "marked" : "not marked"}`;
+      const hi = `${WD[w][1]}${isTd ? ", आज" : ""}, ${on[i] ? "चिह्न है" : "चिह्न नहीं"}`;
+      return `<li class="sd-week-d${on[i] ? " is-on" : ""}${isTd ? " is-today" : ""}"><span class="sd-week-m" aria-hidden="true"></span><span class="vh">${Lh(en, hi)}</span></li>`;
+    }).join("");
+    return `<div class="sd-week"><div class="sd-week-top"><span class="sd-week-l">${Lh("Last seven days", "पिछले सात दिन")}</span><button type="button" class="sd-week-hide" data-sdw-weekhide aria-label="${esc(MSx().T("Hide the seven-day mark", "सात दिन का चिह्न छिपाएँ"))}">${Lh("Hide", "छिपाएँ")}</button></div><ul class="sd-week-row">${marks}</ul></div>`;
+  }
+
   function mountToday(el) {
     if (!el || typeof document === "undefined") return;
     let vr = null;
@@ -600,7 +633,7 @@
       if (!items.length) {
         el.innerHTML = `<div class="sd-w sd-w-empty"><h2 class="sd-w-h">${Lh("Your practice today", "आज की साधना")}</h2>
           <p>${Lh("Keep your daily niyam here: the prayers, japa and reading you do each day, ticked off as you go. It stays in this browser.", "अपना नित्य नियम यहाँ रखें: रोज़ के पाठ, जप और स्वाध्याय, जिन्हें करते-करते टिक करते जाएँ। यह इसी ब्राउज़र में रहता है।")}
-          <a class="linkbtn" href="/sadhana/#sd-niyam">${Lh("Set up your niyam", "अपना नियम बनाएँ")}</a></p></div>`;
+          <a class="linkbtn" href="/sadhana/#sd-niyam">${Lh("Set up your niyam", "अपना नियम बनाएँ")}</a></p>${weekHTML(s, cx, true)}</div>`;
         el.hidden = false; return;
       }
       const list = items.filter((it) => due(s, it, td, cx)), n = list.filter((it) => done(s, it, td, cx)).length;
@@ -615,12 +648,16 @@
       const next = vr && vr.list && vr.list.find((e) => e.kind === "vrat");
       el.innerHTML = `<div class="sd-w"><div class="sd-w-top"><h2 class="sd-w-h">${Lh("Your practice today", "आज की साधना")}</h2><a class="sd-w-more" href="/sadhana/">${Lh("My Sadhana", "मेरी साधना")}</a></div>
         ${list.length ? `<p class="sd-w-sum">${n === list.length ? Lh("All of today’s niyam is done.", "आज का पूरा नियम हो गया।") : Lh(`${n} of ${list.length} done`, `${list.length} में से ${n} पूरे`)}</p><ul class="sd-w-list">${rows}</ul>` : `<p class="sd-w-sum">${Lh("Nothing in your niyam is due today.", "आज के लिए नियम में कुछ नहीं है।")}</p>`}
-        ${vows}${next ? `<p class="sd-w-vrat"><a href="${next.href}">${Lh(esc(next.en), esc(next.hi))}</a> ${relDay(next.date)}</p>` : ""}</div>`;
+        ${vows}${next ? `<p class="sd-w-vrat"><a href="${next.href}">${Lh(esc(next.en), esc(next.hi))}</a> ${relDay(next.date)}</p>` : ""}${weekHTML(s, cx)}</div>`;
       el.hidden = false;
     };
     el.addEventListener("change", (e) => {
       const c = e.target.closest("[data-sdw-tick]"); if (!c) return;
       const s = read(), id = c.dataset.sdwTick; tick(s, id, today(), c.checked); write(s);
+    });
+    el.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest("[data-sdw-weekhide]")) return;
+      ls.set("weekmark", "off"); paint();
     });
     paint();
     listeners.push(paint);
@@ -697,7 +734,7 @@
     // for the /sadhana/ page and tests
     _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, restore, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,
-      ent, setEnt, reconcile, placeKey, japaUrl, japaLink, siteJapa, poll, whenEngine, markVrat, specOf, findItem, loadIndex,
+      ent, setEnt, reconcile, placeKey, japaUrl, japaLink, siteJapa, poll, whenEngine, markVrat, specOf, findItem, loadIndex, practiced, weekHTML,
       ordHi, Lh, Ng, esc, dateL, relDay, kindL, titleL, targetL, daysL, portionL, portionUrl, vowLine, vowTitle, ctxNow }
   };
   G.Sadhana = api;
