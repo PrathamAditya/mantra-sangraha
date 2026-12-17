@@ -945,7 +945,7 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [DONE] P4: About now says fonts come from the site itself and verses can be read
   in nine scripts (or roman).
 - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
-- [NEXT] U1: seven-day practice mark under the sadhana widget, hideable (no streak).
+- [DONE] U1: seven-day practice mark under the home sadhana widget (marks only dated records, no streak, hideable, restored from /sadhana/).
 - [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
 - [NEXT] C1: correction form with a source field (page, verse, what is wrong), after the
   builder's sources page has the "suggest a source" path.

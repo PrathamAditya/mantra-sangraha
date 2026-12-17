@@ -67,3 +67,14 @@ Status: Cycle 2 DONE.
   HI dark 390), axe 0 violations in both, html-audit clean, contrast exit 0.
 Status: Cycle 3 DONE for the measurable part; the remaining look decisions
 need the owner's eye (see roadmap.md).
+
+## Cycle 4 - 17 Dec 2026
+
+- U1 (habit): DONE - @builder in worktree rd/habit; reviewed and merged.
+  A day is marked only from dated records (sadhana days, japa log, mala
+  per-day log); the undated paath total never marks a day, and a vrat entry
+  does not count. Seven dots, no number, hideable (`weekmark=off`), restored
+  from a checkbox on /sadhana/. Playwright test ALL PASS.
+- After the merge: 343 pages 0 bad (EN 1280, HI dark 390), axe EN 0
+  violations, contrast exit 0.
+Status: RUNNING (next: U2 or C1).
