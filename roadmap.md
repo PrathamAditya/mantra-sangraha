@@ -928,11 +928,11 @@ PROGRESS_LOG.md.
 - [DONE] R2: source catalog, data/sources_catalog.json (46 entries, 45 verified)
 - [DONE] R3: search architecture, ARCHITECTURE_SEARCH.md (recommends a local lexical index)
 - [DONE] B1: /sources/ - a searchable directory of the 46 verified sources, grouped by tradition, with a source-suggestion mail
-- [RUNNING] B2: search MVP. Done: tools/search-eval.mjs (baseline precision@5
-  0.210, hit@5 18/20, MRR 0.758) and assets/search-key.js (SLP1 key + fold
-  key, 30 tests in tools/search-key-test.mjs; a duplicate "ॉ" matra was
-  found in review and fixed). Next: wire the key into app.js ranking, update
-  the eval tool to match, and require precision@5 and hit@5 not to fall.
+- [DONE] B2: search MVP, first stage. tools/search-eval.mjs (baseline
+  precision@5 0.210, hit@5 18/20, MRR 0.758), assets/search-key.js (30 tests)
+  and the ranking integration: precision@5 0.240, hit@5 20/20, MRR 0.858,
+  no query worse (kurushetre and mangal dosha now pass). The eval tool keeps
+  --baseline. Next: verse-level records with citations and synonym groups.
 - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
 - [DONE] X1: daily-habit and contribution research (RESEARCH.md); build tasks below
 

@@ -50,6 +50,9 @@ left for the owner to judge. Cycle 2 (search key) is still in its worktree.
   roman -> SLP1, documented fold key) with tools/search-key-test.mjs.
   Builder in worktree rd/searchkey; reviewed (one duplicate matra bug found
   and fixed), merged. 30 tests pass.
-- Next in the cycle: integrate the key into app.js ranking and re-run
-  tools/search-eval.mjs against the recorded baseline.
-Status: RUNNING (integration).
+- Search ranking integration: DONE - merged from rd/searchint after review
+  (the key script is hoisted before app.js so the order is guaranteed).
+  Eval: precision@5 0.210 -> 0.240, hit@5 18/20 -> 20/20, MRR 0.758 ->
+  0.858, no query worse, negative query still empty. 343 pages checked:
+  0 bad, axe 0 violations.
+Status: Cycle 2 DONE.
