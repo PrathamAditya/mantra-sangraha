@@ -714,7 +714,6 @@ Kram ka matlab priority nahi.
   nakshatra, vara pehle se hain, par har niyam Muhurta Chintamani se
   source-check karna hoga. Bada kaam.
 - My pothi: bookmarked shlokon ko ek print-karne-yogya page me jama karna.
-- Sadhana ka saal-bhar heatmap / streak (pehle dekhna hai abhi kya hai).
 - Search: kind ke filter chips, "/" shortcut, index ko do hisson me baantna
   (2.4 MB raw / 676 KB gzip abhi ek hi file me).
 - Kundli: Lagna-swami ke aage BPHS ke ghar-swami vachan; gochar ki aaj wali

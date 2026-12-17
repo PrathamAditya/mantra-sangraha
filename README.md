@@ -95,6 +95,16 @@ and synced progress — favs, paath, goals, japalog — (`user_state`). Tables a
 Local test: `wrangler dev --local --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y` (the local runtime
 is older than the deployed compatibility date). Don't rebuild while `wrangler dev` runs: the build wipes public/.
 
+## Backup (D1)
+
+The database also holds accounts, saved kundlis and synced progress, so keep a copy:
+    npx wrangler d1 export mantra-sangraha-stats --remote --output backup-$(date +%F).sql
+Restore into a database with `npx wrangler d1 execute <database> --remote --file backup-2026-12-17.sql`
+(check that it is the right database first: it writes into existing tables). Everything else can be rebuilt:
+`node build.mjs` regenerates public/ and `.cache/cal/`; `audio/` (not in git) has to be regenerated from
+tools/tts/; secrets (`SALT`, `STATS_KEY`, VAPID keys) live only on Cloudflare and in `.dev.vars`/`.stats-key`
+locally, never in git.
+
 ## Calendar files and reminders (/reminders/, Dec 2026)
 The Worker runs no astronomy. The build works out every city's events once a month; the Worker only formats calendar files
 from that data, and each browser works out its own notices.
