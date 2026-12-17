@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 4 done: C14 build split, C10 daily-practice finish. All ten planned cycles C6-C15 are now complete.
+Wave 5: Muhurta spec merged (MUHURTA.md). Running: Who expansion (rd/who2), Lalita Trishati (rd/trishati).
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,20 +27,22 @@ Wave 4 done: C14 build split, C10 daily-practice finish. All ten planned cycles 
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+bef624c Muhurta: research for vivaha and griha pravesh
+484df80 C10: Now shloka to sadhana (only with a real id) and a straight-read toggle
 c1fb0ba Merge branch 'rd/practice'
 10074bf Reader: mark the Now shloka in sadhana; a straight-read toggle
 1fd7fff C14: first build.mjs split merged (build/translit.mjs)
 45e193b Build: extract transliteration helpers into build/translit.mjs (output unchanged)
 166a48f Wave 3 done: verse notes, 71 sources, trimmed precache, Firefox and push tests
 55da9f5 Merge branch 'rd/sw'
-3799866 Service worker: trim the first-visit precache, measured
-b3308a7 Merge branch 'rd/notes'
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha c1fb0ba [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha bef624c [main]
+/run/media/amoeba/HDD/Projects/mantra-trishati bef624c [rd/trishati]
+/run/media/amoeba/HDD/Projects/mantra-who2     484df80 [rd/who2]
 ```
-Branches: main
+Branches: main, rd/trishati, rd/who2
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -53,16 +55,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  a SHA-256 manifest of all 539 files under public/ (build stamp normalised)
-  is empty when diffed. On main after merge: build 343 pages, search eval
-  unchanged (P@5 .250, 20/20, MRR .892), html-audit clean.
-
-## C10 - 17 Dec 2026
-
-- Daily practice finish: DONE - the Now card gets a sadhana button only
-  when the shloka really has a mantra id (no invented items; otherwise the
   puja-vidhi link stays), and the reader gets a persisted "read straight"
   toggle that hides meanings (print keeps the state). 22 Playwright checks
   pass on main after the merge.
 Status: wave 4 DONE (C10, C14).
+
+## Muhurta research - 18 Dec 2026
+
+- DONE - MUHURTA.md: vivaha (20 rules) and griha pravesh (18 rules) from the
+  Muhurta Chintamani on sa.wikisource (chapters 1, 2, 5, 6, 13), each rule
+  tagged by source type and by whether the engine can compute it (11 and 9
+  fully today), plus a UI sketch and the honest limits. Nothing from
+  Dharmasindhu/Nirnaya Sindhu is cited because no scan was opened.
 ```

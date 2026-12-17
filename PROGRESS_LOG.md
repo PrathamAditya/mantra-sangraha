@@ -165,3 +165,11 @@ Status: RUNNING (next: C10, C14, and the rest of the 50-wave plan).
   toggle that hides meanings (print keeps the state). 22 Playwright checks
   pass on main after the merge.
 Status: wave 4 DONE (C10, C14).
+
+## Muhurta research - 18 Dec 2026
+
+- DONE - MUHURTA.md: vivaha (20 rules) and griha pravesh (18 rules) from the
+  Muhurta Chintamani on sa.wikisource (chapters 1, 2, 5, 6, 13), each rule
+  tagged by source type and by whether the engine can compute it (11 and 9
+  fully today), plus a UI sketch and the honest limits. Nothing from
+  Dharmasindhu/Nirnaya Sindhu is cited because no scan was opened.
