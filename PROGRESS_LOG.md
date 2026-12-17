@@ -31,7 +31,7 @@ Results so far:
 - B2 first step: DONE - tools/search-eval.mjs; baseline precision@5 0.210,
   hit@5 18/20, MRR 0.758; negative query "quantum physics" 0 results.
 
-Status: Cycle 1 DONE - B1 merged and deployed; Cycle 2 starts with the search key module.
+
 
 ## Cycle 3 - 17 Dec 2026
 
@@ -43,3 +43,13 @@ Status: Cycle 3 first batch DONE - motion tokens and hover transitions, one page
 the primary button treatment unified, DESIGN.md written. 343 pages checked
 (EN 1280, HI dark 390), 0 bad, axe EN 0 violations. Per-module heading rhythms
 left for the owner to judge. Cycle 2 (search key) is still in its worktree.
+
+## Cycle 2 - 17 Dec 2026
+
+- Search key module: DONE - assets/search-key.js (Devanagari / IAST / plain
+  roman -> SLP1, documented fold key) with tools/search-key-test.mjs.
+  Builder in worktree rd/searchkey; reviewed (one duplicate matra bug found
+  and fixed), merged. 30 tests pass.
+- Next in the cycle: integrate the key into app.js ranking and re-run
+  tools/search-eval.mjs against the recorded baseline.
+Status: RUNNING (integration).
