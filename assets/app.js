@@ -355,7 +355,8 @@
   const forcedSky = (location.search.match(/[?&]sky=(dawn|day|dusk|night)\b/) || [])[1];
   function sunToday(now = Date.now()) {
     const c = store.json("sun", null);
-    if (c && c.sr && c.ss) { const j = Math.round((now - (c.sr + c.ss) / 2) / DAYMS); return { sr: c.sr + j * DAYMS, ss: c.ss + j * DAYMS, br: c.br ? c.br.map((x) => x + j * DAYMS) : null, real: true }; }
+    // the cache is a snapshot of one day's sunrise and sunset: past two days it is out of season, so fall back to the clock
+    if (c && c.sr && c.ss && (!c.t || now - c.t < 2 * DAYMS)) { const j = Math.round((now - (c.sr + c.ss) / 2) / DAYMS); return { sr: c.sr + j * DAYMS, ss: c.ss + j * DAYMS, br: c.br ? c.br.map((x) => x + j * DAYMS) : null, real: true }; }
     const z = new Date(now); return { sr: z.setHours(6, 30, 0, 0), ss: z.setHours(18, 0, 0, 0), br: null, real: false };
   }
   const skyPhase = (n, sr, ss) => (n < sr - 96 * MIN ? "night" : n < sr + 20 * MIN ? "dawn" : n < ss - 30 * MIN ? "day" : n < ss + 45 * MIN ? "dusk" : "night");
@@ -406,7 +407,7 @@
     }
     // the sun on its arc across the masthead, from sunrise (left) to sunset (right)
     function placeSun() {
-      const el = $("[data-sky-body]"); if (!el || el.classList.contains("moon")) return;
+      const el = $("[data-sky-body]"); if (!el) return;
       const now = Date.now(), s = sunToday(now), t = (now - s.sr) / (s.ss - s.sr);
       if (t < 0 || t > 1) { if (!el.classList.contains("moon")) el.hidden = true; return; }
       el.className = "sky-body sun"; el.hidden = false; el.innerHTML = "";

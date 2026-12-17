@@ -87,7 +87,7 @@
       case 16: return ([0, 4, 8][q] + part(16)) % 12;                             // 6.16: Aries, Leo, Sagittarius
       case 20: return ([0, 8, 4][q] + part(20)) % 12;                             // 6.17: Aries, Sagittarius, Leo
       case 24: return ((odd ? 4 : 3) + part(24)) % 12;                            // 6.22: odd from Leo, even from Cancer
-      case 27: return ([0, 3, 6, 9][s % 4] + part(27)) % 12;                      // 6.26: Aries, Cancer, Libra, Capricorn by element
+      case 27: return ([0, 9, 6, 3][s % 4] + part(27)) % 12;                      // 6.26: Aries, Cancer, Libra, Capricorn by element (fire, water, air, earth)
       case 30:                                                                    // 6.27: Mars 5, Saturn 5, Jupiter 8, Mercury 7, Venus 5
         if (odd) return deg < 5 ? 0 : deg < 10 ? 10 : deg < 18 ? 8 : deg < 25 ? 2 : 6;
         return deg < 5 ? 1 : deg < 12 ? 5 : deg < 20 ? 11 : deg < 25 ? 9 : 7;

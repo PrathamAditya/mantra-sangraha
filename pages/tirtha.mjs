@@ -170,7 +170,7 @@ export default function (H) {
     const spotMap = new Map();
     for (const pid of all) for (const s of spots(P[pid])) {
       const key = `${Math.round(s.ll[0] * 20)}:${Math.round(s.ll[1] * 20)}`, home = setsOf(pid)[0];
-      const e = spotMap.get(key) || { ll: s.ll, en: [], hi: [], sets: new Set(), href: `/tirtha/${home[0].id}/#${pid}` };
+      const e = spotMap.get(key) || { ll: s.ll, en: [], hi: [], sets: new Set(), href: `/tirtha/${home[0].id}/#${home[1]}` };
       if (!e.en.includes(s.n.en)) { e.en.push(s.n.en); e.hi.push(s.n.hi); }
       setsOf(pid).forEach(([x]) => e.sets.add(x.id)); spotMap.set(key, e);
     }

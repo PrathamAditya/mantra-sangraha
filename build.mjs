@@ -201,7 +201,7 @@ const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div clas
    app.js uses the same thresholds (SKY in app.js): dawn = 96 min before sunrise to 20 min after; dusk = 30 min before sunset to 45 min after. */
 const INIT = `(function(){var d=document.documentElement,s=localStorage;try{var l=s.getItem('lang');if(!l)l=/^hi/i.test(navigator.language||'')?'hi':'en';d.setAttribute('data-lang',l);d.lang=l;var t=s.getItem('theme');if(t)d.setAttribute('data-theme',t);if(s.getItem('roman')==='0')d.classList.add('noroman');var sc=s.getItem('script');if(sc&&sc!=='iast'){d.setAttribute('data-script-pending','');setTimeout(function(){d.removeAttribute('data-script-pending')},3000)}
 var k=(location.search.match(/[?&]sky=(dawn|day|dusk|night)\\b/)||[])[1];if(!k){var n=Date.now(),c=JSON.parse(s.getItem('sun')||'null'),r,e,D=864e5,M=6e4;
-if(c&&c.sr&&c.ss){var j=Math.round((n-(c.sr+c.ss)/2)/D);r=c.sr+j*D;e=c.ss+j*D}else{var z=new Date();r=z.setHours(6,30,0,0);e=z.setHours(18,0,0,0)}
+if(c&&c.sr&&c.ss&&(!c.t||n-c.t<2*D)){var j=Math.round((n-(c.sr+c.ss)/2)/D);r=c.sr+j*D;e=c.ss+j*D}else{var z=new Date();r=z.setHours(6,30,0,0);e=z.setHours(18,0,0,0)}
 k=n<r-96*M?'night':n<r+20*M?'dawn':n<e-30*M?'day':n<e+45*M?'dusk':'night'}d.setAttribute('data-sky',k)}catch(x){d.setAttribute('data-sky','day')}})();`;
 // The title band: the breadcrumbs (when they come straight before it) and the first .page-head / .read-head of a page
 // are wrapped in <div class="sky">, whose background shows the sky of the moment (see INIT and .sky in style.css).

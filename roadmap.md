@@ -755,3 +755,27 @@ Kram ka matlab priority nahi.
   bahar.
 - Is round ke baad: 340 pages par page-check 0 bad, /saved/ par axe
   (EN light, HI dark) 0 violation.
+
+## Round: 17 Dec 2026 (five verified bugs fixed, search index split)
+
+Subagent audit se mile paanch bug, sab pehle verify phir fix:
+1. Din nikalne par home masthead se sooraj gayab ho jata tha (raat ka Moon
+   class bana rehta tha). Ab placeSun din me hamesha sooraj banata hai,
+   aur neeche-ufaq Moon chhupate samay class saaf karta hai. Clock test:
+   raat Moon → 14 ghante baad Sun.
+2. Bhamsha (D27) aadhi rashi ke liye galat shuru hota tha
+   ([0,3,6,9] → [0,9,6,3], BPHS 6.26: agni→Mesh, prithvi→Makar,
+   vayu→Tula, jal→Kark). Engine se test: Mesh/Makar/Tula/Kark sab sahi.
+3. Sankranti ka link /vrat/#sankranti par jata tha, jahan kuch nahi hai.
+   Ab /panchang/ par. (Anchor audit: 110 toote links se 0.)
+4. Tirtha map ke kuch bindu aise anchor par jate the jo circuit page par
+   nahi hote (ujjain, kumbh-nashik). Ab wahi place id joda hai jo us set ki
+   list me hai (#home[1]).
+5. localStorage "sun" ka cache hamesha ke liye din-dar-din shift hota tha,
+   isliye mahinon purana cache subah-shaam ~2 ghante tak galat bats
+   sakta tha. Ab do din se purana cache nahi maana jata (INIT aur
+   app.js dono me). Clock test: 150 din purana July cache, December
+   18:50 → raat (pehle din).
+- Saath me: search index do hisson me baant diya (metadata ab
+  81 KB raw / 17 KB gzip; bhaari text alag file se baad me) - is se pehla
+  search turant result deta hai; /saved/ bhaari file kabhi nahi maangta.

@@ -173,7 +173,7 @@
     try {
       const pl = place(), obs = new A.Observer(pl.lat, pl.lon, 0), t = new Date(now);
       const eq = A.Equator(A.Body.Moon, t, obs, true, true), hor = A.Horizon(t, obs, eq.ra, eq.dec, "normal");
-      if (hor.altitude < 2) { el.hidden = true; return; }
+      if (hor.altitude < 2) { if (el.classList.contains("moon")) el.className = "sky-body"; el.hidden = true; return; }
       let x = Math.min(0.97, Math.max(0.03, (hor.azimuth - 90) / 180)); if (pl.lat < 0) x = 1 - x;
       el.className = "sky-body moon"; el.innerHTML = moonSVG(A.MoonPhase(t), pl.lat < 0); el.hidden = false;
       el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";

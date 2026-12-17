@@ -819,7 +819,7 @@
     for (const s of sankrantis(fromMs - 2 * MS, toMs + 2 * MS)) {
       if (s.rashi === 9) continue;
       const l = local(pl, s.ms);
-      add(l, { id: "sankranti", kind: "sankranti", en: RASHI[s.rashi][0] + " Sankranti", hi: RASHI[s.rashi][1] + " संक्रान्ति", href: vratHref("sankranti"), rashi: s.rashi, ms: s.ms });
+      add(l, { id: "sankranti", kind: "sankranti", en: RASHI[s.rashi][0] + " Sankranti", hi: RASHI[s.rashi][1] + " संक्रान्ति", href: "/panchang/", rashi: s.rashi, ms: s.ms });
     }
     const rank = { festival: 0, vrat: 1, sankranti: 2 };
     out.sort((a, b) => dkey(a) - dkey(b) || rank[a.kind] - rank[b.kind]);
