@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 5 closed (Muhurta spec, Who expansion; Lalita Trishati BLOCKED on OCR-damaged source). Wave 6 running: Muhurta finder MVP (rd/muhurta2).
+Wave 6 done: Muhurta finder MVP merged and checked. Waves done so far in this session: research, sources page, search stage 1+2, UI tokens, notes, offline, pothi, print panchang, precache, Firefox, build split, straight read, Now-to-sadhana, Who expansion, Muhurta research+finder; Trishati blocked. Next from the backlog: tag proposals, verse-level search, more texts.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,21 +27,20 @@ Wave 5 closed (Muhurta spec, Who expansion; Lalita Trishati BLOCKED on OCR-damag
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+1744b8d Merge branch 'rd/muhurta2'
+0cc977f Muhurta finder: auspicious days for vivaha and griha pravesh
+d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
 314856e Lalita Trishati blocked: the source transcription is OCR-damaged; recorded in roadmap and log
 5778cef Wave 5: Who is who expanded by ten sourced characters
 2f743f2 Merge branch 'rd/who2'
 6a32918 Who: more epic characters with sourced relations
 b24cb3f Checkpoint: wave 5 (Muhurta spec merged; Who and Trishati running)
-bef624c Muhurta: research for vivaha and griha pravesh
-484df80 C10: Now shloka to sadhana (only with a real id) and a straight-read toggle
-c1fb0ba Merge branch 'rd/practice'
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 314856e [main]
-/run/media/amoeba/HDD/Projects/mantra-muhurta2 314856e [rd/muhurta2]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 1744b8d [main]
 ```
-Branches: main, rd/muhurta2
+Branches: main
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -55,16 +54,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  Unsourced points are named in the entries (Urmila's parentage, Kaikeyi's
-  boon, Shakuni's dice game). Merged; /who/ 0 bad (EN 1280, HI dark 390),
-  axe 0 violations, html-audit clean.
-
-## Lalita Trishati - 18 Dec 2026
-
-- [BLOCKED] The Wikisource bhashya transcription (rev 288567, 1910 Vani Vilas
-  scan) yields 296 well-formed names of 300 positions, with visible OCR
-  damage (truncated names, a page header inside a name). The natural
-  structure is 100/120/80 names per Panchadashi syllable, not 100/100/100.
   No file was added (a wrong name is worse than no text). A person with the
   page images can unblock it.
+
+## Muhurta finder MVP - 18 Dec 2026
+
+- DONE - /muhurta/: vivaha or griha pravesh, a date range and the saved
+  place; only the MUHURTA.md rules the engine can compute are applied
+  (11 vivaha, 9 griha pravesh), each reason tagged text/commentary and
+  citing its MC chapter.verse, with the not-checked list (lagna, personal
+  kundli, family custom) and the purohit line. Range capped at 120 days.
+  Engine in Node: 5 vivaha / 8 griha pravesh days in 91 days, ~0.7 s.
+  Merged; /muhurta/ 0 bad (EN 1280, HI dark 390), axe 0 in both, contrast 0.
 ```

@@ -193,3 +193,13 @@ Status: wave 4 DONE (C10, C14).
   structure is 100/120/80 names per Panchadashi syllable, not 100/100/100.
   No file was added (a wrong name is worse than no text). A person with the
   page images can unblock it.
+
+## Muhurta finder MVP - 18 Dec 2026
+
+- DONE - /muhurta/: vivaha or griha pravesh, a date range and the saved
+  place; only the MUHURTA.md rules the engine can compute are applied
+  (11 vivaha, 9 griha pravesh), each reason tagged text/commentary and
+  citing its MC chapter.verse, with the not-checked list (lagna, personal
+  kundli, family custom) and the purohit line. Range capped at 120 days.
+  Engine in Node: 5 vivaha / 8 griha pravesh days in 91 days, ~0.7 s.
+  Merged; /muhurta/ 0 bad (EN 1280, HI dark 390), axe 0 in both, contrast 0.
