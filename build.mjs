@@ -282,7 +282,7 @@ ${skyWrap(body)}
 ${MENU}
 ${body.includes("data-yt") ? YT_DIALOG : ""}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
-${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.js?${VERSION}" defer></script>\n` : ""}<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js" && s !== "/assets/search-key.js" && (s !== "/assets/mala.js" || needMala)).map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
+${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.js?${VERSION}" defer></script>\n` : ""}${scripts.includes("/assets/search-synonyms.js") ? `<script src="/assets/search-synonyms.js?${VERSION}" defer></script>\n` : ""}<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js" && s !== "/assets/search-key.js" && s !== "/assets/search-synonyms.js" && (s !== "/assets/mala.js" || needMala)).map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
 </body>
 </html>`;
   const file = path.join(OUT, p, p.endsWith(".html") ? "" : "index.html");
@@ -841,11 +841,11 @@ ${groups}
 KUNDLI_PAGES();
 
 /* ---- search, saved, about, 404 ---- */
-page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search every mantra, stotra, aarti, story and Gita line on Mantra Sangraha, in English or Hindi.", bodyClass: "search-page", scripts: ["/assets/search-key.js"], body: `
+page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search every mantra, stotra, aarti, story and Gita line on Mantra Sangraha, in English or Hindi.", bodyClass: "search-page", scripts: ["/assets/search-key.js", "/assets/search-synonyms.js"], body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Search", hi: "खोज" }]])}
 <header class="page-head"><h1>${L("Search", "खोज")}</h1><p>${L("Any god, title or line, in Devanagari or in roman letters.", "कोई भी देवता, पाठ का नाम या पंक्ति, देवनागरी या रोमन अक्षरों में।")}</p></header>
 <form class="search big" role="search" data-search-form><button type="submit" class="sgo" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg></button><input name="q" type="search" autocomplete="off" autofocus aria-label="Search" data-ph-en="Search everything, gods, mantras, chalisa lines, Gita verses…" data-ph-hi="सब कुछ खोजें, देवता, मन्त्र, चालीसा की पंक्ति, गीता…" placeholder="Search everything…"></form>
-<p class="meta" data-search-status role="status" aria-live="polite"></p><div class="chips skind" data-skind role="group" aria-label="Filter results by kind" hidden></div><div class="results" data-results></div></div>` });
+<p class="meta" data-search-status role="status" aria-live="polite"></p><div class="chips skind" data-skind role="group" aria-label="Filter results by kind" hidden></div><div class="results" data-results data-gita-meta="${esc(JSON.stringify(GITA_META.map((m) => [m.en, m.hi])))}"></div></div>` });
 page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, desc: "Your saved texts, bookmarks and paath count, kept in your browser or synced to your account.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
 <header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
