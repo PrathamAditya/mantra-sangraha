@@ -926,9 +926,9 @@ Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
 PROGRESS_LOG.md.
 - [DONE] R1: community pain points, verified links (RESEARCH.md)
 - [DONE] R2: source catalog, data/sources_catalog.json (46 entries, 45 verified)
-- [RUNNING] R3: search architecture, ARCHITECTURE_SEARCH.md
+- [DONE] R3: search architecture, ARCHITECTURE_SEARCH.md (recommends a local lexical index)
 - [NEXT] B1: a searchable page for the verified sources (after R2)
-- [NEXT] B2: search MVP (Sanskrit/IAST/Devanagari normalization and a verse jump) (after R3)
+- [NEXT] B2: search MVP, first step tools/search-eval.mjs: 20 queries, record the baseline (precision@5, hit@5, MRR), then the SLP1/fold normalization and a verse jump
 - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
 - [NEXT] X1: daily-habit and contribution research, then one small loop built from it
 

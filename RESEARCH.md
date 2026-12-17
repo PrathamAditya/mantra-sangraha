@@ -95,6 +95,19 @@ aadheenams, more Dvaita mathas beyond Udupi, and audio archives.
 The technical spec is `ARCHITECTURE_SEARCH.md` (written by @architect-search):
 the three candidate designs, their tradeoffs, and the recommended MVP.
 
+First report, 17 Dec 2026: measured baseline 551 index records (~755 KB gzip
+for the whole search payload, already offline-friendly). Recommendation:
+design 1 - a local curated index, lexical first - because on the free plan
+Cloudflare Vectorize stores only about 4,882 vectors at 1024 dimensions, and
+Meilisearch / Typesense / Elastic cost $20-$95 a month. Multilingual queries
+are handled by a two-key scheme (an exact SLP1 key plus a lenient folded key)
+covering Devanagari, IAST, plain roman, Hindi and mixed queries. The first
+bounded task is `tools/search-eval.mjs`: 20 queries with expected results and
+a recorded baseline (precision@5, hit@5, MRR) before changing normalization
+or ranking. Copyright boundaries: index open texts fully, keep metadata-only
+cards for in-copyright books, link-only for repositories whose terms forbid
+ingestion (GRETIL, Muktabodha).
+
 ## Daily habit notes
 
 (To be filled: what brings a visitor back every day, from evidence, not taste.)

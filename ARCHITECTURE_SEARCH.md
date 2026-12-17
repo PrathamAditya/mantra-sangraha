@@ -1,53 +1,35 @@
 # Search architecture: all Hindu texts and teachers
 
-Status: proposal, 17 Dec 2026, by @architect-search for the autonomous loop.
-Scope: Mantra Sangraha (static Cloudflare Workers site, free plan, no third-party requests).
-This file is the only change in the repo; RESEARCH.md links to it.
+Status: proposal, 17 Dec 2026, by @architect-search for the autonomous loop. Scope: Mantra Sangraha (static Cloudflare Workers site, free plan, no third-party requests). This file is the only change in the repo; RESEARCH.md links to it.
 
 ## 1. Goal and the questions it should answer
 
-The brief: "search engine for all Hindu texts and teachers". Not a chatbot: a finding
-tool that always lands on a source the visitor can read.
+The brief: "search engine for all Hindu texts and teachers". Not a chatbot: a finding tool that always lands on a source the visitor can read.
 
-Questions the first version should answer:
 - "Which text says X?" A phrase or idea -> the text, chapter and verse.
-- "Where is this verse in each scripture?" The same verse appears in the Gita, the
-  Mahabharata or a stotra: show every place, grouped, not one canonical claim.
-- "What does this line mean?" Original verse first, then a published translation,
-  with translator, edition and licence.
+- "Where is this verse in each scripture?" Group every place the same verse appears (Gita, Mahabharata, stotra), each with its own reference, not one canonical claim.
+- "What does this line mean?" Original verse first, then a published translation with translator, edition and licence.
 - "Who teaches this sampradaya?" A tradition -> the matha, teacher or archive, with a link.
 - "How is it spelled?" Shiva / Siva / शिव / shiv / śiva -> one result set.
-- "Is this book online?" For an in-copyright book: a card with author, publisher and a
-  link to a library, shop or archive, never the text.
+- "Is this book online?" For an in-copyright book: a card with author, publisher and a link to a library, shop or archive, never the text.
 - "Find this exact verse": Gita 2.47 or "कर्मण्येवाधिकारस्ते" -> /gita/2/#v47.
 
-Non-goals: generating scripture, answering without a citation, storing what a visitor
-searched for, or replacing a teacher.
+Non-goals: generating scripture, answering without a citation, storing what a visitor searched for, replacing a teacher.
 
 ## 2. What exists now (measured 17 Dec 2026)
 
-- `build.mjs` builds INDEX (551 records) from mantras, texts, Gita chapters, gods,
-  festivals and menu pages, then writes two files.
-- `public/assets/search.json` (metadata `u`, `k`, `g`, `en`, `hi`): 81,562 B raw,
-  17,323 B gzip. `search-text.json` (the `x` field): 2,329,308 B raw, 669,738 B gzip,
-  1,295,795 chars, 2,352 per record on average.
-- `public/assets/gita-verses.json` (700 verses, `[chapter, verse, Sanskrit, roman]`):
-  239,522 B raw, 68,337 B gzip. Whole payload: about 2.65 MB raw, 755 KB gzip.
-- Client side in `assets/app.js`: `norm()` lowercases, strips combining marks, maps
-  ँ to ं, removes punctuation, maps x to ks and w to v, collapses doubled letters and
-  drops h; `noA()` drops a as a fallback. Substring scoring: title 6, text 1, no-a 3.
-  Kind chips, Gita verse rows, bilingual titles.
+- `build.mjs` builds INDEX (551 records) from mantras, texts, Gita chapters, gods, festivals and menu pages.
+- `public/assets/search.json` (metadata `u`, `k`, `g`, `en`, `hi`): 81,562 B raw, 17,323 B gzip. `search-text.json` (the `x` field): 2,329,308 B raw, 669,738 B gzip, 1,295,795 chars, 2,352 per record on average.
+- `public/assets/gita-verses.json` (700 verses, `[chapter, verse, Sanskrit, roman]`): 239,522 B raw, 68,337 B gzip. Whole payload: about 2.65 MB raw, 755 KB gzip.
+- `assets/app.js`: `norm()` lowercases, strips combining marks, maps ँ to ं, removes punctuation, maps x to ks and w to v, collapses doubled letters, drops h; `noA()` drops a as a fallback. Substring scoring: title 6, text 1, no-a 3. Kind chips, Gita verse rows, bilingual titles.
 - No server search, no cookies, works offline after `sw.js` has cached the files.
-- Worker free plan: 10 ms CPU per request, 50 subrequests, 128 MB memory, 100,000
-  requests a day [1].
+- Worker free plan: 10 ms CPU per request, 50 subrequests, 128 MB memory, 100,000 requests a day [1].
 
-This is already design 1 in embryo: a curated local index with a light metadata file
-and a heavy text file loaded after it.
+This is design 1 in embryo: a curated local index with a light metadata file and a heavy text file loaded after it.
 
 ## 3. Data sources and copyright boundaries
 
-Three tiers, applied per source: A index fully (public domain, CC0, CC BY, CC BY-SA);
-B metadata only (in-copyright books); C link only (terms forbid reuse or are unclear).
+Three tiers per source: A index fully (public domain, CC0, CC BY, CC BY-SA); B metadata only (in-copyright books); C link only (terms forbid reuse or are unclear).
 
 | Source | Tier | Note |
 | --- | --- | --- |
@@ -57,83 +39,38 @@ B metadata only (in-copyright books); C link only (terms forbid reuse or are unc
 | Public-domain scans (Commons, archive.org) | A | Only after the edition's date and rights are checked |
 | GRETIL | C | Licence survey records CC BY-NC-SA 4.0 [30][33] |
 | Muktabodha | C | CC BY-NC 4.0 per the survey; check each text's terms [32][33] |
-| Sanskrit Documents | C | Non-commercial use, redistribution needs per-text permission [33] |
+| Sanskrit Documents | C | Non-commercial use; redistribution needs per-text permission [33] |
 | Gita Press, bhakti sites, commercial books | B | Card + link to buy, borrow or read at the source |
 | YouTube and audio | C | Link only; no transcripts without rights |
 
-Rules: every indexed record carries `src` {name, url, licence}, and a result without a
-source is a bug. Copyrighted metadata is a directory card, not a corpus record, so it
-never enters the text index. No scraped snippets beyond a short quote; always link
-out. Non-commercial sources are linked, not ingested, even though this site is free:
-NC terms are ambiguous, the repo is redistributable, and the owner's rules already
-say copy only from Wikisource and public-domain scans (AGENTS.md rule 5, BRIEF3).
+Every indexed record carries `src` {name, url, licence}; a result without a source is a bug. Copyrighted metadata is a directory card, not a corpus record, so it never enters the text index. No scraped snippets beyond a short quote; always link out. Non-commercial sources are linked, not ingested, even though this site is free: NC terms are ambiguous, the repo is redistributable, and the owner's rules already say copy only from Wikisource and public-domain scans (AGENTS.md rule 5, BRIEF3).
 
 ## 4. Multilingual handling
 
-Core problem: शिव, śiva, shiva and Siva are the same word. Map them to one key, but
-keep enough precision to rank.
+Core problem: शिव, śiva, shiva and Siva are the same word. Map them to one key but keep enough precision to rank. The pipeline runs at build time and query time:
 
-Pipeline at build time and query time:
-1. NFC; strip ZWJ/ZWNJ; fold nukta (क़->क); ँ->ं; Devanagari digits -> ASCII; daṇḍa
-   and avagraha -> space.
-2. Script -> SLP1 (lossless Sanskrit key): Devanagari and IAST/ISO 15919 by table
-   (ā->A, ī->I, ś->S, ṣ->z, ṛ->f, ṃ->M, ḥ->H); common ASCII spellings by table
-   (sh->S, chh->C, ch->c, th->T, ph->P, bh->B, kh->K, gh->G, jh->J, dh->D, rh->R,
-   ee->I, oo->U, gy->jY as a documented exception for ज्ञ/gyan).
-3. Fold key for recall: casefold; long vowels -> short; aspirates -> base; sibilants
-   -> s; nasals -> n; retroflex -> dental; ṃ/ḥ -> m; v -> b; h dropped only in the
-   last-resort key; doubled letters collapsed.
-4. English is a separate field, lowercased and lightly stemmed; Sanskrit tokens go
-   through 2 and 3.
+1. NFC; strip ZWJ/ZWNJ; fold nukta (क़->क); ँ->ं; Devanagari digits -> ASCII; daṇḍa and avagraha -> space.
+2. Script -> SLP1 (lossless Sanskrit key): Devanagari and IAST/ISO 15919 by table (ā->A, ī->I, ś->S, ṣ->z, ṛ->f, ṃ->M, ḥ->H), following the scheme sets transliteration libraries such as Sanscript support [36]; common ASCII spellings by table (sh->S, chh->C, ch->c, th->T, ph->P, bh->B, kh->K, gh->G, jh->J, dh->D, rh->R, ee->I, oo->U, gy->jY as a documented exception for ज्ञ/gyan).
+3. Fold key for recall: casefold; long vowels -> short; vocalic ṛ -> ri; aspirates -> base; sibilants -> s; nasals -> n; retroflex -> dental; ṃ/ḥ -> m; v -> b; h dropped only in the last-resort key; doubled letters collapsed.
+4. English is a separate field, lowercased and lightly stemmed; Sanskrit tokens go through 2 and 3.
 
-Store both keys (`k` exact, `f` fold) in the index. Rank exact SLP1 > fold > English
-field > no-a fallback. Examples: शिव, śiva, shiva, Siva -> `Siva`; कृष्ण, krishna,
-krsna -> `kfzNa` exact, `krisna` folded.
+Store both keys (`k` exact, `f` fold). Rank exact SLP1 > fold > English field > no-a fallback. Examples: शिव, śiva, shiva, Siva -> `Siva`; कृष्ण, krishna, krsna -> `kfzNa` exact, `krisna` folded. Hindi uses the same path; index both the written form and the spoken schwa-dropped form (राम: rāma / rām), nukta to base letter. SARIT's corpus search is a working reference for script-neutral normalization [29], `sanskrit-util` ships comparable norm/nfold keys [34], and `lucene-sa` has a lenient Sanskrit analyzer [35].
 
-Hindi uses the same Devanagari path. Hindi-specific: the word-final schwa (राम is
-written rāma, spoken rām), so index both forms or rely on the fold; nukta letters go
-to their base letter.
+Sandhi: verses are joined words. For the MVP, index each verse as word tokens plus one continuous normalized string (spaces removed) for a substring fallback; retry a failed token as a substring of that string and label those hits "inside a joined word"; do no rule-based splitting yet. If the evaluation asks for it, split at build time with a checked word list. Skrutable offers splitting only through an external API [37], which the privacy rule and the offline build both rule out.
 
-Sandhi: verses are joined words. For the MVP, index each verse as word tokens plus one
-continuous normalized string (spaces removed) for a substring fallback; retry a failed
-token as a substring of that string and label those hits "inside a joined word"; do no
-rule-based splitting yet. If the evaluation asks for it, split at build time (offline)
-with a checked word list. Skrutable offers splitting only through an external API
-[37], which the privacy rule and the offline build both rule out.
-
-Mixed query ("shiva mantra meaning"): tokenize per script, match Sanskrit tokens in
-Sanskrit fields and English tokens in English fields, AND by default, OR only when
-AND finds nothing.
+Mixed query ("shiva mantra meaning"): tokenize per script, match Sanskrit tokens in Sanskrit fields and English tokens in English fields, AND by default, OR only when AND finds nothing.
 
 ## 5. The three candidate designs
 
-**5.1 Curated federated index / hybrid search (local).** Import open texts and the
-metadata of copyrighted books into an index built by `build.mjs`; BM25 (and later
-vectors) run in the browser over static files; every record cites its source. Browser
-engines: MiniSearch (MIT, zero deps, in-memory, prefix/fuzzy, BM25, serializable)
-[9][10], FlexSearch for context scoring [11][12], Lunr for a pre-built index [14][15].
-Meilisearch, Typesense and OpenSearch/Elastic only if the site ever leaves the free
-static plan [18][20][21][24].
+**5.1 Curated federated index / hybrid search (local).** Open texts and the metadata of copyrighted books go into an index built by `build.mjs`; BM25 (and later vectors) run in the browser over static files; every record cites its source. Browser engines: MiniSearch (MIT, zero deps, in-memory, prefix/fuzzy, BM25, serializable) [9][10], FlexSearch for context scoring [11][12], Lunr for a pre-built index [14][15]. Meilisearch, Typesense and OpenSearch/Elastic only if the site leaves the free static plan [18][20][21][24].
 
-**5.2 Programmable / web-scoped search API.** A Worker route searches an allowlist of
-trusted domains (mathas, archives, teachers) live, with attribution. Each query fans
-out to N sites and spends subrequests (50 per request free) and wall time; many sites
-have no API, so the Worker must fetch and parse HTML inside a 10 ms CPU budget [1].
-Popular results could be cached in D1 (500 MB free, 5M rows read and 100k written a
-day) [2][3].
+**5.2 Programmable / web-scoped search API.** A Worker route searches an allowlist of trusted domains (mathas, archives, teachers) live, with attribution. Each query fans out to N sites and spends subrequests (50 per request free) and wall time; many sites have no API, so the Worker must fetch and parse HTML inside a 10 ms CPU budget [1]. Popular results could be cached in D1 (500 MB free, 5M rows read and 100k written a day) [2][3].
 
-**5.3 RAG / semantic verse search.** Embed verses and queries; match intent across
-Devanagari, IAST, English and Hindi; return the verse and citation, not a generated
-answer (or an answer where every sentence is cited). Vectorize free gives 5M stored
-and 30M queried dimensions a month [4]: at 1024 dimensions (bge-m3) about 4,882
-stored vectors, about 5,800 queries a month against such an index, or about 41,800
-queries for the 700 Gita verses alone. Workers AI gives 10,000 neurons a day; bge-m3
-costs 1,075 per million input tokens [6][7]. Managed Cloudflare AI Search includes 5M
-ingestion tokens, 10 GB-month, 1,000 semantic and 1,000 full-text queries a month [8].
+**5.3 RAG / semantic verse search.** Embed verses and queries; match intent across Devanagari, IAST, English and Hindi; return the verse and citation, not a generated answer (or an answer where every sentence is cited). Vectorize free gives 5M stored and 30M queried dimensions a month [4]: at 1024 dimensions (bge-m3) about 4,882 stored vectors, about 6,000 queries a month against such an index, or about 41,800 queries for the 700 Gita verses alone. Workers AI gives 10,000 neurons a day; bge-m3 costs 1,075 per million input tokens [6][7]. Managed Cloudflare AI Search includes 5M ingestion tokens, 10 GB-month, 1,000 semantic and 1,000 full-text queries a month [8].
 
 | Aspect | 5.1 Local index | 5.2 Web-scoped API | 5.3 RAG / semantic |
 | --- | --- | --- | --- |
-| Cost on free plan | $0: static files within 20k files / 25 MiB [1] | $0 within limits, but CPU and latency are the cost | Fits a small corpus; stored dimensions bind |
+| Cost on free plan | $0: static files within 20k files / 25 MiB [1] | $0 within limits, but CPU and latency are the cost | Small corpus only; stored dimensions bind |
 | Privacy | Best: query stays on the device | Worst: query goes to third-party sites | Query text goes to Workers AI unless a local model is shipped |
 | Offline / PWA | Yes, via `sw.js` | No | No: query embedding needs the network |
 | Freshness | Only on deploy | Live | On rebuild |
@@ -147,37 +84,28 @@ ingestion tokens, 10 GB-month, 1,000 semantic and 1,000 full-text queries a mont
 | --- | --- | --- |
 | MiniSearch | MIT, zero deps, in-memory, BM25, prefix/fuzzy, JSON index [9][10] | Best drop-in ranking for 5.1 |
 | FlexSearch | Configurable encoder, context index [11][12]; one 2026 third-party benchmark measured 10% fuzzy recall against MiniSearch's 70% [13] | Second choice |
-| Lunr | Pre-built JSON index, BM25, wildcards [14][15][16]; verbose index, ~250 KB gzip for two novels after compaction [17] | Works, no advantage |
+| Lunr | Pre-built JSON index, BM25, wildcards [14][15][16]; verbose index, ~250 KB gzip for two novels, ~188 KB after compaction [17] | Works, no advantage |
 | Meilisearch | Cloud from $20/month; self-host MIT but needs a server [18][19] | Not Cloudflare-only, not free here |
 | Typesense | In-memory index needs 2-3x the indexed data in RAM, at least 2 vCPUs [20]; Cloud from $0.03/hour, 720 free hours once [21][22] | Same |
-| OpenSearch / Elasticsearch | Self-host free; Elastic Cloud from $99/month, smallest Amazon OpenSearch dev node ~$26/month [23][24] | Same; overkill |
+| OpenSearch / Elasticsearch | Self-host free; Elastic Cloud Hosted from about $95/month, Amazon OpenSearch bills per instance-hour [23][24] | Same; overkill |
 | Cloudflare Vectorize + Workers AI | 5M stored and 30M queried dimensions a month free [4][5]; 10,000 neurons a day [6] | 5.3 only, small corpus |
-| Page-side WASM (Pagefind) | MIT, chunked index, under 300 kB total for a 10,000-page site [25][26]; no typo tolerance, multilingual by `html lang` [28] | Prose pages later, not the verse index |
+| Page-side WASM (Pagefind) | MIT, chunked index, under 300 kB per search on a 10,000-page site [25][26][27]; no typo tolerance, multilingual by `html lang` [28] | Prose pages later, not the verse index |
 | Cloudflare AI Search | Managed hybrid/RAG; 1,000 semantic and 1,000 full-text queries a month included [8] | Free query allowance too small for public traffic |
 
 ## 7. Citation accuracy and hallucination prevention
 
 1. No result without a title and a URL (internal path or external link).
-2. Any translation comes after the original verse, with translator, edition and
-   licence. Never a translation alone.
-3. Search never generates prose. If a cited answer is added later, every sentence
-   must quote or point to a passage, or the answer is refused.
+2. Any translation comes after the original verse, with translator, edition and licence. Never a translation alone.
+3. Search never generates prose. If a cited answer is added later, every sentence must quote or point to a passage, or the answer is refused.
 4. Verse numbers come from the record, never from a model.
-5. Duplicate verses are grouped by verse key and shown as "also in", each with its
-   own text reference.
-6. Each result shows its source badge and licence; a metadata-only book says "not
-   online here" and links out.
-7. A no-answer state is a feature: "No passage found", suggestions, and the existing
-   correction mail link.
-8. No machine translation of scripture presented as the meaning; only published
-   translations with a licence.
+5. Duplicate verses are grouped by verse key and shown as "also in", each with its own text reference.
+6. Each result shows its source badge and licence; a metadata-only book says "not online here" and links out.
+7. A no-answer state is a feature: "No passage found", suggestions, and the existing correction mail link.
+8. No machine translation of scripture presented as the meaning; only published translations with a licence.
 
 ## 8. Evaluation plan
 
-Run in Node with `tools/search-eval.mjs` against `public/assets/*.json`, no browser.
-Each query has 1-3 acceptable URLs. Precision@5 = acceptable results in the top 5 / 5,
-averaged over 20 queries; also report hit@5 (an acceptable result exists in the top 5)
-and MRR (rank of the first acceptable result). Record the baseline before changes.
+Run in Node with `tools/search-eval.mjs` against `public/assets/*.json`, no browser. Each query has 1-3 acceptable URLs. Precision@5 = acceptable results in the top 5 / 5, averaged over 20 queries; also report hit@5 (an acceptable result exists in the top 5) and MRR (rank of the first acceptable result). Record the baseline before changes.
 
 | # | Query | Script | Acceptable result |
 | --- | --- | --- | --- |
@@ -202,27 +130,15 @@ and MRR (rank of the first acceptable result). Record the baseline before change
 | 19 | mangal dosha kundli | mixed | /kundli/match/ |
 | 20 | who is krishna | en | /gods/krishna/ |
 
-Plus a negative check outside the score: "quantum physics" should return nothing or
-an honest empty state. Target: precision@5 at least 0.8 and hit@5 20/20.
+Plus a negative check outside the score: "quantum physics" should return nothing or an honest empty state. Target: precision@5 at least 0.8 and hit@5 20/20.
 
 ## 9. Recommended MVP
 
-Recommendation: design 5.1, a local curated index, lexical first, no vectors yet,
-extended to verse-level records with citations. Design 2 enters only as outbound
-links in a curated directory; design 3 is deferred.
+Recommendation: design 5.1, a local curated index, lexical first, no vectors yet, extended to verse-level records with citations. Design 2 enters only as outbound links in a curated directory; design 3 is deferred.
 
-Why: it fits the free plan, the no-third-party rule and the offline service worker;
-the corpus is small (1.3M chars, 551 records, 755 KB gzip); the current code is
-already half of it, and the missing parts are key normalization, verse-level records
-and citations; a server engine or vector index would add a bill or a hard free-tier
-cap before there is any measured need.
+Why: it fits the free plan, the no-third-party rule and the offline service worker; the corpus is small (1.3M chars, 551 records, 755 KB gzip); the current code is already half of it, and the missing parts are key normalization, verse-level records and citations; a server engine or vector index would add a bill or a hard free-tier cap before there is any measured need.
 
-MVP scope: everything already in the repo, plus a curated directory of archives,
-mathas and teachers (metadata only, 30-60 entries, each URL verified when added);
-verse-level records for the Gita and long texts with text id, verse number, source
-URL and licence; two-key normalization (section 4); ranking with title boost and
-exact > fold > English; kind chips kept, plus an "outside source" badge for directory
-cards; no generated answers.
+MVP scope: everything already in the repo, plus a curated directory of archives, mathas and teachers (metadata only, 30-60 entries, each URL verified when added); verse-level records for the Gita and long texts with text id, verse number, source URL and licence; two-key normalization (section 4); ranking with title boost and exact > fold > English; kind chips kept, plus an "outside source" badge for directory cards; no generated answers.
 
 File-level plan (`public/` is generated, never edited):
 
@@ -237,13 +153,7 @@ File-level plan (`public/` is generated, never edited):
 | `assets/style.css` | citation block, source badge, grouped verse | S |
 | `assets/sw.js` | pre-cache `search.json` only, never the heavy text file | XS |
 
-First bounded task for @builder (one cycle): create `tools/search-eval.mjs`. Load
-`public/assets/search.json` and `search-text.json`, copy the current `norm()`/`noA()`
-from `assets/app.js` and label them baseline, run the 20 queries in section 8, print
-the top 5 URLs per query and the precision@5, hit@5 and MRR totals. No site change.
-Success: it runs after `node build.mjs` and prints a baseline table. The next two
-cycles are the key module (with fold examples as tests) and then the verse-level
-index with citations.
+First bounded task for @builder (one cycle): create `tools/search-eval.mjs`. Load `public/assets/search.json` and `search-text.json`, copy the current `norm()`/`noA()` from `assets/app.js` and label them baseline, run the 20 queries in section 8, print the top 5 URLs per query and the precision@5, hit@5 and MRR totals. No site change. Success: it runs after `node build.mjs` and prints a baseline table. The next two cycles are the key module (with fold examples as tests) and then the verse-level index with citations.
 
 ## 10. Out of scope for the MVP
 
@@ -282,7 +192,7 @@ index with citations.
 - [20] https://typesense.org/docs/latest/guide/system-requirements.html
 - [21] https://cloud.typesense.org/pricing
 - [22] https://cloud-help.typesense.org/article/how-does-the-free-tier-work
-- [23] https://www.elastic.co/pricing/faq
+- [23] https://www.elastic.co/pricing
 - [24] https://www.ivinco.com/blog/opensearch-vs-elasticsearch
 - [25] https://pagefind.app/
 - [26] https://pagefind.app/docs
