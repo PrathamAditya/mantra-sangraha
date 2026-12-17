@@ -97,3 +97,18 @@ agents. The plan is in roadmap.md ("Next ten cycles"). Dispatched in parallel:
 - C8 Vishnu Sahasranama from public-domain witnesses (may end [BLOCKED] if
   the Sanskrit witnesses are not trustworthy - that is allowed), rd/vs
 Status: RUNNING (three agents).
+
+## Cycles 6-8 - 17 Dec 2026
+
+- C6 search stage 2: DONE - synonym groups and merged verse ranking.
+  Eval: P@5 .250, hit@5 20/20, MRR .892 (was .240/20/20/.858); no query
+  worse, negative query empty. 35 key tests.
+- C7 keep offline: DONE - the SW message handler (same-site only), the
+  reader toggle, the /saved/ list with removal. Browser test offline:
+  all offline checks passed.
+- C8 Vishnu Sahasranama: DONE - it was already on the site, so the agent
+  added the source check and credit instead of a duplicate; 4 witnesses,
+  108 name verses, 1000 names, no name changed, no English meaning.
+- After merging all three: 343 pages 0 bad (EN 1280, HI dark 390), axe EN
+  0 violations, contrast exit 0. Deployed. Worktrees removed.
+Status: RUNNING (next: C9-C15).

@@ -972,13 +972,15 @@ so every change must stay measurable and reversible):
 Built from RESEARCH.md (pain points, search architecture, sources, habit brief)
 and the backlog. Each cycle is one bounded deliverable, checked before deploy.
 
-- [RUNNING] Cycle 6 (C6): search stage 2 - synonym groups (mangal/manglik,
+- [DONE] Cycle 6 (C6): search stage 2 - synonym groups (mangal/manglik,
   shiv/mahadev, gita/bhagavadgita) and a verse citation (chapter.verse + link)
   in Gita verse results. Eval must beat P@5 .240 / hit@5 20/20.
-- [RUNNING] Cycle 7 (C7): keep a text offline on purpose - a "keep offline"
+- [DONE] Cycle 7 (C7): keep a text offline on purpose - a "keep offline"
   button on reader pages that asks the service worker to cache the page, and
-  an offline list on /saved/ with a way to remove it.
-- [RUNNING] Cycle 8 (C8): Vishnu Sahasranama - integrate the 1000 names from
+  an offline list on /saved/ with a way to remove it. Verified with the browser
+  offline: the kept page and 43 verses load, an unrelated page is not cached,
+  removal clears both.
+- [DONE] Cycle 8 (C8): Vishnu Sahasranama - integrate the 1000 names from
   the public-domain Sanskrit witness with the Ganguli English of Anushasana
   Parva as reference, the verse count checked (1000 names + 108), credit block
   and honest OCR notes.
