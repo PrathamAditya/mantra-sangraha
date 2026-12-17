@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 5 closed: Muhurta spec and Who expansion merged; Lalita Trishati BLOCKED (OCR-damaged source, no text added). Nothing in flight.
+Wave 5 closed (Muhurta spec, Who expansion; Lalita Trishati BLOCKED on OCR-damaged source). Wave 6 running: Muhurta finder MVP (rd/muhurta2).
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Wave 5 closed: Muhurta spec and Who expansion merged; Lalita Trishati BLOCKED (O
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+314856e Lalita Trishati blocked: the source transcription is OCR-damaged; recorded in roadmap and log
 5778cef Wave 5: Who is who expanded by ten sourced characters
 2f743f2 Merge branch 'rd/who2'
 6a32918 Who: more epic characters with sourced relations
@@ -34,13 +35,13 @@ b24cb3f Checkpoint: wave 5 (Muhurta spec merged; Who and Trishati running)
 bef624c Muhurta: research for vivaha and griha pravesh
 484df80 C10: Now shloka to sadhana (only with a real id) and a straight-read toggle
 c1fb0ba Merge branch 'rd/practice'
-10074bf Reader: mark the Now shloka in sadhana; a straight-read toggle
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 5778cef [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 314856e [main]
+/run/media/amoeba/HDD/Projects/mantra-muhurta2 314856e [rd/muhurta2]
 ```
-Branches: main
+Branches: main, rd/muhurta2
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
