@@ -173,3 +173,14 @@ Status: wave 4 DONE (C10, C14).
   tagged by source type and by whether the engine can compute it (11 and 9
   fully today), plus a UI sketch and the honest limits. Nothing from
   Dharmasindhu/Nirnaya Sindhu is cited because no scan was opened.
+
+## Who expansion - 18 Dec 2026
+
+- DONE - 10 characters added (Janaka, Urmila, Kausalya, Kaikeyi, Sumitra,
+  Vyasa, Vidura, Gandhari, Shakuni, Drupada) with bilingual entries and
+  edges whose sources are shown beside each relation. Sources opened:
+  Valmiki Ramayana Bala Kanda (14, 15, 18, 73), Mahabharata Adi Parva
+  (115, 119, 129, 137, 141, 149, 154, 169), Gita 3.20 and 18.75.
+  Unsourced points are named in the entries (Urmila's parentage, Kaikeyi's
+  boon, Shakuni's dice game). Merged; /who/ 0 bad (EN 1280, HI dark 390),
+  axe 0 violations, html-audit clean.
