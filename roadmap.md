@@ -967,6 +967,16 @@ so every change must stay measurable and reversible):
   changed: day --sky-orn #8a5714 -> #875513 for AA (4.39 -> 4.54).
 - [DONE] D4: DESIGN.md records the colour, type, rhythm and motion rules.
 
+## The 50-wave run (owner, 17 Dec 2026: "go for all waves")
+
+Target: 50 waves of bounded work. A wave is one cycle: plan, dispatch 2-4
+agents on non-overlapping tasks, merge one by one with a full check after each,
+update this file and PROGRESS_LOG.md, deploy. The run ends only when all 50 are
+done, a hard blocker stops everything, or the session's context ends - in which
+case the state files (this file, PROGRESS_LOG.md, RESEARCH.md) let the next
+session carry on at the same wave number. Nothing is marked DONE without the
+check evidence in PROGRESS_LOG.md.
+
 ## Next ten cycles (plan, 17 Dec 2026)
 
 Built from RESEARCH.md (pain points, search architecture, sources, habit brief)
