@@ -705,9 +705,10 @@
     b.setAttribute("aria-pressed", String(on)); b.classList.toggle("sd-in", on);
     if (b.dataset.sdLabel !== "own") b.innerHTML = on ? Lh("In my sadhana", "मेरी साधना में है") : Lh("Add to my sadhana", "मेरी साधना में जोड़ें");
   }
+  const addBtns = () => (typeof document === "undefined" ? [] : [...document.querySelectorAll("[data-sadhana-add]")]);
   function bindAdd() {
     if (typeof document === "undefined") return;
-    const all = () => [...document.querySelectorAll("[data-sadhana-add]")];
+    const all = addBtns;
     all().forEach((b) => {
       if (b.textContent.trim() && !b.dataset.sdLabel) b.dataset.sdLabel = "own";
       if (b.tagName !== "BUTTON") { b.setAttribute("role", "button"); if (!b.hasAttribute("tabindex")) b.tabIndex = 0; }
@@ -730,7 +731,7 @@
   /* ---------- start ---------- */
   const api = {
     // for other pages
-    add, mountToday, read, merge, onChange: (f) => listeners.push(f), upcoming,
+    add, mountToday, read, merge, onChange: (f) => listeners.push(f), upcoming, paint: () => addBtns().forEach(paintAdd),
     // for the /sadhana/ page and tests
     _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, restore, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,

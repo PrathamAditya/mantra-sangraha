@@ -426,6 +426,7 @@ function readerTools(id, isAarti) {
   <button type="button" class="tbtn" data-r="smaller">${L("A−", "अ−")}<span class="vh">${L("smaller text", "छोटा अक्षर")}</span></button>
   <button type="button" class="tbtn" data-r="bigger">${L("A+", "अ+")}<span class="vh">${L("larger text", "बड़ा अक्षर")}</span></button>
   <button type="button" class="tbtn" data-r="auto">${L("Scroll", "स्क्रॉल")}</button>
+  <button type="button" class="tbtn" data-r="straight" aria-pressed="false">${L("Read straight", "सीधा पढ़ें")}</button>
   <span class="sep" aria-hidden="true"></span>
   <button type="button" class="tbtn" data-r="copy">${L("Copy", "कॉपी")}</button>
   <button type="button" class="tbtn" data-r="share">${L("Share", "साझा करें")}</button>
@@ -488,7 +489,8 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
   const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color, img: !!GOD_IMG[w.god], glyph: GOD_PROFILES[w.god].glyph,
     items: [...w.texts, ...w.mantras].map((id) => ({ id, m: !TEXT[id], u: itemUrl(id), en: itemTitle(id).en, hi: itemTitle(id).hi, kEn: KINDS[itemKind(id)].en, kHi: KINDS[itemKind(id)].hi })) }));
   const day = VIDHI.day.map((s) => { const sa = s.sa || (s.link && MANTRA[s.link.id] ? MANTRA[s.link.id].sa : "");
-    return { id: s.id, from: s.from, en: s.t.en, hi: s.t.hi, dEn: s.d.en, dHi: s.d.hi, sa, rom: translit(sa, "sa") }; });
+    // the shloka's own text or mantra id, when the puja vidhi links one; the Now card marks it in My Sadhana
+    return { id: s.id, from: s.from, en: s.t.en, hi: s.t.hi, dEn: s.d.en, dHi: s.d.hi, sa, rom: translit(sa, "sa"), link: s.link && s.link.id ? { type: s.link.type, id: s.link.id } : null }; });
   const votd = GITA_FAMOUS.map(([c, n, m]) => { const v = GITA_TEXT[c - 1].v[n - 1]; return { c, n, sa: v.x, rom: translit(v.x, "sa"), en: m.en, hi: m.hi }; });
   const fest = FESTIVALS.map((f) => ({ id: f.id, en: f.t.en, hi: f.t.hi, color: GOD_PROFILES[f.god].color }));
   // the monthly vratas, by the ids the vrat page uses as anchors
