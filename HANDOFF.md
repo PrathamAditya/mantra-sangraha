@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 3 fully merged and deployed: C9 notes, C11 print panchang, C12 sources batch 2 (71 entries), C13 precache trim, C15 Firefox/push tests. Next wave: C10, C14, then the backlog.
+Wave 4: C14 merged (build/translit.mjs, output byte-identical). C10 practice features still running in rd/practice.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,20 +27,21 @@ Wave 3 fully merged and deployed: C9 notes, C11 print panchang, C12 sources batc
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+45e193b Build: extract transliteration helpers into build/translit.mjs (output unchanged)
+166a48f Wave 3 done: verse notes, 71 sources, trimmed precache, Firefox and push tests
 55da9f5 Merge branch 'rd/sw'
 3799866 Service worker: trim the first-visit precache, measured
 b3308a7 Merge branch 'rd/notes'
 aec0a0e Merge branch 'rd/src2'
 a8396a6 C15: Firefox smoke test and push helper tests merged
 a058400 Reader: private verse notes, synced with the account
-787bb5b Sources: second batch of verified traditions
-e6f1ee7 Merge branch 'rd/xb'
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 55da9f5 [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 45e193b [main]
+/run/media/amoeba/HDD/Projects/mantra-practice 166a48f [rd/practice]
 ```
-Branches: main
+Branches: main, rd/practice
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -51,20 +52,19 @@ Open roadmap lines:
 - - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
 - - [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
 - - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
-- - [NEXT] Cycle 14 (C14): build.mjs, first split - move the page shell and
 
 Last lines of PROGRESS_LOG.md:
 ```
-  hidden, no note in the served HTML, Hindi labels). Removal has no
-  tombstone (same as bookmarks sync).
-- C12 sources batch 2: DONE - 71 sources in 18 tradition groups; 25 added,
-  every URL fetched, 4 kept unverified (they did not open). Hindi labels for
-  the new traditions added.
-- C13 precache trim: DONE - the SW install now fetches 3 files instead of
-  10: 827 KB raw / 207 KB gzip -> 368 KB raw / 84 KB gzip (123 KB gzip
-  saved per first visit). Offline after visiting still works (reader and
   /japa/ tested).
 - After merging all: 343 pages 0 bad (EN 1280, HI dark 390), axe 0 in EN
   and HI dark, html-audit clean. Deployed.
 Status: RUNNING (next: C10, C14, and the rest of the 50-wave plan).
+
+## C14 - 17 Dec 2026
+
+- Build split, first step: DONE - the transliteration helpers moved to
+  build/translit.mjs (imported by build.mjs) with a byte-identical output:
+  a SHA-256 manifest of all 539 files under public/ (build stamp normalised)
+  is empty when diffed. On main after merge: build 343 pages, search eval
+  unchanged (P@5 .250, 20/20, MRR .892), html-audit clean.
 ```

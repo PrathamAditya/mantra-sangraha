@@ -148,3 +148,11 @@ Status: RUNNING.
 - After merging all: 343 pages 0 bad (EN 1280, HI dark 390), axe 0 in EN
   and HI dark, html-audit clean. Deployed.
 Status: RUNNING (next: C10, C14, and the rest of the 50-wave plan).
+
+## C14 - 17 Dec 2026
+
+- Build split, first step: DONE - the transliteration helpers moved to
+  build/translit.mjs (imported by build.mjs) with a byte-identical output:
+  a SHA-256 manifest of all 539 files under public/ (build stamp normalised)
+  is empty when diffed. On main after merge: build 343 pages, search eval
+  unchanged (P@5 .250, 20/20, MRR .892), html-audit clean.

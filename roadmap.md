@@ -1015,7 +1015,7 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
   Dvaita mathas, audio archives), with the same per-URL verification.
 - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
   is really needed offline and measure the first-visit bytes before and after.
-- [NEXT] Cycle 14 (C14): build.mjs, first split - move the page shell and
+- [DONE] Cycle 14 (C14): build.mjs, first split - move the page shell and
   helpers into one module with no behaviour change (build output must be
   byte-identical apart from the version stamp).
 - [DONE] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
