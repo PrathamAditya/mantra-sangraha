@@ -146,7 +146,13 @@
       cards.forEach((c) => {
         let ok = (state.god === "all" || c.dataset.god === state.god) && (state.tag === "all" || (c.dataset.tags || "").split(" ").includes(state.tag));
         if (ok) for (const t of toks) if (!c._n.includes(t) && !(t.length > 3 && c._na.includes(noA(t)))) { ok = false; break; }
-        c.hidden = !ok; if (ok) shown++;
+        c.hidden = !ok; if (ok && !c.hasAttribute("data-group-head")) shown++;
+      });
+      // a group heading stays while any entry under it is shown (pages/sources.mjs)
+      list.querySelectorAll("[data-group-head]").forEach((h) => {
+        let n = h.nextElementSibling, any = false;
+        while (n && !n.hasAttribute("data-group-head")) { if (!n.hidden) { any = true; break; } n = n.nextElementSibling; }
+        h.hidden = !any;
       });
       const cs = $("[data-count-shown]"); if (cs) cs.innerHTML = Lh(`${shown} shown`, `${devNum(shown)} दिखाए गए`);
       const em = $("[data-empty]"); if (em) em.hidden = shown > 0;
