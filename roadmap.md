@@ -919,3 +919,15 @@ nahi hain.
   wahi shlok jahan reader ruka tha (pos:<id>), taaki aage wahin se khule.
   Koi nayi storage nahi.
 - 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.
+
+## Autonomous loop, started 17 Dec 2026
+
+Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
+PROGRESS_LOG.md.
+- [RUNNING] R1: community pain points, verified links (RESEARCH.md)
+- [RUNNING] R2: source catalog, data/sources_catalog.json
+- [RUNNING] R3: search architecture, ARCHITECTURE_SEARCH.md
+- [NEXT] B1: a searchable page for the verified sources (after R2)
+- [NEXT] B2: search MVP (Sanskrit/IAST/Devanagari normalization and a verse jump) (after R3)
+- [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
+- [NEXT] X1: daily-habit and contribution research, then one small loop built from it
