@@ -1008,7 +1008,7 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
 - [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
   card that writes to My Sadhana, and a "read straight" toggle that hides
   meanings in the reader.
-- [RUNNING] Cycle 11 (C11): a printable one-page panchang sheet for any date and
+- [DONE] Cycle 11 (C11): a printable one-page panchang sheet for any date and
   place (print CSS plus a button), tested in print emulation.
 - [RUNNING] Cycle 12 (C12): source catalog, second batch - the gaps the research
   named (Virashaiva/Lingayat, Kerala/Tamil Shaiva Siddhanta aadheenams, more
@@ -1018,6 +1018,6 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
 - [NEXT] Cycle 14 (C14): build.mjs, first split - move the page shell and
   helpers into one module with no behaviour change (build output must be
   byte-identical apart from the version stamp).
-- [NEXT] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
+- [RUNNING] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
   (installed on this machine) for the main page types, or a documented reason
   why it cannot be done here, plus a push-reminder test script.

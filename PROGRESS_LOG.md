@@ -112,3 +112,12 @@ Status: RUNNING (three agents).
 - After merging all three: 343 pages 0 bad (EN 1280, HI dark 390), axe EN
   0 violations, contrast exit 0. Deployed. Worktrees removed.
 Status: RUNNING (next: C9-C15).
+
+## Wave 3 - 17 Dec 2026 (in flight)
+
+- C11 printable panchang: DONE - merged from rd/print (Print button prints the
+  day sheet, 1 A4 page in EN and HI, print-only h1, controls hidden). Targeted
+  checks after merge: /panchang/ 0 bad EN and HI dark, axe 0, contrast 0.
+- Running: C9 notes (rd/notes), C12 sources batch 2 (rd/src2), C13 precache
+  trim (rd/sw), C15 Firefox + push tests (rd/xb).
+Status: RUNNING.
