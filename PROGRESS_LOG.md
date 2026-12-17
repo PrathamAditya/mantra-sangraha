@@ -184,3 +184,12 @@ Status: wave 4 DONE (C10, C14).
   Unsourced points are named in the entries (Urmila's parentage, Kaikeyi's
   boon, Shakuni's dice game). Merged; /who/ 0 bad (EN 1280, HI dark 390),
   axe 0 violations, html-audit clean.
+
+## Lalita Trishati - 18 Dec 2026
+
+- [BLOCKED] The Wikisource bhashya transcription (rev 288567, 1910 Vani Vilas
+  scan) yields 296 well-formed names of 300 positions, with visible OCR
+  damage (truncated names, a page header inside a name). The natural
+  structure is 100/120/80 names per Panchadashi syllable, not 100/100/100.
+  No file was added (a wrong name is worse than no text). A person with the
+  page images can unblock it.

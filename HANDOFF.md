@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 5: Muhurta spec and Who expansion merged. Running: Lalita Trishati (rd/trishati).
+Wave 5 closed: Muhurta spec and Who expansion merged; Lalita Trishati BLOCKED (OCR-damaged source, no text added). Nothing in flight.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Wave 5: Muhurta spec and Who expansion merged. Running: Lalita Trishati (rd/tris
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+5778cef Wave 5: Who is who expanded by ten sourced characters
 2f743f2 Merge branch 'rd/who2'
 6a32918 Who: more epic characters with sourced relations
 b24cb3f Checkpoint: wave 5 (Muhurta spec merged; Who and Trishati running)
@@ -34,14 +35,12 @@ bef624c Muhurta: research for vivaha and griha pravesh
 484df80 C10: Now shloka to sadhana (only with a real id) and a straight-read toggle
 c1fb0ba Merge branch 'rd/practice'
 10074bf Reader: mark the Now shloka in sadhana; a straight-read toggle
-1fd7fff C14: first build.mjs split merged (build/translit.mjs)
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 2f743f2 [main]
-/run/media/amoeba/HDD/Projects/mantra-trishati bef624c [rd/trishati]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 5778cef [main]
 ```
-Branches: main, rd/trishati
+Branches: main
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -50,20 +49,21 @@ Open roadmap lines:
 - - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
 - - [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
 - - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
+- - [BLOCKED] Lalita Trishati: the sa.wikisource bhashya transcription (rev 288567)
 - - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
 
 Last lines of PROGRESS_LOG.md:
 ```
-  Dharmasindhu/Nirnaya Sindhu is cited because no scan was opened.
-
-## Who expansion - 18 Dec 2026
-
-- DONE - 10 characters added (Janaka, Urmila, Kausalya, Kaikeyi, Sumitra,
-  Vyasa, Vidura, Gandhari, Shakuni, Drupada) with bilingual entries and
-  edges whose sources are shown beside each relation. Sources opened:
-  Valmiki Ramayana Bala Kanda (14, 15, 18, 73), Mahabharata Adi Parva
-  (115, 119, 129, 137, 141, 149, 154, 169), Gita 3.20 and 18.75.
   Unsourced points are named in the entries (Urmila's parentage, Kaikeyi's
   boon, Shakuni's dice game). Merged; /who/ 0 bad (EN 1280, HI dark 390),
   axe 0 violations, html-audit clean.
+
+## Lalita Trishati - 18 Dec 2026
+
+- [BLOCKED] The Wikisource bhashya transcription (rev 288567, 1910 Vani Vilas
+  scan) yields 296 well-formed names of 300 positions, with visible OCR
+  damage (truncated names, a page header inside a name). The natural
+  structure is 100/120/80 names per Panchadashi syllable, not 100/100/100.
+  No file was added (a wrong name is worse than no text). A person with the
+  page images can unblock it.
 ```

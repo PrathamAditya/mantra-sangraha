@@ -950,6 +950,10 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [DONE] C1: the reader correction link is now a small form (what is wrong, what it
   should be, source or link) that fills a mail draft; nothing is sent from the page.
 - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
+- [BLOCKED] Lalita Trishati: the sa.wikisource bhashya transcription (rev 288567)
+  has OCR damage in several of the 300 names (296 well formed; the natural
+  structure is 100/120/80 by Panchadashi syllable, not 100/100/100), and
+  the scan OCR cannot settle them. Needs the page images read by a person.
 
 ## Cycle 3 (17 Dec 2026): UI redesign - design system and motion
 
