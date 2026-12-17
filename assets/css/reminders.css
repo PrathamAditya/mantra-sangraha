@@ -1,5 +1,7 @@
 /* /reminders/ (pages/reminders.mjs, assets/reminders.js). Shared tokens only, classes prefixed rm-. */
 .rm-sec { margin: 0 0 34px; padding: 18px 18px 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+/* exception kept: the title sits inside a bordered card; the card's own 18px padding is the gap,
+   so the shared --sec-gap would push the heading away from the card's top border unevenly */
 .rm-sec > .sec-title { margin-top: 0; }
 .rm-sec h3 { font-size: 1rem; margin: 18px 0 8px; }
 .rm-place { max-width: 460px; }

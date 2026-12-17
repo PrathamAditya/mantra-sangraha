@@ -77,7 +77,6 @@
 .vr-facts .fact { grid-template-columns: 150px 1fr; }
 @media (max-width: 520px) { .vr-facts .fact { grid-template-columns: 1fr; gap: 2px; } }
 .vr-facts .fact b { font-weight: 400; }
-.vr-sec .sec-title { margin-top: 44px; }
 .vr-who { padding: 10px 14px; border-left: 3px solid var(--line); background: var(--card); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 .vr-steps { list-style: none; margin: 8px 0; padding: 0; counter-reset: none; }
 .vr-steps > li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }

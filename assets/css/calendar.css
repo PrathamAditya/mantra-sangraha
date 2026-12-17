@@ -72,7 +72,6 @@
 }
 .cl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; font-size: .84rem; }
 .cl-legend .cl-moon { position: relative; top: 2px; right: auto; display: inline-block; }
-.cl-msec .sec-title, .cl-ysec .sec-title { margin-top: 36px; }
 
 /* ---------- lists ---------- */
 .cl-list { margin: 0; padding: 0; list-style: none; columns: 2 300px; column-gap: 28px; }

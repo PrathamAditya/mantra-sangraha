@@ -77,7 +77,6 @@
 /* a samskara's page */
 .sk-facts .fact { grid-template-columns: 150px 1fr; }
 @media (max-width: 520px) { .sk-facts .fact { grid-template-columns: 1fr; gap: 2px; } }
-.sk-sec .sec-title { margin-top: 44px; }
 .sk-pn { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 10px 0 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .93rem; }
 
 /* the tools */

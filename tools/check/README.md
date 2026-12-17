@@ -42,6 +42,9 @@ Set `CHROME=/path/to/chrome` if Chrome is not at `/usr/bin/google-chrome`.
 - `html-audit.mjs`: static checks over the built HTML: internal links that
   point nowhere, `<img>` without alt, duplicate ids, inputs with no label,
   skipped heading levels, and iframes in the static page.
+- `contrast-check.mjs`: reads the colour tokens out of `assets/style.css`
+  (light, dark and every sky phase) and prints the WCAG ratio of each pair
+  the CSS uses; exits 1 below AA. No browser or install needed.
 - `varga-check.mjs`: the varga (divisional chart) rules in the kundli engine,
   in Node without a browser: D27 (Bhamsha) start signs per element, every
   varga giving a sign 0-11 for every degree, and the D9 start signs. Run it

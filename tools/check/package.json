@@ -7,6 +7,7 @@
     "check": "node page-check.mjs",
     "axe": "node axe-check.mjs",
     "audit": "node html-audit.mjs",
+    "contrast": "node contrast-check.mjs",
     "varga": "node varga-check.mjs"
   },
   "devDependencies": {

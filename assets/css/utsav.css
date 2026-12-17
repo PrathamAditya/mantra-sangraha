@@ -5,7 +5,6 @@
 .ut-toc a { color: var(--muted); text-decoration: none; }
 .ut-toc a:hover { color: var(--accent); }
 .ut-wrap section[id] { scroll-margin-top: 84px; }
-.ut-sec .sec-title { margin-top: 44px; }
 .ut-h3 { font-size: 1.08rem; margin: 22px 0 8px; }
 
 /* the date and muhurta box */

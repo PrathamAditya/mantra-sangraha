@@ -23,6 +23,19 @@ Tokens on `:root` (light: paper) and `[data-theme="dark"]` / the media query
 - The sky has its own set (`--sky-a/b/c`, `--sky-ink`, `--sky-muted`,
   `--sky-rule`, `--sky-glow`) per phase.
 - Text on every surface passes WCAG AA; `axe-check.mjs` is the gate.
+- Measured too by `node tools/check/contrast-check.mjs` (no dependencies;
+  reads the tokens out of style.css and prints the ratio of every pair the
+  CSS uses, light, dark and each sky phase). 129 pairs: 97 gated pairs pass
+  AA (82 AAA, 15 AA, 0 fail) - body, muted, verse, link, button and kumkum
+  text on paper/card/leaf, and every sky text colour on `--sky-a` and
+  `--sky-b` in all four phases, light and dark. The horizon strip
+  `--sky-c` is printed for the record but not gated: it is the last
+  `--sky-glow` px of the band, where no text sits (only the diya and the
+  horizon line); `--strict` gates it too. Nothing is classed as
+  large/ornament text today (`--sky-orn` is 1rem/1.12rem glyphs, so it is
+  held to 4.5:1).
+- One colour was nudged for AA: day `--sky-orn` #8a5714 -> #875513 (4.39 ->
+  4.54 on `--sky-b`; same hue, it draws ॥ ॐ ॥ and the sun arc).
 
 ## Type
 - `--serif` EB Garamond for English; `--display` Tiro Devanagari Hindi for
@@ -33,8 +46,14 @@ Tokens on `:root` (light: paper) and `[data-theme="dark"]` / the media query
 
 ## Rhythm
 - Radii: `--r` 10px (cards), `--r-sm` 6px (controls).
-- `.sec-title` is the section rhythm (clamp font, hairline after it);
-  module overrides only when a page needs a documented exception.
+- `--sec-gap` 56px is the one section gap: `.sec-title` is
+  `margin: var(--sec-gap) 0 18px` (clamp font, hairline after it). The
+  per-module margin-top overrides in calendar, sadhana, sanskar, utsav and
+  vrat are gone (they had drifted to 36–44px).
+- Exceptions kept: `.rm-sec > .sec-title { margin-top: 0 }` because the
+  title sits inside a bordered card whose own 18px padding is the gap; the
+  contextual zeros in `.home-two` and `.ksavedwrap` (a title that already
+  follows a card edge); and the print sheet's compact margins.
 - The reader is the measure: verses on a pothi leaf, max 56-64ch prose.
 
 ## Motion (added 17 Dec 2026, Cycle 3)
