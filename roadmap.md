@@ -930,7 +930,7 @@ PROGRESS_LOG.md.
 - [NEXT] B1: a searchable page for the verified sources (after R2)
 - [NEXT] B2: search MVP, first step tools/search-eval.mjs: 20 queries, record the baseline (precision@5, hit@5, MRR), then the SLP1/fold normalization and a verse jump
 - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
-- [NEXT] X1: daily-habit and contribution research, then one small loop built from it
+- [DONE] X1: daily-habit and contribution research (RESEARCH.md); build tasks below
 
 From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [NEXT] P1: a short panchang glossary (tithi, nakshatra, yoga, karana, muhurta)
@@ -940,3 +940,8 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [NEXT] P3: kundli - name the rule behind each dosha label next to it.
 - [NEXT] P4: About - a line on self-hosted fonts and the nine-script reader.
 - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
+- [NEXT] U1: seven-day practice mark under the sadhana widget, hideable (no streak).
+- [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
+- [NEXT] C1: correction form with a source field (page, verse, what is wrong), after the
+  builder's sources page has the "suggest a source" path.
+- [NEXT] C2: propose a tag for a shloka, two reviewers accept it.

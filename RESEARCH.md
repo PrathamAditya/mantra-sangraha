@@ -110,11 +110,55 @@ ingestion (GRETIL, Muktabodha).
 
 ## Daily habit notes
 
-(To be filled: what brings a visitor back every day, from evidence, not taste.)
+Brief of 17 Dec 2026 (@ux-growth, evidence below with the contribution part).
+Principle: calm, opt-in, no streak pressure.
+
+1. Seven-day practice mark, not a streak: a plain row of seven marks under the
+   sadhana widget; nothing lost on a missed day, and it can be hidden.
+   Effort S. The sadhana record and japa log already hold the data.
+2. One tap from the Now shloka to sadhana: a quiet "read" action on the Now
+   card writes one entry to My Sadhana. Effort S. Both parts exist, unlinked.
+3. Opt-in aarti bell: one calendar or push reminder at sunrise and sandhya
+   aarti, off by default, with quiet days and an off switch. Effort M.
+   Reminders and Web Push exist.
+4. Vrat-eve card: the evening before a vrat, Today shows a short prep card
+   (what is kept, the katha, the items). Effort S. Needs design.
+5. Keep this for offline: one button on a text saves it to the service-worker
+   cache and Today remembers it. Effort M. Already in the backlog.
+
+Evidence opened: Hallow's streak FAQ (weekly goal, milestone, hide option),
+YouVersion's streak announcement (daily open, gentle reminders, account),
+Plum Village release notes (opt-in reminders, days practiced this week, hide
+tracking), Muslim Pro features, Sri Mandir. Pattern: reminders are opt-in and
+hideable; the calm apps show a week, not a number.
 
 ## Contribution engine
 
-(To be filled: micro-contributions, trust and moderation, recognition.)
+Funnel: reader -> correction -> sourced proposal -> review -> adopted text.
+Brief of 17 Dec 2026 (@ux-growth).
+
+1. Correction with context: the existing "tell me" mail link opens a short
+   form (page, verse, what is wrong, optional source). Effort S. The mail link
+   exists; a D1 feedback form is in the backlog. Ties to the "even trusted
+   publishers mistranslate" pain.
+2. Source and sampradaya on every proposal: no change without a source field
+   (URL or "no source, my opinion") and a tradition label (Smarta, Vaishnava,
+   Shaiva, Shakta, general), so traditions are shown side by side instead of
+   one edit winning. Effort M.
+3. Proofread queue with page status: each text shows "not checked / checked
+   once / checked against a print", and a reader can claim a stanza or
+   chapter. Effort L. The existing "wikisource-raw" and "not proof-read"
+   notes are the seed.
+4. Tag a shloka: readers propose mood, weekday or occasion tags; two
+   reviewers accept. Effort M. Tags and the 21 mood lists exist; there is no
+   public input yet.
+5. Seva record and adopted text: a plain edit log, an optional small seva mark
+   on /credits/, and an "adopt this text" line for a proofreader, anonymous by
+   default. Effort M. Accounts and the credits page exist.
+
+Evidence: https://en.wikisource.org/wiki/Help:Proofread (page statuses plus a
+Proofread of the Month: a working model for a source-backed queue); the other
+sources are listed under "Daily habit notes".
 
 ## What already exists here
 
