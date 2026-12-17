@@ -26,8 +26,8 @@ export default function (H) {
   const relsOf = (id) => {
     const out = [];
     for (const e of ED) {
-      if (e.a === id && byId[e.b]) out.push({ to: e.b, f: true, t: e.t });
-      else if (e.b === id && byId[e.a]) out.push({ to: e.a, f: false, t: e.t });
+      if (e.a === id && byId[e.b]) out.push({ to: e.b, f: true, t: e.t, src: e.src });
+      else if (e.b === id && byId[e.a]) out.push({ to: e.a, f: false, t: e.t, src: e.src });
     }
     return out;
   };
@@ -45,7 +45,7 @@ export default function (H) {
     return `<article class="who-card" id="${c.id}"><details><summary><b>${Lo(disp(c))}</b> <span class="who-epic">${Lo(EPIC[c.epic])}</span></summary>
       <p>${Lo(c.d)}</p>
       ${links.length ? `<div class="pills static">${links.join("")}</div>` : ""}
-      ${rels.length ? `<p class="who-rel"><span class="who-rel-l">${L("Connected to", "सम्बन्धित")}</span>${rels.map((r) => { const o = byId[r.to], lab = (REL[r.t] || REL.sibling)[r.f ? "f" : "r"]; return ` <span class="who-rel-i">${L(lab[0], lab[1])} <a href="#${r.to}">${Lo(disp(o))}</a></span>`; }).join("")}</p>` : ""}
+      ${rels.length ? `<p class="who-rel"><span class="who-rel-l">${L("Connected to", "सम्बन्धित")}</span>${rels.map((r) => { const o = byId[r.to], lab = (REL[r.t] || REL.sibling)[r.f ? "f" : "r"]; return ` <span class="who-rel-i">${L(lab[0], lab[1])} <a href="#${r.to}">${Lo(disp(o))}</a>${r.src ? ` <span class="who-src">(${Lo(r.src)})</span>` : ""}</span>`; }).join("")}</p>` : ""}
       </details></article>`;
   }).join("");
   for (const c of CH) INDEX.push({ u: `/who/#${c.id}`, k: "character", g: c.god || "", en: disp(c).en, hi: disp(c).hi,
@@ -59,6 +59,6 @@ export default function (H) {
 <figure class="who-fig">${graph}<figcaption>${L("The map. The list below the map is the full version, in words.", "नक्शा। नक्शे के नीचे सूची ही पूरी जानकारी है, शब्दों में।")}</figcaption></figure>
 <section><h2 class="sec-title">${L("The characters", "पात्र")}</h2>
 <div class="who-list">${cards}</div>
-<p class="small muted">${L("Relations and contributions follow the epics as this site tells them: Valmiki Ramayana for Rama's story (the Sundarkand is on this site), the Mahabharata - Adi Parva for births and relations, Bhishma Parva, the Gita on this site, for Krishna and Arjuna - and Bhagavata Purana 1.3 for the avatar links. Verse references for every relation will be added as the texts are proof-read.", "सम्बन्ध और योगदान उसी प्रकार दिए हैं जैसे यह साइट महाकाव्यों को कहती है: राम की कथा के लिए वाल्मीकि रामायण (सुन्दरकाण्ड इस साइट पर है), महाभारत (जन्म और सम्बन्धों के लिए आदि पर्व, कृष्ण और अर्जुन के लिए भीष्म पर्व, अर्थात् इस साइट पर गीता), और अवतार-सम्बन्धों के लिए भागवत पुराण १.३। हर सम्बन्ध का श्लोक-सन्दर्भ ग्रन्थों के शोधन के साथ जोड़ा जाएगा।")}</p></section>
+<p class="small muted">${L("Relations and contributions follow the epics as this site tells them: Valmiki Ramayana for Rama's story (the Sundarkand is on this site), the Mahabharata - Adi Parva for births and relations, Bhishma Parva, the Gita on this site, for Krishna and Arjuna - and Bhagavata Purana 1.3 for the avatar links. Where a relation has been checked against the text, its chapter and verse are shown beside it; the older entries are still being proof-read.", "सम्बन्ध और योगदान उसी प्रकार दिए हैं जैसे यह साइट महाकाव्यों को कहती है: राम की कथा के लिए वाल्मीकि रामायण (सुन्दरकाण्ड इस साइट पर है), महाभारत (जन्म और सम्बन्धों के लिए आदि पर्व, कृष्ण और अर्जुन के लिए भीष्म पर्व, अर्थात् इस साइट पर गीता), और अवतार-सम्बन्धों के लिए भागवत पुराण १.३। जहाँ किसी सम्बन्ध को ग्रन्थ से मिलाकर देखा गया है, वहाँ उसका अध्याय और श्लोक साथ दिया है; पुरानी प्रविष्टियों का शोधन अभी चल रहा है।")}</p></section>
 </div>` });
 }

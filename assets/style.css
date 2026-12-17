@@ -947,6 +947,7 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .who-rel { color: var(--muted); font-size: .95rem; }
 .who-rel-l { color: var(--ink); }
 .who-rel-i { margin-right: 14px; white-space: nowrap; }
+.who-src { color: var(--muted); font-size: .85em; white-space: normal; }
 .ksum h3 { margin: 22px 0 10px; }
 .ksum-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 860px) { .ksum-cards { grid-template-columns: 1fr; } }
