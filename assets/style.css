@@ -22,7 +22,8 @@
   /* Latin in the system sans; Devanagari in the same lines (all of Hindi mode) in Noto Serif Devanagari */
   --sans: "MS Deva", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
   --r: 10px; --r-sm: 6px; --rscale: 1; --head-h: 60px;
-  color-scheme: light;
+  --ease: cubic-bezier(.2, .6, .2, 1); --dur: .22s;
+  color-scheme: light; accent-color: var(--accent);
 }
 :root[data-theme="dark"] {
   --bg: #0f1119; --bg2: #151824; --card: #171a26; --ink: #ece4d6; --muted: #a9a297; --line: #2b2f3e; --line2: #20232f;
@@ -434,8 +435,8 @@ a.card:hover h3 { color: var(--accent); }
 .vmark.on .vm-t, .verse.cur .vmark .vm-t, .vmark:focus-visible .vm-t { display: inline; }
 @media (hover: none) { .vmark { opacity: .75; } }
 .r-end { margin-top: 28px; padding: 26px 16px; text-align: center; display: grid; gap: 10px; justify-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.done-btn { border: 0; background: var(--ink); color: var(--bg); font-weight: 650; padding: 11px 26px; border-radius: var(--r-sm); }
-.done-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.done-btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 650 .95rem/1.3 var(--sans); padding: 10px 22px; border-radius: var(--r-sm); }
+.done-btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .sankalp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: .92rem; }
 .sankalp select { margin-left: 6px; font: inherit; padding: 4px 8px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .r-fix { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
@@ -522,8 +523,8 @@ body.listening .verse { cursor: pointer; }
 .reader .yt-frame .yt-btn { width: 42px; height: 42px; flex: none; font-size: .95rem; background: var(--kumkum); color: var(--accent-ink); }
 .reader .yt-frame .yt-info b { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .reader .yt-frame .yt-info small { color: var(--muted); opacity: 1; }
-.playall { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; border: 1px solid var(--ink); border-radius: var(--r-sm); padding: 8px 14px; background: var(--ink); color: var(--bg); font-weight: 600; }
-.playall:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.playall { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--r-sm); padding: 8px 16px; background: var(--accent); color: var(--accent-ink); font: 600 .94rem/1.3 var(--sans); }
+.playall:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .playall small { opacity: .8; font-weight: 400; }
 .ytdlg { width: min(96vw, 880px); }
 .ytd-in { position: relative; padding: 14px; display: grid; gap: 10px; }
@@ -1039,3 +1040,14 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 /* search: kind chips under the result count */
 .skind { margin: 6px 0 16px; }
 .skind .chip span { margin-left: 4px; opacity: .6; }
+
+/* ---------- motion: one quiet layer ----------
+   Hovers and state changes glide, and the page settles in once. Nothing loops and nothing moves
+   without a reason; the reduced-motion rule above switches every bit of it off. */
+a, button, input, select, summary, .chip, .card, .btn, .tbtn, .vmark, .givebtn, .menubtn, .icon {
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), opacity var(--dur) var(--ease), outline-color var(--dur) var(--ease);
+}
+@keyframes ms-in { from { opacity: 0; } to { opacity: 1; } }
+main { animation: ms-in .45s var(--ease); }
+::selection { background: var(--accent-soft); color: var(--ink); }
+@media print { main { animation: none; } }

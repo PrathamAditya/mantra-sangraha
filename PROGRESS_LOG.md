@@ -32,3 +32,14 @@ Results so far:
   hit@5 18/20, MRR 0.758; negative query "quantum physics" 0 results.
 
 Status: Cycle 1 DONE - B1 merged and deployed; Cycle 2 starts with the search key module.
+
+## Cycle 3 - 17 Dec 2026
+
+Focus (owner): the whole UI, elegant, with flares and a touch of animation.
+Approach: design-system phases D1-D4 in roadmap.md, since screenshots cannot
+be judged here; every step is checked by the page matrix and axe.
+
+Status: Cycle 3 first batch DONE - motion tokens and hover transitions, one page fade,
+the primary button treatment unified, DESIGN.md written. 343 pages checked
+(EN 1280, HI dark 390), 0 bad, axe EN 0 violations. Per-module heading rhythms
+left for the owner to judge. Cycle 2 (search key) is still in its worktree.

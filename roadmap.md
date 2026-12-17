@@ -950,3 +950,16 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
 - [NEXT] C1: correction form with a source field (page, verse, what is wrong), after the
   builder's sources page has the "suggest a source" path.
 - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
+
+## Cycle 3 (17 Dec 2026): UI redesign - design system and motion
+
+Owner: "the whole UI redesign and them update and elegant with flares and
+touch of animations". Scope in phases (this model cannot see screenshots,
+so every change must stay measurable and reversible):
+- [DONE] D1: the primary actions (done, play all) now share one button treatment;
+  the spacing rhythm is documented in DESIGN.md.
+- [DONE] D2: a motion layer - hover/state transitions and one page fade - with
+  tokens and the existing reduced-motion kill switch.
+- [PARTLY] D3: button treatment done; per-module heading rhythms are left for
+  the owner’s eye (documented as exceptions).
+- [DONE] D4: DESIGN.md records the colour, type, rhythm and motion rules.
