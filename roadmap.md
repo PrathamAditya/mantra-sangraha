@@ -928,7 +928,11 @@ PROGRESS_LOG.md.
 - [DONE] R2: source catalog, data/sources_catalog.json (46 entries, 45 verified)
 - [DONE] R3: search architecture, ARCHITECTURE_SEARCH.md (recommends a local lexical index)
 - [NEXT] B1: a searchable page for the verified sources (after R2)
-- [NEXT] B2: search MVP, first step tools/search-eval.mjs: 20 queries, record the baseline (precision@5, hit@5, MRR), then the SLP1/fold normalization and a verse jump
+- [RUNNING] B2: search MVP. First step done: tools/search-eval.mjs (20 queries).
+  Baseline 17 Dec 2026: precision@5 0.210, hit@5 18/20, MRR 0.758; misses:
+  #14 dharmakshetre kurushetre (query "kurushetre" vs text "kurukshetre") and
+  #19 mangal dosha kundli ("mangal" vs the index's "manglik"). Next: the
+  SLP1/fold key and synonym groups, then a verse jump.
 - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
 - [DONE] X1: daily-habit and contribution research (RESEARCH.md); build tasks below
 
