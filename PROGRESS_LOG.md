@@ -121,3 +121,13 @@ Status: RUNNING (next: C9-C15).
 - Running: C9 notes (rd/notes), C12 sources batch 2 (rd/src2), C13 precache
   trim (rd/sw), C15 Firefox + push tests (rd/xb).
 Status: RUNNING.
+
+## C15 - 17 Dec 2026
+
+- Cross-browser: DONE - tools/check/firefox-check.mjs drives headless Firefox
+  through geckodriver's WebDriver API (the snap wrapper is detected and the
+  real binary used). 8 page types: navigation, title, no horizontal overflow,
+  main text - all pass, re-run on main after the merge.
+- Push helpers: tools/push-test.mjs - 18 assertions (nextDaily across both
+  DST changes and a missing hour, cleanDue URL/limits, validTz,
+  cleanEndpoint), 18 passed. Merged; no site change (tools only).

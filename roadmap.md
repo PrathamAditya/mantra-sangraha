@@ -1018,6 +1018,9 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
 - [NEXT] Cycle 14 (C14): build.mjs, first split - move the page shell and
   helpers into one module with no behaviour change (build output must be
   byte-identical apart from the version stamp).
-- [RUNNING] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
+- [DONE] Cycle 15 (C15): cross-browser - a Firefox run through geckodriver
   (installed on this machine) for the main page types, or a documented reason
-  why it cannot be done here, plus a push-reminder test script.
+  why it cannot be done here, plus a push-reminder test script. Done: Firefox
+  (headless, geckodriver WebDriver API) on 8 page types: all pass, no overflow;
+  tools/push-test.mjs: 18 assertions on nextDaily across DST, cleanDue,
+  validTz and cleanEndpoint, all pass.
