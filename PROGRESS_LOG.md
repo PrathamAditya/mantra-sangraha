@@ -56,3 +56,14 @@ left for the owner to judge. Cycle 2 (search key) is still in its worktree.
   0.858, no query worse, negative query still empty. 343 pages checked:
   0 bad, axe 0 violations.
 Status: Cycle 2 DONE.
+
+## Cycle 3, second batch - 17 Dec 2026
+
+- UI design-system agent (rd/ui): DONE - a dependency-free contrast checker
+  (tools/check/contrast-check.mjs; 97 gated pairs, 0 failures), one
+  --sec-gap rhythm with the per-module overrides removed, one documented
+  exception, and DESIGN.md updated. One sky colour darkened for AA.
+- Reviewed and merged into main. After the merge: 343 pages 0 bad (EN 1280,
+  HI dark 390), axe 0 violations in both, html-audit clean, contrast exit 0.
+Status: Cycle 3 DONE for the measurable part; the remaining look decisions
+need the owner's eye (see roadmap.md).

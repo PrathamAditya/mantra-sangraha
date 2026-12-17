@@ -960,6 +960,9 @@ so every change must stay measurable and reversible):
   the spacing rhythm is documented in DESIGN.md.
 - [DONE] D2: a motion layer - hover/state transitions and one page fade - with
   tokens and the existing reduced-motion kill switch.
-- [PARTLY] D3: button treatment done; per-module heading rhythms are left for
-  the owner’s eye (documented as exceptions).
+- [DONE] D3: one --sec-gap rhythm (56px) with the module overrides removed (the
+  reminders card keeps a documented zero); tools/check/contrast-check.mjs added
+  (97 gated text/background pairs across light, dark and the four sky phases:
+  0 failures; the horizon colour rows are printed but not gated). One colour
+  changed: day --sky-orn #8a5714 -> #875513 for AA (4.39 -> 4.54).
 - [DONE] D4: DESIGN.md records the colour, type, rhythm and motion rules.
