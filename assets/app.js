@@ -440,23 +440,36 @@
   const kindL = (k) => { const x = KIND[k] || ["Page", "पृष्ठ"]; return Lh(x[0], x[1]); };
   let indexP = null;
   const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()).then((rows) => { rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); }); return rows; }));
+  // the full text (x) of every entry is a second, heavier file: search runs on titles first and is re-run when it arrives
+  let textP = null, textRows = null;
+  const loadText = () => textP || (textP = fetch("/assets/search-text.json").then((r) => r.json()).then((xs) => (textRows = xs)).catch(() => null));
+  const mergeText = (rows) => {
+    if (!textRows || textRows.length !== rows.length) return false;
+    rows.forEach((r, i) => { if (r.x == null) { r.x = textRows[i]; delete r._x; } });
+    return true;
+  };
   let versesP = null;
   const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); }); return rows; }));
   const sform = $("[data-search-form]");
   if (sform) {
-    loadIndex(); // start fetching while the visitor reads or types
+    loadIndex(); // start fetching the small metadata index while the visitor reads or types
+    loadText(); // the full text follows in the background
     const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]");
     input.value = new URLSearchParams(location.search).get("q") || "";
     sform.addEventListener("submit", (e) => e.preventDefault());
-    let timer;
+    let timer, seq = 0;
     const run = async () => {
       const q = input.value.trim();
       try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
       if (!q) { out.innerHTML = ""; status.innerHTML = ""; return; }
+      const my = ++seq;
       status.innerHTML = Lh("Searching…", "खोज रहे हैं…");
-      const rows = await loadIndex(), toks = norm(q).split(" ").filter(Boolean), res = [];
+      const rows = await loadIndex();
+      if (my !== seq) return;
+      mergeText(rows);
+      const toks = norm(q).split(" ").filter(Boolean), res = [];
       for (const r of rows) {
-        if (!r._x) r._x = norm(r.x);
+        if (r._x == null) r._x = r.x == null ? "" : norm(r.x);
         let sc = 0, ok = true;
         for (const t of toks) {
           if (r._t.includes(t)) sc += 6; else if (r._x.includes(t)) sc += 1;
@@ -473,6 +486,7 @@
           for (const v of await loadVerses()) { if (toks.every((t) => v._t.includes(t) || (t.length > 3 && /[a-z]/.test(t) && v._ta.includes(noA(t))))) verses.push(v); }
         } catch (e) { verses = []; }
       }
+      if (my !== seq) return;
       const total = res.length + verses.length;
       status.innerHTML = Lh(`${total} results`, `${devNum(total)} परिणाम`);
       const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
@@ -488,6 +502,8 @@
       else if (e.key === "Escape" && document.activeElement === input) { input.value = ""; run(); input.blur(); }
     });
     run();
+    // once the heavy text arrives, run the same query again so the results are refined
+    loadText().then(() => { if (input.value.trim()) run(); });
   }
 
   /* ---------- saved page ---------- */

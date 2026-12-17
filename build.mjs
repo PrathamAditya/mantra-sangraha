@@ -914,7 +914,10 @@ if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
-fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX));
+// the search index is split: search.json has the metadata (loaded on the first keystroke, also by /saved/),
+// search-text.json has the heavy full text (x), fetched in the background by /search/ only
+fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX.map((r) => ({ u: r.u, k: r.k, g: r.g, en: r.en, hi: r.hi }))));
+fs.writeFileSync(path.join(OUT, "assets", "search-text.json"), JSON.stringify(INDEX.map((r) => r.x || "")));
 // every Gita verse, for line-level search: [chapter, verse, Sanskrit, roman]
 fs.writeFileSync(path.join(OUT, "assets", "gita-verses.json"), JSON.stringify(GITA_TEXT.flatMap((c) => c.v.map((v, i) => { const sa = v.x.replace(/॥\s*[०-९0-9.\-–]*\s*॥?/g, "").replace(/\s+/g, " ").trim(); return [c.n, i + 1, sa, translit(sa, "sa")]; }))));
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /api/\nDisallow: /stats\nSitemap: ${SITE}/sitemap.xml\n`);
