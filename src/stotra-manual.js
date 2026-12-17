@@ -5,6 +5,7 @@ window.TEXTS.push({
   id: "govindashtakam",
   kind: "stotra",
   god: "krishna",
+  lang: "sa",
   t: { en: "Govindashtakam", hi: "गोविन्दाष्टकम्" },
   about: {
     en: "Eight verses in praise of Govinda (Krishna), each ending “bow to Govinda, the highest bliss”, by Adi Shankaracharya (the colophon of the edition names him). They praise him as truth, knowledge and the endless, as the child Yashoda scolds, as the lord of the fourteen worlds, as the cowherd of Vrindavan who danced on Kaliya, and as what lies beyond the senses; the last verse says what reciting them gives.",
