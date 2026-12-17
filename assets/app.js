@@ -48,10 +48,19 @@
     $$("[data-ph-en]").forEach((i) => { i.placeholder = lang() === "hi" ? i.dataset.phHi : i.dataset.phEn; });
     $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
   }
+  // aria-labels are invisible but read aloud: translate the repeated ones (the English stays in data-al-en)
+  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ" };
+  function labels() {
+    $$("[aria-label]").forEach((el) => {
+      if (!el.dataset.alEn) el.dataset.alEn = el.getAttribute("aria-label");
+      const en = el.dataset.alEn, hi = LABELS[en];
+      if (hi) el.setAttribute("aria-label", lang() === "hi" ? hi : en);
+    });
+  }
   function setLang(l) {
     root.setAttribute("data-lang", l); root.lang = l; store.set("lang", l);
     $$("[data-setlang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setlang === l)));
-    placeholders(); document.dispatchEvent(new Event("langchange"));
+    placeholders(); labels(); document.dispatchEvent(new Event("langchange"));
   }
   $$("[data-setlang]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.setlang)));
   setLang(lang());
@@ -196,6 +205,8 @@
       if (e.target.closest("a")) return;
       verses.forEach((x) => x.classList.remove("cur")); v.classList.add("cur"); store.set(posKey, String(i));
     }));
+    // keyboard: focusing a verse's bookmark makes that verse current (share, Continue), without new tab stops
+    verses.forEach((v, i) => { const m = v.querySelector(".vmark"); if (m) m.addEventListener("focus", () => { verses.forEach((x) => x.classList.remove("cur")); v.classList.add("cur"); store.set(posKey, String(i)); }); });
     { const ab = $("details.r-about", rw); if (ab && matchMedia("(max-width: 560px)").matches) ab.removeAttribute("open"); }
     // bookmark: one per text, set from the button under any verse
     const marks = () => store.json("bookmarks", {});

@@ -38,7 +38,7 @@ const str = (x, n) => (typeof x === "string" ? x.replace(/[\u0000-\u001f\u007f]/
 // one notice: { title, body, url (a path on this site), tag }
 function cleanText(t) {
   if (!t || typeof t !== "object") return null;
-  const title = str(t.title, 140), body = str(t.body, 300), url = typeof t.url === "string" && /^\/[A-Za-z0-9/#._~-]{0,120}$/.test(t.url) ? t.url : "/";
+  const title = str(t.title, 140), body = str(t.body, 300), url = typeof t.url === "string" && /^\/(?!\/)[A-Za-z0-9/#._~-]{0,120}$/.test(t.url) ? t.url : "/";
   const tag = typeof t.tag === "string" && /^[\w-]{1,40}$/.test(t.tag) ? t.tag : "rm";
   return title ? { title, body, url, tag } : null;
 }
@@ -67,7 +67,8 @@ export function nextDaily(after, hm, tz) {
   for (let k = 0; k < 3; k++) {
     const g = Date.UTC(l.getUTCFullYear(), l.getUTCMonth(), l.getUTCDate() + k, h, mi);
     let o = offsetMin(tz, g); o = offsetMin(tz, g - o * 60000);
-    if (g - o * 60000 > after) return g - o * 60000;
+    const cand = g - o * 60000;
+    if (cand > after) { const lc = new Date(cand + offsetMin(tz, cand) * 60000); if (lc.getUTCHours() === h && lc.getUTCMinutes() === mi) return cand; }
   }
   return after + DAY;
 }
@@ -249,7 +250,7 @@ export async function pushCron(env, now = Date.now()) {
     s.daily = { next: r.daily ? nextDaily(Math.max(now, r.next_daily), r.daily, r.tz) : null, sent: now - r.next_daily < 3 * HOUR };
     if (s.daily.sent) s.send = true;
   }
-  const list = [...subs.values()], fresh = [];
+  const list = [...subs.values()].slice(0, limit), fresh = [];
   if (list.some((s) => s.send)) await loadJWTs(env, now);
   let sent = 0, gone = 0, failed = 0;
   for (let i = 0; i < list.length; i += 6) {                      // at most six connections at a time
@@ -265,7 +266,7 @@ export async function pushCron(env, now = Date.now()) {
   const st = [...dropSubs(db, drop)];
   // event rows: marked with the time they were sent (the service worker reads them) or 1 when too late to send;
   // the daily clean-up deletes them two days after they were due
-  const rows = keep.flatMap((s) => s.rows.map((x) => [x.r, ok(s) && !x.late ? now : 1]));
+  const rows = keep.flatMap((s) => s.rows.map((x) => [x.r, x.late ? 1 : ok(s) ? now : 0]));
   for (const v of [now, 1]) for (const c of chunks(rows.filter((x) => x[1] === v).map((x) => x[0]), 90)) st.push(db.prepare(`UPDATE push_due SET sent = ?1 WHERE rowid IN (${qs(c.length, 2)})`).bind(v, ...c));
   for (const c of chunks(keep.filter((s) => s.daily), 30)) {
     st.push(db.prepare(`UPDATE push_subs SET next_daily = CASE id ${c.map((_, i) => `WHEN ?${3 * i + 1} THEN ?${3 * i + 2}`).join(" ")} END,

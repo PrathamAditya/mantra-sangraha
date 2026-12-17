@@ -816,3 +816,31 @@ hai taaki joda jaye to credit sahi ho.
 - Similar sites ke features (sirf general ideas): offline pack, per-text audio,
   pothi ka PDF, aur UI bhashaein (Marathi, Tamil, Telugu, Bengali), aarti-time
   reminders. Backlog me jode.
+
+## Round: 17 Dec 2026 (UI audit fixes)
+
+UI subagent ne naap kar bataye 19 masle; in me se jo safe the wo theek
+hue (har badlav ke baad poora check):
+- Gita mood lists ab 320px par bhi column me fit hain (grid item aur ul
+  track dono minmax(0,1fr)).
+- Menu panel 320-360px phone par 367px chaudi thi; ab viewport ke andar.
+- Print: dark mode me bhi kaale akshar safed kaagaz par (tokens override),
+  aur .vmark, .yt, .r-end, .sankalp, .rprogress, .prevnext print se hatae.
+- Credits cards, /festivals/ ka place select, home ki deity list aur lambe
+  h1 shabd 320px par nahi katte.
+- Tirtha map ke labels (SVG scale ke baad 6.5px tak chhote the) ab padhne
+  yogya hain.
+- Search result count ab screen reader ko bhi sunai deta hai
+  (role=status aria-live). Header 441-451px par nahi katta.
+- Aria-labels ab Hindi mode me Hindi bolte hain (app.js LABELS), jaise
+  "All sections" → "सभी अनुभाग"।
+- Sankalp ke 11/21/40/108 ab Hindi me ११/२१/४०/१०८ (value wahi rehta hai).
+- Eyes-closed mode ka focus ring dikhne yogya hua; sky band ki aakhri
+  line phone par horizon glow ke andar nahi padti.
+- Soft shadows (--shadow-hi) hatakar hairline ring, design rule 3 ke
+  anusaar.
+- Keyboard: kisi shlok ke bookmark button par focus aane se wahi shlok
+  "current" ho jata hai (share/continue bina naye tab-stop ke).
+Bacha hua (aage ke liye): button size/colour scale ek karna, section
+headings ka spacing token, aur Hindi me baaki arie-labels jo abhi map me
+nahi hain.

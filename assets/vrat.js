@@ -178,8 +178,9 @@
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
     return ZONE[tz] || "delhi";
   }
-  let KEY = placeKey();
-  const place = () => P.PLACES[KEY];
+  // the one place every page uses (Panchang.savedPlace); it may be a city key or a custom place object
+  let KEY = P.savedPlace ? P.savedPlace() : placeKey();
+  const place = () => (typeof KEY === "string" ? P.PLACES[KEY] : KEY);
 
   /* ---- formatting: both languages at once, switched by CSS ---- */
   const WD = [["Sun", "रवि"], ["Mon", "सोम"], ["Tue", "मंगल"], ["Wed", "बुध"], ["Thu", "गुरु"], ["Fri", "शुक्र"], ["Sat", "शनि"]];
@@ -353,8 +354,9 @@
   }
   $$("[data-vr-place]").forEach((sel) => {
     sel.innerHTML = Object.keys(P.PLACES).map((k) => `<option value="${k}" data-en="${esc(P.PLACES[k].en)}" data-hi="${esc(P.PLACES[k].hi)}">${esc(lang() === "hi" ? P.PLACES[k].hi : P.PLACES[k].en)}</option>`).join("");
-    sel.value = KEY;
-    sel.addEventListener("change", () => { KEY = sel.value; store.set("place", KEY); $$("[data-vr-place]").forEach((s) => { s.value = KEY; }); fill(); });
+    if (typeof KEY !== "string") sel.insertAdjacentHTML("afterbegin", `<option value="custom">${esc(KEY.en || "")}</option>`);
+    sel.value = typeof KEY === "string" ? KEY : "custom";
+    sel.addEventListener("change", () => { if (sel.value === "custom") return; KEY = sel.value; store.set("place", KEY); $$("[data-vr-place]").forEach((s) => { s.value = KEY; }); fill(); });
   });
   fill();
 })(typeof window !== "undefined" ? window : globalThis);

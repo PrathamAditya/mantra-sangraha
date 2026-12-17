@@ -67,5 +67,5 @@
 .ml-mmore:has(.sc-mala) { flex-wrap: wrap; align-items: center; row-gap: 2px; }
 .sc-mala .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ml-mmore .sc-mala select { max-width: 9.5em; padding: 3px 6px; }
-.menu-foot .sc-menu { flex-basis: 100%; padding-top: 4px; }
-.menu-foot .sc-menu select { max-width: none; flex: 1; }
+.menu-foot .sc-menu { flex-basis: 100%; padding-top: 4px; min-width: 0; }
+.menu-foot .sc-menu select { max-width: none; min-width: 0; width: 100%; flex: 1; }

@@ -54,8 +54,8 @@
 .tr-dot:focus { outline: none; }
 .tr-dot:focus-visible circle:not(.tr-hit) { stroke: var(--ink); }
 .tr-dot.tr-dim circle:not(.tr-hit) { fill: var(--line); }
-.tr-labels text { font: 600 15px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
-.tr-labels.l-hi text { font-family: var(--dev); font-size: 15.5px; }
+.tr-labels text { font: 600 22px var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.tr-labels.l-hi text { font-family: var(--dev); font-size: 22.5px; }
 .tr-map figcaption { max-width: 520px; margin: 6px auto 0; font-size: .82rem; color: var(--muted); }
 .tr-hover { display: block; min-height: 1.4em; color: var(--ink); font-weight: 600; }
 .tr-mapnote { display: block; }

@@ -67,7 +67,7 @@ export function decode(city, N) {
     if (a[5] >= 0) { e.masa = a[5] % 12; e.adhika = a[5] >= 12; }
     if (a[4] > 0) { e.s = a[6]; e.e = a[7]; } else if (a[6] != null) { e.ms = a[6]; e.sign = a[7]; }
     if (a[8] != null) { e.ps = a[8]; e.pe = a[9]; }
-    e.href = g === "festivals" ? `/festivals/#${id}` : `/vrat/#${id}`;
+    e.href = g === "festivals" ? `/festivals/#${id}` : g === "sankranti" ? "/panchang/" : `/vrat/#${id}`;
     return e;
   });
 }

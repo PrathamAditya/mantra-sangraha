@@ -10,7 +10,7 @@ export default function (H) {
   const crumbTop = ["/tirtha/", { en: "Tirtha", hi: "तीर्थ" }];
   const has = (id) => TEXT[id] || MANTRA[id];
   const ext = (href, label) => `<a href="${esc(href)}" rel="noopener" target="_blank">${label}</a>`;
-  const osm = (ll) => `https://www.openstreetmap.org/?mlat=${ll[0]}&amp;mlon=${ll[1]}#map=15/${ll[0]}/${ll[1]}`;
+  const osm = (ll) => `https://www.openstreetmap.org/?mlat=${ll[0]}&mlon=${ll[1]}#map=15/${ll[0]}/${ll[1]}`;
   const llText = (ll) => L(`${ll[0].toFixed(3)}° N, ${ll[1].toFixed(3)}° E`, `${ll[0].toFixed(3)}° उत्तर, ${ll[1].toFixed(3)}° पूर्व`);
   const num = (n) => L(String(n), devNum(n));
   const srcLine = (src, url) => `<p class="tr-cite">${L("Source", "स्रोत")}: ${url ? ext(url, Lo(src)) : Lo(src)}</p>`;

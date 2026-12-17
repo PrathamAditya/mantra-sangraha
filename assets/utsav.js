@@ -15,7 +15,7 @@
   /* ---------- print, and the samagri checklist (ticks kept on this device only) ---------- */
   $$("[data-ut-print]").forEach((b) => b.addEventListener("click", () => G.print()));
   const LKEY = "utsavItems";
-  const ticks = () => { const o = store.get(LKEY, {}); return o && typeof o === "object" ? o : {}; };
+  const ticks = () => store.json(LKEY, {});
   $$("[data-ut-item]").forEach((cb) => {
     const k = DATA.id, i = +cb.dataset.utItem, t = ticks();
     cb.checked = !!(t[k] && t[k].includes(i));
@@ -23,10 +23,10 @@
       const o = ticks(), l = new Set(o[k] || []);
       if (cb.checked) l.add(i); else l.delete(i);
       o[k] = [...l].sort((a, b) => a - b); if (!o[k].length) delete o[k];
-      store.set(LKEY, o);
+      store.put(LKEY, o);
     });
   });
-  $$("[data-ut-clear]").forEach((b) => b.addEventListener("click", () => { const o = ticks(); delete o[DATA.id]; store.set(LKEY, o); $$("[data-ut-item]").forEach((cb) => { cb.checked = false; }); }));
+  $$("[data-ut-clear]").forEach((b) => b.addEventListener("click", () => { const o = ticks(); delete o[DATA.id]; store.put(LKEY, o); $$("[data-ut-item]").forEach((cb) => { cb.checked = false; }); }));
 
   const box = $("[data-ut-when]");
   if (!box) return;
@@ -326,7 +326,7 @@
     // Ashvina Shukla Shashthi to Dashami; the sandhi of Ashtami and Navami
     durga(e) {
       let first = null;
-      const start = e.id === "sharad-navratri" ? shift(e, 3) : shift(e, -1), rows = [], DAYS = { 6: ["Shashthi: bodhana", "षष्ठी: बोधन"], 7: ["Saptami: navapatrika", "सप्तमी: नवपत्रिका"], 8: ["Maha Ashtami", "महाअष्टमी"], 9: ["Maha Navami", "महानवमी"], 10: ["Vijayadashami: visarjan", "विजयादशमी: विसर्जन"] };
+      const start = e.id === "sharad-navratri" ? shift(e, 4) : shift(e, -1), rows = [], DAYS = { 6: ["Shashthi: bodhana", "षष्ठी: बोधन"], 7: ["Saptami: navapatrika", "सप्तमी: नवपत्रिका"], 8: ["Maha Ashtami", "महाअष्टमी"], 9: ["Maha Navami", "महानवमी"], 10: ["Vijayadashami: visarjan", "विजयादशमी: विसर्जन"] };
       let a8 = null;
       for (const n of [6, 7, 8, 9, 10]) {
         const sp = tithiSpan(shift(start, n - 5), n); if (!sp) continue;
