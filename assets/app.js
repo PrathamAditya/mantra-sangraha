@@ -10,7 +10,7 @@
     json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
   };
-  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "japadays", "bookmarks", "sadhana"];   // never "sadhana:local"
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "japadays", "bookmarks", "notes", "sadhana"];   // never "sadhana:local"
   let syncSoon = () => {};
   const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
   const T = (en, hi) => (lang() === "hi" ? hi : en);
@@ -282,6 +282,63 @@
     });
     document.addEventListener("langchange", paintMarks);
     paintMarks();
+    // private verse notes: {textId: {verseIndex: {t, x}}}, kept in this browser and synced with the account when signed in
+    const allNotes = () => store.json("notes", {});
+    const myNotes = () => allNotes()[id] || {};
+    const putNote = (i, text) => {
+      const all = allNotes(), vs = all[id] || {}, old = vs[i], x = String(text || "").slice(0, 500).trim();
+      if ((old ? old.x : "") === x) return false;
+      if (x) vs[i] = { t: Date.now(), x }; else delete vs[i];
+      if (Object.keys(vs).length) all[id] = vs; else delete all[id];
+      store.put("notes", all); return true;
+    };
+    const noteTimers = new Map();
+    const paintNotes = () => {
+      const ns = myNotes();
+      verses.forEach((v) => {
+        const t = $(".vnote-t", v), ta = $(".vnote textarea", v), rm = $(".vnote-rm", v);
+        if (!t || !ta) return;
+        const n = ns[+t.dataset.note], on = !!(n && n.x);
+        t.classList.toggle("on", on);
+        t.setAttribute("aria-label", T(on ? "Note on this verse, press to open" : "Add a note to this verse", on ? "इस पद पर टिप्पणी है, खोलने के लिए दबाएँ" : "इस पद पर टिप्पणी जोड़ें"));
+        const p = t.querySelector("path"); if (p) p.setAttribute("fill", on ? "currentColor" : "none");
+        if (document.activeElement !== ta) ta.value = n ? n.x : "";
+        if (rm) rm.disabled = !on;
+      });
+    };
+    const savedFlash = (v) => {
+      const st = $(".vnote-state", v); if (!st) return;
+      st.innerHTML = Lh("Saved", "सहेजा गया");
+      clearTimeout(st._t); st._t = setTimeout(() => { st.innerHTML = ""; }, 1800);
+    };
+    rw.addEventListener("click", (e) => {
+      const t = e.target.closest(".vnote-t");
+      if (t) {
+        const v = t.closest(".verse"), open = t.getAttribute("aria-expanded") !== "true";
+        t.setAttribute("aria-expanded", String(open));
+        const box = v && v.querySelector(".vnote");
+        if (box) { box.hidden = !open; const ta = box.querySelector("textarea"); if (ta) { if (open) ta.focus(); else ta.blur(); } }
+        return;
+      }
+      const rm = e.target.closest(".vnote-rm");
+      if (rm) {
+        const v = rm.closest(".verse"), ta = $(".vnote textarea", v);
+        clearTimeout(noteTimers.get(v));
+        if (putNote(+v.querySelector(".vnote-t").dataset.note, "")) { if (ta) ta.value = ""; paintNotes(); }
+      }
+    });
+    rw.addEventListener("input", (e) => {
+      const ta = e.target.closest(".vnote textarea"); if (!ta) return;
+      const v = ta.closest(".verse"); clearTimeout(noteTimers.get(v));
+      noteTimers.set(v, setTimeout(() => { if (putNote(+v.querySelector(".vnote-t").dataset.note, ta.value)) { paintNotes(); savedFlash(v); } }, 500));
+    });
+    rw.addEventListener("focusout", (e) => {
+      const ta = e.target.closest(".vnote textarea"); if (!ta) return;
+      const v = ta.closest(".verse"); clearTimeout(noteTimers.get(v));
+      if (putNote(+v.querySelector(".vnote-t").dataset.note, ta.value)) { paintNotes(); savedFlash(v); }
+    });
+    document.addEventListener("langchange", paintNotes);
+    paintNotes();
     const saved = +store.get(posKey, "-1");
     const showResume = () => {
       const old = $(".resume"); if (old) old.remove();
@@ -392,7 +449,7 @@
           $("[data-pm-count]", dlg).focus();
           return;
         }
-        stage.innerHTML = `<div class="pm-v">${[...verses[i].children].filter((c) => !c.classList.contains("vmark")).map((c) => c.outerHTML.replace(/ id="[^"]*"/g, "")).join("")}</div>`;
+        stage.innerHTML = `<div class="pm-v">${[...verses[i].children].filter((c) => !c.matches(".vmark, .vacts, .vnote")).map((c) => c.outerHTML.replace(/ id="[^"]*"/g, "")).join("")}</div>`;
         stage.scrollTop = 0;
         $(".pm-n", dlg).innerHTML = Lh(`${i + 1} / ${n}`, `${devNum(i + 1)} / ${devNum(n)}`);
       };
@@ -671,6 +728,23 @@
           return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
           || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
       }
+      // private verse notes: {textId: {verseIndex: {t, x}}}; the section stays out of the page when there are none
+      const notesSec = $("[data-notes-sec]"), notesEl = $("[data-notelist]");
+      if (notesSec && notesEl) {
+        const rows = [];
+        for (const [tid, vs] of Object.entries(store.json("notes", {}))) for (const [n, note] of Object.entries(vs || {})) {
+          if (!note || !note.x) continue; const r = find(tid); if (!r) continue;
+          rows.push({ r, n: +n, note });
+        }
+        rows.sort((a, b) => (b.note.t || 0) - (a.note.t || 0));
+        if (rows.length) {
+          notesSec.hidden = false;
+          notesEl.innerHTML = rows.map(({ r, n, note }) => {
+            const u = r.u.split("#")[0] + "#v" + (n + 1), first = (note.x.split("\n")[0] || "").trim();
+            return `<a class="result note-result" href="${u}"><span class="rk">${kindL(r.k)}</span><span class="note-body"><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="note-first">${esc(first.length > 90 ? first.slice(0, 89) + "…" : first)}</span></span><span class="rn">${Lh(`verse ${n + 1}`, `पद ${devNum(n + 1)}`)}</span></a>`;
+          }).join("");
+        }
+      }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
       /* kept offline: the list the reader writes, with a remove button that drops the cache entry too */
@@ -824,11 +898,16 @@
   paintAcct();
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
-    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) },
+    const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) }, notes: {},
       sadhana: window.Sadhana ? window.Sadhana.merge(a.sadhana, b.sadhana) : (a.sadhana || b.sadhana || {}), japadays: {} };
     // japadays: { date: { mantraId: count } }, merged per date per mantra by the larger count
     for (const src of [a.japadays || {}, b.japadays || {}]) for (const [d, ids] of Object.entries(src)) { out.japadays[d] = out.japadays[d] || {}; for (const [id, v] of Object.entries(ids || {})) out.japadays[d][id] = Math.max(+v || 0, out.japadays[d][id] || 0); }
     for (const [k, v] of Object.entries(a.bookmarks || {})) if (!out.bookmarks[k] || (v.t || 0) >= (out.bookmarks[k].t || 0)) out.bookmarks[k] = v;
+    // notes: { text: { verse: { t, x } } }, the newest note for each verse wins (like bookmarks)
+    for (const src of [b.notes || {}, a.notes || {}]) for (const [tid, vs] of Object.entries(src)) {
+      out.notes[tid] = out.notes[tid] || {};
+      for (const [n, note] of Object.entries(vs || {})) if (note && (!out.notes[tid][n] || (note.t || 0) >= (out.notes[tid][n].t || 0))) out.notes[tid][n] = note;
+    }
     for (const [k, v] of Object.entries(a.paath || {})) out.paath[k] = Math.max(v, out.paath[k] || 0);
     for (const [k, v] of Object.entries(a.japalog || {})) out.japalog[k] = Math.max(v, out.japalog[k] || 0);
     for (const [k, v] of Object.entries(a.japacount || {})) out.japacount[k] = Math.max(v, out.japacount[k] || 0);
