@@ -26,8 +26,9 @@ Results so far:
 - R2 sources catalog: DONE - data/sources_catalog.json, 46 entries, 45 URLs verified.
 - R3 search architecture: DONE - ARCHITECTURE_SEARCH.md (209 lines), local lexical index recommended.
 - X1 habit/contribution brief: DONE - RESEARCH.md.
-- B1 sources page: RUNNING - @builder in worktree rd/sources.
+- B1 sources page: DONE - @builder in worktree rd/sources; reviewed, one filter fix
+  (group headings stayed only while an entry under them showed), merged.
 - B2 first step: DONE - tools/search-eval.mjs; baseline precision@5 0.210,
   hit@5 18/20, MRR 0.758; negative query "quantum physics" 0 results.
 
-Status: RUNNING (B1).
+Status: Cycle 1 DONE - B1 merged and deployed; Cycle 2 starts with the search key module.

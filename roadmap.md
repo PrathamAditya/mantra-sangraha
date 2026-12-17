@@ -927,7 +927,7 @@ PROGRESS_LOG.md.
 - [DONE] R1: community pain points, verified links (RESEARCH.md)
 - [DONE] R2: source catalog, data/sources_catalog.json (46 entries, 45 verified)
 - [DONE] R3: search architecture, ARCHITECTURE_SEARCH.md (recommends a local lexical index)
-- [NEXT] B1: a searchable page for the verified sources (after R2)
+- [DONE] B1: /sources/ - a searchable directory of the 46 verified sources, grouped by tradition, with a source-suggestion mail
 - [RUNNING] B2: search MVP. First step done: tools/search-eval.mjs (20 queries).
   Baseline 17 Dec 2026: precision@5 0.210, hit@5 18/20, MRR 0.758; misses:
   #14 dharmakshetre kurushetre (query "kurushetre" vs text "kurukshetre") and
