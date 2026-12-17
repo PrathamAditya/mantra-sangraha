@@ -856,3 +856,16 @@ nahi hain.
   yahi test dohrane ke liye hai.
 - Sab ke baad: 340 pages page-check EN/HI me 0 bad, axe EN aur HI dark
   me 0 violation.
+
+## Round: 17 Dec 2026 (Govindashtakam added)
+
+- Naya paath: गोविन्दाष्टकम् (8 shlok + phalashruti), Krishna ke pृष्ठ par,
+  src/stotra-manual.js. Srot: sa.wikisource `गोविन्दाष्टकम् (मूलसरितम्)`
+  revision 288187, 1910 Vani Vilas print ka transcription, CC BY-SA 4.0
+  (kaam public domain). Ek hi srot hai - chhape page se nahi milaya gaya,
+  aur credit.how me saaf likha hai; sudhaar sirf shlok 4 ka 'प्रणमता' →
+  'प्रणमत' aur site ki apni shlok-sankhya.
+- Saath me: Hindi aria-labels ka vistaar (dates tak) aur YouTube dialog
+  sirf un pages par jahan video trigger hai.
+- 341 pages; naya page 390px EN/HI dark me 0 bad, axe 0 violation,
+  html-audit saaf.
