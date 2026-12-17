@@ -901,3 +901,13 @@ nahi hain.
   halke). Home ka sadhana widget, vrat, japa aur reader par pehle jaisa
   chalta hai (test kiya).
 - 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.
+
+## Round: 17 Dec 2026 (mala script only where it can open)
+
+- assets/mala.js (17.6 KB gzip) pehle 240 pages par jata tha, jabki mala
+  sirf [data-mala-open] / [data-act="japa"] se khulti hai, /japa/ par
+  mount hoti hai, aur home apna button run time par banata hai. Ab 30
+  pages par hi. Sadhana ke japa links bina Mala ke seedha /japa/ par le
+  jate hain, isliye kuch toota nahi (god page par mala khulti hai, /japa/
+  par ginti chalti hai, reader par 43 shlok poore).
+- 342 pages: page-check EN/HI 0 bad, axe EN 0 violation.
