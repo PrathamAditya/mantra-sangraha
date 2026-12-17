@@ -49,11 +49,22 @@
     $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
   }
   // aria-labels are invisible but read aloud: translate the repeated ones (the English stays in data-al-en)
-  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ" };
+  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर" };
+  const MONHI = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितम्बर", October: "अक्टूबर", November: "नवम्बर", December: "दिसम्बर" };
+  const labelHi = (en) => {
+    if (LABELS[en]) return LABELS[en];
+    let m = en.match(/^(\d+) (\S+) ([A-Z][a-z]+) (\d{4}), panchang$/);
+    if (m) return `${devNum(+m[1])} ${MONHI[m[3]] || m[3]} ${devNum(+m[4])}, पंचांग`;
+    m = en.match(/^(\d+) ([A-Z][a-z]+) (\d{4})$/);
+    if (m) return `${devNum(+m[1])} ${MONHI[m[2]] || m[2]} ${devNum(+m[3])}`;
+    m = en.match(/^Months of (\d{4})$/);
+    if (m) return `${devNum(+m[1])} के महीने`;
+    return null;
+  };
   function labels() {
     $$("[aria-label]").forEach((el) => {
       if (!el.dataset.alEn) el.dataset.alEn = el.getAttribute("aria-label");
-      const en = el.dataset.alEn, hi = LABELS[en];
+      const en = el.dataset.alEn, hi = labelHi(en);
       if (hi) el.setAttribute("aria-label", lang() === "hi" ? hi : en);
     });
   }

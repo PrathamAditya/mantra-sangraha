@@ -274,7 +274,7 @@ ${skyWrap(body)}
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
 ${MENU}
-${YT_DIALOG}
+${body.includes("data-yt") ? YT_DIALOG : ""}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${SADHANA_JS ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js").map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
 </body>

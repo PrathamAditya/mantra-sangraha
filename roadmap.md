@@ -841,3 +841,18 @@ Isi commit (aa81f6c) me doosri bug-hunt ke 10 fix bhi hain (utsav checklist, pus
 Bacha hua (aage ke liye): button size/colour scale ek karna, section
 headings ka spacing token, aur Hindi me baaki arie-labels jo abhi map me
 nahi hain.
+
+## Round: 17 Dec 2026 (labels, a lighter page shell)
+
+- Hindi mode me ab chrome ke aria-labels ke saath calendar ke din-link
+  ("१ जनवरी २०२६, पंचांग") aur "Months of 2027" jaise dynamic labels bhi
+  Hindi hote hain (app.js LABELS + labelHi). Tirtha ke sthan-naam
+  anuvaad nahi hote - wo naam hain (Rule 1 ka exception)।
+- YouTube dialog sirf un pages par jata hai jahan video ka koi trigger
+  hai: /about/ jaise pages ab ~11.5 KB halke hain. /listen/ aur reader
+  pages par dialog pehle jaisa kaam karta hai (test kiya)।
+- tools/check/ me varga-check.mjs: D27 ke shuru-rashi (agni, prithvi,
+  vayu, jal), har varga ka 0-11, aur D9 ke shuru - engine badalne par
+  yahi test dohrane ke liye hai.
+- Sab ke baad: 340 pages page-check EN/HI me 0 bad, axe EN aur HI dark
+  me 0 violation.
