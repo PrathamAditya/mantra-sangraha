@@ -21,4 +21,13 @@ Dispatched in parallel:
 Planned from this cycle: synthesize the three reports into RESEARCH.md and
 roadmap.md, re-rank, then dispatch one [NEXT] build task and the reviewer.
 
-Status: RUNNING.
+Results so far:
+- R1 pain points: DONE - 11 verified threads, RESEARCH.md.
+- R2 sources catalog: DONE - data/sources_catalog.json, 46 entries, 45 URLs verified.
+- R3 search architecture: DONE - ARCHITECTURE_SEARCH.md (209 lines), local lexical index recommended.
+- X1 habit/contribution brief: DONE - RESEARCH.md.
+- B1 sources page: RUNNING - @builder in worktree rd/sources.
+- B2 first step: DONE - tools/search-eval.mjs; baseline precision@5 0.210,
+  hit@5 18/20, MRR 0.758; negative query "quantum physics" 0 results.
+
+Status: RUNNING (B1).
