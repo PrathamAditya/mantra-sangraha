@@ -86,7 +86,7 @@ const NAV = [
 ];
 // which header item lights up for pages that are not in NAV
 const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/", "/calendar/": "/panchang/",
-  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/sanskar/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
+  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/sanskar/": "/puja/", "/muhurta/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
 // every page on the site, in groups: used by the menu panel and the footer
 const GROUPS = [
@@ -113,6 +113,7 @@ const GROUPS = [
     ["/puja-vidhi/", { en: "Puja vidhi", hi: "पूजा विधि" }, { en: "Step-by-step daily puja, with what to say", hi: "दैनिक पूजा क्रम से, मन्त्रों सहित" }],
     ["/vrat/", { en: "Vrat", hi: "व्रत" }, { en: "Ekadashi, Pradosh and the other fasting days", hi: "एकादशी, प्रदोष और अन्य व्रत" }],
     ["/sanskar/", { en: "Sanskar", hi: "संस्कार" }, { en: "The sixteen samskaras, shraddha date, Hindu birthday", hi: "सोलह संस्कार, श्राद्ध-तिथि, जन्म-तिथि" }],
+    ["/muhurta/", { en: "Muhurta finder", hi: "मुहूर्त खोज" }, { en: "Auspicious days for marriage and house entry", hi: "विवाह और गृह-प्रवेश के शुभ दिन" }],
     ["/festivals/", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "Dates for your place, and what to read", hi: "आपके स्थान की तिथियाँ, और क्या पढ़ें" }],
     ["/tirtha/", { en: "Tirtha", hi: "तीर्थ" }, { en: "Holy places and pilgrimages", hi: "तीर्थ स्थान और यात्राएँ" }]] },
   { id: "jyotish", t: { en: "Jyotish", hi: "ज्योतिष" }, items: [

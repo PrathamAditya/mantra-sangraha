@@ -1,0 +1,50 @@
+/* /muhurta/ (pages/muhurta.mjs, assets/muhurta.js). Classes are prefixed mh-; colours come from the shared tokens. */
+.mh-form { margin: 6px 0 14px; padding: 14px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.mh-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; }
+.mh-row .kf { margin: 0; }
+.mh-act { min-width: 190px; }
+.mh-dates { display: flex; flex-wrap: wrap; gap: 12px; }
+.mh-dates .kf { min-width: 150px; }
+.mh-place { min-width: 200px; flex: 1 1 220px; }
+.mh-go { margin-left: auto; }
+.mh-limit { margin: 10px 0 0; }
+
+.mh-note { margin: 0 0 18px; }
+
+.mh-out { min-height: 3em; }
+.mh-sum { font-size: 1.05rem; margin: 0 0 4px; }
+.mh-count { margin: 0 0 14px; }
+
+.mh-days { display: grid; gap: 16px; }
+.mh-day { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 14px 16px; }
+.mh-dhead h2 { margin: 0 0 2px; font-size: 1.2rem; }
+.mh-sub { margin: 0; color: var(--sa); font-size: .95rem; }
+.mh-times { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; font-size: .85rem; color: var(--muted); }
+
+.mh-reasons { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.mh-reasons li { font-size: .92rem; line-height: 1.5; }
+.mh-rl, .mh-rn { color: var(--muted); }
+.mh-src { font-size: .78rem; color: var(--muted); border: 1px solid var(--line2); border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+.mh-tag { display: inline-block; font-size: .7rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; border-radius: 4px; padding: 1px 6px; vertical-align: 1px; border: 1px solid var(--line); }
+.mh-tag-text { color: var(--sa); border-color: color-mix(in srgb, var(--sa) 40%, var(--line)); }
+.mh-tag-com { color: var(--muted); }
+:root[data-lang="hi"] .mh-tag { letter-spacing: 0; text-transform: none; font-size: .78rem; }
+.mh-avoid { margin: 10px 0 0; font-size: .9rem; color: var(--muted); border-top: 1px solid var(--line2); padding-top: 8px; }
+
+.mh-empty { border: 1px dashed var(--line); border-radius: var(--r); padding: 16px 18px; background: var(--card); }
+.mh-empty p { margin: 0 0 8px; }
+.mh-empty p:last-child { margin-bottom: 0; }
+
+.mh-rules { margin-top: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: 0 16px 12px; }
+.mh-rules summary { cursor: pointer; padding: 12px 0; font-weight: 600; }
+.mh-rules h2 { font-size: .98rem; margin: 14px 0 6px; }
+.mh-rules ul { margin: 0; padding-left: 20px; }
+.mh-rules li { margin: 0 0 5px; font-size: .9rem; }
+.mh-ar { list-style: none; padding-left: 0 !important; display: grid; gap: 4px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.mh-working { padding: 10px 0; }
+
+@media (max-width: 640px) {
+  .mh-row { flex-direction: column; align-items: stretch; }
+  .mh-go { margin-left: 0; }
+  .mh-dates { flex-direction: column; }
+}
