@@ -6,7 +6,8 @@
   "scripts": {
     "check": "node page-check.mjs",
     "axe": "node axe-check.mjs",
-    "audit": "node html-audit.mjs"
+    "audit": "node html-audit.mjs",
+    "varga": "node varga-check.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

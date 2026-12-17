@@ -713,9 +713,6 @@ Kram ka matlab priority nahi.
 - Muhurta finder (vivah, griha pravesh, naya kaam): engine ke paas tithi,
   nakshatra, vara pehle se hain, par har niyam Muhurta Chintamani se
   source-check karna hoga. Bada kaam.
-- My pothi: bookmarked shlokon ko ek print-karne-yogya page me jama karna.
-- Search: kind ke filter chips, "/" shortcut, index ko do hisson me baantna
-  (2.4 MB raw / 676 KB gzip abhi ek hi file me).
 - Kundli: Lagna-swami ke aage BPHS ke ghar-swami vachan; gochar ki aaj wali
   line; punji ki sarl bhasha (phala bina).
 - Panchang: Drik se mel khate Ekadashi ke do din theek karna.
@@ -733,7 +730,6 @@ Kram ka matlab priority nahi.
 - Noto font ko aur subset karna (127 KB).
 - Firefox/Safari par cross-browser check: is machine par sirf Chrome hai.
 - Push reminders ka local test script.
-- D1 ka backup/export tareeka likhna.
 - `build.mjs.orig` (195 KB) hatana ya rakhna: owner ka faisla.
 - Forced-colors mode aur ek manual screen-reader check.
 - Service worker: offline page aur version ka behaviour.
@@ -841,6 +837,7 @@ hue (har badlav ke baad poora check):
   anusaar.
 - Keyboard: kisi shlok ke bookmark button par focus aane se wahi shlok
   "current" ho jata hai (share/continue bina naye tab-stop ke).
+Isi commit (aa81f6c) me doosri bug-hunt ke 10 fix bhi hain (utsav checklist, push retry, /vrat/ saved place, ICS sankranti, OSM escape, DST, multi-range audio), isliye commit message se zyada badlaav usme hain.
 Bacha hua (aage ke liye): button size/colour scale ek karna, section
 headings ka spacing token, aur Hindi me baaki arie-labels jo abhi map me
 nahi hain.

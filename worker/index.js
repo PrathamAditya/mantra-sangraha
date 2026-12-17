@@ -115,7 +115,7 @@ async function audio(req, env) {
   }
   const buf = await res.arrayBuffer(), size = buf.byteLength;
   const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
-  if (!m) return new Response(req.method === "HEAD" ? null : res.body, { headers: { ...headers, "content-length": res.headers.get("content-length") || "" } });
+  if (!m) return new Response(req.method === "HEAD" ? null : buf, { headers: { ...headers, "content-length": String(size) } });
   let start = m[1] !== "" ? +m[1] : NaN, end = m[2] !== "" ? +m[2] : size - 1;
   if (m && m[1] === "" && m[2] !== "") { start = Math.max(0, size - +m[2]); end = size - 1; }   // "bytes=-500": the last 500
   if (!(start >= 0) || start >= size || end < start) return new Response(null, { status: 416, headers: { "content-range": `bytes */${size}` } });

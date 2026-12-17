@@ -269,9 +269,11 @@ export async function pushCron(env, now = Date.now()) {
   const rows = keep.flatMap((s) => s.rows.map((x) => [x.r, x.late ? 1 : ok(s) ? now : 0]));
   for (const v of [now, 1]) for (const c of chunks(rows.filter((x) => x[1] === v).map((x) => x[0]), 90)) st.push(db.prepare(`UPDATE push_due SET sent = ?1 WHERE rowid IN (${qs(c.length, 2)})`).bind(v, ...c));
   for (const c of chunks(keep.filter((s) => s.daily), 30)) {
-    st.push(db.prepare(`UPDATE push_subs SET next_daily = CASE id ${c.map((_, i) => `WHEN ?${3 * i + 1} THEN ?${3 * i + 2}`).join(" ")} END,
+    // next_daily moves on when the reminder was sent, was too late, or was not due; a failed send keeps it, so the next
+    // run retries it (until it is three hours late, when it is skipped)
+    st.push(db.prepare(`UPDATE push_subs SET next_daily = CASE id ${c.map((_, i) => `WHEN ?${3 * i + 1} THEN COALESCE(?${3 * i + 2}, next_daily)`).join(" ")} END,
       last_daily = CASE id ${c.map((_, i) => `WHEN ?${3 * i + 1} THEN COALESCE(?${3 * i + 3}, last_daily)`).join(" ")} ELSE last_daily END WHERE id IN (${c.map((_, i) => `?${3 * i + 1}`).join(", ")})`)
-      .bind(...c.flatMap((s) => [s.id, s.daily.next, s.daily.sent && ok(s) ? now : null])));
+      .bind(...c.flatMap((s) => [s.id, !s.send || ok(s) ? s.daily.next : null, s.daily.sent && ok(s) ? now : null])));
   }
   const failedIds = keep.filter((s) => s.send && !ok(s)).map((s) => s.id), okIds = keep.filter((s) => s.send && ok(s) && s.fails).map((s) => s.id);
   for (const c of chunks(failedIds, 90)) st.push(db.prepare(`UPDATE push_subs SET fails = fails + 1 WHERE id IN (${qs(c.length)})`).bind(...c));

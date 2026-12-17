@@ -1,6 +1,6 @@
 # AGENTS.md: context for anyone (human or AI) working on Mantra Sangraha
 
-Read this first, then README.md (feature-level notes). Last updated 5 Dec 2026 (redesign: see "Redesign, 5 Dec 2026" below).
+Read this first, then README.md (feature-level notes). Last updated 17 Dec 2026 (the later rounds are listed in roadmap.md).
 
 ## What this is
 An ad-free, tracker-free library of Hindu prayers in English and Hindi, plus a Vedic kundli (birth chart) tool.
@@ -125,7 +125,7 @@ check for any engine change.
   `audio/` is not in git (large); build.mjs copies it into public/ and shows the Listen button only for chapters that
   have audio. `assets/gita-audio.js` plays Sanskrit, Hindi or both from the one file, follows the verse, and works with
   the screen locked. Static assets do not answer Range requests, so `/audio/*` is served by the Worker with 206 support
-  (needed for seeking and for Safari). Wikimedia Commons has CC BY-SA human recitations of chapters 1–3 (not used yet).
+  (needed for seeking and for Safari). Wikimedia Commons has CC BY-SA human recitations of chapters 2–3 (not used yet).
 
 ## Deity paintings (1 Dec 2026)
 Tiles and deity pages show a painting of each deity in an arched niche (`.gimg`; Om & Shanti keeps a ॐ seal).
@@ -138,7 +138,7 @@ prefer calm, single-deity scenes.
 
 ## Festival calendar and today's panchang (2 Dec 2026)
 `assets/panchang.js` finds festival dates from the Moon and Sun (Astronomy Engine + the Lahiri ayanamsa from kundli.js), in the
-browser, for a place chosen on /festivals/ (18 places, default from the browser time zone). `panchang-ui.js` fills the festivals
+browser, for the site’s saved place on /festivals/ (default from the browser time zone; 82 places in Panchang.PLACES). `panchang-ui.js` fills the festivals
 page (dated timeline for the next 13 months, tithi start and end, monthly vratas) and the home page (next five festivals, today's
 tithi and nakshatra on the Today card). app.js loads the engine only where a page has `[data-panchang]`.
 - Month: amanta, named by the Sun's sign at the new moon (Meena = Chaitra); a month with no sankranti is adhika and is skipped.

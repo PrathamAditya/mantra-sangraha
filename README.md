@@ -113,7 +113,7 @@ from that data, and each browser works out its own notices.
 `Panchang.PLACES` (read at build time) plus `public/cal/data/names.json` (names shared by all cities). All nine kinds, from the
 1st of last month to the end of the month 24 months on, so the data is the same all month and calendars run out about two years
 after the build: **redeploy at least every 12 months**. Times are stored as minutes after local midnight at the city, so the
-Worker needs no time-zone code. 82 cities: 83 files, about 850 KB (10 to 11 KB per city). The work is cached in `.cache/cal/<v>/`
+Worker needs no time-zone code. 82 cities: 83 files, about 1 MB (about 12 KB per city). The work is cached in `.cache/cal/<v>/`
 (gitignored), v = hash of astronomy.min.js, kundli.js, panchang.js, reminders-cal.js, src/library.js, pages/reminders.mjs and
 the build month: the first build of a month takes about 22 s, later builds reuse it (0 s). Format: top of `worker/ics.js`.
 
