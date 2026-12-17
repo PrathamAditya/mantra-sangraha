@@ -779,3 +779,40 @@ Subagent audit se mile paanch bug, sab pehle verify phir fix:
 - Saath me: search index do hisson me baant diya (metadata ab
   81 KB raw / 17 KB gzip; bhaari text alag file se baad me) - is se pehla
   search turant result deta hai; /saved/ bhaari file kabhi nahi maangta.
+
+## Web source research, 17 Dec 2026 (subagent; har URL khud khola gaya)
+
+Ye sirf dhoondha gaya hai, abhi koi paath is round me site par nahi joda
+(integration agle round ka kaam hai). Har ek ke saath licence bhi likha
+hai taaki joda jaye to credit sahi ho.
+
+- **Vishnu Sahasranama**: archive.org `Vishnu.Sahasranama.with.the.Bhasya.of.Sankaracharya`
+  (Adyar 1927, Shankara bhashya + English, Public Domain Mark 1.0);
+  Sanskrit-only witness Vani Vilas 1910 in `CompleteWorksOfSriSankaracharyaIn20Volumes1910Edition`
+  (`WorksOfSriSankaracharya13-SahasranamaSanatsujatiya.pdf`); English of
+  Anushasana Parva: Ganguli (public domain), archive.org `mahabharata-book-thirteen`.
+  Wikisource par nahi mila (jaisa pehle likha tha).
+- **Lalita Trishati**: sa.wikisource `ललितात्रिशतीभाष्यम्` (Vani Vilas 1910,
+  CC BY-SA 4.0); scan archive.org `dli.ernet.495335` (bina licence claim).
+- **Hanuman Bahuk**: archive.org `hanuman-bahuk-tulsidas` (600 dpi scan,
+  CC0; edition/saal nahi likha) aur `in.ernet.dli.2015.346148` (1943, tika
+  ka adhikar aspasht - sirf mool paath care se).
+- **Bajrang Baan**: sirf ek CC0 manuscript scan mila
+  (`smxc_bajrang-ban-...`), OCR kharab; koi saaf PD mudrit paath nahi.
+- **Vinaya Patrika**: archive.org `in.ernet.dli.2015.345695` (1916, Munshi
+  Navalkishor Press, sateek, OCR pathniya). 1898 wala scan toota hua hai.
+- **Mukunda Mala**: sa.wikisource `मुकुन्दमाला_(कुलशेखररचिता)` (1929,
+  CC BY-SA 4.0, 34 shlok).
+- **Govindashtakam**: sa.wikisource `गोविन्दाष्टकम्_(मूलसरितम्)` (1910,
+  CC BY-SA 4.0, 8 shlok + phalashruti).
+- **Hindi aartis**: koi saaf PD sangrah nahi mila (1952 ke baad ke sangrah,
+  Gita Press, ya bina adhikar wale scans). 1888 Aarti-Sangraha hi sabse saaf
+  PD print hai, aur woh mukhya roop se Marathi hai. Khula rahega.
+- **Gita recitations**: Wikimedia Commons par insaani recitation
+  (CC BY-SA 4.0, User:NehalDaveND): adhyay 2 (72 wav) aur adhyay 3 (44 wav)
+  maujood; adhyay 1 nahi mila. (AGENTS me "chapters 1-3" likha tha - sudhar: 2-3.)
+- **Ram Raksha Stotra** pehle se site par hai (`ram-raksha-stotram`), isliye
+  wo naya source nahi hai.
+- Similar sites ke features (sirf general ideas): offline pack, per-text audio,
+  pothi ka PDF, aur UI bhashaein (Marathi, Tamil, Telugu, Bengali), aarti-time
+  reminders. Backlog me jode.
