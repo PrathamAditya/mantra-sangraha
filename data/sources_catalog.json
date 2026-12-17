@@ -814,5 +814,463 @@
     "verified": true,
     "checked": "2026-12-17",
     "note": "Sri Vaishnava matha; publications, branches and temple information."
+  },
+  {
+    "id": "lingayat-religion",
+    "name": "Lingayat Religion (Vachana Sahithya)",
+    "name_hi": "लिंगायत धर्म (वचन साहित्य)",
+    "tradition": "Virashaiva (Lingayat)",
+    "topics": [
+      "vachana",
+      "basava",
+      "sharanas",
+      "texts"
+    ],
+    "url": "https://www.lingayatreligion.com/Vachanas/Vachana_Sahithya.htm",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Vachanas of Basava and the Sharanas with meaning, in Kannada, Hindi, Marathi, Telugu and Tamil."
+  },
+  {
+    "id": "samagra-vachana-sahitya",
+    "name": "Samagra Vachana Sahitya (Kanaja, Government of Karnataka)",
+    "name_hi": "समग्र वचन साहित्य (कणजा, कर्नाटक सरकार)",
+    "tradition": "Virashaiva (Lingayat)",
+    "topics": [
+      "vachana",
+      "kannada",
+      "texts"
+    ],
+    "url": "https://kanaja.karnataka.gov.in/vachanasahitya/",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "The state's complete Vachana collection, arranged by Sharana, in Kannada."
+  },
+  {
+    "id": "vachana-samputa",
+    "name": "Vachana Samputa (Sri Taralabalu Matha)",
+    "name_hi": "वचन संपुट (श्री तरलबालु मठ)",
+    "tradition": "Virashaiva (Lingayat)",
+    "topics": [
+      "vachana",
+      "basava",
+      "akkamahadevi",
+      "search"
+    ],
+    "url": "https://www.vachana.taralabalu.in/",
+    "type": "text",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Web edition of 22,000 Vachanas of Basava, Akkamahadevi, Allamaprabhu and others with transliteration and search."
+  },
+  {
+    "id": "vsna",
+    "name": "Veerashaiva Samaja of North America (VSNA)",
+    "name_hi": "वीरशैव समाज, उत्तरी अमेरिका",
+    "tradition": "Virashaiva (Lingayat)",
+    "topics": [
+      "vachana",
+      "publications",
+      "library",
+      "community"
+    ],
+    "url": "https://vsna.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Lingayat association of North America; Vachana publications, a virtual library and convention material."
+  },
+  {
+    "id": "dharumapuram-adheenam",
+    "name": "Dharumapuram Adheenam",
+    "name_hi": "धर्मपुरम् आदीनम्",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "shaiva-siddhanta",
+      "thirumurai",
+      "temples",
+      "publications",
+      "audio"
+    ],
+    "url": "https://dharumapuramadheenam.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Mayiladuthurai adheenam: Saiva Siddhanta, 27 temples, Thirumurai press and publications, Tamil panchangam and media."
+  },
+  {
+    "id": "tiruvannamalai-adheenam",
+    "name": "Tiruvannamalai Adheenam Math",
+    "name_hi": "तिरुवण्णामलै आदीनम् मठ",
+    "tradition": "Shaiva (Siddhanta)",
+    "topics": [
+      "shaiva",
+      "matha",
+      "girivalam",
+      "temples"
+    ],
+    "url": "https://tiruvannamalaiadheenam.org/",
+    "type": "mixed",
+    "licence": "Unknown",
+    "verified": false,
+    "checked": "2026-12-17",
+    "note": "Adheenam on the Girivalam path at Tiruvannamalai; did not load on 2026-12-17."
+  },
+  {
+    "id": "travancore-devaswom-board",
+    "name": "Travancore Devaswom Board",
+    "name_hi": "त्रावणकोर देवस्वोम बोर्ड",
+    "tradition": "General (Sanatana Dharma)",
+    "topics": [
+      "temples",
+      "kerala",
+      "sabarimala",
+      "administration"
+    ],
+    "url": "https://travancoredevaswomboard.org/",
+    "type": "mixed",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Kerala's temple board for the Travancore region (Sabarimala among many temples): notifications, orders, panchangam and pilgrimage information."
+  },
+  {
+    "id": "pejavara-matha",
+    "name": "Sri Pejavara Adhokshaja Matha, Udupi",
+    "name_hi": "श्री पेजावर अधोक्षज मठ, उडुपी",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "guru-parampara",
+      "paryaya"
+    ],
+    "url": "https://pejavaramatha.in/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "One of Udupi's Ashta Mathas: Guru Parampara, Paryaya, centres and service institutions."
+  },
+  {
+    "id": "uttaradi-matha",
+    "name": "Sri Uttaradi Matha",
+    "name_hi": "श्री उत्तरादि मठ",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "parampara",
+      "e-content",
+      "panchanga"
+    ],
+    "url": "https://www.uttaradimath.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Madhvacharya's moola samsthana: origin, guru parampara, parayana, panchanga, books and videos."
+  },
+  {
+    "id": "partagali-matha",
+    "name": "Shree Samsthan Gokarn Partagali Jeevottam Matha",
+    "name_hi": "श्री संस्थान गोकर्ण पार्तगाळी जीवोत्तम मठ",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "saraswat",
+      "guru-parampara",
+      "architecture"
+    ],
+    "url": "https://www.partagalimath.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Dvaita matha of the Gowd Saraswat community at Partagali, Goa: history, guruparampara and e-content."
+  },
+  {
+    "id": "raghavendra-matha",
+    "name": "Sri Raghavendra Swamy Matha, Mantralayam",
+    "name_hi": "श्री राघवेन्द्र स्वामी मठ, मन्त्रालयम्",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "raghavendra",
+      "panchanga",
+      "publications"
+    ],
+    "url": "https://srsmatha.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Mantralayam matha of Sri Raghavendra: history, brundavana darshan, panchanga, sevas and publications."
+  },
+  {
+    "id": "adamarumatha",
+    "name": "Shree Adamaru Matha, Udupi",
+    "name_hi": "श्री अदमारु मठ, उडुपी",
+    "tradition": "Vaishnava (Madhva)",
+    "topics": [
+      "madhva",
+      "dvaita",
+      "guru-parampara",
+      "publications"
+    ],
+    "url": "https://adamarumatha.com/",
+    "type": "mixed",
+    "licence": "Unknown",
+    "verified": false,
+    "checked": "2026-12-17",
+    "note": "One of Udupi's Ashta Mathas; did not load on 2026-12-17."
+  },
+  {
+    "id": "vedic-heritage-portal",
+    "name": "Vedic Heritage Portal",
+    "name_hi": "वैदिक धरोहर पोर्टल",
+    "tradition": "General (Sanatana Dharma)",
+    "topics": [
+      "veda",
+      "vedic-chanting",
+      "audio",
+      "video",
+      "manuscripts"
+    ],
+    "url": "https://vedicheritage.gov.in/",
+    "type": "archive",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "IGNCA and Ministry of Culture: audio and video recordings of Vedic recitation by shakha and tradition, with texts and manuscripts."
+  },
+  {
+    "id": "indiadivine-mp3",
+    "name": "IndiaDivine MP3 collection (bhajans, mantras and stotras)",
+    "name_hi": "इण्डियाडिवाइन ध्वनि-संग्रह (भजन, मन्त्र और स्तोत्र)",
+    "tradition": "General (Sanatana Dharma)",
+    "topics": [
+      "audio",
+      "stotra",
+      "vedic-chanting",
+      "mp3"
+    ],
+    "url": "https://www.indiadivine.org/content/files/category/2-bhajans-kirtans-mantras-and-stotras-in-mp3",
+    "type": "audio",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Devotee-contributed MP3 recordings of Sahasranamas, suktams and Vedic chanting; quality varies by contribution."
+  },
+  {
+    "id": "yoga-studies-veda-chants",
+    "name": "Veda Mantra Chanting Resources (Centre for Yoga Studies)",
+    "name_hi": "वेद मन्त्र पाठ संसाधन (योग अध्ययन केन्द्र)",
+    "tradition": "Yoga (Krishnamacharya)",
+    "topics": [
+      "audio",
+      "vedic-chanting",
+      "chant-sheets",
+      "krishnamacharya"
+    ],
+    "url": "https://yogastudies.org/cys-journal/veda-mantra-chanting-pdf-sound-file-resources/",
+    "type": "audio",
+    "licence": "Open commons - free download",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "77 MP3 recordings of Veda mantra chanting with matching PDF chant sheets, from the Krishnamacharya-Desikachar lineage; free download."
+  },
+  {
+    "id": "pushtimarg",
+    "name": "Pushtimarg.net",
+    "name_hi": "पुष्टिमार्ग.नेट",
+    "tradition": "Vaishnava (Pushtimarg)",
+    "topics": [
+      "vallabha",
+      "shuddhadvaita",
+      "ebooks",
+      "kirtan",
+      "seva"
+    ],
+    "url": "https://pushtimarg.net/",
+    "type": "mixed",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Pushtimarg texts and e-books, kirtan, seva and pravachan from the Vallabha tradition."
+  },
+  {
+    "id": "nathdwara-temple",
+    "name": "Shrinathji Temple, Nathdwara",
+    "name_hi": "श्रीनाथजी मन्दिर, नाथद्वारा",
+    "tradition": "Vaishnava (Pushtimarg)",
+    "topics": [
+      "shrinathji",
+      "temple",
+      "darshan",
+      "seva"
+    ],
+    "url": "https://www.nathdwaratemple.org/",
+    "type": "mixed",
+    "licence": "Unknown - link only",
+    "verified": false,
+    "checked": "2026-12-17",
+    "note": "Official temple site; did not load on 2026-12-17."
+  },
+  {
+    "id": "nimbarka-peeth",
+    "name": "Shri Nimbarkacharya Peeth, Salemabad",
+    "name_hi": "श्री निम्बार्काचार्य पीठ, सलेमाबाद",
+    "tradition": "Vaishnava (Nimbarka)",
+    "topics": [
+      "nimbarka",
+      "dvaitadvaita",
+      "guru-parampara",
+      "teachings"
+    ],
+    "url": "https://www.shrijimaharaj.com/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Principal Acharya Peeth of the Nimbarka Sampradaya: Dvaitadvaita teachings, guru parampara, temples and festivals."
+  },
+  {
+    "id": "baps",
+    "name": "BAPS Swaminarayan Sanstha",
+    "name_hi": "बोचासनवासी श्री अक्षर पुरुषोत्तम स्वामिनारायण संस्था",
+    "tradition": "Vaishnava (Swaminarayan)",
+    "topics": [
+      "swaminarayan",
+      "mandirs",
+      "satsang",
+      "publications"
+    ],
+    "url": "https://www.baps.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": false,
+    "checked": "2026-12-17",
+    "note": "Returned 403 when checked on 2026-12-17; global portal for BAPS mandirs, satsang and publications."
+  },
+  {
+    "id": "vadtal-mandir",
+    "name": "Shree Swaminarayan Mandir, Vadtal",
+    "name_hi": "श्री स्वामिनारायण मन्दिर, वडताल",
+    "tradition": "Vaishnava (Swaminarayan)",
+    "topics": [
+      "swaminarayan",
+      "temple",
+      "darshan",
+      "literature",
+      "audio"
+    ],
+    "url": "https://www.vadtalmandir.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Southern Gadi of the Swaminarayan Sampraday: daily darshan, Vachanamrut study, magazines and a music gallery."
+  },
+  {
+    "id": "auniati-satra",
+    "name": "Sri Sri Auniati Satra, Majuli",
+    "name_hi": "श्री श्री औनियाटी सत्र, माजुली",
+    "tradition": "Vaishnava (Assamese)",
+    "topics": [
+      "satra",
+      "assam",
+      "publications",
+      "bhaona"
+    ],
+    "url": "https://www.auniati.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Assamese Vaishnava satra on Majuli: history, publications, events and galleries."
+  },
+  {
+    "id": "jagannatha-temple",
+    "name": "Shree Jagannatha Temple Administration, Puri",
+    "name_hi": "श्री जगन्नाथ मन्दिर प्रशासन, पुरी",
+    "tradition": "Vaishnava (Odia)",
+    "topics": [
+      "jagannatha",
+      "rituals",
+      "festivals",
+      "temple"
+    ],
+    "url": "https://www.shreejagannatha.in/",
+    "type": "mixed",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Official administration site: daily and periodical rituals, festivals, beshas, history and visitor services."
+  },
+  {
+    "id": "sree-chaitanya-gaudiya-math",
+    "name": "Sree Chaitanya Gaudiya Math",
+    "name_hi": "श्री चैतन्य गौड़ीय मठ",
+    "tradition": "Vaishnava (Gaudiya)",
+    "topics": [
+      "gaudiya",
+      "chaitanya",
+      "kirtan",
+      "katha",
+      "books"
+    ],
+    "url": "https://www.sreecgmath.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Gaudiya Matha in the line of Bhaktisiddhanta Sarasvati: acharya biographies, kirtan, katha and granthas."
+  },
+  {
+    "id": "sri-aurobindo-ashram",
+    "name": "Sri Aurobindo Ashram, Puducherry",
+    "name_hi": "श्री अरविन्द आश्रम, पुदुच्चेरी",
+    "tradition": "Integral Yoga (Sri Aurobindo)",
+    "topics": [
+      "aurobindo",
+      "the-mother",
+      "integral-yoga",
+      "library",
+      "media"
+    ],
+    "url": "https://www.sriaurobindoashram.org/",
+    "type": "mixed",
+    "licence": "All rights reserved - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "The Ashram's only official site: library, media, journals, Darshan messages and Sri Aurobindo's works in translation."
+  },
+  {
+    "id": "kanchi-periva-forum",
+    "name": "Kanchi Periva Forum",
+    "name_hi": "काञ्ची पेरिवा मञ्च",
+    "tradition": "Advaita (Smarta)",
+    "topics": [
+      "periyava",
+      "discourses",
+      "audio",
+      "archive"
+    ],
+    "url": "http://www.periva.org/",
+    "type": "archive",
+    "licence": "Unknown - link only",
+    "verified": true,
+    "checked": "2026-12-17",
+    "note": "Devotee archive of Kanchi Maha Periyava's upanyasams, bhajans, videos and an e-library."
   }
 ]

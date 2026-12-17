@@ -18,7 +18,15 @@ export default function (H) {
     "Vaishnava (Gaudiya)": "वैष्णव (गौड़ीय)",
     "Vaishnava (General)": "वैष्णव (सामान्य)",
     "Vaishnava (Madhva)": "वैष्णव (माध्व)",
-    "Vaishnava (Sri Vaishnava)": "वैष्णव (श्री वैष्णव)"
+    "Vaishnava (Sri Vaishnava)": "वैष्णव (श्री वैष्णव)",
+    "Vaishnava (Pushtimarg)": "वैष्णव (पुष्टिमार्ग)",
+    "Vaishnava (Nimbarka)": "वैष्णव (निम्बार्क)",
+    "Vaishnava (Swaminarayan)": "वैष्णव (स्वामिनारायण)",
+    "Vaishnava (Assamese)": "वैष्णव (असमिया)",
+    "Vaishnava (Odia)": "वैष्णव (ओड़िया)",
+    "Virashaiva (Lingayat)": "वीरशैव (लिंगायत)",
+    "Yoga (Krishnamacharya)": "योग (कृष्णमाचार्य)",
+    "Integral Yoga (Sri Aurobindo)": "पूर्ण योग (श्री अरविन्द)"
   };
   // what kind of resource each type is
   const TYPE = {
@@ -38,7 +46,8 @@ export default function (H) {
     "CC BY-SA 4.0": "सीसी बाय-एसए 4.0",
     "CC BY-NC 4.0": "सीसी बाय-एनसी 4.0",
     "Mixed - per item": "मिश्रित - हर मद के अनुसार",
-    "Public domain texts - link only": "सार्वजनिक पाठ - केवल कड़ी"
+    "Public domain texts - link only": "सार्वजनिक पाठ - केवल कड़ी",
+    "Open commons - free download": "खुला कॉमन्स - निःशुल्क डाउनलोड"
   };
   const MON = [["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]];
   const dateOf = (iso) => { const [y, m, d] = iso.split("-").map(Number); return { en: `${d} ${MON[m - 1][0]} ${y}`, hi: `${devNum(d)} ${MON[m - 1][1]} ${devNum(y)}` }; };
