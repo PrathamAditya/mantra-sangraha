@@ -1003,14 +1003,14 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
   the public-domain Sanskrit witness with the Ganguli English of Anushasana
   Parva as reference, the verse count checked (1000 names + 108), credit block
   and honest OCR notes.
-- [RUNNING] Cycle 9 (C9): private verse notes - a note under any verse, stored in
+- [DONE] Cycle 9 (C9): private verse notes - a note under any verse, stored in
   this browser and synced with the account (a new SYNC_KEYS entry), never public.
 - [NEXT] Cycle 10 (C10): daily practice finish - a "mark as read" on the Now
   card that writes to My Sadhana, and a "read straight" toggle that hides
   meanings in the reader.
 - [DONE] Cycle 11 (C11): a printable one-page panchang sheet for any date and
   place (print CSS plus a button), tested in print emulation.
-- [RUNNING] Cycle 12 (C12): source catalog, second batch - the gaps the research
+- [DONE] Cycle 12 (C12): source catalog, second batch - the gaps the research
   named (Virashaiva/Lingayat, Kerala/Tamil Shaiva Siddhanta aadheenams, more
   Dvaita mathas, audio archives), with the same per-URL verification.
 - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what

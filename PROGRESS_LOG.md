@@ -131,3 +131,20 @@ Status: RUNNING.
 - Push helpers: tools/push-test.mjs - 18 assertions (nextDaily across both
   DST changes and a missing hour, cleanDue URL/limits, validTz,
   cleanEndpoint), 18 passed. Merged; no site change (tools only).
+
+## Wave 3 results - 17 Dec 2026
+
+- C9 private verse notes: DONE - merged from rd/notes after review; 38/38
+  browser tests on main (add, reload, /saved/, second text, remove, print
+  hidden, no note in the served HTML, Hindi labels). Removal has no
+  tombstone (same as bookmarks sync).
+- C12 sources batch 2: DONE - 71 sources in 18 tradition groups; 25 added,
+  every URL fetched, 4 kept unverified (they did not open). Hindi labels for
+  the new traditions added.
+- C13 precache trim: DONE - the SW install now fetches 3 files instead of
+  10: 827 KB raw / 207 KB gzip -> 368 KB raw / 84 KB gzip (123 KB gzip
+  saved per first visit). Offline after visiting still works (reader and
+  /japa/ tested).
+- After merging all: 343 pages 0 bad (EN 1280, HI dark 390), axe 0 in EN
+  and HI dark, html-audit clean. Deployed.
+Status: RUNNING (next: C10, C14, and the rest of the 50-wave plan).
