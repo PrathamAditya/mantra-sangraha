@@ -153,7 +153,7 @@ ${limb(D.karana, Lh("Karana", "करण"))}
 ${row(Lh("Vara", "वार"), nm(D.vara))}
 </tbody></table>
 <p class="pc-foot small muted">${Lh("Each lasts from the end of the one before it. Times after midnight show the date.", "हर अंग पिछले के समाप्त होने से आरम्भ होता है। मध्यरात्रि के बाद के समय के साथ दिनांक दिया है।")}</p></section>`;
-    const cal = `<section class="pc-card"><h3>${Lh("Month, year and season", "मास, वर्ष और ऋतु")}</h3>
+    const cal = `<section class="pc-card pc-calcard"><h3>${Lh("Month, year and season", "मास, वर्ष और ऋतु")}</h3>
 <table class="pc-tab"><tbody>
 ${row(Lh("Month", "मास"), `${masaL(D.purnimanta)} <small class="pc-src">${Lh("purnimanta", "पूर्णिमान्त")}</small><br>${masaL(D.amanta)} <small class="pc-src">${Lh("amanta", "अमान्त")}</small>`)}
 ${row(Lh("Paksha", "पक्ष"), pakshaL(D.paksha))}
@@ -171,7 +171,8 @@ ${row(Lh("Night length", "रात्रिमान"), durL(D.ratrimana))}
 <div><h4 class="pc-bad">${Lh("Inauspicious", "अशुभ")}</h4><ul class="pc-mlist">${bad.map(mrow).join("")}</ul></div></div>
 ${D.sunrise && D.sunset ? strip(D) : ""}
 <p class="pc-foot small muted"><a href="#method">${Lh("How these are worked out, with sources", "ये कैसे निकाले गए हैं, स्रोत सहित")}</a></p></section>`;
-    out.innerHTML = `<div class="pc-day">${head}<div class="pc-grid">${limbs}${muh}${cal}</div></div>`;
+    // the page h1 sits in the sky band, which print hides; the sheet keeps one h1 of its own
+    out.innerHTML = `<div class="pc-day"><h1 class="pc-print-h">${Lh("Panchang", "पंचांग")}</h1>${head}<div class="pc-grid">${limbs}${muh}${cal}</div></div>`;
   }
   // a short note after an observance in the day view: the sankranti moment, the source of an Ekadashi's name
   function evNote(e, ref) {
@@ -271,6 +272,8 @@ ${list}</div>`;
     render(true);
   }));
   const todayBtn = $("[data-pc-today]"); if (todayBtn) todayBtn.addEventListener("click", () => { const t = today(); S.y = t.y; S.m = t.m; S.d = t.d; render(true); });
+  // print always gives the day sheet: if the month is open, switch to the day first (the month has its own print button)
+  const printBtn = $("[data-pc-printbtn]"); if (printBtn) printBtn.addEventListener("click", () => { if (S.view !== "day") { S.view = "day"; S.d = Math.min(S.d, new Date(Date.UTC(S.y, S.m, 0)).getUTCDate()) || 1; render(true); } window.print(); });
   if (dateBtn && dateIn) dateBtn.addEventListener("click", () => {
     // the browser's picker speaks its own language; in Hindi mode the day / month / year fields from app.js open in its place
     const hiFields = document.documentElement.getAttribute("data-lang") === "hi" && dateIn.hasAttribute("data-dt");
