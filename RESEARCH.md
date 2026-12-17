@@ -90,6 +90,21 @@ Vaishnava/General) 7, Shaiva (Kashmir) 1, general Sanatana Dharma 2.
 Known gaps: Virashaiva/Lingayat sources, Kerala and Tamil Shaiva Siddhanta
 aadheenams, more Dvaita mathas beyond Udupi, and audio archives.
 
+Second batch, 17 Dec 2026 (@research-sources): 25 entries added (71 total),
+every URL fetched in the session; 21 loaded, 4 did not
+(https://tiruvannamalaiadheenam.org/, transport error; https://adamarumatha.com/,
+empty page; https://www.nathdwaratemple.org/, empty page; https://www.baps.org/,
+403), all four kept as `verified: false`. By type (the 25): mixed 18, text 3,
+audio 2, archive 2. By tradition: Virashaiva (Lingayat) 4, Shaiva (Siddhanta) 3,
+Vaishnava (Madhva) 5, General (Sanatana Dharma) 2, Vaishnava (Pushtimarg) 2,
+Vaishnava (Swaminarayan) 2, and one each Yoga (Krishnamacharya),
+Vaishnava (Nimbarka), Vaishnava (Assamese), Vaishnava (Odia),
+Vaishnava (Gaudiya), Integral Yoga (Sri Aurobindo) and Advaita (Smarta).
+Still missing: official sites for the Madurai, Thiruvavaduthurai, Thiruppanandal
+and Perur aadheenams (none found; Perur has only a Facebook page), Ganpatya and
+Surya repositories, and any dedicated Sanskrit recitation archive beyond the
+Vedic Heritage Portal.
+
 ## Search architecture
 
 The technical spec is `ARCHITECTURE_SEARCH.md` (written by @architect-search):
