@@ -3,7 +3,8 @@
    site (Valmiki Ramayana: Bala, Sundara and Yuddha Kandas; Mahabharata: Adi Parva for
    births and relations, Bhishma Parva - the Gita - for Krishna and Arjuna; Bhagavata
    Purana 1.3 for avatar links). Chapter-level references for every relation are added
-   as the texts are proof-read; nothing here is from memory alone without an epic source. */
+   as the texts are proof-read; nothing here is from memory alone without an epic source.
+   Edges may carry src {en, hi}: the chapter and verse that were actually read. */
 window.CHARACTERS = [
   /* ----- Ramayana ----- */
   { id: "dasharatha", en: "Dasharatha", hi: "दशरथ", epic: "ramayana", x: 105, y: 62,
@@ -36,6 +37,21 @@ window.CHARACTERS = [
   { id: "valmiki", en: "Valmiki", hi: "वाल्मीकि", epic: "ramayana", x: 105, y: 228,
     d: { en: "The sage who composed the Ramayana, the epic of Rama. Tradition places the telling of it in his hermitage, where Lava and Kusha learned it.",
          hi: "ऋषि जिन्होंने राम की महाकाव्य-कथा, रामायण, की रचना की। परम्परा के अनुसार उसका कथन उनके आश्रम में हुआ, जहाँ लव और कुश ने उसे सीखा।" } },
+  { id: "janaka", en: "Janaka", hi: "जनक", epic: "ramayana", x: 205, y: 225,
+    d: { en: "King of Mithila and father of Sita. At the wedding in Mithila he gave her to Rama before the sacred fire (Valmiki Ramayana, Bala Kanda 73.26), and in the same rite Urmila was given to Lakshmana (73.30). The Gita names Janaka among those who reached perfection by action itself (Gita 3.20).",
+         hi: "मिथिला के राजा और सीता के पिता। मिथिला के विवाह में उन्होंने अग्नि के समक्ष सीता को राम को सौंपा (वाल्मीकि रामायण, बालकाण्ड ७३.२६), और उसी विधि में ऊर्मिला लक्ष्मण को दी गई (७३.३०)। गीता जनक को उनमें गिनाती है जो कर्म से ही सिद्धि को प्राप्त हुए (गीता ३.२०)।" } },
+  { id: "urmila", en: "Urmila", hi: "ऊर्मिला", epic: "ramayana", x: 55, y: 175,
+    d: { en: "Wife of Lakshmana. At the wedding in Mithila, Janaka offered her hand to Lakshmana in the same ceremony in which Sita was married to Rama (Valmiki Ramayana, Bala Kanda 73.30). She is one of the four brides married to the four sons of Dasharatha in that rite (73.26-34).",
+         hi: "लक्ष्मण की पत्नी। मिथिला के विवाह में जिस विधि में सीता का विवाह राम से हुआ, उसी में जनक ने ऊर्मिला का पाणि लक्ष्मण को अर्पित किया (वाल्मीकि रामायण, बालकाण्ड ७३.३०)। वे उन चार वधुओं में हैं जिनका विवाह उस विधि में दशरथ के चार पुत्रों से हुआ (७३.२६–३४)।" } },
+  { id: "kausalya", en: "Kausalya", hi: "कौसल्या", epic: "ramayana", x: 200, y: 30,
+    d: { en: "Chief wife of Dasharatha and mother of Rama (Valmiki Ramayana, Bala Kanda 15.20; 18.10). At the horse sacrifice she attended the sacrificial horse and spent a night beside it (Bala Kanda 14.33-34).",
+         hi: "दशरथ की प्रधान पत्नी और राम की माता (वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१०)। अश्वमेध में उन्होंने यज्ञ के अश्व की सेवा की और एक रात उसके पास बिताई (बालकाण्ड १४.३३–३४)।" } },
+  { id: "kaikeyi", en: "Kaikeyi", hi: "कैकेयी", epic: "ramayana", x: 480, y: 35,
+    d: { en: "Wife of Dasharatha and mother of Bharata (Valmiki Ramayana, Bala Kanda 15.20; 18.13). Her brother Yudhajit of Kekaya came to Ayodhya for the Mithila wedding (73.1-2). Her part in Rama's exile is not covered on this page.",
+         hi: "दशरथ की पत्नी और भरत की माता (वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१३)। उनके भाई केकयराज-पुत्र युधाजित मिथिला के विवाह के समय अयोध्या आए (७३.१–२)। राम के वनवास में उनका भाग इस पृष्ठ पर सम्मिलित नहीं है।" } },
+  { id: "sumitra", en: "Sumitra", hi: "सुमित्रा", epic: "ramayana", x: 55, y: 110,
+    d: { en: "Wife of Dasharatha and mother of Lakshmana and Shatrughna (Valmiki Ramayana, Bala Kanda 15.20; 18.14). At the wedding in Mithila her son Lakshmana received Urmila (73.30).",
+         hi: "दशरथ की पत्नी और लक्ष्मण तथा शत्रुघ्न की माता (वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१४)। मिथिला के विवाह में उनके पुत्र लक्ष्मण ने ऊर्मिला का पाणिग्रहण किया (७३.३०)।" } },
   /* ----- shared ----- */
   { id: "vishnu", en: "Vishnu", hi: "विष्णु", epic: "shared", x: 400, y: 238, god: "vishnu",
     d: { en: "The preserver, who descends as an avatar whenever dharma declines (Gita 4.7-8). Rama and Krishna of the two epics are held to be his avatars; the ten avatar stories are on his page.",
@@ -85,11 +101,27 @@ window.CHARACTERS = [
          hi: "हस्तिनापुर के अंधे राजा, सौ कौरवों और दुर्योधन के पिता। भगवद्गीता उनके उस प्रश्न से आरम्भ होती है जो उन्होंने संजय से पूछा: युद्धभूमि में दोनों पक्षों ने क्या किया।" } },
   { id: "sanjaya", en: "Sanjaya", hi: "संजय", epic: "mahabharata", x: 735, y: 250,
     d: { en: "Dhritarashtra's minister, who reports the war to the blind king. The whole of the Gita reaches us through him, and at its end he says that by Vyasa's grace he heard this supreme secret (18.75).",
-         hi: "धृतराष्ट्र के मन्त्री, जो अंधे राजा को युद्ध का वर्णन सुनाते हैं। पूरी गीता उन्हीं से हम तक पहुँचती है, और उसके अन्त में वे कहते हैं कि व्यास की कृपा से उन्होंने यह परम रहस्य सुना (१८.७५)।" } }
+         hi: "धृतराष्ट्र के मन्त्री, जो अंधे राजा को युद्ध का वर्णन सुनाते हैं। पूरी गीता उन्हीं से हम तक पहुँचती है, और उसके अन्त में वे कहते हैं कि व्यास की कृपा से उन्होंने यह परम रहस्य सुना (१८.७५)।" } },
+  { id: "vyasa", en: "Vyasa", hi: "व्यास", epic: "mahabharata", x: 660, y: 280,
+    d: { en: "The sage Krishna Dvaipayana, called Vyasa, named by the Mahabharata itself as the one who spoke its verses (Mahabharata, Adi Parva 1.16, 1.40). By Vichitravirya's widows he fathered Dhritarashtra and Pandu, and by a serving woman he fathered Vidura (Adi Parva 115.47; Vidura named at 115.43). At the end of the Gita, Sanjaya says he heard its supreme secret by Vyasa's grace (Gita 18.75).",
+         hi: "ऋषि कृष्णद्वैपायन, जिन्हें व्यास कहते हैं; महाभारत स्वयं उन्हें अपने श्लोकों का वक्ता बताता है (महाभारत, आदि पर्व १.१६, १.४०)। विचित्रवीर्य की विधवाओं से वे धृतराष्ट्र और पाण्डु के, और एक दासी से विदुर के पिता बने (आदि पर्व ११५.४७; विदुर का नाम ११५.४३)। गीता के अन्त में संजय कहते हैं कि उन्होंने यह परम रहस्य व्यास की कृपा से सुना (गीता १८.७५)।" } },
+  { id: "vidura", en: "Vidura", hi: "विदुर", epic: "mahabharata", x: 620, y: 340,
+    d: { en: "Son of Vyasa by a serving woman of the Kuru house, and so a brother of Dhritarashtra and Pandu (Mahabharata, Adi Parva 115.43). The epic calls him the best of the wise (115.42). He saw through the plot behind the house of lac and helped Kunti and the Pandavas escape (Adi Parva 154.3-12).",
+         hi: "कुरु-गृह की दासी से व्यास के पुत्र, और इसलिए धृतराष्ट्र तथा पाण्डु के भाई (महाभारत, आदि पर्व ११५.४३)। महाकाव्य उन्हें बुद्धिमानों में श्रेष्ठ कहता है (११५.४२)। उन्होंने लाक्षागृह के षड्यन्त्र को पहचाना और कुन्ती तथा पाण्डवों को बच निकलने में सहायता की (आदि पर्व १५४.३–१२)।" } },
+  { id: "gandhari", en: "Gandhari", hi: "गान्धारी", epic: "mahabharata", x: 760, y: 420,
+    d: { en: "Daughter of Subala, king of Gandhara, and wife of the blind Dhritarashtra (Mahabharata, Adi Parva 119.12-16). She bound her own eyes with cloth so as to share her husband's blindness (119.14). She bore a hundred sons, Duryodhana the eldest (129.68, 129.84-87).",
+         hi: "गान्धार के राजा सुबल की पुत्री और अंधे धृतराष्ट्र की पत्नी (महाभारत, आदि पर्व ११९.१२–१६)। उन्होंने अपनी आँखों पर वस्त्र बाँधकर पति के अंधत्व में उनके समान होना चुना (११९.१४)। उनके सौ पुत्र हुए, जिनमें दुर्योधन ज्येष्ठ था (१२९.६८, १२९.८४–८७)।" } },
+  { id: "shakuni", en: "Shakuni", hi: "शकुनि", epic: "mahabharata", x: 730, y: 500,
+    d: { en: "Son of Subala of Gandhara and brother of Gandhari; he brought her to the Kurus for her marriage to Dhritarashtra (Mahabharata, Adi Parva 119.15-17). He stood with Duryodhana and Karna in their schemes against the Pandavas (137.51; 154.1). The rigged dice game that follows is told in Sabha Parva, which this page does not yet source; Adi Parva 1.169 summarises it.",
+         hi: "गान्धार के सुबल के पुत्र और गान्धारी के भाई; वे उन्हें धृतराष्ट्र के विवाह के लिए कुरुओं के पास लाए (महाभारत, आदि पर्व ११९.१५–१७)। पाण्डवों के विरुद्ध षड्यन्त्रों में वे दुर्योधन और कर्ण के साथ थे (१३७.५१; १५४.१)। इसके बाद का कपट-द्यूत सभापर्व में है, जिसका स्रोत इस पृष्ठ पर नहीं है; आदि पर्व १.१६९ उसका संक्षेप देता है।" } },
+  { id: "drupada", en: "Drupada", hi: "द्रुपद", epic: "mahabharata", x: 220, y: 545,
+    d: { en: "King of Panchala. Drona, his old friend, came to claim that friendship and Drupada spurned him, which the epic makes the root of their enmity (Mahabharata, Adi Parva 141.4-11). At his sacrifice Draupadi and Dhrishtadyumna were born (Adi Parva 149.68-73).",
+         hi: "पाञ्चाल के राजा। उनके पुराने मित्र द्रोण मित्रता के दावे से आए और द्रुपद ने उन्हें ठुकरा दिया; महाकाव्य इसे ही उनके वैर का मूल कहता है (महाभारत, आदि पर्व १४१.४–११)। उनके यज्ञ से द्रौपदी और धृष्टद्युम्न उत्पन्न हुए (आदि पर्व १४९.६८–७३)।" } }
 ];
 /* a = first character, b = second. t: parent (b is a's parent) | spouse | sibling |
    guru (b is a's guru) | devotee (b is a's deity) | avatar (b is a's deity as avatar) |
-   enemy | helped (a helped b) | author (a composed the epic of b) | elder (b is a's elder kinsman) */
+   enemy | helped (a helped b) | author (a composed the epic of b) | elder (b is a's elder kinsman).
+   src {en, hi} names the chapter and verse that were actually read for that edge. */
 window.CHAR_EDGES = [
   { a: "rama", b: "dasharatha", t: "parent" }, { a: "lakshmana", b: "dasharatha", t: "parent" }, { a: "bharata", b: "dasharatha", t: "parent" },
   { a: "rama", b: "sita", t: "spouse" }, { a: "rama", b: "lakshmana", t: "sibling" }, { a: "rama", b: "bharata", t: "sibling" },
@@ -105,5 +137,24 @@ window.CHAR_EDGES = [
   { a: "arjuna", b: "krishna", t: "guru" }, { a: "karna", b: "arjuna", t: "enemy" },
   { a: "duryodhana", b: "yudhishthira", t: "enemy" }, { a: "duryodhana", b: "bhima", t: "enemy" },
   { a: "yudhishthira", b: "bhishma", t: "elder" }, { a: "duryodhana", b: "bhishma", t: "elder" },
-  { a: "duryodhana", b: "dhritarashtra", t: "parent" }, { a: "sanjaya", b: "dhritarashtra", t: "helped" }
+  { a: "duryodhana", b: "dhritarashtra", t: "parent" }, { a: "sanjaya", b: "dhritarashtra", t: "helped" },
+  /* added entries: every edge names the source that was read */
+  { a: "sita", b: "janaka", t: "parent", src: { en: "Valmiki Ramayana, Bala Kanda 73.26", hi: "वाल्मीकि रामायण, बालकाण्ड ७३.२६" } },
+  { a: "lakshmana", b: "urmila", t: "spouse", src: { en: "Valmiki Ramayana, Bala Kanda 73.30", hi: "वाल्मीकि रामायण, बालकाण्ड ७३.३०" } },
+  { a: "rama", b: "kausalya", t: "parent", src: { en: "Valmiki Ramayana, Bala Kanda 18.10", hi: "वाल्मीकि रामायण, बालकाण्ड १८.१०" } },
+  { a: "kausalya", b: "dasharatha", t: "spouse", src: { en: "Valmiki Ramayana, Bala Kanda 15.20; 18.10", hi: "वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१०" } },
+  { a: "bharata", b: "kaikeyi", t: "parent", src: { en: "Valmiki Ramayana, Bala Kanda 18.13", hi: "वाल्मीकि रामायण, बालकाण्ड १८.१३" } },
+  { a: "kaikeyi", b: "dasharatha", t: "spouse", src: { en: "Valmiki Ramayana, Bala Kanda 15.20; 18.13", hi: "वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१३" } },
+  { a: "lakshmana", b: "sumitra", t: "parent", src: { en: "Valmiki Ramayana, Bala Kanda 18.14", hi: "वाल्मीकि रामायण, बालकाण्ड १८.१४" } },
+  { a: "sumitra", b: "dasharatha", t: "spouse", src: { en: "Valmiki Ramayana, Bala Kanda 15.20; 18.14", hi: "वाल्मीकि रामायण, बालकाण्ड १५.२०; १८.१४" } },
+  { a: "dhritarashtra", b: "vyasa", t: "parent", src: { en: "Mahabharata, Adi Parva 115.47", hi: "महाभारत, आदि पर्व ११५.४७" } },
+  { a: "vidura", b: "vyasa", t: "parent", src: { en: "Mahabharata, Adi Parva 115.43", hi: "महाभारत, आदि पर्व ११५.४३" } },
+  { a: "vidura", b: "dhritarashtra", t: "sibling", src: { en: "Mahabharata, Adi Parva 115.43", hi: "महाभारत, आदि पर्व ११५.४३" } },
+  { a: "vyasa", b: "sanjaya", t: "helped", src: { en: "Bhagavad Gita 18.75", hi: "भगवद्गीता १८.७५" } },
+  { a: "gandhari", b: "dhritarashtra", t: "spouse", src: { en: "Mahabharata, Adi Parva 119.12-16", hi: "महाभारत, आदि पर्व ११९.१२–१६" } },
+  { a: "duryodhana", b: "gandhari", t: "parent", src: { en: "Mahabharata, Adi Parva 129.68, 129.84-87", hi: "महाभारत, आदि पर्व १२९.६८, १२९.८४–८७" } },
+  { a: "shakuni", b: "gandhari", t: "sibling", src: { en: "Mahabharata, Adi Parva 119.15-17", hi: "महाभारत, आदि पर्व ११९.१५–१७" } },
+  { a: "shakuni", b: "duryodhana", t: "helped", src: { en: "Mahabharata, Adi Parva 154.1", hi: "महाभारत, आदि पर्व १५४.१" } },
+  { a: "draupadi", b: "drupada", t: "parent", src: { en: "Mahabharata, Adi Parva 149.68-73", hi: "महाभारत, आदि पर्व १४९.६८–७३" } },
+  { a: "drupada", b: "drona", t: "enemy", src: { en: "Mahabharata, Adi Parva 141.4-11", hi: "महाभारत, आदि पर्व १४१.४–११" } }
 ];
