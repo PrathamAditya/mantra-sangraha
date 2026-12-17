@@ -2,6 +2,7 @@
   {
     "id": "arsha-vidya-youtube",
     "name": "Arsha Vidya Gurukulam (YouTube)",
+    "name_hi": "आर्ष विद्या गुरुकुलम् (यूट्यूब)",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -18,6 +19,7 @@
   {
     "id": "arsha-vidya-anaikatti",
     "name": "Arsha Vidya Gurukulam, Anaikatti",
+    "name_hi": "आर्ष विद्या गुरुकुलम्, अनैकट्टि",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -35,6 +37,7 @@
   {
     "id": "arsha-vidya-saylorsburg",
     "name": "Arsha Vidya Gurukulam, Saylorsburg",
+    "name_hi": "आर्ष विद्या गुरुकुलम्, सेलर्सबर्ग",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -52,6 +55,7 @@
   {
     "id": "chinmaya-mission",
     "name": "Chinmaya Mission",
+    "name_hi": "चिन्मय मिशन",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -69,6 +73,7 @@
   {
     "id": "chinmaya-youtube",
     "name": "Chinmaya Mission (YouTube)",
+    "name_hi": "चिन्मय मिशन (यूट्यूब)",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -86,6 +91,7 @@
   {
     "id": "sringeri",
     "name": "Dakshinamnaya Sri Sharada Peetham, Sringeri",
+    "name_hi": "दक्षिणाम्नाय श्री शारदा पीठम्, शृंगेरी",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "advaita",
@@ -104,6 +110,7 @@
   {
     "id": "badari-jyotirmath",
     "name": "Jagadguru Shankaracharya Uttaramnaya Badari Jyotirmath",
+    "name_hi": "जगद्गुरु शंकराचार्य उत्तराम्नाय बदरी ज्योतिर्मठ",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "advaita",
@@ -121,6 +128,7 @@
   {
     "id": "belur-math-youtube",
     "name": "Ramakrishna Math and Ramakrishna Mission (YouTube)",
+    "name_hi": "रामकृष्ण मठ एवं रामकृष्ण मिशन (यूट्यूब)",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -138,6 +146,7 @@
   {
     "id": "belur-math",
     "name": "Ramakrishna Math and Ramakrishna Mission, Belur Math",
+    "name_hi": "रामकृष्ण मठ एवं रामकृष्ण मिशन, बेलूर मठ",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -155,6 +164,7 @@
   {
     "id": "kanchi-kamakoti",
     "name": "Shri Kanchi Kamakoti Peetham",
+    "name_hi": "श्री काञ्ची कामकोटि पीठम्",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "advaita",
@@ -173,6 +183,7 @@
   {
     "id": "jyotirmath-hindi",
     "name": "Sri Jyotirmath, Badarikashram (Hindi site)",
+    "name_hi": "श्री ज्योतिर्मठ, बदरीकाश्रम (हिन्दी साइट)",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "advaita",
@@ -190,6 +201,7 @@
   {
     "id": "ramanasramam",
     "name": "Sri Ramanasramam",
+    "name_hi": "श्री रमणाश्रमम्",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "advaita",
@@ -208,6 +220,7 @@
   {
     "id": "divine-life-society",
     "name": "The Divine Life Society",
+    "name_hi": "दिव्य जीवन संघ",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -225,6 +238,7 @@
   {
     "id": "vedanta-ny",
     "name": "Vedanta Society of New York",
+    "name_hi": "वेदान्त सोसाइटी, न्यूयॉर्क",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -242,6 +256,7 @@
   {
     "id": "vedanta-socal",
     "name": "Vedanta Society of Southern California",
+    "name_hi": "वेदान्त सोसाइटी, दक्षिणी कैलिफ़ोर्निया",
     "tradition": "Advaita (Smarta)",
     "topics": [
       "vedanta",
@@ -259,6 +274,7 @@
   {
     "id": "vignanam",
     "name": "Vaidika Vignanam",
+    "name_hi": "वैदिक विज्ञानम्",
     "tradition": "General (Sanatana Dharma)",
     "topics": [
       "stotra",
@@ -276,6 +292,7 @@
   {
     "id": "vignanam-youtube",
     "name": "Vaidika Vignanam (YouTube)",
+    "name_hi": "वैदिक विज्ञानम् (यूट्यूब)",
     "tradition": "General (Sanatana Dharma)",
     "topics": [
       "stotra",
@@ -292,6 +309,7 @@
   {
     "id": "bn-wikisource",
     "name": "Bengali Wikisource",
+    "name_hi": "बंगाली विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -308,6 +326,7 @@
   {
     "id": "en-wikisource",
     "name": "English Wikisource",
+    "name_hi": "अंग्रेज़ी विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -324,6 +343,7 @@
   {
     "id": "gretil",
     "name": "GRETIL - Göttingen Register of Electronic Texts in Indian Languages",
+    "name_hi": "ग्रेटिल - भारतीय भाषाओं के इलेक्ट्रॉनिक पाठों की गॉटिंगेन सूची",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -340,6 +360,7 @@
   {
     "id": "hi-wikisource",
     "name": "Hindi Wikisource",
+    "name_hi": "हिन्दी विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -356,6 +377,7 @@
   {
     "id": "hinduonline",
     "name": "HinduOnline.co",
+    "name_hi": "हिन्दूऑनलाइन.को",
     "tradition": "General (Text Archives)",
     "topics": [
       "purana",
@@ -373,6 +395,7 @@
   {
     "id": "internet-archive",
     "name": "Internet Archive",
+    "name_hi": "इण्टरनेट आर्काइव",
     "tradition": "General (Text Archives)",
     "topics": [
       "archive",
@@ -390,6 +413,7 @@
   {
     "id": "sacred-texts",
     "name": "Internet Sacred Text Archive",
+    "name_hi": "इण्टरनेट सेक्रेड टेक्स्ट आर्काइव",
     "tradition": "General (Text Archives)",
     "topics": [
       "archive",
@@ -406,6 +430,7 @@
   {
     "id": "muktabodha",
     "name": "Muktabodha Digital Library",
+    "name_hi": "मुक्तबोध डिजिटल पुस्तकालय",
     "tradition": "General (Text Archives)",
     "topics": [
       "archive",
@@ -423,6 +448,7 @@
   {
     "id": "sanskritdocuments",
     "name": "Sanskrit Documents Collection",
+    "name_hi": "संस्कृत दस्तावेज़ संग्रह",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -440,6 +466,7 @@
   {
     "id": "sa-wikisource",
     "name": "Sanskrit Wikisource",
+    "name_hi": "संस्कृत विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -456,6 +483,7 @@
   {
     "id": "ta-wikisource",
     "name": "Tamil Wikisource",
+    "name_hi": "तमिल विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -472,6 +500,7 @@
   {
     "id": "te-wikisource",
     "name": "Telugu Wikisource",
+    "name_hi": "तेलुगु विकिस्रोत",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -488,6 +517,7 @@
   {
     "id": "wisdomlib",
     "name": "Wisdom Library",
+    "name_hi": "विज़डम लाइब्रेरी",
     "tradition": "General (Text Archives)",
     "topics": [
       "texts",
@@ -504,6 +534,7 @@
   {
     "id": "lakshmanjoo-academy",
     "name": "Lakshmanjoo Academy",
+    "name_hi": "लक्ष्मणजू अकादमी",
     "tradition": "Shaiva (Kashmir)",
     "topics": [
       "kashmir-shaivism",
@@ -521,6 +552,7 @@
   {
     "id": "himalayan-academy",
     "name": "Kauai's Hindu Monastery (Himalayan Academy)",
+    "name_hi": "कौआई का हिन्दू मठ (हिमालयन अकादमी)",
     "tradition": "Shaiva (Siddhanta)",
     "topics": [
       "shaiva-siddhanta",
@@ -537,6 +569,7 @@
   {
     "id": "shaiva-lahari-radio",
     "name": "Shaiva Lahari Radio",
+    "name_hi": "शैव लहरी रेडियो",
     "tradition": "Shaiva (Siddhanta)",
     "topics": [
       "audio",
@@ -553,6 +586,7 @@
   {
     "id": "shaivam",
     "name": "Shaivam.org",
+    "name_hi": "शैवम्.ऑर्ग",
     "tradition": "Shaiva (Siddhanta)",
     "topics": [
       "shaiva",
@@ -571,6 +605,7 @@
   {
     "id": "shaivam-youtube",
     "name": "Shaivam.org (YouTube)",
+    "name_hi": "शैवम्.ऑर्ग (यूट्यूब)",
     "tradition": "Shaiva (Siddhanta)",
     "topics": [
       "shaiva",
@@ -587,6 +622,7 @@
   {
     "id": "dakshineswar",
     "name": "Dakshineswar Kali Temple",
+    "name_hi": "दक्षिणेश्वर काली मन्दिर",
     "tradition": "Shakta",
     "topics": [
       "shakta",
@@ -603,6 +639,7 @@
   {
     "id": "devi-mandir",
     "name": "Devi Mandir (Shree Maa)",
+    "name_hi": "देवी मन्दिर (श्री माँ)",
     "tradition": "Shakta",
     "topics": [
       "shakta",
@@ -621,6 +658,7 @@
   {
     "id": "kamakhya-temples",
     "name": "Kamakhya Temples' Complex information site",
+    "name_hi": "कामाख्या मन्दिर-परिसर जानकारी साइट",
     "tradition": "Shakta",
     "topics": [
       "shakta",
@@ -638,6 +676,7 @@
   {
     "id": "kamakhya-devalaya",
     "name": "Maa Kamakhya Devalaya",
+    "name_hi": "माँ कामाख्या देवालय",
     "tradition": "Shakta",
     "topics": [
       "shakta",
@@ -654,6 +693,7 @@
   {
     "id": "iskcon",
     "name": "International Society for Krishna Consciousness (ISKCON)",
+    "name_hi": "अन्तर्राष्ट्रीय कृष्णभावनामृत संघ (इस्कॉन)",
     "tradition": "Vaishnava (Gaudiya)",
     "topics": [
       "vaishnava",
@@ -671,6 +711,7 @@
   {
     "id": "iskcon-youtube",
     "name": "International Society for Krishna Consciousness (YouTube)",
+    "name_hi": "अन्तर्राष्ट्रीय कृष्णभावनामृत संघ (यूट्यूब)",
     "tradition": "Vaishnava (Gaudiya)",
     "topics": [
       "vaishnava",
@@ -687,6 +728,7 @@
   {
     "id": "gita-press",
     "name": "Gita Press, Gorakhpur",
+    "name_hi": "गीता प्रेस, गोरखपुर",
     "tradition": "Vaishnava (General)",
     "topics": [
       "scriptures",
@@ -705,6 +747,7 @@
   {
     "id": "palimaru-matha",
     "name": "Sri Palimaru Matha",
+    "name_hi": "श्री पलिमारु मठ",
     "tradition": "Vaishnava (Madhva)",
     "topics": [
       "madhva",
@@ -722,6 +765,7 @@
   {
     "id": "udupi-krishna-matha",
     "name": "Udupi Shri Krishna Matha",
+    "name_hi": "उडुपी श्री कृष्ण मठ",
     "tradition": "Vaishnava (Madhva)",
     "topics": [
       "madhva",
@@ -739,6 +783,7 @@
   {
     "id": "jet",
     "name": "Jeeyar Educational Trust (JET)",
+    "name_hi": "जीयर शिक्षा न्यास (जेट)",
     "tradition": "Vaishnava (Sri Vaishnava)",
     "topics": [
       "sri-vaishnava",
@@ -756,6 +801,7 @@
   {
     "id": "ahobila-matha",
     "name": "Sri Ahobila Matha",
+    "name_hi": "श्री अहोबिल मठ",
     "tradition": "Vaishnava (Sri Vaishnava)",
     "topics": [
       "sri-vaishnava",

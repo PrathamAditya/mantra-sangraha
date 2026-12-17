@@ -164,6 +164,7 @@ const GROUPS = [
     ["/kundli/method/", { en: "How it is calculated", hi: "गणना कैसे होती है" }, { en: "Sources and verses for every rule", hi: "हर नियम का स्रोत और श्लोक" }]] },
   { id: "help", t: { en: "Help", hi: "सहायता" }, items: [
     ["/search/", { en: "Search", hi: "खोजें" }, { en: "Any god, title or line", hi: "कोई देवता, नाम या पंक्ति" }],
+    ["/sources/", { en: "Sources online", hi: "ऑनलाइन स्रोत" }, { en: "Mathas, teachers, archives and scripture repositories", hi: "मठ, गुरु, अभिलेख और ग्रन्थ-संग्रह" }],
     ["/saved/", { en: "Saved", hi: "सहेजे गए" }, { en: "Your favourites, bookmarks and paath count", hi: "आपके पसंदीदा, पुस्तक-चिह्न और पाठ-गिनती" }],
     ["/learn/", { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }, { en: "Letters and how to say them", hi: "अक्षर और उनका उच्चारण" }],
     ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }],
@@ -902,7 +903,9 @@ page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ �
 /* ---------------- page modules ----------------
    Each pages/*.mjs exports default function (H) { ... } and makes its pages with H.page(...). H holds the shared helpers and data.
    Modules own their own CSS (assets/css/<name>.css, appended to style.css) and scripts (assets/<name>.js, copied automatically). */
-const H = { crSrc, crCheck, creditBlock, page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION,
+// the sources directory (pages/sources.mjs): read at build time, never copied into public/
+const SOURCES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sources_catalog.json"), "utf8"));
+const H = { crSrc, crCheck, creditBlock, page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION, SOURCES,
   GODS, GOD_PROFILES, GOD_IMG, gpic, gcredit, godChip, TEXT, MANTRA, ALL, MANTRAS, TEXTS, KINDS, TEXT_KINDS, FESTIVALS, MONTHLY, BOOKS, WEEK, VIDHI,
   GITA_TEXT, GITA_META, INDEX, PAGES, W, translit, textCard, mantraCard, versesHTML, readerTools, readerEnd, ytBlock, ROOT, OUT, ASSETS, fs, path };
 if (fs.existsSync(path.join(ROOT, "pages")))
