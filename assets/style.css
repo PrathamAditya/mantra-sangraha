@@ -1036,3 +1036,6 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
   body.printing-pothi .pothi-t { break-after: avoid; }
   body.printing-pothi .pothi-v { break-inside: avoid; }
 }
+/* search: kind chips under the result count */
+.skind { margin: 6px 0 16px; }
+.skind .chip span { margin-left: 4px; opacity: .6; }

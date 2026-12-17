@@ -49,7 +49,7 @@
     $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
   }
   // aria-labels are invisible but read aloud: translate the repeated ones (the English stays in data-al-en)
-  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर" };
+  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर", "Filter results by kind": "प्रकार से परिणाम छाँटें" };
   const MONHI = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितम्बर", October: "अक्टूबर", November: "नवम्बर", December: "दिसम्बर" };
   const labelHi = (en) => {
     if (LABELS[en]) return LABELS[en];
@@ -477,12 +477,14 @@
   if (sform) {
     loadIndex(); // start fetching the small metadata index while the visitor reads or types
     loadText(); // the full text follows in the background
-    const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]");
+    const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]"), chipsBox = $("[data-skind]");
     input.value = new URLSearchParams(location.search).get("q") || "";
     sform.addEventListener("submit", (e) => e.preventDefault());
-    let timer, seq = 0;
+    let timer, seq = 0, kindSel = "all", lastQ = null;
+    if (chipsBox) chipsBox.addEventListener("click", (e) => { const c = e.target.closest("[data-skind]"); if (!c) return; kindSel = c.dataset.skind; run(); });
     const run = async () => {
       const q = input.value.trim();
+      if (q !== lastQ) { kindSel = "all"; lastQ = q; }
       try { history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {}
       if (!q) { out.innerHTML = ""; status.innerHTML = ""; return; }
       const my = ++seq;
@@ -512,9 +514,21 @@
       if (my !== seq) return;
       const total = res.length + verses.length;
       status.innerHTML = Lh(`${total} ${total === 1 ? "result" : "results"}`, `${devNum(total)} परिणाम`);
+      // one chip per kind of result, so a broad query can be narrowed
+      const counts = {};
+      for (const [, r] of res) counts[r.k] = (counts[r.k] || 0) + 1;
+      if (verses.length) counts.gita = (counts.gita || 0) + verses.length;
+      const kinds = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      if (kindSel !== "all" && !counts[kindSel]) kindSel = "all";
+      if (chipsBox) {
+        chipsBox.innerHTML = `<button type="button" class="chip" data-skind="all" aria-pressed="${kindSel === "all"}">${Lh("All", "सभी")} <span>${total}</span></button>` + kinds.map(([k, n]) => `<button type="button" class="chip" data-skind="${k}" aria-pressed="${kindSel === k}">${kindL(k)} <span>${n}</span></button>`).join("");
+        chipsBox.hidden = kinds.length < 2;
+      }
+      const shown = kindSel === "all" ? res : res.filter(([, r]) => r.k === kindSel);
+      const sv = kindSel === "all" || kindSel === "gita" ? verses : [];
       const vrow = (v) => `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
-      out.innerHTML = res.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
-        + (verses.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + verses.slice(0, 30).map(vrow).join("") + (verses.length > 30 ? `<p class="empty">${Lh(`${verses.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(verses.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
+      out.innerHTML = shown.slice(0, 80).map(([, r]) => `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b></a>`).join("")
+        + (sv.length ? `<h2 class="sec-title">${Lh("Gita verses", "गीता के श्लोक")}</h2>` + sv.slice(0, 30).map(vrow).join("") + (sv.length > 30 ? `<p class="empty">${Lh(`${sv.length - 30} more verses match. Add a word to narrow them down.`, `${devNum(sv.length - 30)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "") : "")
         || `<p class="empty">${Lh("Nothing found. Try another spelling, or search in Hindi.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या हिन्दी में खोजें।")} <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20search">${Lh("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>`;
     };
     input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 120); });

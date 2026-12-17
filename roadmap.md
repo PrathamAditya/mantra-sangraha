@@ -869,3 +869,12 @@ nahi hain.
   sirf un pages par jahan video trigger hai.
 - 341 pages; naya page 390px EN/HI dark me 0 bad, axe 0 violation,
   html-audit saaf.
+
+## Round: 17 Dec 2026 (search filters)
+
+- /search/ par ab kind ke chips hain (सभी, गीता, आरती, मन्त्र, स्तोत्र,
+  पर्व ... har ek ke saath ginti). Chip dabane par wahi tarah ke results
+  dikhte hain; "गीता" chip me adhyay ke saath ek-ek shlok bhi aate hain.
+  Naya query likhne par filter apne aap "सभी" par laut jata hai.
+  Screen reader ke liye chip par aria-pressed hai.
+- 341 pages: page-check EN/HI 0 bad, axe EN 0 violation.
