@@ -422,6 +422,7 @@ function readerTools(id, isAarti) {
   <button type="button" class="tbtn" data-r="copy">${L("Copy", "कॉपी")}</button>
   <button type="button" class="tbtn" data-r="share">${L("Share", "साझा करें")}</button>
   <button type="button" class="tbtn" data-r="print">${L("Print", "छापें")}</button>
+  <button type="button" class="tbtn" data-keep aria-pressed="false">${L("Keep offline", "ऑफ़लाइन रखें")}</button>
   <button type="button" class="tbtn" data-fav="${id}">${L("Save", "सहेजें")}</button>
   <button type="button" class="tbtn" data-sadhana-add='{"kind":"text","id":"${id}"}'></button>
   <label class="rtoggle l-en"><input type="checkbox" data-roman> Roman</label>
@@ -851,6 +852,7 @@ page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे �
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
+<h2 class="sec-title">${L("Kept offline", "ऑफ़लाइन रखे")}</h2><div class="results" data-offlinelist></div>
 <section data-pothi-sec>
 <h2 class="sec-title">${L("My pothi", "मेरी पोथी")}</h2>
 <p class="small muted">${L("Gather every bookmarked verse onto one leaf, to read again or to print.", "सभी चिह्नित पद एक ही पत्ते पर जमा करें, दोबारा पढ़ने या छापने के लिए।")}</p>

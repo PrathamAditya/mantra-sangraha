@@ -20,6 +20,32 @@ self.addEventListener("fetch", (e) => {
   );
 });
 
+// Keeping a page offline on purpose (the reader's "Keep offline" control, the list on /saved/).
+// The page sends {type:"keep"|"drop", urls:[...]} on a MessageChannel and gets {ok, kept} back.
+// Only same-site paths are accepted, so nothing from another origin can be pulled into the cache by a message.
+self.addEventListener("message", (e) => {
+  const d = e.data || {};
+  if (d.type !== "keep" && d.type !== "drop") return;
+  const port = e.ports && e.ports[0];
+  const reply = (m) => { if (port) port.postMessage(m); else if (e.source) e.source.postMessage(m); };
+  const urls = [...new Set((Array.isArray(d.urls) ? d.urls : []).filter((u) => typeof u === "string" && u.startsWith("/") && !u.startsWith("//")))];
+  if (!urls.length) { reply({ ok: false, kept: [] }); return; }
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    if (d.type === "drop") {
+      await Promise.all(urls.map((u) => c.delete(u)));
+      reply({ ok: true, kept: [] });
+      return;
+    }
+    // one file failing (a missing font, a dropped connection) must not lose the others
+    const kept = [];
+    await Promise.all(urls.map(async (u) => {
+      try { const r = await fetch(u, { cache: "reload" }); if (r.ok) { await c.put(u, r); kept.push(u); } } catch (err) { /* skipped */ }
+    }));
+    reply({ ok: kept.length > 0, kept });
+  })().catch(() => reply({ ok: false, kept: [] })));
+});
+
 // Reminders (see /reminders/ and worker/push.js). Pushes carry no payload: the words are fetched from the site, keyed by a
 // hash of this browser's push address, so nothing readable travels through the push service.
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
