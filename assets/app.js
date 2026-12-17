@@ -192,6 +192,31 @@
     }   // "japa" buttons are handled by assets/mala.js (window.Mala)
   });
 
+  /* ---------- offline: keeping a text on purpose ----------
+     The service worker caches the page and the files it uses (sw.js, "keep"), and localStorage `offline`
+     holds the list shown on /saved/: [{u, en, hi, t}]. Only same-origin files are ever asked for. */
+  const OFFLINE = "offline";
+  const offlineList = () => store.json(OFFLINE, []);
+  const offlineOk = () => !!navigator.serviceWorker && location.protocol.startsWith("http");
+  function swAsk(msg) {
+    return navigator.serviceWorker.ready.then((reg) => new Promise((resolve, reject) => {
+      const sw = reg.active;
+      if (!sw) return reject(new Error("no service worker"));
+      const ch = new MessageChannel(), timer = setTimeout(() => reject(new Error("timeout")), 15000);
+      ch.port1.onmessage = (e) => { clearTimeout(timer); resolve(e.data); };
+      sw.postMessage(msg, [ch.port2]);
+    }));
+  }
+  // the page itself, its stylesheet, its scripts and the fonts the stylesheet asks for
+  function offlineUrls() {
+    const set = new Set([location.pathname]);
+    const add = (u) => { try { const x = new URL(u, location.href); if (x.origin === location.origin) set.add(x.pathname); } catch (e) {} };
+    $$("script[src]").forEach((s) => add(s.src));
+    $$('link[rel="stylesheet"]').forEach((l) => add(l.href));
+    try { for (const sh of document.styleSheets) for (const r of sh.cssRules) { const src = r.style && r.style.getPropertyValue("src"); if (src) for (const m of src.matchAll(/url\(["']?([^"')]+)["']?\)/g)) add(m[1]); } } catch (e) { /* cross-origin sheet: skip */ }
+    return [...set];
+  }
+
   /* ---------- reader ---------- */
   const rw = $(".read-wrap");
   if (rw) {
@@ -298,6 +323,47 @@
         if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
       }
     });
+    // keep offline: the service worker caches this page and its files; a second press removes it
+    const keepBtn = $("[data-keep]");
+    if (keepBtn) {
+      if (!offlineOk()) {
+        keepBtn.disabled = true;
+        keepBtn.setAttribute("aria-disabled", "true");
+        keepBtn.setAttribute("aria-pressed", "false");
+        keepBtn.innerHTML = Lh("Offline copy not available in this browser", "इस ब्राउज़र में ऑफ़लाइन प्रति सम्भव नहीं");
+      } else {
+        const paintKeep = () => {
+          const on = offlineList().some((x) => x.u === location.pathname);
+          keepBtn.setAttribute("aria-pressed", String(on));
+          // the accessible name must start with the visible words (axe), so only the kept state adds to them
+          if (on) keepBtn.setAttribute("aria-label", T("Kept offline, press to remove", "ऑफ़लाइन रखा है, हटाने के लिए दबाएँ"));
+          else keepBtn.removeAttribute("aria-label");
+          keepBtn.innerHTML = on ? Lh("Kept offline", "ऑफ़लाइन रखा") : Lh("Keep offline", "ऑफ़लाइन रखें");
+        };
+        paintKeep();
+        document.addEventListener("langchange", paintKeep);
+        keepBtn.addEventListener("click", async () => {
+          keepBtn.disabled = true;
+          const list = offlineList(), at = list.findIndex((x) => x.u === location.pathname);
+          try {
+            if (at >= 0) {
+              await swAsk({ type: "drop", urls: [location.pathname] });
+              list.splice(at, 1); store.put(OFFLINE, list);
+              toast(T("Removed from the offline list", "ऑफ़लाइन सूची से हटाया"));
+            } else {
+              const res = await swAsk({ type: "keep", urls: offlineUrls() });
+              if (!res || !res.ok) throw new Error("not kept");
+              list.unshift({ u: location.pathname, en: rw.dataset.titleEn || document.title, hi: rw.dataset.titleHi || document.title, t: Date.now() });
+              store.put(OFFLINE, list);
+              toast(T("Kept for reading offline", "ऑफ़लाइन पढ़ने के लिए रखा"));
+            }
+          } catch (e) {
+            toast(T("Could not keep it offline. Check the connection and try again.", "ऑफ़लाइन नहीं रखा जा सका। कनेक्शन देखकर फिर आज़माएँ।"));
+          }
+          keepBtn.disabled = false; paintKeep();
+        });
+      }
+    }
     /* Paath mode: one stanza at a time in large type, full screen; tap, swipe, arrow keys or Space to turn.
        At the end it offers to add one to the paath count; Esc or Close returns to the same verse on the page. */
     const pmBtn = $('[data-r="paath"]');
@@ -585,6 +651,24 @@
       }
       const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+      /* kept offline: the list the reader writes, with a remove button that drops the cache entry too */
+      const offlineEl = $("[data-offlinelist]");
+      if (offlineEl) {
+        const paintOffline = () => {
+          offlineEl.innerHTML = offlineList().map((x, i) => `<div class="keep-row"><a class="result" href="${esc(x.u)}"><span class="rk">${Lh("Offline", "ऑफ़लाइन")}</span><b>${Lh(esc(x.en), esc(x.hi))}</b></a><button type="button" class="btn ghost" data-odrop="${i}" aria-label="${T("Remove from offline", "ऑफ़लाइन से हटाएँ")}">${Lh("Remove", "हटाएँ")}</button></div>`).join("")
+            || `<p class="empty">${Lh("Nothing kept offline. In any text, press “Keep offline”.", "अभी कुछ ऑफ़लाइन नहीं रखा। किसी पाठ में “ऑफ़लाइन रखें” दबाएँ।")}</p>`;
+        };
+        paintOffline();
+        offlineEl.addEventListener("click", async (e) => {
+          const b = e.target.closest("[data-odrop]"); if (!b) return;
+          const list = offlineList(), x = list[+b.dataset.odrop]; if (!x) return;
+          b.disabled = true;
+          if (offlineOk()) { try { await swAsk({ type: "drop", urls: [x.u] }); } catch (err) { /* the list still goes */ } }
+          store.put(OFFLINE, list.filter((y) => y.u !== x.u));
+          paintOffline();
+          toast(T("Removed", "हटाया"));
+        });
+      }
       const recentEl = $("[data-recentlist]");
       if (recentEl) {
         const rec = store.json("recent", []);
@@ -852,5 +936,6 @@
   scrollable(); addEventListener("resize", scrollable, { passive: true });
 
   /* ---------- offline ---------- */
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  const sw = navigator.serviceWorker;
+  if (sw && location.protocol.startsWith("http")) sw.register("/sw.js").catch(() => {});
 })();

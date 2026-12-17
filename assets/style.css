@@ -724,6 +724,10 @@ input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); opaci
 .result { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
 .result:hover { border-color: var(--accent); }
 .result .sa { font-size: 1.08rem; margin: 0; }
+/* a kept-offline row: the link, then its remove button */
+.keep-row { display: flex; align-items: stretch; gap: 6px; }
+.keep-row .result { flex: 1; min-width: 0; }
+.keep-row .btn { flex: none; }
 .rk { flex: none; min-width: 68px; font-size: .8rem; color: var(--muted); }
 .rn { margin-left: auto; color: var(--muted); }
 .prose { max-width: 68ch; padding-bottom: 50px; }
