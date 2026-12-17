@@ -1,15 +1,22 @@
-// Search evaluation baseline (the first task of the search MVP, see ARCHITECTURE_SEARCH.md section 8).
-// Runs the 20 queries against the built indexes in Node, exactly as /search/ ranks them today:
-// metadata index first (title match 6, text match 1, roman fallback 3, +2 for a deity page), then the
-// Gita verse section. Run `node build.mjs` first. Usage: node tools/search-eval.mjs [--verbose]
+// Search evaluation (the first task of the search MVP, see ARCHITECTURE_SEARCH.md section 8).
+// Runs the 20 queries against the built indexes in Node, exactly as /search/ ranks them.
+// Default: the SearchKey ranking (assets/search-key.js: title exact 8, title fold 5, text exact 2, text fold 1,
+// +2 for a deity page, all tokens must match), then the Gita verse section.
+// --baseline: the old norm()/noA() ranking (title 6, text 1, no-a fallback 3), so the two can be compared.
+// Run `node build.mjs` first. Usage: node tools/search-eval.mjs [--baseline] [--verbose]
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const SK = require("../assets/search-key.js");
 
 const ROOT = resolve(import.meta.dirname, "..");
 const PUB = join(ROOT, "public", "assets");
 const VERBOSE = process.argv.includes("--verbose");
+const BASELINE = process.argv.includes("--baseline");
 
-/* ---- the normalisation copied from assets/app.js (baseline; do not "improve" it here) ---- */
+/* ---- the old normalisation copied from assets/app.js (baseline only; do not "improve" it here) ---- */
 function norm(s) {
   return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[\u200c\u200d]/g, "").replace(/ँ/g, "ं")
@@ -48,11 +55,18 @@ const rows = JSON.parse(readFileSync(join(PUB, "search.json"), "utf8"));
 const text = JSON.parse(readFileSync(join(PUB, "search-text.json"), "utf8"));
 if (text.length === rows.length) rows.forEach((r, i) => { r.x = text[i]; });
 const verses = JSON.parse(readFileSync(join(PUB, "gita-verses.json"), "utf8"));
-rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); r._x = norm(r.x || ""); });
-verses.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); });
 
-/* ---- the ranking of assets/app.js, copied ---- */
-function search(q) {
+/* ---- prepare the rows and verses the way each mode does it, once ---- */
+if (BASELINE) {
+  rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); r._x = norm(r.x || ""); });
+  verses.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); });
+} else {
+  rows.forEach((r) => { r._k = SK.keys(r.en + " " + r.hi); r._xk = SK.keys(r.x || ""); });
+  verses.forEach((v) => { v._k = SK.keys(v[2] + " " + v[3]); });
+}
+
+/* ---- the old ranking of assets/app.js, copied ---- */
+function searchBaseline(q) {
   const toks = norm(q).split(" ").filter(Boolean), res = [];
   for (const r of rows) {
     let sc = 0, ok = true;
@@ -72,9 +86,34 @@ function search(q) {
   return [...res.map(([, r]) => r.u), ...vs.map((v) => `/gita/${v[0]}/#v${v[1]}`)];
 }
 
+/* ---- the SearchKey ranking now in assets/app.js ---- */
+function searchKey(q) {
+  const toks = SK.tokens(q), res = [];
+  for (const r of rows) {
+    let sc = 0, ok = true;
+    for (const t of toks) {
+      if (r._k.exact.includes(t.exact)) sc += 8;
+      else if (r._k.fold.includes(t.fold)) sc += 5;
+      else if (r._xk.exact.includes(t.exact)) sc += 2;
+      else if (r._xk.fold.includes(t.fold)) sc += 1;
+      else { ok = false; break; }
+    }
+    if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
+  }
+  res.sort((a, b) => b[0] - a[0]);
+  const vs = [];
+  if (toks.some((t) => t.raw.length >= 3)) for (const v of verses) {
+    if (toks.every((t) => v._k.exact.includes(t.exact) || v._k.fold.includes(t.fold))) vs.push(v);
+  }
+  return [...res.map(([, r]) => r.u), ...vs.map((v) => `/gita/${v[0]}/#v${v[1]}`)];
+}
+
+const search = BASELINE ? searchBaseline : searchKey;
+
 /* ---- a result is acceptable if it is the expected page, a chapter of it, or its chapter for a verse ---- */
 const acceptable = (got, want) => got === want || got.startsWith(want) || want.startsWith(got);
 
+console.log(BASELINE ? "mode: baseline (norm/noA)\n" : "mode: SearchKey (SLP1 exact + fold)\n");
 let p5 = 0, hits = 0, mrr = 0;
 const table = [];
 QUERIES.forEach(([q, want], i) => {

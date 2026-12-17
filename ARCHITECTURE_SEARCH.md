@@ -132,6 +132,17 @@ Run in Node with `tools/search-eval.mjs` against `public/assets/*.json`, no brow
 
 Plus a negative check outside the score: "quantum physics" should return nothing or an honest empty state. Target: precision@5 at least 0.8 and hit@5 20/20.
 
+### Baseline results
+
+Measured 17 Dec 2026 with `node tools/search-eval.mjs --baseline` and `node tools/search-eval.mjs` on the same build, the 20 queries unchanged:
+
+| Mode | precision@5 | hit@5 | MRR |
+| --- | --- | --- | --- |
+| baseline (`norm()`/`noA()`, `--baseline`) | 0.210 | 18/20 | 0.758 |
+| SearchKey (SLP1 exact + fold, default) | 0.240 | 20/20 | 0.858 |
+
+Changed queries: 14 "dharmakshetre kurushetre" (nothing before, now /gita/1/ at rank 1) and 19 "mangal dosha kundli" (nothing before, now /kundli/match/ at rank 1). No query got worse and every other rank is unchanged. The negative check "quantum physics" returns 0 results in both modes. The key is loaded on /search/ only (`scripts: ["/assets/search-key.js"]` in build.mjs): /saved/ shares `loadIndex()` but reads only titles and kinds, so it needs no normalisation.
+
 ## 9. Recommended MVP
 
 Recommendation: design 5.1, a local curated index, lexical first, no vectors yet, extended to verse-level records with citations. Design 2 enters only as outbound links in a curated directory; design 3 is deferred.

@@ -468,17 +468,20 @@
   const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"], page: ["Page", "पृष्ठ"], vrat: ["Vrat", "व्रत"], tirtha: ["Tirtha", "तीर्थ"], character: ["Character", "पात्र"] };
   const kindL = (k) => { const x = KIND[k] || ["Page", "पृष्ठ"]; return Lh(x[0], x[1]); };
   let indexP = null;
-  const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()).then((rows) => { rows.forEach((r) => { r._t = norm(r.en + " " + r.hi); r._ta = noA(r._t); }); return rows; }));
+  // The /search/ ranking uses SearchKey (assets/search-key.js, loaded on that page only). Rows keep their title keys
+  // (computed once) and their text keys (computed the first time the text is there, so never folded twice). /saved/ shares
+  // loadIndex() but reads only u/en/hi/kind, so it does not need the key and does not load it.
+  const loadIndex = () => indexP || (indexP = fetch("/assets/search.json").then((r) => r.json()));
   // the full text (x) of every entry is a second, heavier file: search runs on titles first and is re-run when it arrives
   let textP = null, textRows = null;
   const loadText = () => textP || (textP = fetch("/assets/search-text.json").then((r) => r.json()).then((xs) => (textRows = xs)).catch(() => null));
   const mergeText = (rows) => {
     if (!textRows || textRows.length !== rows.length) return false;
-    rows.forEach((r, i) => { if (r.x == null) { r.x = textRows[i]; delete r._x; } });
+    rows.forEach((r, i) => { if (r.x == null) { r.x = textRows[i]; r._xk = null; } });
     return true;
   };
   let versesP = null;
-  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._t = norm(v[2] + " " + v[3]); v._ta = noA(v._t); }); return rows; }));
+  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._k = SearchKey.keys(v[2] + " " + v[3]); }); return rows; }));
   const sform = $("[data-search-form]");
   if (sform) {
     loadIndex(); // start fetching the small metadata index while the visitor reads or types
@@ -498,13 +501,18 @@
       const rows = await loadIndex();
       if (my !== seq) return;
       mergeText(rows);
-      const toks = norm(q).split(" ").filter(Boolean), res = [];
+      // one key per query token; a row scores title exact 8 > title fold 5 > text exact 2 > text fold 1, and every
+      // token must match (the sort keeps exact matches above fold ones)
+      const toks = SearchKey.tokens(q), res = [];
       for (const r of rows) {
-        if (r._x == null) r._x = r.x == null ? "" : norm(r.x);
+        if (r._tk == null) r._tk = SearchKey.keys(r.en + " " + r.hi);
+        const xk = r.x == null ? null : (r._xk || (r._xk = SearchKey.keys(r.x)));
         let sc = 0, ok = true;
         for (const t of toks) {
-          if (r._t.includes(t)) sc += 6; else if (r._x.includes(t)) sc += 1;
-          else if (t.length > 3 && /[a-z]/.test(t) && r._ta.includes(noA(t))) sc += 3;
+          if (r._tk.exact.includes(t.exact)) sc += 8;
+          else if (r._tk.fold.includes(t.fold)) sc += 5;
+          else if (xk && xk.exact.includes(t.exact)) sc += 2;
+          else if (xk && xk.fold.includes(t.fold)) sc += 1;
           else { ok = false; break; }
         }
         if (ok) res.push([sc + (r.k === "god" ? 2 : 0), r]);
@@ -512,9 +520,9 @@
       res.sort((a, b) => b[0] - a[0]);
       // single verses of the Gita (loaded once, when a search is first typed)
       let verses = [];
-      if (toks.some((t) => t.length >= 3)) {
+      if (toks.some((t) => t.raw.length >= 3)) {
         try {
-          for (const v of await loadVerses()) { if (toks.every((t) => v._t.includes(t) || (t.length > 3 && /[a-z]/.test(t) && v._ta.includes(noA(t))))) verses.push(v); }
+          for (const v of await loadVerses()) { if (toks.every((t) => v._k.exact.includes(t.exact) || v._k.fold.includes(t.fold))) verses.push(v); }
         } catch (e) { verses = []; }
       }
       if (my !== seq) return;
