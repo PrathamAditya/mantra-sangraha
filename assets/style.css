@@ -440,13 +440,16 @@ a.card:hover h3 { color: var(--accent); }
 .straight .pm-v .vhi, .straight .pm-v .vmeaning, .straight .pm-v .rom { display: none; }
 .k-refrain .vx { color: var(--kumkum); }
 .k-phala .vx { font-size: calc(1.2rem * var(--rscale)); color: var(--muted); }
-.vmark { display: inline-flex; align-items: center; gap: 5px; margin: 6px auto 0; border: 0; background: transparent; color: var(--muted); font-size: .8rem; padding: 6px 10px; border-radius: var(--r-sm); opacity: .55; }
+.vmark { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; margin: 6px auto 0; border: 0; background: transparent; color: var(--muted); font-size: .8rem; padding: 6px 10px; border-radius: var(--r-sm); opacity: .55; }
 .verse .vmark { display: flex; width: max-content; }
 .vmark:hover, .vmark:focus-visible, .vmark.on { opacity: 1; color: var(--accent); }
 .vmark.on { font-weight: 600; }
 .vm-t { display: none; }
 .vmark.on .vm-t, .verse.cur .vmark .vm-t, .vmark:focus-visible .vm-t { display: inline; }
-@media (hover: none) { .vmark { opacity: .75; } }
+/* a saved verse keeps its label visible, not only its colour */
+.vmark.on .vm-t { display: inline; }
+@media (hover: none) { .vmark { opacity: .8; } }
+@media (max-width: 560px) { .vmark { min-height: 44px; padding: 10px 12px; } .vacts { gap: 4px; } }
 /* private verse notes: a quiet toggle beside the bookmark control, a small panel under it */
 .vacts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 2px; margin: 6px auto 0; width: max-content; max-width: 100%; }
 .vacts .vmark { margin: 0; }
@@ -875,7 +878,10 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .kchart line.lg { stroke: var(--kumkum); stroke-width: 1.5; }
 .kchart text.strong { font-weight: 700; }
 .kchart text.weak { font-weight: 400; fill: var(--muted); }
-.tscroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.tscroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); overscroll-behavior-x: contain; }
+/* wide tables: the row's name (first cell) stays in view while the columns scroll */
+.tscroll .ktable th:first-child, .tscroll .ktable td:first-child { position: sticky; left: 0; z-index: 2; background: var(--card); border-right: 1px solid var(--line2); }
+.tscroll .ktable thead th:first-child { z-index: 3; background: var(--bg2); }
 .ktable { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .ktable th, .ktable td { padding: 7px 10px; border-bottom: 1px solid var(--line2); text-align: left; white-space: nowrap; }
 .ktable thead th { font-size: .8rem; color: var(--muted); font-weight: 600; background: var(--bg2); }
@@ -1023,7 +1029,13 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .shanti-m { margin: 8px 0 0; color: var(--night-muted); font-size: .96rem; }
 .foot-groups { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 1000px) { .foot-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .foot-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; } }
+/* on phones the groups flow in two balanced columns, so a short group does not
+   leave a dead block under it; each group stays whole (the base bar is below) */
+@media (max-width: 560px) {
+  .foot { padding: 40px 0 28px; }
+  .foot-groups { display: block; columns: 2; column-gap: 16px; }
+  .foot-groups section { break-inside: avoid; margin: 0 0 22px; }
+}
 .foot-groups h2 { margin: 0 0 8px; font: 600 .74rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--night-gold); }
 [data-lang="hi"] .foot-groups h2 { font: 600 .95rem/1.3 var(--dev); letter-spacing: 0; }
 .foot-groups a { display: block; padding: 3px 0; color: var(--night-muted); text-decoration: none; }
@@ -1031,6 +1043,10 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .foot-groups a b { font-weight: 400; }
 .foot-base { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(220, 180, 102, .22); display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; }
 .foot-base p { margin: 0; }
+@media (max-width: 560px) {
+  .foot-base { margin-top: 20px; padding-top: 14px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .foot-base p { line-height: 1.55; }
+}
 .foot-base a { color: var(--night-ink); }
 .foot-brand { color: var(--night-ink); font-weight: 600; }
 .foot .seal { background: transparent; color: var(--night-gold); border-color: var(--night-gold); }
