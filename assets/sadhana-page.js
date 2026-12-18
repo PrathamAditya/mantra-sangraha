@@ -369,7 +369,7 @@
     const blob = new Blob([JSON.stringify({ kind: "mantra-sangraha-sadhana", v: 1, exported: new Date().toISOString(), sadhana: read() }, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `my-sadhana-${_.today()}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    msg(Lh("A copy was downloaded.", "प्रति डाउनलोड हो गई।"));
+    msg(Lh("The backup file (JSON) was saved to your downloads. It is for restoring on another device, not for reading.", "बैकअप फ़ाइल (JSON) आपके डाउनलोड में सहेजी गई। यह दूसरे उपकरण पर वापस लाने के लिए है, पढ़ने के लिए नहीं।"));
   });
   $("[data-sd-import]").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;

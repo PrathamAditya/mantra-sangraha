@@ -152,7 +152,7 @@ const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div clas
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
   <form class="search" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
   <div class="menu-groups">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2><div class="menu-links">${groupLinks(g)}</div></section>`).join("")}</div>
-  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
+  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><button type="button" class="btn ghost" data-menu-logout hidden>${L("Sign out", "साइन आउट")}</button><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
 </div></dialog>`;
 /* Inline, before first paint: language, theme, and the phase of the sky (dawn, day, dusk, night) for the title bands.
    The phase comes from the sunrise and sunset cached on the last visit (app.js writes them where the panchang engine runs),
@@ -831,7 +831,7 @@ page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search
 <p class="meta" data-search-status role="status" aria-live="polite"></p><div class="chips skind" data-skind role="group" aria-label="Filter results by kind" hidden></div><div class="results" data-results data-gita-meta="${esc(JSON.stringify(GITA_META.map((m) => [m.en, m.hi])))}"></div></div>` });
 page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, desc: "Your saved texts, bookmarks, private verse notes and paath count, kept in your browser or synced to your account.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
-<header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser.", "यह सब केवल इसी ब्राउज़र में रहता है।")}</p></header>
+<header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser. Sign in to sync it to your account and your other devices; <a href=\"/account/\">the account page</a> explains what that adds.", "यह सब केवल इसी ब्राउज़र में रहता है। खाते और दूसरे उपकरणों से सिंक करने के लिए साइन इन करें; <a href=\"/account/\">खाता पृष्ठ</a> बताता है कि उससे क्या जुड़ता है।")}</p></header>
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
@@ -1161,7 +1161,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
     desc: "Sign in to keep saved kundlis, saved prayers, paath counts and japa logs on every device.",
     body: `
 <div class="wrap narrow" data-account>${crumbs([[null, { en: "Account", hi: "खाता" }]])}
-<header class="page-head"><h1>${L("Account", "खाता")}</h1><p>${L("An account keeps your saved kundlis, saved prayers, paath counts and japa log on every device. Reading the site needs no account.", "खाते से आपकी सहेजी कुण्डलियाँ, सहेजे पाठ, पाठ-गिनती और जप-लॉग हर डिवाइस पर रहते हैं। साइट पढ़ने के लिए खाते की आवश्यकता नहीं।")}</p></header>
+<header class="page-head"><h1>${L("Account", "खाता")}</h1><p>${L("Everything on this site works without an account, and is kept in this browser. An account adds one thing: your saved kundlis, bookmarks, japa counts and sadhana are synced, so they appear on your other devices too. A screenshot or the backup file on My Sadhana is enough for one device.", "इस साइट पर सब कुछ बिना खाते के चलता है, और इसी ब्राउज़र में रहता है। खाता एक ही चीज़ जोड़ता है: आपकी सहेजी कुण्डलियाँ, पुस्तक-चिह्न, जप-गिनती और साधना सिंक हो जाते हैं, ताकि वे आपके दूसरे उपकरणों पर भी दिखें। एक ही उपकरण के लिए स्क्रीनशॉट या ‘मेरी साधना’ से बैकअप फ़ाइल काफ़ी है।")}</p></header>
 <section data-view="out" class="acc-view">
 <div class="acc-grid">
 <form id="login" class="acc-form" novalidate><h2>${L("Sign in", "साइन इन")}</h2>
@@ -1186,7 +1186,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
 <h2>${L("Your account", "आपका खाता")}</h2><p>${L("Signed in as", "साइन इन हैं:")} <b data-who></b></p>
 <div class="facts"><div class="fact"><span>${L("Kundlis", "कुण्डलियाँ")}</span><b data-kcount>…</b></div><div class="fact"><span>${L("Synced progress", "सिंक प्रगति")}</span><b data-synced></b></div></div>
 <p class="small muted">${L("Saved prayers, paath counts and the japa log are synced when you use the site while signed in.", "साइन इन रहकर साइट प्रयोग करने पर सहेजे पाठ, पाठ-गिनती और जप-लॉग सिंक होते हैं।")}</p>
-<p><button type="button" class="btn" data-logout>${L("Sign out", "साइन आउट")}</button></p>
+<p class="acc-out"><button type="button" class="btn" data-logout>${L("Sign out", "साइन आउट")}</button> <span class="small muted">${L("Your data stays in this browser; the account is only the sync copy.", "आपका डेटा इसी ब्राउज़र में रहता है; खाता केवल सिंक की प्रति है।")}</span></p>
 <div class="acc-grid">
 <form id="name" class="acc-form" novalidate><h2>${L("Name", "नाम")}</h2>${inp("name", "text", "Your name", "आपका नाम", 'maxlength="60" autocomplete="name"')}${errP}<button type="submit" class="btn">${L("Save", "सहेजें")}</button></form>
 <form id="password" class="acc-form" novalidate><h2>${L("Change password", "पासवर्ड बदलें")}</h2>
