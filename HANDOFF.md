@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Vision pass merged to main (not deployed). Varsha feedback + 3 device screenshots recorded. Two agents running: rd/css (responsive tables/footer/marking/spacing) and rd/ux (logout, account value, copy/share/offline/export labels, saved state + CSS cross-check).
+Varsha's feedback fixed and deployed: sticky table columns, balanced mobile footer, 44px bookmark target, plain account value, sign-out in menu, honest JSON backup label. All checks green.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,22 +27,20 @@ Vision pass merged to main (not deployed). Varsha feedback + 3 device screenshot
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+744faa8 Merge branch 'rd/ux'
+01e4372 Merge branch 'rd/css'
+b207260 UX: plain account value, sign-out in menu, honest backup-file label for export, saved-page sync note
+8403880 CSS: sticky first column for wide tables, balanced mobile footer, larger bookmark target
+79be517 Checkpoint: dispatch CSS and UX cross-check agents on Varsha's feedback
 914c351 Untrack the machine-specific tools/check/node_modules symlink
 87c037c Record Varsha's feedback and the three device screenshots as work items
 e91ace7 Vision pass: one button scale as tokens, readable measure for long leads; review notes
-e093d75 Roadmap close-out: full check evidence
-bedc179 Roadmap close-out: dosha rules, source-suggestion form, tags
-1912dd8 Wave 7 done: verse-level Gita search records with citations
-02e2cb9 Merge branch 'rd/verse'
-3a1ae95 Handover: vision-model review list in roadmap, docs counts refreshed
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 914c351 [main]
-/run/media/amoeba/HDD/Projects/mantra-css      914c351 [rd/css]
-/run/media/amoeba/HDD/Projects/mantra-ux       914c351 [rd/ux]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 744faa8 [main]
 ```
-Branches: main, rd/css, rd/ux
+Branches: main
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -52,16 +50,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  .playall and calendar/sadhana/mala overrides use the tokens; mala keeps a
-  44px touch height; the day-stepper keeps its own type. DESIGN.md updated.
-- DONE readable measure: --measure 72ch on .pc-gloss (/panchang/) and
-  .mh-note (/muhurta/); before/after screenshots show ~150-char lines become
-  ~72-char book lines.
-- CONFIRMED item 2b: single --sec-gap 56px rhythm holds; documented zeros
-  (reminders card, .home-two, .ksavedwrap) correct; no drift.
-- Left for owner (2c): extra ornament/flare is a taste decision; proposed,
-  not forced. No new animation/gradient/shadow.
-- Checks: 344 pages 0 bad (EN 1280, HI dark 390); axe 0 (EN and HI dark 390);
-  html-audit 0 across links/alt/dupIds/labels/headings/iframe; contrast exit 0.
-- Committed on rd/vision only; not pushed/deployed (owner has not asked).
+  visible when saved. 344 pages 0 bad at 320, 768, 1280, HI dark 390.
+- UX/copy (rd/ux, merged): the account page states that everything works
+  without an account and an account only adds cross-device sync; Sign out is
+  discoverable on /account/ and in the menu footer when signed in (tested:
+  visible when signed in, hides after, clears the acct flag); the export
+  button is "Save a backup file (JSON)" with a helper that it is machine-
+  readable and meant for restoring, not reading; /saved/ links the account
+  page. Playwright assertions all pass.
+- The Hindi halves of the new strings are Devanagari-only (the JSON acronym
+  was removed after the roman-leak check caught it).
+- Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
+  axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0. Deployed.
 ```

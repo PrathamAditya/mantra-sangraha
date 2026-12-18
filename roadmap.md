@@ -1141,3 +1141,19 @@ Split of work (18 Dec 2026): rd/css owns CSS (spacing, marking, tables, footer,
 responsive 320-1440, EN/HI, light/dark). rd/ux owns JS/copy (login value, logout,
 copy/share/keep-offline/export wording, bookmark/save clarity) and cross-checks
 the CSS by measurement. Neither pushes/deploys; merge + verify + deploy after.
+
+Done, 18 Dec 2026 (merged to main, checked, deployed):
+- CSS (rd/css): wide tables keep their first column in view while scrolling
+  (sticky, solid background, hairline divider) - verified at 390: header and
+  row header stay at left after a 300px scroll. The phone footer flows in two
+  balanced columns (no dead block under a short group), the base bar is a
+  clean left-aligned stack, and the bookmark control is a 44px target with a
+  visible saved label. 344 pages 0 bad at 320/768/1280 and HI dark 390.
+- UX/copy (rd/ux): /account/ says plainly what an account adds (sync across
+  devices; everything works without one and stays in this browser), Sign out
+  is on the account page and in the menu footer when signed in, and the
+  "Your data" export is honestly labelled "Save a backup file (JSON)" with a
+  helper saying it is a machine-readable backup for restoring on another
+  device, not a readable document. /saved/ points to the account page.
+- Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
+  axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0.

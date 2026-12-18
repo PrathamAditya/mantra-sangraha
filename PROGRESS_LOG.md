@@ -277,3 +277,23 @@ Status: wave 4 DONE (C10, C14).
 - Checks: 344 pages 0 bad (EN 1280, HI dark 390); axe 0 (EN and HI dark 390);
   html-audit 0 across links/alt/dupIds/labels/headings/iframe; contrast exit 0.
 - Committed on rd/vision only; not pushed/deployed (owner has not asked).
+
+## Varsha's feedback fixes - 18 Dec 2026
+
+- CSS (rd/css, merged): sticky first column on wide tables in .tscroll (solid
+  background, hairline divider; header and row header stay at left after a
+  300px scroll at 390); mobile footer in two balanced columns with a
+  left-aligned stacked base bar and a 20px groups-to-base gap (was 36 with a
+  dead block); bookmark control min-height 44px on phones and its label stays
+  visible when saved. 344 pages 0 bad at 320, 768, 1280, HI dark 390.
+- UX/copy (rd/ux, merged): the account page states that everything works
+  without an account and an account only adds cross-device sync; Sign out is
+  discoverable on /account/ and in the menu footer when signed in (tested:
+  visible when signed in, hides after, clears the acct flag); the export
+  button is "Save a backup file (JSON)" with a helper that it is machine-
+  readable and meant for restoring, not reading; /saved/ links the account
+  page. Playwright assertions all pass.
+- The Hindi halves of the new strings are Devanagari-only (the JSON acronym
+  was removed after the roman-leak check caught it).
+- Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
+  axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0. Deployed.
