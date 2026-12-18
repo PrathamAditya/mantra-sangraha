@@ -220,3 +220,16 @@ Status: wave 4 DONE (C10, C14).
   with what stays blocked for a person or a credential.
 - Docs refreshed to the current counts: 344 pages, 83 mantras, 188 long
   texts, 71 sources.
+
+## Verse-level Gita search records - 18 Dec 2026
+
+- DONE - gita-verses.json is now {meta, v:[...]}: each of the 700 verses has
+  its chapter.verse key, chapter, verse, URL, Sanskrit, roman and (for the 18
+  famous) English meaning; the file meta carries the text id, the parva and
+  the licence lines. A verse row shows "Gita 2.47 · <chapter name> ·
+  Mahabharata, Bhishma Parva" and links to the verse.
+- Eval with 23 queries (3 verse-level added): P@5 .252, hit@5 23/23,
+  MRR .906; the original 20 unchanged at .250/20/20/.892; negative query
+  still empty. Only 3 consumers of the file exist and all were updated.
+- Merged: 344 pages 0 bad (EN 1280, HI dark 390), axe EN 0 violations,
+  html-audit clean. Deployed.

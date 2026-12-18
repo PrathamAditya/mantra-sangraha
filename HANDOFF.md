@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Handover prepared: roadmap has a section for the vision model (visual review list) and the still-blocked items. rd/verse (verse-level Gita search records) is the only work in flight.
+Wave 7 done: tag proposals and verse-level Gita search records merged and deployed. Nothing in flight. Handover list for the vision model is in roadmap.md.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,21 +27,20 @@ Handover prepared: roadmap has a section for the vision model (visual review lis
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+02e2cb9 Merge branch 'rd/verse'
+3a1ae95 Handover: vision-model review list in roadmap, docs counts refreshed
+132002a Search: verse-level Gita records with citations
 cc27274 Wave 7: reader tag proposals merged
 000d08b Merge branch 'rd/tags'
 bbfaee5 Reader: propose a tag with the correction mail
 708617d Checkpoint: wave 7 (tags, verse-level search) dispatched
 203598e Wave 6: Muhurta finder MVP merged
-1744b8d Merge branch 'rd/muhurta2'
-0cc977f Muhurta finder: auspicious days for vivaha and griha pravesh
-d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha cc27274 [main]
-/run/media/amoeba/HDD/Projects/mantra-verse    132002a [rd/verse]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 02e2cb9 [main]
 ```
-Branches: main, rd/verse
+Branches: main
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -55,16 +54,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  mail draft only; nothing is stored or sent. The form and About say the
-  owner adds a tag after review. 22 Playwright assertions; merged, /read/ and
-  /about/ 0 bad, axe 0.
+## Verse-level Gita search records - 18 Dec 2026
 
-## Handover to a vision model - 18 Dec 2026
-
-- The owner will hand the visual review to an image-capable model. The list
-  of what needs eyes (page types, widths, languages, themes, print, the sky
-  phases, the Devanagari digits) is now a section in roadmap.md, together
-  with what stays blocked for a person or a credential.
-- Docs refreshed to the current counts: 344 pages, 83 mantras, 188 long
-  texts, 71 sources.
+- DONE - gita-verses.json is now {meta, v:[...]}: each of the 700 verses has
+  its chapter.verse key, chapter, verse, URL, Sanskrit, roman and (for the 18
+  famous) English meaning; the file meta carries the text id, the parva and
+  the licence lines. A verse row shows "Gita 2.47 · <chapter name> ·
+  Mahabharata, Bhishma Parva" and links to the verse.
+- Eval with 23 queries (3 verse-level added): P@5 .252, hit@5 23/23,
+  MRR .906; the original 20 unchanged at .250/20/20/.892; negative query
+  still empty. Only 3 consumers of the file exist and all were updated.
+- Merged: 344 pages 0 bad (EN 1280, HI dark 390), axe EN 0 violations,
+  html-audit clean. Deployed.
 ```
