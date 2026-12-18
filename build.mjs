@@ -908,8 +908,25 @@ fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, 
 // search-text.json has the heavy full text (x), fetched in the background by /search/ only
 fs.writeFileSync(path.join(OUT, "assets", "search.json"), JSON.stringify(INDEX.map((r) => ({ u: r.u, k: r.k, g: r.g, en: r.en, hi: r.hi }))));
 fs.writeFileSync(path.join(OUT, "assets", "search-text.json"), JSON.stringify(INDEX.map((r) => r.x || "")));
-// every Gita verse, for line-level search: [chapter, verse, Sanskrit, roman]
-fs.writeFileSync(path.join(OUT, "assets", "gita-verses.json"), JSON.stringify(GITA_TEXT.flatMap((c) => c.v.map((v, i) => { const sa = v.x.replace(/॥\s*[०-९0-9.\-–]*\s*॥?/g, "").replace(/\s+/g, " ").trim(); return [c.n, i + 1, sa, translit(sa, "sa")]; }))));
+// every Gita verse, for line-level search, with what a citation needs: verse key, chapter and verse
+// numbers, the source URL (/gita/<chapter>/#v<verse>) and the English meaning of a famous verse.
+// The text id, the parva and the licences are the same for all 700, so they sit once in meta:
+// "Mahabharata, Bhishma Parva" is the site's own line on /gita/, and the Sanskrit is Sanskrit
+// Wikisource (public domain) as the chapter pages say; the Hindi meaning (shown on those pages) is
+// Tilak's Gita Rahasya, Hindi tr. Madhavrao Sapre, public domain (src/gita-hi.js).
+fs.writeFileSync(path.join(OUT, "assets", "gita-verses.json"), JSON.stringify({
+  meta: {
+    id: "gita",
+    part: { en: "Mahabharata, Bhishma Parva", hi: "महाभारत, भीष्म पर्व" },
+    sa: { name: "Sanskrit Wikisource", lic: { en: "public domain", hi: "सार्वजनिक" } },
+    ...(GITA_HI_SRC ? { hi: { name: { en: "Tilak, Gita Rahasya (Hindi tr. Madhavrao Sapre)", hi: "तिलक, गीतारहस्य (हिन्दी अनुवाद माधवराव सप्रे)" }, lic: { en: "public domain", hi: "सार्वजनिक" }, url: GITA_HI_SRC.url } } : {})
+  },
+  v: GITA_TEXT.flatMap((c) => c.v.map((v, i) => {
+    const n = i + 1, sa = v.x.replace(/॥\s*[०-९0-9.\-–]*\s*॥?/g, "").replace(/\s+/g, " ").trim();
+    const famous = GITA_FAMOUS.find(([fc, fn]) => fc === c.n && fn === n);
+    return { k: `${c.n}.${n}`, c: c.n, n, u: `/gita/${c.n}/#v${n}`, sa, rom: translit(sa, "sa"), ...(famous ? { m: famous[2].en } : {}) };
+  }))
+}));
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /api/\nDisallow: /stats\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((x) => !x.startsWith("/404") && !x.startsWith("/account")).map((x) => `<url><loc>${SITE}${x}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(ASSETS, "sw.js"), "utf8").replace("__VERSION__", VERSION));
