@@ -632,8 +632,11 @@
     rows.forEach((r, i) => { if (r.x == null) { r.x = textRows[i]; r._xk = null; } });
     return true;
   };
-  let versesP = null;
-  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((rows) => { rows.forEach((v) => { v._k = SearchKey.keys(v[2] + " " + v[3]); }); return rows; }));
+  let versesP = null, verseMeta = null;
+  // A verse record is {k:"2.47", c:2, n:47, u:"/gita/2/#v47", sa, rom, m?} plus the shared meta
+  // {id:"gita", part, sa, hi}. Its key covers the Sanskrit, the roman line, the verse key and the
+  // English meaning of a famous verse; the citation is the row's label, the chapter name and the parva.
+  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((d) => { verseMeta = d.meta; d.v.forEach((v) => { v._k = SearchKey.keys(v.sa + " " + v.rom + " " + v.k + " " + (v.m || "")); }); return d.v; }));
   const sform = $("[data-search-form]");
   if (sform) {
     loadIndex(); // start fetching the small metadata index while the visitor reads or types
@@ -647,6 +650,8 @@
     // A token that found nothing exact may also match another name of the same deity or text
     // (assets/search-synonyms.js). The group is compared against fold keys only, never exact ones.
     const foldHit = (key, t) => SearchSynonyms.variants(t.fold).some((f) => key.includes(f));
+    // a chapter.verse reference ("2.47") searches the verses even though both tokens are short
+    const qIsRef = (q) => /^\d{1,2}\.\d{1,3}$/.test(q.trim());
     const run = async () => {
       const q = input.value.trim();
       if (q !== lastQ) { kindSel = "all"; lastQ = q; }
@@ -675,7 +680,7 @@
         if (ok) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
       }
       // single verses of the Gita (loaded once, when a search is first typed)
-      if (toks.some((t) => t.raw.length >= 3)) {
+      if (qIsRef(q) || toks.some((t) => t.raw.length >= 3)) {
         try {
           for (const v of await loadVerses()) {
             let sc = 0, ok = true;
@@ -712,8 +717,11 @@
       }
       const extraVerses = visible.filter((h) => h.v).length - nVerse;
       const vrow = (v) => {
-        const m = gitaMeta[v[0] - 1] || ["", ""];
-        return `<a class="result" href="/gita/${v[0]}/#v${v[1]}"><span class="rk">${Lh(`Gita ${v[0]}.${v[1]}`, `गीता ${devNum(v[0])}.${devNum(v[1])}`)} · ${Lh(esc(m[0]), esc(m[1]))}</span><b class="sa" lang="sa">${esc(v[2].split(/[।॥]/)[0].trim())}</b></a>`;
+        const m = gitaMeta[v.c - 1] || ["", ""];
+        const sa = v.sa.split(/[।॥]/)[0].trim();
+        const cut = sa.length > 90 ? sa.slice(0, 90).replace(/\s+\S*$/, "") + " …" : sa;
+        const part = verseMeta && verseMeta.part ? verseMeta.part : { en: "Mahabharata, Bhishma Parva", hi: "महाभारत, भीष्म पर्व" };
+        return `<a class="result vres" href="${v.u}"><span class="rk">${Lh(`Gita ${v.k}`, `गीता ${v.k}`)}</span><span class="rv"><b class="sa" lang="sa">${esc(cut)}</b><span class="rcite">${Lh(esc(m[0] + " · " + part.en), esc(m[1] + " · " + part.hi))}</span></span></a>`;
       };
       out.innerHTML = list.map((h) => h.v ? vrow(h.v) : `<a class="result" href="${h.r.u}"><span class="rk">${kindL(h.r.k)}</span><b>${Lh(esc(h.r.en), esc(h.r.hi))}</b></a>`).join("")
         + (extraVerses > 0 ? `<p class="empty">${Lh(`${extraVerses} more verses match. Add a word to narrow them down.`, `${devNum(extraVerses)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "")
