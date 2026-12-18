@@ -203,3 +203,11 @@ Status: wave 4 DONE (C10, C14).
   kundli, family custom) and the purohit line. Range capped at 120 days.
   Engine in Node: 5 vivaha / 8 griha pravesh days in 91 days, ~0.7 s.
   Merged; /muhurta/ 0 bad (EN 1280, HI dark 390), axe 0 in both, contrast 0.
+
+## Tag proposals - 18 Dec 2026
+
+- DONE - the reader correction form has an optional "suggest a tag" select
+  (weekday / occasion / six festivals / free text). The tag goes into the
+  mail draft only; nothing is stored or sent. The form and About say the
+  owner adds a tag after review. 22 Playwright assertions; merged, /read/ and
+  /about/ 0 bad, axe 0.

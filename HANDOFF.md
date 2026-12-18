@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 7 running: tag proposals (rd/tags) and verse-level Gita search records with citations (rd/verse). Wave 6 (Muhurta finder MVP) is merged and deployed.
+Wave 7: tag proposals merged. Still running: verse-level Gita search records (rd/verse).
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,22 +27,21 @@ Wave 7 running: tag proposals (rd/tags) and verse-level Gita search records with
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+000d08b Merge branch 'rd/tags'
+bbfaee5 Reader: propose a tag with the correction mail
+708617d Checkpoint: wave 7 (tags, verse-level search) dispatched
 203598e Wave 6: Muhurta finder MVP merged
 1744b8d Merge branch 'rd/muhurta2'
 0cc977f Muhurta finder: auspicious days for vivaha and griha pravesh
 d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
 314856e Lalita Trishati blocked: the source transcription is OCR-damaged; recorded in roadmap and log
-5778cef Wave 5: Who is who expanded by ten sourced characters
-2f743f2 Merge branch 'rd/who2'
-6a32918 Who: more epic characters with sourced relations
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 203598e [main]
-/run/media/amoeba/HDD/Projects/mantra-tags     203598e [rd/tags]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 000d08b [main]
 /run/media/amoeba/HDD/Projects/mantra-verse    203598e [rd/verse]
 ```
-Branches: main, rd/tags, rd/verse
+Branches: main, rd/verse
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
@@ -56,16 +55,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  No file was added (a wrong name is worse than no text). A person with the
-  page images can unblock it.
-
-## Muhurta finder MVP - 18 Dec 2026
-
-- DONE - /muhurta/: vivaha or griha pravesh, a date range and the saved
-  place; only the MUHURTA.md rules the engine can compute are applied
-  (11 vivaha, 9 griha pravesh), each reason tagged text/commentary and
   citing its MC chapter.verse, with the not-checked list (lagna, personal
   kundli, family custom) and the purohit line. Range capped at 120 days.
   Engine in Node: 5 vivaha / 8 griha pravesh days in 91 days, ~0.7 s.
   Merged; /muhurta/ 0 bad (EN 1280, HI dark 390), axe 0 in both, contrast 0.
+
+## Tag proposals - 18 Dec 2026
+
+- DONE - the reader correction form has an optional "suggest a tag" select
+  (weekday / occasion / six festivals / free text). The tag goes into the
+  mail draft only; nothing is stored or sent. The form and About say the
+  owner adds a tag after review. 22 Playwright assertions; merged, /read/ and
+  /about/ 0 bad, axe 0.
 ```
