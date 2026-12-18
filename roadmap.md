@@ -1028,3 +1028,37 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
   (headless, geckodriver WebDriver API) on 8 page types: all pass, no overflow;
   tools/push-test.mjs: 18 assertions on nextDaily across DST, cleanDue,
   validTz and cleanEndpoint, all pass.
+
+## For the image (vision) model (handover, 18 Dec 2026)
+
+The owner will hand the visual part to a model that can see screenshots. All
+code here is verified by measurement (page matrix, axe, contrast checker,
+HTML audit); these items need eyes. Read DESIGN.md first; the rules are
+AGENTS.md 2-3.
+
+1. Look at every page type at 320, 390, 768, 1280 and 1440px, English and
+   Hindi, light and dark: home, a reader (Hanuman Chalisa), a Gita chapter,
+   /panchang/, /calendar/2026/01/, /kundli/, /search/, /saved/, /sources/,
+   /muhurta/.
+2. The UI audit's deferred items: one button size/colour scale across the
+   modules; the per-module heading-rhythm exceptions (reminders keeps a zero);
+   and any extra "flare" the owner wants in the sacred-time design (ornaments,
+   sky-band composition) - the motion layer added 18 Dec is in DESIGN.md.
+3. The sky band in all four phases (?sky=dawn|day|dusk|night), light and dark:
+   text over the horizon glow, the diya, and the sun/moon placement.
+4. Devanagari digits in Tiro (check ९ against ६ - a past bug), and Hindi
+   layout at the 6% larger type.
+5. Print: dark mode, My pothi, the panchang day sheet and a reader page.
+6. Dark mode: any element that kept a light surface or an invisible border.
+7. At 390px: the seven-day practice mark, the note controls, the sources
+   page and the muhurta results.
+8. Confirm that the one colour changed for contrast (day --sky-orn #875513)
+   still looks right.
+For each finding: page, width, language, theme, a screenshot, and what to
+change (file and selector where possible). AGENTS.md rules are not changed
+without the owner.
+
+Still blocked for a person or a credential, not for vision: Lalita Trishati
+(the source transcription is OCR-damaged), Hindi aartis (no free source),
+Gita audio and the small TTS model (Modal/HF secrets), the two Ekadashi
+differences (Drik access), and pandit proofreading.

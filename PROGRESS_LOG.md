@@ -211,3 +211,12 @@ Status: wave 4 DONE (C10, C14).
   mail draft only; nothing is stored or sent. The form and About say the
   owner adds a tag after review. 22 Playwright assertions; merged, /read/ and
   /about/ 0 bad, axe 0.
+
+## Handover to a vision model - 18 Dec 2026
+
+- The owner will hand the visual review to an image-capable model. The list
+  of what needs eyes (page types, widths, languages, themes, print, the sky
+  phases, the Devanagari digits) is now a section in roadmap.md, together
+  with what stays blocked for a person or a credential.
+- Docs refreshed to the current counts: 344 pages, 83 mantras, 188 long
+  texts, 71 sources.

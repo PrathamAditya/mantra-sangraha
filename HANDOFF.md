@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 7: tag proposals merged. Still running: verse-level Gita search records (rd/verse).
+Handover prepared: roadmap has a section for the vision model (visual review list) and the still-blocked items. rd/verse (verse-level Gita search records) is the only work in flight.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Wave 7: tag proposals merged. Still running: verse-level Gita search records (rd
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+cc27274 Wave 7: reader tag proposals merged
 000d08b Merge branch 'rd/tags'
 bbfaee5 Reader: propose a tag with the correction mail
 708617d Checkpoint: wave 7 (tags, verse-level search) dispatched
@@ -34,12 +35,11 @@ bbfaee5 Reader: propose a tag with the correction mail
 1744b8d Merge branch 'rd/muhurta2'
 0cc977f Muhurta finder: auspicious days for vivaha and griha pravesh
 d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
-314856e Lalita Trishati blocked: the source transcription is OCR-damaged; recorded in roadmap and log
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 000d08b [main]
-/run/media/amoeba/HDD/Projects/mantra-verse    203598e [rd/verse]
+/run/media/amoeba/HDD/Projects/mantra-sangraha cc27274 [main]
+/run/media/amoeba/HDD/Projects/mantra-verse    132002a [rd/verse]
 ```
 Branches: main, rd/verse
 
@@ -55,16 +55,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  citing its MC chapter.verse, with the not-checked list (lagna, personal
-  kundli, family custom) and the purohit line. Range capped at 120 days.
-  Engine in Node: 5 vivaha / 8 griha pravesh days in 91 days, ~0.7 s.
-  Merged; /muhurta/ 0 bad (EN 1280, HI dark 390), axe 0 in both, contrast 0.
-
-## Tag proposals - 18 Dec 2026
-
-- DONE - the reader correction form has an optional "suggest a tag" select
-  (weekday / occasion / six festivals / free text). The tag goes into the
   mail draft only; nothing is stored or sent. The form and About say the
   owner adds a tag after review. 22 Playwright assertions; merged, /read/ and
   /about/ 0 bad, axe 0.
+
+## Handover to a vision model - 18 Dec 2026
+
+- The owner will hand the visual review to an image-capable model. The list
+  of what needs eyes (page types, widths, languages, themes, print, the sky
+  phases, the Devanagari digits) is now a section in roadmap.md, together
+  with what stays blocked for a person or a credential.
+- Docs refreshed to the current counts: 344 pages, 83 mantras, 188 long
+  texts, 71 sources.
 ```
