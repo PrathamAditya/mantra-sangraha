@@ -48,10 +48,14 @@
     const a = f.querySelector("[data-fix-send]");
     const upd = () => {
       const w = f.querySelector("[data-fix-wrong]").value.trim(), r = f.querySelector("[data-fix-right]").value.trim(), src = f.querySelector("[data-fix-src]").value.trim();
-      const body = `Page: ${f.dataset.page}\nText: ${f.dataset.titleEn} / ${f.dataset.titleHi} (${f.dataset.text})\n\nWhat is wrong:\n${w}\n\nWhat should it be:\n${r}\n${src ? "\nSource or link:\n" + src + "\n" : ""}`;
+      const sel = f.querySelector("[data-fix-tag]"), other = f.querySelector("[data-fix-tag-other]"), otherWrap = f.querySelector("[data-fix-tag-wrap]");
+      const isOther = !!(sel && sel.value === "other");
+      if (otherWrap) otherWrap.hidden = !isOther;
+      const tag = sel ? (isOther ? (other ? other.value.trim() : "") : sel.value) : "";
+      const body = `Page: ${f.dataset.page}\nText: ${f.dataset.titleEn} / ${f.dataset.titleHi} (${f.dataset.text})\n\nWhat is wrong:\n${w}\n\nWhat should it be:\n${r}\n${src ? "\nSource or link:\n" + src + "\n" : ""}${tag ? "\nSuggested tag: " + tag + "\n" : ""}`;
       a.href = "mailto:prathamadityasalhotra@gmail.com?subject=" + encodeURIComponent("Correction: " + f.dataset.titleEn) + "&body=" + encodeURIComponent(body);
     };
-    f.addEventListener("input", upd); upd();
+    f.addEventListener("input", upd); f.addEventListener("change", upd); upd();
   });
 
   /* ---------- language, theme, roman ---------- */
