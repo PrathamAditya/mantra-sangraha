@@ -147,10 +147,10 @@ ${crumbs([[null, { en: "My Sadhana", hi: "मेरी साधना" }]])}
 
 <section class="sd-sec" id="sd-data" aria-labelledby="sd-data-h">
   <h2 class="sec-title" id="sd-data-h">${L("Your data", "आपका डेटा")}</h2>
-  <p class="muted sd-lead">${L("Your sadhana is kept in this browser. If you sign in, it is also saved with your account so it appears on your other devices. Download a copy now and then; you can restore it here on any device.",
-    "आपकी साधना इसी ब्राउज़र में रहती है। साइन इन करने पर यह आपके खाते में भी सहेजी जाती है, ताकि आपके दूसरे उपकरणों पर भी दिखे। समय-समय पर इसकी एक प्रति डाउनलोड कर लें; उसे किसी भी उपकरण पर यहीं वापस ला सकते हैं।")}</p>
+  <p class="muted sd-lead">${L("Your sadhana is kept in this browser. If you sign in, it is also saved with your account so it appears on your other devices. The backup file is JSON, meant to be restored on another device, not read.",
+    "आपकी साधना इसी ब्राउज़र में रहती है। साइन इन करने पर यह आपके खाते में भी सहेजी जाती है, ताकि आपके दूसरे उपकरणों पर भी दिखे। बैकअप फ़ाइल JSON होती है, दूसरे उपकरण पर वापस लाने के लिए, पढ़ने के लिए नहीं।")}</p>
   <div class="sd-databtns">
-    <button type="button" class="btn" data-sd-export>${L("Download a copy", "प्रति डाउनलोड करें")}</button>
+    <button type="button" class="btn" data-sd-export>${L("Save a backup file (JSON)", "बैकअप फ़ाइल सहेजें (JSON)")}</button>
     <label class="btn sd-file">${L("Restore from a file", "फ़ाइल से वापस लाएँ")}<input type="file" accept="application/json,.json" data-sd-import></label>
     <button type="button" class="btn" data-sd-print>${L("Print a niyam card", "नियम-पत्र छापें")}</button>
     <button type="button" class="btn sd-danger" data-sd-erase>${L("Erase my sadhana data", "मेरी साधना का डेटा मिटाएँ")}</button>

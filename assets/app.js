@@ -932,8 +932,14 @@
       a.innerHTML = u ? esc((u.name || u.email).split(/[ @]/)[0].slice(0, 14)) : Lh("Sign in", "साइन इन");
       a.title = u ? u.email : "";
     });
+    // signing out is also in the menu, so it is found where the account link is
+    $$("[data-menu-logout]").forEach((b) => { b.hidden = !acct.user; });
   }
   paintAcct();
+  $$("[data-menu-logout]").forEach((b) => b.addEventListener("click", async () => {
+    try { await api("/api/logout", { method: "POST", body: {} }); } catch (e) { /* the cookie expires anyway */ }
+    setUser(null); toast(T("Signed out", "साइन आउट हुआ"));
+  }));
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
     const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) }, notes: {},
