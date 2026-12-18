@@ -17,3 +17,4 @@ audio/
 
 # calendar data worked out by pages/reminders.mjs, reused within a month
 .cache/
+tools/check/node_modules
