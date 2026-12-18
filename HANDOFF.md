@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Roadmap close-out: B3 source-suggestion form and P3 dosha rules done; all tagged items done or blocked (Lalita Trishati). Nothing in flight.
+Roadmap close-out done and deployed: 344 pages 0 bad, axe 0, contrast 0. All tagged roadmap items done or blocked (Lalita Trishati); handover list for the vision model is in roadmap.md.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Roadmap close-out: B3 source-suggestion form and P3 dosha rules done; all tagged
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+bedc179 Roadmap close-out: dosha rules, source-suggestion form, tags
 1912dd8 Wave 7 done: verse-level Gita search records with citations
 02e2cb9 Merge branch 'rd/verse'
 3a1ae95 Handover: vision-model review list in roadmap, docs counts refreshed
@@ -34,11 +35,10 @@ Last commits:
 cc27274 Wave 7: reader tag proposals merged
 000d08b Merge branch 'rd/tags'
 bbfaee5 Reader: propose a tag with the correction mail
-708617d Checkpoint: wave 7 (tags, verse-level search) dispatched
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 1912dd8 [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha bedc179 [main]
 ```
 Branches: main
 
@@ -50,8 +50,6 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  "For matching" note carries the same BPHS 80.47 line. Playwright: 4 rule
-  lines rendered in EN and HI with no Latin leak; /kundli/match/ 0 bad
   (EN 1280, HI dark 390), axe 0, contrast exit 0, html-audit clean.
 - B3 source-suggestion form: DONE - /sources/ has a small form (source name,
   link, tradition/language, note) that fills a mail draft; nothing is sent
@@ -62,4 +60,6 @@ Last lines of PROGRESS_LOG.md:
   two reviewers), C13 by the precache trim (827/207 -> 368/84 KB raw/gzip).
 - After this the only [BLOCKED] roadmap item is Lalita Trishati; the rest is
   the vision-model review list or the person/credential list in roadmap.md.
+- Full matrix after the commit: 344 pages 0 bad (EN/light/1280, HI/dark/390),
+  axe 0 violations, html-audit clean, contrast exit 0. Pushed and deployed.
 ```

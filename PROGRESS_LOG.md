@@ -253,3 +253,5 @@ Status: wave 4 DONE (C10, C14).
   two reviewers), C13 by the precache trim (827/207 -> 368/84 KB raw/gzip).
 - After this the only [BLOCKED] roadmap item is Lalita Trishati; the rest is
   the vision-model review list or the person/credential list in roadmap.md.
+- Full matrix after the commit: 344 pages 0 bad (EN/light/1280, HI/dark/390),
+  axe 0 violations, html-audit clean, contrast exit 0. Pushed and deployed.
