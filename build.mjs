@@ -398,6 +398,14 @@ function readerTools(id, isAarti) {
 function readerEnd(id, path, title) {
   const subject = encodeURIComponent("Mantra Sangraha: correction in " + title.en);
   const body = encodeURIComponent(`Page: ${SITE}${path}\nText: ${title.en} / ${title.hi} (${id})\n\nWhat is wrong (verse number if you know it):\n\nWhat should it be:\n`);
+  // tag suggestions use the same vocabulary as the "For" chips on /aarti/ and /stotra/
+  const WD = [["mon", "Monday", "सोमवार"], ["tue", "Tuesday", "मंगलवार"], ["wed", "Wednesday", "बुधवार"], ["thu", "Thursday", "गुरुवार"], ["fri", "Friday", "शुक्रवार"], ["sat", "Saturday", "शनिवार"], ["sun", "Sunday", "रविवार"]];
+  const OCC = [["morning", "Morning", "प्रातः"], ["evening", "Evening", "सायं"], ["daily", "Daily", "नित्य"], ["ekadashi", "Ekadashi", "एकादशी"], ["aarti-end", "After aarti", "आरती के बाद"]];
+  const FEST_IDS = ["maha-shivratri", "janmashtami", "ganesh-chaturthi", "sharad-navratri", "diwali", "hanuman-jayanti"];
+  const tagOpt = (v, en, hi) => `<option value="${v}" data-en="${esc(en)}" data-hi="${esc(hi)}">${esc(en)}</option>`;
+  const tagOpts = WD.map(([v, en, hi]) => tagOpt("weekday:" + v, "Weekday: " + en, "वार: " + hi)).join("")
+    + OCC.map(([v, en, hi]) => tagOpt("occasion:" + v, "Occasion: " + en, "अवसर: " + hi)).join("")
+    + FEST_IDS.map((fid) => { const f = FESTIVALS.find((x) => x.id === fid); return f ? tagOpt("festival:" + fid, "Festival: " + f.t.en, "पर्व: " + f.t.hi) : ""; }).join("");
   return `<div class="r-end" data-paath="${id}">
   <button type="button" class="done-btn" data-r="done">${L("Mark as read", "पाठ पूरा हुआ")}</button>
   <p class="meta" data-r-count></p>
@@ -411,8 +419,15 @@ function readerEnd(id, path, title) {
       <label class="kf"><span>${L("What is wrong? (the verse number helps)", "क्या गलत है? (श्लोक का नम्बर हो तो और अच्छा)")}</span><textarea rows="3" data-fix-wrong></textarea></label>
       <label class="kf"><span>${L("What should it be?", "क्या होना चाहिए?")}</span><textarea rows="2" data-fix-right></textarea></label>
       <label class="kf"><span>${L("Source or link (optional)", "स्रोत या कड़ी (वैकल्पिक)")}</span><input type="text" data-fix-src></label>
+      <label class="kf"><span>${L("Suggest a tag (optional)", "टैग सुझाएँ (वैकल्पिक)")}</span>
+        <select data-fix-tag>
+          <option value="" data-en="No tag suggestion" data-hi="कोई टैग सुझाव नहीं">No tag suggestion</option>
+          ${tagOpts}
+          <option value="other" data-en="Something else" data-hi="कुछ और">Something else</option>
+        </select></label>
+      <label class="kf" data-fix-tag-wrap hidden><span>${L("Something else (write the tag)", "कुछ और (टैग लिखें)")}</span><input type="text" data-fix-tag-other></label>
       <a class="btn" data-fix-send href="mailto:prathamadityasalhotra@gmail.com?subject=${subject}&amp;body=${body}">${L("Open the mail draft", "ईमेल का मसौदा खोलें")}</a>
-      <p class="small muted">${L("Nothing is sent from this page: your mail app opens with the draft, and you send it.", "इस पृष्ठ से कुछ नहीं भेजा जाता: आपका ईमेल ऐप मसौदे के साथ खुलता है, भेजना आपके हाथ में है।")}</p>
+      <p class="small muted">${L("Nothing is sent from this page: your mail app opens with the draft, and you send it. A tag is added by the owner after review, so two readers’ suggestions can be weighed.", "इस पृष्ठ से कुछ नहीं भेजा जाता: आपका ईमेल ऐप मसौदे के साथ खुलता है, भेजना आपके हाथ में है। टैग स्वामी समीक्षा के बाद जोड़ते हैं, ताकि दो पाठकों के सुझाव तुल सकें।")}</p>
     </div>
   </details>
 </div>`;
@@ -867,7 +882,7 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 <p class="addr-row"><a class="btn" href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20feedback">${L("Write to me", "मुझे लिखें")}</a> <span class="addr" translate="no">prathamadityasalhotra@gmail.com</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra@gmail.com">${L("Copy address", "पता कॉपी करें")}</button></p>
 <p class="small muted">${L("What people asked for has shaped this site: the Hindi meaning of every Gita verse, “जी” after deity names, the Who is who page, and the slow flicker of the diya. A note about something that troubled you is just as welcome.", "लोगों के सुझावों से यह साइट बनी है: गीता के हर श्लोक का हिन्दी अर्थ, देवताओं के नाम के साथ ‘जी’, ‘कौन कौन है’ पृष्ठ, और दीये की धीमी लौ। किसी ऐसी बात पर भी लिखें जो आपको ठीक न लगी हो।")}</p>
 <h2 id="contribute">${L("Contribute", "सहयोग")}</h2>
-<p>${L("The site is free and has no ads, and it will stay that way. If it helps you and you wish to support the cost of keeping it running and the time that goes into proof-reading the texts, you may contribute by UPI. It is entirely optional, and no feature depends on it. Work is also welcome as contribution: if you want to add a text, correct or update something, or share your views on any page, please <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">write to me</a>.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यदि यह आपके काम आती है और आप इसे चलाए रखने के खर्च और पाठों की जाँच में लगनेवाले समय में सहयोग देना चाहें, तो यूपीआई से दे सकते हैं। यह पूरी तरह ऐच्छिक है, और कोई सुविधा इस पर निर्भर नहीं। कार्य के रूप में सहयोग भी स्वागत योग्य है: यदि आप कोई पाठ जोड़ना चाहते हैं, किसी बात को सुधारना या अद्यतन करना चाहते हैं, अथवा किसी पृष्ठ पर अपने विचार बताना चाहते हैं, तो कृपया <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">मुझे लिखें</a>।")}</p>
+<p>${L("The site is free and has no ads, and it will stay that way. If it helps you and you wish to support the cost of keeping it running and the time that goes into proof-reading the texts, you may contribute by UPI. It is entirely optional, and no feature depends on it. Work is also welcome as contribution: if you want to add a text, correct or update something, or share your views on any page, please <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">write to me</a>. Tags suggested by readers are added after review.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यदि यह आपके काम आती है और आप इसे चलाए रखने के खर्च और पाठों की जाँच में लगनेवाले समय में सहयोग देना चाहें, तो यूपीआई से दे सकते हैं। यह पूरी तरह ऐच्छिक है, और कोई सुविधा इस पर निर्भर नहीं। कार्य के रूप में सहयोग भी स्वागत योग्य है: यदि आप कोई पाठ जोड़ना चाहते हैं, किसी बात को सुधारना या अद्यतन करना चाहते हैं, अथवा किसी पृष्ठ पर अपने विचार बताना चाहते हैं, तो कृपया <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">मुझे लिखें</a>। पाठकों के सुझाए टैग समीक्षा के बाद ही जोड़े जाते हैं।")}</p>
 <p class="addr-row"><span class="addr" translate="no">prathamadityasalhotra-1@oksbi</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra-1@oksbi">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button> <a class="btn" href="upi://pay?pa=prathamadityasalhotra-1@oksbi&amp;pn=Mantra%20Sangraha&amp;cu=INR">${L("Open in a UPI app", "यूपीआई ऐप में खोलें")}</a></p>
 <p class="addr-row"><span class="addr" translate="no">prathamadityasalhotra-1@okicici</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra-1@okicici">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button> <a class="btn" href="upi://pay?pa=prathamadityasalhotra-1@okicici&amp;pn=Mantra%20Sangraha&amp;cu=INR">${L("Open in a UPI app", "यूपीआई ऐप में खोलें")}</a></p>
 <p class="small muted">${L("Either ID works. The button opens your UPI app on a phone; on a computer, copy the ID and pay from your phone. Check the ID before you pay.", "दोनों में से कोई भी आईडी चलेगी। बटन फ़ोन में आपका यूपीआई ऐप खोलता है; कम्प्यूटर पर आईडी कॉपी करके फ़ोन से भुगतान करें। भुगतान से पहले आईडी जाँच लें।")}</p>
