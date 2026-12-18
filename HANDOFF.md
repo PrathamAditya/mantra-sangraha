@@ -5,7 +5,7 @@ This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 7 done: tag proposals and verse-level Gita search records merged and deployed. Nothing in flight. Handover list for the vision model is in roadmap.md.
+Roadmap close-out: B3 source-suggestion form and P3 dosha rules done; all tagged items done or blocked (Lalita Trishati). Nothing in flight.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Wave 7 done: tag proposals and verse-level Gita search records merged and deploy
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+1912dd8 Wave 7 done: verse-level Gita search records with citations
 02e2cb9 Merge branch 'rd/verse'
 3a1ae95 Handover: vision-model review list in roadmap, docs counts refreshed
 132002a Search: verse-level Gita records with citations
@@ -34,36 +35,31 @@ cc27274 Wave 7: reader tag proposals merged
 000d08b Merge branch 'rd/tags'
 bbfaee5 Reader: propose a tag with the correction mail
 708617d Checkpoint: wave 7 (tags, verse-level search) dispatched
-203598e Wave 6: Muhurta finder MVP merged
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 02e2cb9 [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 1912dd8 [main]
 ```
 Branches: main
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
-- - [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
-- - [NEXT] P3: kundli - name the rule behind each dosha label next to it.
-- - [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
-- - [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
-- - [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
 - - [BLOCKED] Lalita Trishati: the sa.wikisource bhashya transcription (rev 288567)
-- - [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
+- Status, 18 Dec 2026: every tagged item in this run is now [DONE] or [BLOCKED].
+- The only [BLOCKED] item is Lalita Trishati (OCR-damaged transcription); the
 
 Last lines of PROGRESS_LOG.md:
 ```
-## Verse-level Gita search records - 18 Dec 2026
-
-- DONE - gita-verses.json is now {meta, v:[...]}: each of the 700 verses has
-  its chapter.verse key, chapter, verse, URL, Sanskrit, roman and (for the 18
-  famous) English meaning; the file meta carries the text id, the parva and
-  the licence lines. A verse row shows "Gita 2.47 · <chapter name> ·
-  Mahabharata, Bhishma Parva" and links to the verse.
-- Eval with 23 queries (3 verse-level added): P@5 .252, hit@5 23/23,
-  MRR .906; the original 20 unchanged at .250/20/20/.892; negative query
-  still empty. Only 3 consumers of the file exist and all were updated.
-- Merged: 344 pages 0 bad (EN 1280, HI dark 390), axe EN 0 violations,
-  html-audit clean. Deployed.
+  "For matching" note carries the same BPHS 80.47 line. Playwright: 4 rule
+  lines rendered in EN and HI with no Latin leak; /kundli/match/ 0 bad
+  (EN 1280, HI dark 390), axe 0, contrast exit 0, html-audit clean.
+- B3 source-suggestion form: DONE - /sources/ has a small form (source name,
+  link, tradition/language, note) that fills a mail draft; nothing is sent
+  from the page. Playwright: mailto body carries all fields; Hindi mode has
+  no Latin left; /sources/ 0 bad (EN 1280, HI dark 390), axe 0.
+- Tags closed: P5 and U2 were completed by C10 (read straight; Now sadhana
+  button), C2 by the reader tag-suggestion form (owner review in place of
+  two reviewers), C13 by the precache trim (827/207 -> 368/84 KB raw/gzip).
+- After this the only [BLOCKED] roadmap item is Lalita Trishati; the rest is
+  the vision-model review list or the person/credential list in roadmap.md.
 ```

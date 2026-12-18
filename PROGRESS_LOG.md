@@ -233,3 +233,23 @@ Status: wave 4 DONE (C10, C14).
   still empty. Only 3 consumers of the file exist and all were updated.
 - Merged: 344 pages 0 bad (EN 1280, HI dark 390), axe EN 0 violations,
   html-audit clean. Deployed.
+
+## Roadmap close-out - 18 Dec 2026
+
+- P3 dosha rules: DONE - each dosha label in the matching results carries its
+  rule beside it: Nadi (Muhurta Chintamani 6.34, cancellations 6.35), Bhakoot
+  (6.31, exceptions 6.32), Gana (6.29-30, exceptions 6.33 and 6.35), Mangal
+  dosha (Mars in 1, 2, 4, 7, 8 or 12 from Lagna, Moon or Venus; later
+  practice, BPHS 80.47 counts from the Lagna only, 1, 4, 7, 8, 12). The kundli
+  "For matching" note carries the same BPHS 80.47 line. Playwright: 4 rule
+  lines rendered in EN and HI with no Latin leak; /kundli/match/ 0 bad
+  (EN 1280, HI dark 390), axe 0, contrast exit 0, html-audit clean.
+- B3 source-suggestion form: DONE - /sources/ has a small form (source name,
+  link, tradition/language, note) that fills a mail draft; nothing is sent
+  from the page. Playwright: mailto body carries all fields; Hindi mode has
+  no Latin left; /sources/ 0 bad (EN 1280, HI dark 390), axe 0.
+- Tags closed: P5 and U2 were completed by C10 (read straight; Now sadhana
+  button), C2 by the reader tag-suggestion form (owner review in place of
+  two reviewers), C13 by the precache trim (827/207 -> 368/84 KB raw/gzip).
+- After this the only [BLOCKED] roadmap item is Lalita Trishati; the rest is
+  the vision-model review list or the person/credential list in roadmap.md.

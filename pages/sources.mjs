@@ -91,6 +91,18 @@ export default function (H) {
   ${list}
 </div>
 <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ।")}</p>
-<p class="small muted src-more">${L(`Know an authentic source that is missing? <a href="${mail}">Write to me</a>`, `कोई प्रामाणिक स्रोत छूट गया है? <a href="${mail}">मुझे लिखें</a>`)}</p>
+<div class="r-fix src-more">
+<details>
+<summary>${L("Know an authentic source that is missing? Suggest it", "कोई प्रामाणिक स्रोत छूट गया है? सुझाइए")}</summary>
+<div class="r-fixform" data-srcform>
+  <label class="kf"><span>${L("Name of the source", "स्रोत का नाम")}</span><input type="text" data-src-name></label>
+  <label class="kf"><span>${L("Link", "कड़ी")}</span><input type="url" data-src-url placeholder="https://"></label>
+  <label class="kf"><span>${L("Tradition or language (optional)", "परम्परा या भाषा (वैकल्पिक)")}</span><input type="text" data-src-trad></label>
+  <label class="kf"><span>${L("What it publishes, or how you know it is authentic (optional)", "यह क्या प्रकाशित करता है, या आपको यह प्रामाणिक कैसे लगा (वैकल्पिक)")}</span><textarea rows="3" data-src-note></textarea></label>
+  <a class="btn" data-src-send href="${mail}">${L("Open the mail draft", "ईमेल का मसौदा खोलें")}</a>
+  <p class="small muted">${L("Nothing is sent from this page: your mail app opens with the draft, and you send it. Sources are checked and added by the owner.", "इस पृष्ठ से कुछ नहीं भेजा जाता: आपका ईमेल ऐप मसौदे के साथ खुलता है, भेजना आपके हाथ में है। स्रोत स्वामी जाँचकर जोड़ते हैं।")}</p>
+</div>
+</details>
+</div>
 </div>` });
 }

@@ -58,6 +58,18 @@
     f.addEventListener("input", upd); f.addEventListener("change", upd); upd();
   });
 
+  /* ---------- a source-suggestion mail draft: same pattern, nothing is sent from here ---------- */
+  $$("[data-srcform]").forEach((f) => {
+    const a = f.querySelector("[data-src-send]");
+    const upd = () => {
+      const name = f.querySelector("[data-src-name]").value.trim(), url = f.querySelector("[data-src-url]").value.trim(),
+        trad = f.querySelector("[data-src-trad]").value.trim(), note = f.querySelector("[data-src-note]").value.trim();
+      const body = `Name: ${name}\nLink: ${url}\nTradition or language: ${trad}\n\nAbout this source:\n${note}`;
+      a.href = "mailto:prathamadityasalhotra@gmail.com?subject=" + encodeURIComponent("Mantra Sangraha: a source to add") + "&body=" + encodeURIComponent(body);
+    };
+    f.addEventListener("input", upd); f.addEventListener("change", upd); upd();
+  });
+
   /* ---------- language, theme, roman ---------- */
   function placeholders() {
     $$("[data-ph-en]").forEach((i) => { i.placeholder = lang() === "hi" ? i.dataset.phHi : i.dataset.phEn; });

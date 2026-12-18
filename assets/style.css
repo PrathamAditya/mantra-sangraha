@@ -987,6 +987,7 @@ html[data-lang="hi"] .krow:has(.dt-f) { grid-template-columns: 1fr; gap: 0; }
 .mdosha { border: 1px solid var(--line); border-left-width: 3px; border-radius: var(--r); background: var(--card); padding: 12px 16px; }
 .mdosha h3 { margin: 0 0 4px; font-size: 1.02rem; }
 .mdosha p { margin: 4px 0; font-size: .92rem; }
+.mdosha .mrule { font-size: .82rem; color: var(--muted); margin: 0 0 6px; }
 .mdosha.ok { border-left-color: var(--line); }
 .mdosha.eased { border-left-color: var(--muted); }
 .mdosha.bad { border-left-color: var(--kumkum); }

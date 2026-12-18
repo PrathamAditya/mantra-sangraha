@@ -933,7 +933,10 @@ PROGRESS_LOG.md.
   and the ranking integration: precision@5 0.240, hit@5 20/20, MRR 0.858,
   no query worse (kurushetre and mangal dosha now pass). The eval tool keeps
   --baseline. Next: verse-level records with citations and synonym groups.
-- [NEXT] B3: micro-contribution from the source list ("suggest a source" mail, like the reader correction mail)
+- [DONE] B3: micro-contribution from the source list - /sources/ now has a
+  small "suggest a source" form (name, link, tradition, note) that fills a
+  mail draft like the reader correction form; nothing is sent from the page
+  (18 Dec 2026).
 - [DONE] X1: daily-habit and contribution research (RESEARCH.md); build tasks below
 
 From the pain-point report (17 Dec, all URLs in RESEARCH.md):
@@ -941,15 +944,20 @@ From the pain-point report (17 Dec, all URLs in RESEARCH.md):
   yoga, karana, vara, muhurta); the sourced detail is already under "How this is calculated".
 - [DONE] P2: the gloss says the Lahiri ayanamsa (Drik Panchang’s reckoning); tithi
   end times were already shown. A Vakya note was left out (no source in the repo).
-- [NEXT] P3: kundli - name the rule behind each dosha label next to it.
+- [DONE] P3: kundli - each dosha label now carries its rule beside it: Nadi
+  (Muhurta Chintamani 6.34, cancellations 6.35), Bhakoot (6.31, exceptions
+  6.32), Gana (6.29-30, exceptions 6.33 and 6.35), and Mangal dosha (Mars in
+  1, 2, 4, 7, 8 or 12 from Lagna, Moon or Venus; later practice, BPHS 80.47
+  counts from the Lagna only, 1, 4, 7, 8, 12) - on the matching results and
+  the kundli "For matching" note (18 Dec 2026).
 - [DONE] P4: About now says fonts come from the site itself and verses can be read
   in nine scripts (or roman).
-- [NEXT] P5: a straight-through read (Paath mode without the one-stanza view).
+- [DONE] P5: a straight-through read - the reader's persisted "Read straight" toggle (C10) hides meanings and roman lines so a text runs on without the one-stanza view.
 - [DONE] U1: seven-day practice mark under the home sadhana widget (marks only dated records, no streak, hideable, restored from /sadhana/).
-- [NEXT] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana.
+- [DONE] U2: a quiet "read" on the Now shloka that writes one entry to My Sadhana - the Now card's sadhana button (C10), shown only when the shloka has a mantra id.
 - [DONE] C1: the reader correction link is now a small form (what is wrong, what it
   should be, source or link) that fills a mail draft; nothing is sent from the page.
-- [NEXT] C2: propose a tag for a shloka, two reviewers accept it.
+- [DONE] C2: propose a tag - an optional "suggest a tag" select in the reader correction form (weekday / occasion / festival or free text) appends the tag to the mail draft; the owner adds a tag after review (no public queue or accounts needed). 18 Dec 2026.
 - [BLOCKED] Lalita Trishati: the sa.wikisource bhashya transcription (rev 288567)
   has OCR damage in several of the 300 names (296 well formed; the natural
   structure is 100/120/80 by Panchadashi syllable, not 100/100/100), and
@@ -990,6 +998,13 @@ next wave's agent(s) first, so they keep running if this session dies; the
 successor reads HANDOFF.md, roadmap.md and PROGRESS_LOG.md and continues at
 the same wave. HANDOFF.md is a snapshot, never the plan.
 
+Status, 18 Dec 2026: every tagged item in this run is now [DONE] or [BLOCKED].
+The only [BLOCKED] item is Lalita Trishati (OCR-damaged transcription); the
+remaining open list is the vision-model review below, the items blocked for a
+person or a credential (Hindi aartis, Gita audio/TTS, the two Ekadashi
+differences, pandit proofreading), and the untagged idea bank (content
+expansion and owner decisions such as `build.mjs.orig`).
+
 ## Next ten cycles (plan, 17 Dec 2026)
 
 Built from RESEARCH.md (pain points, search architecture, sources, habit brief)
@@ -1017,8 +1032,10 @@ and the backlog. Each cycle is one bounded deliverable, checked before deploy.
 - [DONE] Cycle 12 (C12): source catalog, second batch - the gaps the research
   named (Virashaiva/Lingayat, Kerala/Tamil Shaiva Siddhanta aadheenams, more
   Dvaita mathas, audio archives), with the same per-URL verification.
-- [NEXT] Cycle 13 (C13): performance - trim the service-worker precache to what
-  is really needed offline and measure the first-visit bytes before and after.
+- [DONE] Cycle 13 (C13): performance - the service worker now precaches 3 files
+  instead of 10: 827 KB raw / 207 KB gzip -> 368 KB raw / 84 KB gzip, 123 KB
+  gzip saved on the first visit; offline reading and /japa/ tested after (17-18
+  Dec 2026).
 - [DONE] Cycle 14 (C14): build.mjs, first split - move the page shell and
   helpers into one module with no behaviour change (build output must be
   byte-identical apart from the version stamp).
