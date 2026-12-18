@@ -1109,3 +1109,35 @@ Still blocked for a person or a credential, not for vision: Lalita Trishati
 (the source transcription is OCR-damaged), Hindi aartis (no free source),
 Gita audio and the small TTS model (Modal/HF secrets), the two Ekadashi
 differences (Drik access), and pandit proofreading.
+
+## Reader feedback (Varsha NG, 18 Dec 2026) + real-device screenshots
+
+WhatsApp feedback, with three phone screenshots (dark mode, ~390px):
+1. "Bina login ke hi sab kuch mil raha hai; login pe kya different milta hai?"
+   - The value of signing in is not stated where a reader meets it. Everything
+     works signed-out (stored in this browser); signing in only adds syncing
+     saved kundlis / bookmarks / japa / sadhana across devices. Say that plainly.
+2. "Logout toh mila hi nahi" - logout is not discoverable. Make it visible on
+   /account/ when signed in (and reachable from the menu), not buried.
+3. "Yeh kon si copy/download ho rahi bina kuch download kiye" - screenshot 1
+   shows a file my-sadhana-2026-….json opened as raw JSON on the phone:
+   {"kind":"mantra-sangraha-sadhana",...,"items":{},"days":{},...}. The data
+   export downloads a machine-readable backup that a normal reader cannot read
+   and did not intend to download. Label it clearly as a backup/transfer file,
+   explain it is JSON for moving data between devices, and do not present it as
+   a readable "copy". Clarify Copy (clipboard) vs Share (link) vs Keep offline
+   (this browser) vs Export (backup file) so none implies a readable download.
+4. "Insaan screenshot leke rakh le" - local saving must be obvious enough that
+   an account is not needed for one device; account = across devices.
+5. Screenshot 2 (/kundli/method/ ashtakavarga table, 390 dark): the table header
+   row (Planet (total) | Sun | Moon | Mars | Mercury | Jupiter…) is clipped /
+   misaligned against the body on mobile; the wide table needs a readable
+   mobile treatment (sticky first column + aligned header, or a stacked card).
+6. Screenshot 3 (footer, 390 dark): a large empty gap between the link columns
+   and the bottom bar, and the bottom bar (Feedback · Contribute + the legal
+   line) is cramped/misaligned. Fix mobile footer spacing/alignment.
+
+Split of work (18 Dec 2026): rd/css owns CSS (spacing, marking, tables, footer,
+responsive 320-1440, EN/HI, light/dark). rd/ux owns JS/copy (login value, logout,
+copy/share/keep-offline/export wording, bookmark/save clarity) and cross-checks
+the CSS by measurement. Neither pushes/deploys; merge + verify + deploy after.
