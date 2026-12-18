@@ -1075,6 +1075,36 @@ For each finding: page, width, language, theme, a screenshot, and what to
 change (file and selector where possible). AGENTS.md rules are not changed
 without the owner.
 
+### Vision pass, 18 Dec 2026 (branch rd/vision)
+
+Reviewed by eye (screenshots in /tmp/opencode/vision-shots/): home, reader,
+Gita chapter, /panchang/, /calendar/, /kundli/, /search/, /saved/, /sources/,
+/muhurta/, /who/, /aarti/, /gita/, /about/, /japa/, /sadhana/, /reminders/,
+/festivals/diwali/ at 320/390/768/1280/1440, EN+HI, light+dark, the four sky
+phases, and print (reader dark, panchang day sheet, saved). No overflow,
+clipping, low-contrast or light-surface-in-dark defects found; Hindi mode is
+Devanagari-only and the Tiro digits (१ २ ३ ९) render correctly; print is
+black-on-paper. The sky band is legible in all four phases, light and dark,
+and day --sky-orn #875513 reads well.
+
+Implemented (measurable, checked):
+- Item 2a DONE: one button scale as tokens (--btn-sm / --btn / --btn-cta) on
+  :root; .btn, .btn.primary, .done-btn, .playall and the calendar/sadhana/mala
+  module overrides now use them (DESIGN.md Components).
+- Readable measure: --measure 72ch caps the long /panchang/ gloss and
+  /muhurta/ not-checked note (they were full-band-width, ~150 chars/line).
+- Item 2b CONFIRMED: the single --sec-gap 56px rhythm holds; the reminders
+  card zero and the .home-two / .ksavedwrap contextual zeros are correct as
+  documented; no drift to normalise.
+
+Left for the owner (subjective, item 2c): any extra "flare" (ornament,
+sky-band composition, temple-gold detail). The current band, diya and double
+rule already read calm and sacred; adding ornament is a taste decision, so it
+is proposed, not forced. No new animation, gradient or shadow was added.
+
+Checks after the change: 344 pages 0 bad (EN 1280, HI dark 390), axe 0
+violations (EN and HI dark), html-audit clean, contrast exit 0.
+
 Still blocked for a person or a credential, not for vision: Lalita Trishati
 (the source transcription is OCR-damaged), Hindi aartis (no free source),
 Gita audio and the small TTS model (Modal/HF secrets), the two Ekadashi

@@ -9,7 +9,7 @@
 .mh-go { margin-left: auto; }
 .mh-limit { margin: 10px 0 0; }
 
-.mh-note { margin: 0 0 18px; }
+.mh-note { margin: 0 0 18px; max-width: var(--measure); }
 
 .mh-out { min-height: 3em; }
 .mh-sum { font-size: 1.05rem; margin: 0 0 4px; }

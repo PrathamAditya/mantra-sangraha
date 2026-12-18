@@ -23,6 +23,11 @@
   --sans: "MS Deva", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
   --r: 10px; --r-sm: 6px; --rscale: 1; --head-h: 60px; --sec-gap: 56px;
   --ease: cubic-bezier(.2, .6, .2, 1); --dur: .22s;
+  /* one button scale: compact (inline controls), default (.btn), cta (primary actions) */
+  --btn-sm-fs: .86rem; --btn-sm-py: 5px; --btn-sm-px: 12px;
+  --btn-fs: .94rem; --btn-py: 8px; --btn-px: 16px;
+  --btn-cta-fs: .95rem; --btn-cta-py: 9px; --btn-cta-px: 18px;
+  --measure: 72ch;
   color-scheme: light; accent-color: var(--accent);
 }
 :root[data-theme="dark"] {
@@ -190,9 +195,9 @@ body.menu-open { overflow: hidden; }
 .sa-kick { margin: 8px 0 0; font: 1rem/1.4 var(--display); color: var(--kumkum); letter-spacing: .04em; }
 .linkbtn { display: inline-block; color: var(--accent); font-weight: 600; padding: 6px 0; font-size: .94rem; }
 button.linkbtn { border: 0; background: none; cursor: pointer; }
-.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 16px; border-radius: var(--r-sm); font-size: .94rem; line-height: 1.3; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: var(--btn-py) var(--btn-px); border-radius: var(--r-sm); font-size: var(--btn-fs); line-height: 1.3; text-decoration: none; }
 .btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; padding: var(--btn-cta-py) var(--btn-cta-px); font-size: var(--btn-cta-fs); }
 .btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .btn.ghost { background: transparent; }
 .btn:disabled { opacity: .6; cursor: progress; }
@@ -458,7 +463,7 @@ a.card:hover h3 { color: var(--accent); }
 .vnote-rm:hover:not(:disabled), .vnote-rm:focus-visible { color: var(--accent); }
 .vnote-rm:disabled { opacity: .45; }
 .r-end { margin-top: 28px; padding: 26px 16px; text-align: center; display: grid; gap: 10px; justify-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.done-btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 650 .95rem/1.3 var(--sans); padding: 10px 22px; border-radius: var(--r-sm); }
+.done-btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font: 650 var(--btn-cta-fs)/1.3 var(--sans); padding: var(--btn-cta-py) var(--btn-cta-px); border-radius: var(--r-sm); }
 .done-btn:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .sankalp { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: .92rem; }
 .sankalp select { margin-left: 6px; font: inherit; padding: 4px 8px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink); }
@@ -552,7 +557,7 @@ body.listening .verse { cursor: pointer; }
 .reader .yt-frame .yt-btn { width: 42px; height: 42px; flex: none; font-size: .95rem; background: var(--kumkum); color: var(--accent-ink); }
 .reader .yt-frame .yt-info b { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .reader .yt-frame .yt-info small { color: var(--muted); opacity: 1; }
-.playall { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--r-sm); padding: 8px 16px; background: var(--accent); color: var(--accent-ink); font: 600 .94rem/1.3 var(--sans); }
+.playall { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; border: 1px solid var(--accent); border-radius: var(--r-sm); padding: var(--btn-cta-py) var(--btn-cta-px); background: var(--accent); color: var(--accent-ink); font: 600 var(--btn-cta-fs)/1.3 var(--sans); }
 .playall:hover { background: color-mix(in srgb, var(--accent) 88%, #000); }
 .playall small { opacity: .8; font-weight: 400; }
 .ytdlg { width: min(96vw, 880px); }

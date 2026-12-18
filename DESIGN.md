@@ -70,8 +70,19 @@ Tokens on `:root` (light: paper) and `[data-theme="dark"]` / the media query
   reduced-motion rule.
 
 ## Components
-- Buttons: `.btn` (quiet), `.btn.primary` (accent), `.btn.ghost`; the main
-  actions (`.done-btn`, `.playall`) follow the primary treatment.
+- Buttons: one scale, three tiers, as tokens on `:root` (added 18 Dec 2026):
+  - compact `--btn-sm-*` (.86rem, 5px 12px) for inline controls: calendar
+    place, sadhana edit/view/year buttons.
+  - default `--btn-*` (.94rem, 8px 16px) for `.btn` (quiet) and `.btn.ghost`.
+  - cta `--btn-cta-*` (.95rem, 9px 18px) for the primary actions:
+    `.btn.primary`, `.done-btn`, `.playall`, and the mala controls (which keep
+    a 44px touch height).
+  Module styles reference the tokens instead of ad-hoc px, so a new module
+  stays on the same scale. The numeric day-stepper (`.sd-dayhead .btn`) keeps
+  its own larger type on purpose.
+- Readable measure: `--measure: 72ch` caps long lead/gloss paragraphs
+  (`.pc-gloss` on /panchang/, `.mh-note` on /muhurta/) so they read at a book
+  line length instead of the full band width, matching `.gita-intro`/`.cr-intro`.
 - Chips `.chip` with `aria-pressed`; cards `.card`; the pothi leaf; the sky
   band; the arched deity niche (`.gimg`).
 - Focus is always visible: `:focus-visible` gets a 2px accent outline.

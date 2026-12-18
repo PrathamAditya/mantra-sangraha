@@ -158,6 +158,9 @@
   .pc-moon { top: 12px; }
 }
 
+/* the plain-words gloss reads best at a book measure, not the full band width */
+.pc-gloss { max-width: var(--measure); }
+
 /* ---------- print: the month as a black-and-red wall sheet ---------- */
 @page pcmonth { size: A4 landscape; margin: 9mm; }
 @media print {

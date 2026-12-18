@@ -255,3 +255,25 @@ Status: wave 4 DONE (C10, C14).
   the vision-model review list or the person/credential list in roadmap.md.
 - Full matrix after the commit: 344 pages 0 bad (EN/light/1280, HI/dark/390),
   axe 0 violations, html-audit clean, contrast exit 0. Pushed and deployed.
+
+## Vision pass - 18 Dec 2026 (branch rd/vision)
+
+- Reviewed by eye with screenshots (/tmp/opencode/vision-shots/): 18 page
+  types at 320/390/768/1280/1440, EN+HI, light+dark, four sky phases, and
+  print (reader in dark, panchang day sheet, saved). No overflow, clipping,
+  low-contrast or dark-mode light-surface defects; Hindi Devanagari-only;
+  Tiro digits correct; print black-on-paper; sky band legible in all phases.
+- DONE item 2a: one button scale as :root tokens (--btn-sm .86rem/5x12,
+  --btn .94rem/8x16, --btn-cta .95rem/9x18). .btn/.btn.primary/.done-btn/
+  .playall and calendar/sadhana/mala overrides use the tokens; mala keeps a
+  44px touch height; the day-stepper keeps its own type. DESIGN.md updated.
+- DONE readable measure: --measure 72ch on .pc-gloss (/panchang/) and
+  .mh-note (/muhurta/); before/after screenshots show ~150-char lines become
+  ~72-char book lines.
+- CONFIRMED item 2b: single --sec-gap 56px rhythm holds; documented zeros
+  (reminders card, .home-two, .ksavedwrap) correct; no drift.
+- Left for owner (2c): extra ornament/flare is a taste decision; proposed,
+  not forced. No new animation/gradient/shadow.
+- Checks: 344 pages 0 bad (EN 1280, HI dark 390); axe 0 (EN and HI dark 390);
+  html-audit 0 across links/alt/dupIds/labels/headings/iframe; contrast exit 0.
+- Committed on rd/vision only; not pushed/deployed (owner has not asked).
