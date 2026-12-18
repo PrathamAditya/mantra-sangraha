@@ -1,11 +1,11 @@
 # HANDOFF - the 50-wave run
 
-Written by tools/loop/checkpoint.mjs on 2026-12-17.
+Written by tools/loop/checkpoint.mjs on 2026-12-18.
 This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Wave 6 done: Muhurta finder MVP merged and checked. Waves done so far in this session: research, sources page, search stage 1+2, UI tokens, notes, offline, pothi, print panchang, precache, Firefox, build split, straight read, Now-to-sadhana, Who expansion, Muhurta research+finder; Trishati blocked. Next from the backlog: tag proposals, verse-level search, more texts.
+Wave 7 running: tag proposals (rd/tags) and verse-level Gita search records with citations (rd/verse). Wave 6 (Muhurta finder MVP) is merged and deployed.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Wave 6 done: Muhurta finder MVP merged and checked. Waves done so far in this se
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+203598e Wave 6: Muhurta finder MVP merged
 1744b8d Merge branch 'rd/muhurta2'
 0cc977f Muhurta finder: auspicious days for vivaha and griha pravesh
 d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
@@ -34,13 +35,14 @@ d61eb6c Checkpoint: wave 6 (Muhurta finder MVP) dispatched
 5778cef Wave 5: Who is who expanded by ten sourced characters
 2f743f2 Merge branch 'rd/who2'
 6a32918 Who: more epic characters with sourced relations
-b24cb3f Checkpoint: wave 5 (Muhurta spec merged; Who and Trishati running)
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 1744b8d [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha 203598e [main]
+/run/media/amoeba/HDD/Projects/mantra-tags     203598e [rd/tags]
+/run/media/amoeba/HDD/Projects/mantra-verse    203598e [rd/verse]
 ```
-Branches: main
+Branches: main, rd/tags, rd/verse
 
 Open roadmap lines:
 - Tags: [NEXT] [RUNNING] [DONE] [BLOCKED]. Details in RESEARCH.md and
