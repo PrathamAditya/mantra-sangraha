@@ -30,7 +30,7 @@
 :root [lang$="-Telu"] { font-family: "MS Telu", var(--display); }
 :root [lang$="-Knda"] { font-family: "MS Knda", var(--display); }
 :root [lang$="-Mlym"] { font-family: "MS Mlym", var(--display); }
-:root [data-sc] { font-weight: 400; }
+:root [data-sc] { font-weight: var(--fw-normal); }
 /* Tamil and Malayalam words are long: let them break between letters on a narrow screen rather than overflow */
 :root [lang$="-Taml"], :root [lang$="-Mlym"] { overflow-wrap: anywhere; }
 
@@ -39,33 +39,34 @@
 :root[data-script-pending] :is(.vx, .sa, .vref, .speaker, .sa-name) { visibility: hidden; }
 
 /* Roman (IAST): the roman line under each verse and mantra shows IAST, in Hindi mode too (the reader chose it) */
-:root .rom.sc-r { font-family: "MS IAST", var(--serif); font-style: italic; font-size: 1rem; letter-spacing: .005em; }
+:root .rom.sc-r { font-family: "MS IAST", var(--serif); font-style: italic; font-size: var(--fs-base); letter-spacing: .005em; }
 :root[data-lang="hi"]:not(.noroman) .rom.sc-r:not([hidden]) { display: block !important; }
-.pm-v .rom.sc-r { font-size: 1.12rem; }
+.pm-v .rom.sc-r { font-size: var(--fs-lg); }
 
 /* the picker: a plain select with a short label */
-.sc-pick { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: var(--muted); white-space: nowrap; }
-.sc-pick select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 8px; max-width: 14em; text-overflow: ellipsis; }
+.sc-pick { display: inline-flex; align-items: center; gap: var(--sp-15); font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+.sc-pick select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-1) var(--sp-2); max-width: 14em; text-overflow: ellipsis; }
 .sc-pick select:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .sc-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [data-lang="hi"] .sc-pick { font-family: var(--dev); }
 /* reading bar: next to Paath mode */
-.rtools .sc-pick { padding: 0 6px 0 2px; }
-.rtools .sc-pick select { max-width: 10.5em; padding: 3px 6px; }
-.sc-pick .sc-l { line-height: 1.2; }
-@media (max-width: 560px) { .rtools .sc-pick .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .rtools .sc-pick select { max-width: 9em; } }
+.rtools .sc-pick { padding: 0 var(--sp-05); }
+.rtools .sc-pick .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rtools .sc-pick select { max-width: 8.9em; padding: var(--sp-05) var(--sp-1); height: 32px; }
+.sc-pick .sc-l { line-height: var(--lh-snug); }
+@media (max-width: 560px) { .rtools .sc-pick select { max-width: 9em; } }
 /* Paath mode: in the top bar, next to A− A+ */
-.sc-pm { margin-right: 6px; }
+.sc-pm { margin-right: var(--sp-15); }
 .sc-pm .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sc-pm select { max-width: 9em; background: transparent; }
 .pm-top > span:not(.pm-title) { display: inline-flex; align-items: center; flex: none; }
 .pm-top, .pm-title { min-width: 0; }   /* the bar must not grow wider than the screen now that it holds a select */
 @media (max-width: 420px) { .sc-pm select { max-width: 7.5em; } }
 /* the mantra list, the mala and the menu panel */
-.sc-row .sc-pick { gap: 10px; }
+.sc-row .sc-pick { gap: var(--sp-3); }
 .sc-row .sc-pick select { max-width: 16em; }
-.ml-mmore:has(.sc-mala) { flex-wrap: wrap; align-items: center; row-gap: 2px; }
+.ml-mmore:has(.sc-mala) { flex-wrap: wrap; align-items: center; row-gap: var(--sp-05); }
 .sc-mala .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ml-mmore .sc-mala select { max-width: 9.5em; padding: 3px 6px; }
-.menu-foot .sc-menu { flex-basis: 100%; padding-top: 4px; min-width: 0; }
+.ml-mmore .sc-mala select { max-width: 9.5em; padding: var(--sp-05) var(--sp-15); }
+.menu-foot .sc-menu { flex-basis: 100%; padding-top: var(--sp-1); min-width: 0; }
 .menu-foot .sc-menu select { max-width: none; min-width: 0; width: 100%; flex: 1; }
