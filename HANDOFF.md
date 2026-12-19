@@ -1,11 +1,11 @@
 # HANDOFF - the 50-wave run
 
-Written by tools/loop/checkpoint.mjs on 2026-12-18.
+Written by tools/loop/checkpoint.mjs on 2026-12-19.
 This file is a snapshot, not a plan: the plan is in roadmap.md, the evidence in
 PROGRESS_LOG.md, the research in RESEARCH.md, the rules in AGENTS.md.
 
 ## Note from the last session
-Varsha's feedback fixed and deployed: sticky table columns, balanced mobile footer, 44px bookmark target, plain account value, sign-out in menu, honest JSON backup label. All checks green.
+Ornament pass done: hairline-flanked ॐ, threshold diamond, section bindu; all checks green.
 
 ## Read first (in this order)
 1. AGENTS.md - the owner's rules (Hindi mode Devanagari only, calm design, sources).
@@ -27,6 +27,7 @@ Varsha's feedback fixed and deployed: sticky table columns, balanced mobile foot
 ## Snapshot (16 wave headings so far)
 Last commits:
 ```
+a34d999 Varsha's feedback: responsive table/footer/marking CSS, plain account and backup wording
 744faa8 Merge branch 'rd/ux'
 01e4372 Merge branch 'rd/css'
 b207260 UX: plain account value, sign-out in menu, honest backup-file label for export, saved-page sync note
@@ -34,11 +35,10 @@ b207260 UX: plain account value, sign-out in menu, honest backup-file label for 
 79be517 Checkpoint: dispatch CSS and UX cross-check agents on Varsha's feedback
 914c351 Untrack the machine-specific tools/check/node_modules symlink
 87c037c Record Varsha's feedback and the three device screenshots as work items
-e91ace7 Vision pass: one button scale as tokens, readable measure for long leads; review notes
 ```
 Worktrees:
 ```
-/run/media/amoeba/HDD/Projects/mantra-sangraha 744faa8 [main]
+/run/media/amoeba/HDD/Projects/mantra-sangraha a34d999 [main]
 ```
 Branches: main
 
@@ -50,16 +50,16 @@ Open roadmap lines:
 
 Last lines of PROGRESS_LOG.md:
 ```
-  visible when saved. 344 pages 0 bad at 320, 768, 1280, HI dark 390.
-- UX/copy (rd/ux, merged): the account page states that everything works
-  without an account and an account only adds cross-device sync; Sign out is
-  discoverable on /account/ and in the menu footer when signed in (tested:
-  visible when signed in, hides after, clears the acct flag); the export
-  button is "Save a backup file (JSON)" with a helper that it is machine-
-  readable and meant for restoring, not reading; /saved/ links the account
-  page. Playwright assertions all pass.
-- The Hindi halves of the new strings are Devanagari-only (the JSON acronym
-  was removed after the roman-leak check caught it).
-- Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
-  axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0. Deployed.
+## Ornament pass (item 2c) - 19 Dec 2026
+
+- DONE, judged by eye from screenshots (sky phases, light and dark, EN and
+  HI at 1280 and 390): the ॥ ॐ ॥ above page titles now sits between two
+  hairlines (like the footer's lotus ornament); a small diamond threshold
+  mark sits at the centre of the double rule under the sky band
+  (:has(:not(.sky-diya)) keeps the home band's diya instead); and section
+  title rules close with a 5px gold bindu. All flat, colour-only, no new
+  animation; no gradients outside the sky (the bindu is a real dot, not a
+  radial gradient).
+- Checks: 344 pages 0 bad at 320, 768, 1280 and HI dark 390; axe 0 (EN and
+  HI dark 390); html-audit clean; contrast exit 0. DESIGN.md updated.
 ```

@@ -1097,10 +1097,13 @@ Implemented (measurable, checked):
   card zero and the .home-two / .ksavedwrap contextual zeros are correct as
   documented; no drift to normalise.
 
-Left for the owner (subjective, item 2c): any extra "flare" (ornament,
-sky-band composition, temple-gold detail). The current band, diya and double
-rule already read calm and sacred; adding ornament is a taste decision, so it
-is proposed, not forced. No new animation, gradient or shadow was added.
+Item 2c (extra flare), done 19 Dec 2026 after seeing screenshots: three flat
+ornaments in temple/manuscript language - hairlines flanking ॥ ॐ ॥ in the sky
+band, a diamond threshold mark where the band's double rule meets (not on
+home, which keeps its diya), and a gold bindu closing section-title rules.
+No new animation, gradient or shadow; the reduced-motion rule still covers
+everything. 344 pages 0 bad at 320/768/1280 and HI dark 390, axe 0 in both
+languages, html-audit clean, contrast exit 0.
 
 Checks after the change: 344 pages 0 bad (EN 1280, HI dark 390), axe 0
 violations (EN and HI dark), html-audit clean, contrast exit 0.

@@ -155,11 +155,17 @@ body.menu-open { overflow: hidden; }
   box-shadow: 0 1px 0 var(--sky-rule), 0 3px 0 var(--bg), 0 4px 0 color-mix(in srgb, var(--rule) 55%, transparent); }
 .sky-ghost { transition: opacity 1.4s ease; }
 .sky-ghost.out { opacity: 0; }
+/* a threshold mark where the band's double rule meets; the home band keeps its diya there instead */
+.sky:not(:has(.sky-diya)) .sky-bg::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 7px; height: 7px; transform: translateX(-50%) rotate(45deg); background: var(--bg); border: 1px solid var(--sky-rule); pointer-events: none; }
 .sky .crumbs { color: var(--sky-muted); padding-top: 16px; }
 .sky .crumbs a { color: var(--sky-muted); }
 .sky .crumbs a:hover { color: var(--sky-ink); }
 .sky .page-head, .sky .read-head { padding: 0; margin: 0 auto; }
-.sky .page-head::before, .sky .read-head::before { content: "॥ ॐ ॥"; content: "॥ ॐ ॥" / ""; display: block; margin: 22px 0 4px; font: 1rem/1.4 var(--display); letter-spacing: .12em; color: var(--sky-orn); }
+.sky .page-head::before, .sky .read-head::before { content: "॥ ॐ ॥"; content: "॥ ॐ ॥" / ""; display: block; width: 100%; max-width: 320px; margin: 22px auto 4px; font: 1rem/1.4 var(--display); letter-spacing: .12em; color: var(--sky-orn);
+  /* the ॐ sits between two hairlines, like the lotus in the footer ornament */
+  background:
+    linear-gradient(color-mix(in srgb, var(--sky-orn) 45%, transparent), color-mix(in srgb, var(--sky-orn) 45%, transparent)) left center / calc(50% - 3.4em) 1px no-repeat,
+    linear-gradient(color-mix(in srgb, var(--sky-orn) 45%, transparent), color-mix(in srgb, var(--sky-orn) 45%, transparent)) right center / calc(50% - 3.4em) 1px no-repeat; }
 .sky h1, .sky .page-head h1, .sky .read-head h1 { color: var(--sky-ink); overflow-wrap: anywhere; margin: 4px auto 10px; max-width: 24ch; }
 .sky p { color: var(--sky-muted); }
 .sky a { color: var(--sky-link); }
@@ -183,6 +189,9 @@ body.menu-open { overflow: hidden; }
 .eyebrow a { color: inherit; }
 .sec-title { font-size: clamp(1.45rem, 3vw, 1.75rem); margin: var(--sec-gap) 0 18px; display: flex; align-items: center; gap: 14px; }
 .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+/* the rule closes with a small gold bindu (a dot, not a gradient) */
+.sec-title::before { content: ""; order: 2; flex: none; width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, var(--gold) 80%, transparent); }
+.sec-title.c::before { display: none; }
 .sec-title.c { display: block; margin: 6px 0 0; }
 .sec-title.c::after { display: none; }
 .sec-row { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; margin: 56px 0 18px; }

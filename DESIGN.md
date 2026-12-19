@@ -12,6 +12,13 @@ this file records the tokens and the motion so later changes stay in tune.
   Devanagari only.
 - Every page title sits in a sky band showing the visitor's moment (dawn,
   day, dusk, night), with a gold-and-kumkum double rule beneath.
+- Ornaments (19 Dec 2026) are small, flat and colour-only, from temple and
+  manuscript language: the ॥ ॐ ॥ above a title sits between two hairlines
+  (like the lotus in the footer ornament); the double rule under the band
+  carries a small diamond threshold mark at its centre (the home band keeps
+  its diya there instead, via :has()); and a section title's rule closes
+  with a 5px gold bindu. Nothing animates and nothing uses a gradient
+  outside the sky.
 
 ## Colour
 Tokens on `:root` (light: paper) and `[data-theme="dark"]` / the media query

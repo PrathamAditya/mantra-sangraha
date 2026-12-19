@@ -297,3 +297,16 @@ Status: wave 4 DONE (C10, C14).
   was removed after the roman-leak check caught it).
 - Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
   axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0. Deployed.
+
+## Ornament pass (item 2c) - 19 Dec 2026
+
+- DONE, judged by eye from screenshots (sky phases, light and dark, EN and
+  HI at 1280 and 390): the ॥ ॐ ॥ above page titles now sits between two
+  hairlines (like the footer's lotus ornament); a small diamond threshold
+  mark sits at the centre of the double rule under the sky band
+  (:has(:not(.sky-diya)) keeps the home band's diya instead); and section
+  title rules close with a 5px gold bindu. All flat, colour-only, no new
+  animation; no gradients outside the sky (the bindu is a real dot, not a
+  radial gradient).
+- Checks: 344 pages 0 bad at 320, 768, 1280 and HI dark 390; axe 0 (EN and
+  HI dark 390); html-audit clean; contrast exit 0. DESIGN.md updated.
