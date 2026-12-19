@@ -33,6 +33,7 @@ Live: https://mantra.amoebax.in (also https://mantra-sangraha.prathamadityasalho
 - **/puja/**: the worship hub (puja vidhi, vrat, festivals, tirtha, japa, gods; the day's rhythm; weekday deities).
 - Fonts are self-hosted in `assets/fonts/` (licences in `LICENSES.txt`): EB Garamond (English), Noto Serif Devanagari
   (Hindi prose), Tiro Devanagari Hindi subset (Sanskrit, verses, Hindi headings). All SIL OFL.
+- **Design system**: canonical spacing, type, colour, radius, and focus-ring tokens live on `:root` in `assets/style.css` and are documented in [DESIGN.md](DESIGN.md).
 - Kundli: a **summary** at the top (`sectionSummary` in kundli-ui.js): key facts read off the chart, then Brihat Jataka 16–17
   (Moon's nakshatra and sign) and BPHS 24.1–12 (Lagna lord's house), paraphrased in `assets/kundli-text.js`; BPHS 24.6/24.12
   conditions are checked and stated. Sources on /kundli/method/#summary.
