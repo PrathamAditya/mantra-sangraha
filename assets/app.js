@@ -405,6 +405,8 @@
         if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
       }
     });
+    const paintTips = () => $$(".rt-ico[data-r]").forEach((b) => { const s = b.querySelector(".vh .l-" + lang()); if (s) b.title = s.textContent; });
+    paintTips(); document.addEventListener("langchange", paintTips);
     // keep offline: the service worker caches this page and its files; a second press removes it
     const keepBtn = $("[data-keep]");
     if (keepBtn) {
@@ -412,15 +414,26 @@
         keepBtn.disabled = true;
         keepBtn.setAttribute("aria-disabled", "true");
         keepBtn.setAttribute("aria-pressed", "false");
-        keepBtn.innerHTML = Lh("Offline copy not available in this browser", "इस ब्राउज़र में ऑफ़लाइन प्रति सम्भव नहीं");
+        const msg = T("Offline copy not available in this browser", "इस ब्राउज़र में ऑफ़लाइन प्रति सम्भव नहीं");
+        keepBtn.setAttribute("aria-label", msg);
+        keepBtn.title = msg;
+        if (!keepBtn.classList.contains("rt-ico")) keepBtn.innerHTML = Lh("Offline copy not available in this browser", "इस ब्राउज़र में ऑफ़लाइन प्रति सम्भव नहीं");
       } else {
         const paintKeep = () => {
           const on = offlineList().some((x) => x.u === location.pathname);
           keepBtn.setAttribute("aria-pressed", String(on));
-          // the accessible name must start with the visible words (axe), so only the kept state adds to them
-          if (on) keepBtn.setAttribute("aria-label", T("Kept offline, press to remove", "ऑफ़लाइन रखा है, हटाने के लिए दबाएँ"));
-          else keepBtn.removeAttribute("aria-label");
-          keepBtn.innerHTML = on ? Lh("Kept offline", "ऑफ़लाइन रखा") : Lh("Keep offline", "ऑफ़लाइन रखें");
+          const lbl = on ? T("Kept offline, press to remove", "ऑफ़लाइन रखा है, हटाने के लिए दबाएँ") : T("Keep offline", "ऑफ़लाइन रखें");
+          if (keepBtn.classList.contains("rt-ico")) {
+            keepBtn.setAttribute("aria-label", lbl);
+            keepBtn.title = on ? T("Kept offline", "ऑफ़लाइन रखा") : T("Keep offline", "ऑफ़लाइन रखें");
+            const sr = keepBtn.querySelector(".vh");
+            if (sr) sr.innerHTML = on ? Lh("Kept offline", "ऑफ़लाइन रखा") : Lh("Keep offline", "ऑफ़लाइन रखें");
+          } else {
+            // the accessible name must start with the visible words (axe), so only the kept state adds to them
+            if (on) keepBtn.setAttribute("aria-label", lbl);
+            else keepBtn.removeAttribute("aria-label");
+            keepBtn.innerHTML = on ? Lh("Kept offline", "ऑफ़लाइन रखा") : Lh("Keep offline", "ऑफ़लाइन रखें");
+          }
         };
         paintKeep();
         document.addEventListener("langchange", paintKeep);

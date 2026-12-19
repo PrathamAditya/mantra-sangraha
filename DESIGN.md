@@ -1,48 +1,55 @@
 # DESIGN - Mantra Sangraha
 
-The design is "sacred time": the site looks like Hindu sacred art and the
-panchang, not like generic web UI. Rules 2 and 3 of AGENTS.md are the law;
-this file records the tokens and the motion so later changes stay in tune.
+The design is "sacred time", refined in the **Devalaya** theme (19 Dec 2026):
+sandstone, vermilion lacquer, antique brass, handmade wasli paper by day, and
+deep garbhagriha indigo in dark mode. Rules 2 and 3 of AGENTS.md are the law;
+this file records the tokens, motifs and motion so later changes stay in tune.
 
 ## Principles
-- Calm, religious, quiet. Paper and ink, temple gold, kumkum red.
-- Flat bordered surfaces, a modest radius, no shadows (the high shadow is a
-  hairline ring), no gradients outside the sky band.
+- Calm, religious, quiet. Wasli paper and ink, antique brass, kumkum red.
+- Flat bordered surfaces, a modest radius, minimal hairline elevation (`--shadow`
+  light, `none` dark), no loud shadows, and gradients reserved for the living
+  sky band and horizon bloom.
 - No emoji, no gimmick animation, no marketing tone. Hindi mode is
   Devanagari only.
-- Every page title sits in a sky band showing the visitor's moment (dawn,
-  day, dusk, night), with a gold-and-kumkum double rule beneath.
-- Ornaments (19 Dec 2026) are small, flat and colour-only, from temple and
-  manuscript language: the ॥ ॐ ॥ above a title sits between two hairlines
-  (like the lotus in the footer ornament); the double rule under the band
-  carries a small diamond threshold mark at its centre (the home band keeps
-  its diya there instead, via :has()); and a section title's rule closes
-  with a 5px gold bindu. Nothing animates and nothing uses a gradient
-  outside the sky.
+- Every page title sits in a **sky band** showing the visitor's moment (dawn,
+  day, dusk, night), edged with a delicate lotus-arch `--crest` filigree and a
+  gold-and-kumkum double rule beneath.
+- Ornaments are small, flat and inspired by temple and manuscript language:
+  the `॥ ॐ ॥` above inner titles sits between two hairlines; the band's double
+  rule carries a diamond threshold mark (replaced on Home by the sculpted brass
+  diya sitting on the horizon); a section title's rule closes with a 5px gold
+  bindu; the Home masthead carries a faint geometric yantra-mandala watermark
+  clipped cleanly inside `.sky-bg`, concentric degree ticks along the sun/moon
+  arc, and a full-bleed sandstone `.library-band` meeting the obsidian night
+  footer seamlessly.
 
-## Colour
-Tokens on `:root` (light: paper) and `[data-theme="dark"]` / the media query
-(night indigo, designed, not inverted).
-- Surfaces: `--bg`, `--bg2`, `--card`, `--leaf`.
-- Ink: `--ink`, `--muted`, `--line`, `--line2`.
-- Sacred: `--accent` (kumkum), `--accent-ink`, `--accent-soft`, `--sa`,
-  `--kumkum`, `--saffron`, `--gold`, `--rule`, `--glow`.
-- The sky has its own set (`--sky-a/b/c`, `--sky-ink`, `--sky-muted`,
-  `--sky-rule`, `--sky-glow`) per phase.
+## Colour (Devalaya palette)
+Tokens on `:root` (light: handmade wasli paper) and `[data-theme="dark"]` /
+`prefers-color-scheme: dark` (garbhagriha night indigo, designed, not inverted).
+- Light surfaces: `--bg: #f4eee1`, `--bg2: #e9e0cd`, `--card: #fcf9f2`,
+  `--leaf: #faf4e6`, plus subtle SVG paper grain `--paper-tex`.
+- Light ink & borders: `--ink: #1f1712`, `--muted: #5c4d3f`, `--line: #d6c8ad`,
+  `--line2: #e6dac4`.
+- Light sacred accents: `--accent: #8f2214`, `--sa: #6b1a0e`, `--kumkum: #962415`,
+  `--saffron: #b85b14`, `--gold: #785515`, `--rule: #aa3b25`, `--glow: #d89b3f`,
+  `--night: #0e1320`, `--night-gold: #deb768`.
+- Dark surfaces & ink: `--bg: #0b0e17`, `--bg2: #111624`, `--card: #141a2a`,
+  `--leaf: #101522`, `--ink: #f0e8da`, `--muted: #aca396`, `--line: #283044`,
+  `--line2: #1c2233`, `--paper-tex: none`.
+- Dark sacred accents: `--accent: #f0a862`, `--accent-ink: #170e06`,
+  `--sa: #f4cc98`, `--gold: #d9b05a`, `--kumkum: #ec9161`, `--night: #070a12`.
+- Painterly 5-stop skies per phase (`day`, `dawn`, `dusk`, `night`, light & dark):
+  `--sky-a` (zenith), `--sky-mid` (body), `--sky-b` (above horizon), `--sky-hz`
+  (twilight haze), `--sky-c` (horizon glow), plus radial horizon bloom and
+  `--crest` repeating filigree (`assets/style.css`).
 - Text on every surface passes WCAG AA; `axe-check.mjs` is the gate.
-- Measured too by `node tools/check/contrast-check.mjs` (no dependencies;
-  reads the tokens out of style.css and prints the ratio of every pair the
-  CSS uses, light, dark and each sky phase). 129 pairs: 97 gated pairs pass
-  AA (82 AAA, 15 AA, 0 fail) - body, muted, verse, link, button and kumkum
-  text on paper/card/leaf, and every sky text colour on `--sky-a` and
-  `--sky-b` in all four phases, light and dark. The horizon strip
-  `--sky-c` is printed for the record but not gated: it is the last
-  `--sky-glow` px of the band, where no text sits (only the diya and the
-  horizon line); `--strict` gates it too. Nothing is classed as
-  large/ornament text today (`--sky-orn` is 1rem/1.12rem glyphs, so it is
-  held to 4.5:1).
-- One colour was nudged for AA: day `--sky-orn` #8a5714 -> #875513 (4.39 ->
-  4.54 on `--sky-b`; same hue, it draws ॥ ॐ ॥ and the sun arc).
+- Measured by `node tools/check/contrast-check.mjs` (129 pairs): **97 gated
+  pairs pass AA (91 AAA, 6 AA, 0 fail)** — body, muted, verse, link, button and
+  kumkum text on paper/card/leaf, and every sky text colour on `--sky-a` and
+  `--sky-b` in all four phases, light and dark. The horizon strip `--sky-c` is
+  printed for the record but not gated (only the diya and horizon rule sit
+  there); `--strict` gates it too.
 
 ## Type
 - `--serif` EB Garamond for English; `--display` Tiro Devanagari Hindi for
@@ -143,6 +150,15 @@ component rules.
 - Readable measure: `--measure: 72ch` caps long lead/gloss paragraphs
   (`.pc-gloss` on /panchang/, `.mh-note` on /muhurta/) so they read at a book
   line length instead of the full band width, matching `.gita-intro`/`.cr-intro`.
-- Chips `.chip` with `aria-pressed`; cards `.card`; the pothi leaf; the sky
-  band; the arched deity niche (`.gimg`).
+- Chips `.chip` with `aria-pressed`; cards `.card` with a deity-tinted top
+  hairline; the pothi leaf (`.reader .verses`); the compact inner sky band;
+  the translucent sticky header `.top` with active underline bar; the single-row
+  sticky reader toolbar (`.rtools` / `.rtools-wrap`, `.rt-ico` icon buttons
+  with localized tooltips and `.vh` labels, collapsed `.r-about` above,
+  `#credits` with `scroll-margin-top` below `.r-end`); the arched double-matted
+  deity niche (`.gimg`), `.gtile-n` count row on `/gods/`; the 3×2 Worship grid
+  plus full-width `.door-gods` banner on `/puja/`; framed `.gplans` with
+  distinct `.gplan-btn` daily pace labels (`data-sd-label="own"`) on `/gita/`;
+  tear-off `.cdate` slips and `.library-band` on Home; and the concentric
+  double-ring halo on `.ml-tap` (`/japa/`).
 - Focus is always visible: `:focus-visible` gets a 2px accent outline.

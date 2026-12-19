@@ -194,7 +194,7 @@ button.sd-c:hover { border-color: var(--ink); }
 }
 
 /* home widget: <section data-sadhana-today> */
-.sd-w { border: 1px solid var(--line); border-radius: var(--r); background: var(--card); padding: var(--sp-4) var(--sp-4); }
+.sd-w { border: 1px solid color-mix(in srgb, var(--gold) 30%, var(--line)); border-top: 2px solid color-mix(in srgb, var(--gold) 65%, transparent); border-radius: var(--r-sm); background: var(--leaf); padding: var(--sp-4) var(--sp-5); }
 .sd-w-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
 .sd-w-h { margin: 0; font-size: var(--fs-lg); }
 .sd-w-more { font-size: var(--fs-sm); font-weight: var(--fw-semi); white-space: nowrap; }

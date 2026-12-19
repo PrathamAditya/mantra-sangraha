@@ -1,5 +1,5 @@
 /* /panchang/ (pages/panchang.mjs, assets/panchang-page.js). Classes are prefixed pc-; colours come from the shared tokens. */
-.pc-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-5); margin: var(--sp-15) 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.pc-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); margin: var(--sp-15) 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius: var(--r-sm); background: var(--leaf); }
 .pc-views { align-self: center; }
 .pc-views button { padding: var(--sp-15) var(--sp-4); font-size: var(--fs-md); }
 .pc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
@@ -131,6 +131,7 @@
 .pc-how li { margin: 0 0 var(--sp-15); font-size: var(--fs-md); }
 .pc-note { margin-top: var(--sp-5); }
 
+@media (max-width: 960px) { .pc-place { margin-left: 0; } }
 /* ---------- phones: the month as a list ---------- */
 @media (max-width: 640px) {
   .pc-bar { padding: var(--sp-3); }

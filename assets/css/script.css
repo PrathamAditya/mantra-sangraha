@@ -50,10 +50,11 @@
 .sc-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 [data-lang="hi"] .sc-pick { font-family: var(--dev); }
 /* reading bar: next to Paath mode */
-.rtools .sc-pick { padding: 0 var(--sp-15) 0 var(--sp-05); }
-.rtools .sc-pick select { max-width: 10.5em; padding: var(--sp-05) var(--sp-15); }
+.rtools .sc-pick { padding: 0 var(--sp-05); }
+.rtools .sc-pick .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rtools .sc-pick select { max-width: 8.9em; padding: var(--sp-05) var(--sp-1); height: 32px; }
 .sc-pick .sc-l { line-height: var(--lh-snug); }
-@media (max-width: 560px) { .rtools .sc-pick .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .rtools .sc-pick select { max-width: 9em; } }
+@media (max-width: 560px) { .rtools .sc-pick select { max-width: 9em; } }
 /* Paath mode: in the top bar, next to A− A+ */
 .sc-pm { margin-right: var(--sp-15); }
 .sc-pm .sc-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

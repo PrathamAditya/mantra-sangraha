@@ -1,10 +1,10 @@
 /* The Hindu calendar pages (pages/calendar.mjs, assets/calendar.js). Classes are prefixed cl-; colours come from the shared tokens.
    The reckoning is html-free: .cl[data-mode] shows the .cl-only-<mode> pieces; .cl[data-view] chooses months or Hindu months. */
-.cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-5); margin: var(--sp-15) 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
-.cl-modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-3); }
-.cl-ml { font-size: var(--fs-sm); color: var(--muted); }
+.cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-15) 0 var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius: var(--r-sm); background: var(--leaf); }
+.cl-modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-2); }
+.cl-ml { font-size: var(--fs-xs); color: var(--muted); }
 .cl-seg { flex-wrap: wrap; }
-.cl-seg button, .cl-views button { padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); }
+.cl-seg button, .cl-views button { padding: var(--sp-1) var(--sp-2); font-size: var(--fs-sm); }
 .cl-tools { margin-left: auto; }
 .cl-place { margin: 0 0 var(--sp-4); padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--gold); background: var(--card); font-size: var(--fs-md); }
 .cl-place .btn { margin: var(--sp-1) var(--sp-2) 0 var(--sp-1); padding: var(--btn-sm-py) var(--btn-sm-px); font-size: var(--btn-sm-fs); }
