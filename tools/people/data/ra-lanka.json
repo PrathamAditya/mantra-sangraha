@@ -1,0 +1,3235 @@
+{
+ "cluster": "ra-lanka",
+ "people": [
+  {
+   "id": "pulastya",
+   "en": "Pulastya",
+   "hi": "पुलस्त्य",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A brahmarshi, called a son of Brahma, who lived in austerity by Mount Meru.",
+    "hi": "एक ब्रह्मर्षि, जिन्हें ब्रह्मा का पुत्र कहा गया है, जो मेरु पर्वत के पास तप करते थे।"
+   },
+   "role": {
+    "en": "Grandfather of Kubera and Ravana through his son Vishrava. The rakshasas of Lanka are called Paulastya, of Pulastya's line.",
+    "hi": "अपने पुत्र विश्रवा के द्वारा कुबेर और रावण के दादा। लंका के राक्षसों को पौलस्त्य, अर्थात् पुलस्त्य के वंश का, कहा जाता है।"
+   },
+   "story": {
+    "en": "Girls who came to play near his hermitage kept disturbing his austerities, so he declared that any girl who came near him would conceive. The daughter of the royal sage Trinabindu had not heard this, wandered in and found herself with child. Her father gave her to Pulastya as his wife, and their son was Vishrava. Much later Pulastya went to King Arjuna of Mahishmati, who had captured Ravana, and had his grandson set free.",
+    "hi": "उनके आश्रम के पास खेलने आने वाली कन्याएँ उनके तप में बाधा डालती थीं, इसलिए उन्होंने कहा कि जो कन्या उनके पास आएगी वह गर्भवती हो जाएगी। राजर्षि तृणबिन्दु की पुत्री ने यह नहीं सुना था; वह वहाँ गई और गर्भवती हो गई। उसके पिता ने उसे पुलस्त्य को पत्नी के रूप में दे दिया, और उनका पुत्र विश्रवा हुआ। बहुत बाद में पुलस्त्य माहिष्मती के राजा अर्जुन के पास गए, जिसने रावण को बन्दी बना लिया था, और अपने पौत्र को छुड़ाया।"
+   },
+   "note": {
+    "en": "These stories are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "ये कथाएँ उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section II (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXVIII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३८ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "vishrava",
+   "en": "Vishrava",
+   "hi": "विश्रवा",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage, son of Pulastya and the daughter of the royal sage Trinabindu, given to study and austerity like his father.",
+    "hi": "एक ऋषि, पुलस्त्य और राजर्षि तृणबिन्दु की पुत्री के पुत्र, जो पिता की तरह स्वाध्याय और तप में लगे रहते थे।"
+   },
+   "role": {
+    "en": "Father of Kubera by Devavarnini, daughter of Bharadvaja, and of Ravana, Kumbhakarna, Shurpanakha and Vibhishana by the rakshasi Kaikasi.",
+    "hi": "भरद्वाज की पुत्री देववर्णिनी से कुबेर के, और राक्षसी कैकसी से रावण, कुम्भकर्ण, शूर्पणखा और विभीषण के पिता।"
+   },
+   "story": {
+    "en": "Kaikasi came to him at her father's bidding at a harsh hour of the day, while he was making the fire offering. Vishrava told her that because she had come at that hour, her sons would be fierce rakshasas. When she begged for better, he granted that her last son would be righteous like his own line. That son was Vibhishana.",
+    "hi": "कैकसी अपने पिता के कहने पर दिन के एक कठोर समय में उनके पास आई, जब वे अग्निहोत्र कर रहे थे। विश्रवा ने कहा कि उस समय आने के कारण उसके पुत्र क्रूर राक्षस होंगे। उसके विनती करने पर उन्होंने वर दिया कि उसका अन्तिम पुत्र उनके कुल के अनुरूप धर्मात्मा होगा। वही पुत्र विभीषण था।"
+   },
+   "note": {
+    "en": "The Bala Kanda also names Vishrava as Ravana's father. His marriages and the births are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "बालकाण्ड में भी विश्रवा को रावण का पिता कहा गया है। उनके विवाह और सन्तानों के जन्म की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section II (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section III (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "kubera",
+   "en": "Kubera",
+   "hi": "कुबेर",
+   "aka": {
+    "en": "Vaishravana, Dhanada",
+    "hi": "वैश्रवण, धनद"
+   },
+   "epic": "ramayana",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Son of the sage Vishrava and Devavarnini, daughter of the sage Bharadvaja, and so Ravana's elder half-brother.",
+    "hi": "ऋषि विश्रवा और ऋषि भरद्वाज की पुत्री देववर्णिनी के पुत्र, अर्थात् रावण के बड़े सौतेले भाई।"
+   },
+   "role": {
+    "en": "Brahma made him lord of wealth, the fourth guardian of the world with Indra, Yama and Varuna, and gave him the flying car Pushpaka. He ruled Lanka until Ravana took it.",
+    "hi": "ब्रह्मा ने उन्हें धन का स्वामी और इन्द्र, यम तथा वरुण के साथ चौथा लोकपाल बनाया, और पुष्पक विमान दिया। रावण के लेने तक लंका पर उनका राज था।"
+   },
+   "story": {
+    "en": "Vishrava sent Kubera to live in Lanka, a city Vishvakarma had built for the rakshasas, which they had left empty. When Ravana demanded it, Kubera left for Kailasa on his father's advice. Later he sent Ravana a message asking him to stop harming sages and gods. Ravana killed the messenger, defeated Kubera in battle and took Pushpaka from him.",
+    "hi": "विश्रवा ने कुबेर को लंका में रहने भेजा, जिसे विश्वकर्मा ने राक्षसों के लिए बनाया था और जो तब खाली पड़ी थी। रावण के लंका माँगने पर पिता की सलाह से कुबेर कैलास चले गए। बाद में उन्होंने रावण को सन्देश भेजा कि वह ऋषियों और देवताओं को सताना छोड़ दे। रावण ने दूत को मार डाला, युद्ध में कुबेर को हराया और उनसे पुष्पक छीन लिया।"
+   },
+   "note": {
+    "en": "The Bala Kanda calls Ravana's brother the Lord of Gold. Kubera's birth, boons and Lanka are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "बालकाण्ड में रावण के भाई को धन का स्वामी कहा गया है। कुबेर के जन्म, वरदान और लंका की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section III (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ११ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XIII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १३ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XV (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "sumali",
+   "en": "Sumali",
+   "hi": "सुमाली",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasa chief, son of Sukesha. Vishvakarma built Lanka for him and his brothers Malyavan and Mali, but Vishnu later drove them to the underworld.",
+    "hi": "राक्षसों का एक प्रमुख, सुकेश का पुत्र। विश्वकर्मा ने लंका उसके और उसके भाइयों माल्यवान् तथा माली के लिए बनाई थी, पर बाद में विष्णु ने उन्हें पाताल भगा दिया।"
+   },
+   "role": {
+    "en": "Ravana's maternal grandfather. He sent his daughter Kaikasi to Vishrava to raise up the rakshasa race, and urged Ravana to win back Lanka.",
+    "hi": "रावण का नाना। उसने राक्षस कुल को फिर उठाने के लिए अपनी पुत्री कैकसी को विश्रवा के पास भेजा, और रावण को लंका वापस लेने के लिए प्रेरित किया।"
+   },
+   "story": {
+    "en": "Coming up from the underworld, Sumali saw Kubera flying in splendour to visit his father and resolved that his own grandsons should match him. When Ravana had won Brahma's boons, Sumali came up with his counsellors and told him Lanka was rightly theirs. He later fell fighting the gods when Ravana attacked Indra's heaven, slain by the Vasu Savitra.",
+    "hi": "पाताल से निकलकर सुमाली ने कुबेर को वैभव के साथ पिता से मिलने जाते देखा और ठाना कि उसके अपने नाती भी वैसे ही होंगे। जब रावण को ब्रह्मा से वर मिल गए, तब सुमाली अपने मन्त्रियों के साथ आया और कहा कि लंका उन्हीं की है। बाद में जब रावण ने इन्द्र के स्वर्ग पर चढ़ाई की, तब देवताओं से लड़ते हुए वसु सावित्र के हाथों वह मारा गया।"
+   },
+   "note": {
+    "en": "All of this is told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "यह सब उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ११ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXIII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३३ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "malyavan",
+   "en": "Malyavan",
+   "hi": "माल्यवान्",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "An aged rakshasa, eldest son of Sukesha and brother of Sumali. The Yuddha Kanda calls him Ravana's maternal grandfather and praises his wisdom in council.",
+    "hi": "एक वृद्ध राक्षस, सुकेश का ज्येष्ठ पुत्र और सुमाली का भाई। युद्धकाण्ड उसे रावण का नाना कहता है और मन्त्रणा में उसकी बुद्धि की प्रशंसा करता है।"
+   },
+   "role": {
+    "en": "When Rama's army reached Lanka he urged Ravana to make peace and return Sita.",
+    "hi": "जब राम की सेना लंका पहुँची, तब उसने रावण को सन्धि करने और सीता लौटाने की सलाह दी।"
+   },
+   "story": {
+    "en": "Hearing the drums of the vanara army, Ravana called his council. Malyavan told him that a king facing a stronger enemy should seek peace, that the gods stand with justice and the rakshasas with its opposite, and that the omens foretold ruin. Ravana replied in anger that he would not bow to a banished man helped by monkeys.",
+    "hi": "वानर सेना के नगाड़े सुनकर रावण ने सभा बुलाई। माल्यवान् ने कहा कि अधिक बलवान शत्रु के सामने राजा को सन्धि करनी चाहिए, कि देवता धर्म के साथ हैं और राक्षस अधर्म के साथ, और अपशकुन विनाश बता रहे हैं। रावण ने क्रोध से उत्तर दिया कि वह वानरों की सहायता लेने वाले एक निर्वासित मनुष्य के आगे नहीं झुकेगा।"
+   },
+   "note": {
+    "en": "By the Uttara Kanda's family tree, Sumali is Ravana's mother's father, so Malyavan would be her uncle; the Yuddha Kanda simply calls him Ravana's maternal grandfather.",
+    "hi": "उत्तरकाण्ड की वंशावली में सुमाली रावण का नाना है, इसलिए माल्यवान् कैकसी का चाचा ठहरता है; युद्धकाण्ड उसे सीधे रावण का नाना कहता है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "kaikasi",
+   "en": "Kaikasi",
+   "hi": "कैकसी",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasi, daughter of Sumali and his wife Ketumati, and sister of Prahasta.",
+    "hi": "एक राक्षसी, सुमाली और उसकी पत्नी केतुमती की पुत्री, और प्रहस्त की बहन।"
+   },
+   "role": {
+    "en": "Mother of Ravana, Kumbhakarna, Shurpanakha and Vibhishana by the sage Vishrava. In the war she too begged Ravana to set Sita free.",
+    "hi": "ऋषि विश्रवा से रावण, कुम्भकर्ण, शूर्पणखा और विभीषण की माता। युद्ध के समय उसने भी रावण से सीता को छोड़ देने की विनती की।"
+   },
+   "story": {
+    "en": "Her father sent her to Vishrava so that she might bear sons as mighty as Kubera. Years later, seeing Kubera fly past in Pushpaka, she pointed him out to Ravana and urged him to become his equal. Ravana vowed to match or surpass his brother, and began the austerities that won him Brahma's boon.",
+    "hi": "उसके पिता ने उसे विश्रवा के पास भेजा ताकि उसके पुत्र कुबेर जैसे बलशाली हों। वर्षों बाद कुबेर को पुष्पक में उड़ते देखकर उसने रावण को दिखाया और उससे कहा कि वह भी उसके समान बने। रावण ने भाई के बराबर या उससे बढ़कर होने का प्रण लिया और वह तप आरम्भ किया जिससे उसे ब्रह्मा का वर मिला।"
+   },
+   "note": {
+    "en": "Her family and the story of her sons' birth are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem. In the Yuddha Kanda Sarama reports that Ravana's mother pleaded for Sita.",
+    "hi": "उसका परिवार और पुत्रों के जन्म की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं। युद्धकाण्ड में सरमा बताती है कि रावण की माता ने सीता के लिए विनती की।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "prahasta",
+   "en": "Prahasta",
+   "hi": "प्रहस्त",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Son of Sumali and Ketumati and brother of Kaikasi, so Ravana's maternal uncle. He was Ravana's counsellor and the commander of his army.",
+    "hi": "सुमाली और केतुमती का पुत्र और कैकसी का भाई, अर्थात् रावण का मामा। वह रावण का मन्त्री और उसकी सेना का सेनापति था।"
+   },
+   "role": {
+    "en": "He persuaded Ravana to take Lanka from Kubera and carried the demand himself. In the war he led Lanka's army out and was killed by the vanara Nila.",
+    "hi": "उसी ने रावण को कुबेर से लंका लेने के लिए मनाया और स्वयं यह माँग लेकर गया। युद्ध में वह लंका की सेना लेकर निकला और वानर नील के हाथों मारा गया।"
+   },
+   "story": {
+    "en": "When Ravana said Kubera was his elder and should not be opposed, Prahasta answered that heroes know no brotherhood, citing the old war of the sons of Aditi and Diti. Ravana agreed and sent him as envoy, and Kubera gave up the city. Years later Prahasta fought Nila on foot after Nila broke his bow, and Nila crushed him with a tree.",
+    "hi": "जब रावण ने कहा कि कुबेर बड़े भाई हैं और उनका विरोध उचित नहीं, तब प्रहस्त ने उत्तर दिया कि वीरों में भाईचारा नहीं होता, और अदिति तथा दिति के पुत्रों के पुराने युद्ध का उदाहरण दिया। रावण मान गया और उसे दूत बनाकर भेजा, और कुबेर ने नगर छोड़ दिया। वर्षों बाद नील ने उसका धनुष तोड़ दिया, दोनों पैदल लड़े और नील ने उसे एक वृक्ष से कुचल दिया।"
+   },
+   "note": {
+    "en": "His family and the Lanka embassy are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem. Griffith does not translate the canto of his death but summarizes it in a note.",
+    "hi": "उसका परिवार और लंका के लिए दूत बनने की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं। ग्रिफ़िथ ने उसकी मृत्यु वाले सर्ग का अनुवाद नहीं किया, केवल टिप्पणी में सारांश दिया है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ११ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LVIII, as summarized in Griffith's note after his Canto LIV",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५८ (ग्रिफ़िथ का सारांश, खण्ड ५४ के बाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "ravana",
+   "en": "Ravana",
+   "hi": "रावण",
+   "aka": {
+    "en": "Dashagriva, Dashanana",
+    "hi": "दशग्रीव, दशानन"
+   },
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "King of the rakshasas of Lanka, the ten-headed eldest son of the sage Vishrava and the rakshasi Kaikasi. Brahma's boon made him safe from gods, demons and spirits; he did not ask for safety from men.",
+    "hi": "लंका के राक्षसों का राजा, ऋषि विश्रवा और राक्षसी कैकसी का दस सिर वाला ज्येष्ठ पुत्र। ब्रह्मा के वर से वह देवताओं, दानवों और अन्य प्राणियों से सुरक्षित था; मनुष्यों से रक्षा उसने माँगी ही नहीं।"
+   },
+   "role": {
+    "en": "He carried Sita off from Panchavati and held her in Lanka, which brought Rama and Sugriva's army to war against him. Rama killed him with an arrow made by Brahma that Agastya had given him.",
+    "hi": "उसने पंचवटी से सीता का हरण कर उन्हें लंका में रखा, जिससे राम और सुग्रीव की सेना उससे युद्ध करने आई। राम ने ब्रह्मा के बनाए उस बाण से उसका वध किया जो उन्हें अगस्त्य से मिला था।"
+   },
+   "story": {
+    "en": "After taking the car Pushpaka from Kubera, Ravana found that it would not fly over a mountain where Shiva was staying. He laughed at Shiva's attendant Nandi, who cursed that vanaras would destroy his race, and then tried to lift the mountain. Shiva pressed it down with one toe and trapped his arms. Ravana's cry of pain gave him his name, and Shiva later gave him the sword Chandrahasa.",
+    "hi": "कुबेर से पुष्पक विमान छीनने के बाद रावण ने देखा कि विमान उस पर्वत के ऊपर नहीं उड़ रहा जहाँ शिव विराजमान थे। उसने शिव के गण नन्दी का उपहास किया, तो नन्दी ने शाप दिया कि वानर उसके कुल का नाश करेंगे। फिर उसने पर्वत उठाना चाहा। शिव ने पैर के एक अँगूठे से पर्वत दबाया और उसकी भुजाएँ दब गईं। पीड़ा से निकली उसकी चीख से उसका नाम रावण पड़ा, और बाद में शिव ने उसे चन्द्रहास खड्ग दिया।"
+   },
+   "note": {
+    "en": "His birth, his brothers' boons, the taking of Lanka from Kubera and the story of the mountain are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem. The Bala Kanda itself names Vishrava as his father, Kubera as his brother, and tells of Brahma's boon.",
+    "hi": "उसका जन्म, भाइयों के वरदान, कुबेर से लंका लेना और पर्वत वाली कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं। बालकाण्ड में भी विश्रवा को उसका पिता, कुबेर को उसका भाई कहा गया है और ब्रह्मा के वर की बात है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry016.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XLIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ४९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CX (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ११० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section X (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XV (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XVI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १६ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "kumbhakarna",
+   "en": "Kumbhakarna",
+   "hi": "कुम्भकर्ण",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Second son of Vishrava and Kaikasi, a rakshasa of enormous size and appetite. When Brahma offered him a boon, the goddess Saraswati, at the gods' request, turned his words so that he asked for long sleep.",
+    "hi": "विश्रवा और कैकसी का दूसरा पुत्र, विशाल शरीर और भारी भूख वाला राक्षस। जब ब्रह्मा ने उसे वर देना चाहा, तब देवताओं के कहने पर सरस्वती ने उसकी वाणी फेर दी और उसने लम्बी नींद माँग ली।"
+   },
+   "role": {
+    "en": "Woken in the middle of the war, he told Ravana he had been wrong not to return Sita, yet went out to fight for him. Rama killed him in battle.",
+    "hi": "युद्ध के बीच जगाए जाने पर उसने रावण से कहा कि सीता को न लौटाना भूल थी, फिर भी वह उसके लिए लड़ने निकला। राम ने युद्ध में उसका वध किया।"
+   },
+   "story": {
+    "en": "Ravana's men could hardly wake him: they blew conches, beat drums, struck him with clubs and drove elephants over him. Once awake and fed, he blamed Ravana for ignoring Vibhishana's advice. Ravana asked him to set things right instead of finding fault, and Kumbhakarna agreed. He scattered the vanara army until Rama cut off his head with an arrow, and the head crashed down on Lanka's gate and wall.",
+    "hi": "रावण के सेवक उसे बड़ी कठिनाई से जगा पाए: उन्होंने शंख फूँके, नगाड़े बजाए, गदाओं से मारा और उस पर हाथी चलाए। जागकर भोजन करने के बाद उसने विभीषण की सलाह न मानने के लिए रावण को दोष दिया। रावण ने कहा कि दोष गिनाने के बजाय बात सँभालो, और कुम्भकर्ण मान गया। उसने वानर सेना को तितर-बितर कर दिया, तब राम ने बाण से उसका सिर काट दिया और वह सिर लंका के द्वार और परकोटे पर जा गिरा।"
+   },
+   "note": {
+    "en": "His boon and his long sleep are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "उसका वरदान और लम्बी नींद की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section X (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XIII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १३ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LX (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ६० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ६३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ६७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "vibhishana",
+   "en": "Vibhishana",
+   "hi": "विभीषण",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Youngest son of Vishrava and Kaikasi, devoted to dharma and the study of the Vedas. When Brahma offered him a boon, he asked that his mind stay fixed on righteousness even in danger.",
+    "hi": "विश्रवा और कैकसी का सबसे छोटा पुत्र, जो धर्म और वेदों के अध्ययन में लगा रहता था। ब्रह्मा ने वर देना चाहा तो उसने माँगा कि संकट में भी उसका मन धर्म पर टिका रहे।"
+   },
+   "role": {
+    "en": "He urged Ravana to return Sita and to spare Hanuman as an envoy. Rejected, he went over to Rama, guided him through the war, and was crowned king of Lanka after Ravana's death.",
+    "hi": "उसने रावण से सीता को लौटाने और दूत हनुमान को न मारने को कहा। ठुकराए जाने पर वह राम के पास चला गया, युद्ध में उनका मार्गदर्शन किया और रावण की मृत्यु के बाद लंका का राजा बना।"
+   },
+   "story": {
+    "en": "When Ravana answered his counsel with insults before the court, Vibhishana rose into the air with four companions and crossed to Rama's camp. Sugriva suspected a trick, but Rama received him. After hearing Vibhishana's account of Lanka's strength, Rama promised him Ravana's throne and had Lakshmana anoint him with sea water there on the shore.",
+    "hi": "जब रावण ने भरी सभा में उसकी सलाह का उत्तर अपमान से दिया, तब विभीषण चार साथियों के साथ आकाश में उठा और राम के शिविर पहुँचा। सुग्रीव को छल का सन्देह हुआ, पर राम ने उसे अपनाया। विभीषण से लंका की शक्ति का विवरण सुनकर राम ने उसे रावण का सिंहासन देने का वचन दिया और लक्ष्मण से वहीं तट पर समुद्र के जल से उसका अभिषेक कराया।"
+   },
+   "note": {
+    "en": "His boon is told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem; that book also says Brahma made him immortal and that he married Sarama, daughter of the gandharva king Shailusha.",
+    "hi": "उसका वरदान उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं; वहीं यह भी है कि ब्रह्मा ने उसे अमरता दी और उसका विवाह गन्धर्वराज शैलूष की पुत्री सरमा से हुआ।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section X (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto LII (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ५२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ११४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "shurpanakha",
+   "en": "Shurpanakha",
+   "hi": "शूर्पणखा",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Daughter of Vishrava and Kaikasi and sister of Ravana. The Uttara Kanda says Ravana married her to the danava Vidyujjihva and later killed him in battle without, he said, recognising him.",
+    "hi": "विश्रवा और कैकसी की पुत्री और रावण की बहन। उत्तरकाण्ड के अनुसार रावण ने उसका विवाह दानव विद्युज्जिह्व से किया और बाद में युद्ध में उसे मार डाला, यह कहकर कि उसने उसे पहचाना नहीं।"
+   },
+   "role": {
+    "en": "Her humiliation at Panchavati set events moving: she roused Khara against Rama and then urged Ravana to carry off Sita.",
+    "hi": "पंचवटी में उसका अपमान आगे की घटनाओं का कारण बना: उसने खर को राम के विरुद्ध उकसाया और फिर रावण को सीता हरण के लिए प्रेरित किया।"
+   },
+   "story": {
+    "en": "She saw Rama at Panchavati, wanted him as her husband and offered to eat Sita. Rama sent her to Lakshmana in jest, and Lakshmana sent her back. When she rushed at Sita, Rama told Lakshmana to mark her, and Lakshmana cut off her nose and ears. She went to Khara for revenge, and when his army fell she went to Ravana and praised Sita's beauty to him.",
+    "hi": "उसने पंचवटी में राम को देखा, उन्हें पति बनाना चाहा और सीता को खा जाने की बात कही। राम ने हँसी में उसे लक्ष्मण के पास भेजा, और लक्ष्मण ने उसे वापस भेज दिया। जब वह सीता पर झपटी, तब राम के कहने पर लक्ष्मण ने उसके नाक और कान काट दिए। वह बदला लेने खर के पास गई, और उसकी सेना के नष्ट होने पर रावण के पास जाकर उसके सामने सीता के सौन्दर्य की प्रशंसा की।"
+   },
+   "note": {
+    "en": "In the Aranya Kanda she names Khara and Dushana among her brothers; the Uttara Kanda calls Khara her cousin.",
+    "hi": "अरण्यकाण्ड में वह खर और दूषण को अपने भाइयों में गिनाती है; उत्तरकाण्ड खर को उसका मौसेरा या चचेरा भाई कहता है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ३४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "indrajit",
+   "en": "Indrajit",
+   "hi": "इन्द्रजित्",
+   "aka": {
+    "en": "Meghanada",
+    "hi": "मेघनाद"
+   },
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Son of Ravana and Mandodari. He roared like thunder at birth and was named Meghanada; after he defeated and captured Indra, Brahma named him Indrajit, conqueror of Indra.",
+    "hi": "रावण और मन्दोदरी का पुत्र। जन्म के समय वह मेघ-गर्जन जैसा रोया, इसलिए उसका नाम मेघनाद पड़ा; इन्द्र को हराकर बन्दी बनाने पर ब्रह्मा ने उसे इन्द्रजित्, अर्थात् इन्द्र को जीतने वाला, नाम दिया।"
+   },
+   "role": {
+    "en": "Lanka's greatest warrior after Ravana. He bound Hanuman with Brahma's weapon and twice struck down Rama and Lakshmana, but Lakshmana killed him in the end.",
+    "hi": "रावण के बाद लंका का सबसे बड़ा योद्धा। उसने ब्रह्मा के अस्त्र से हनुमान को बाँधा और दो बार राम-लक्ष्मण को रणभूमि में गिरा दिया, पर अन्त में लक्ष्मण ने उसका वध किया।"
+   },
+   "story": {
+    "en": "Fighting unseen from the sky, Indrajit bound Rama and Lakshmana with arrows like serpents and left them lying as if dead. Ravana had Sita flown over the field to see them. Garuda came and freed the brothers. Later Indrajit struck down the army with Brahma's weapon, Hanuman brought a Himalayan peak of healing herbs, and in a final fight Indrajit fell to Lakshmana.",
+    "hi": "आकाश में अदृश्य रहकर लड़ते हुए इन्द्रजित् ने राम और लक्ष्मण को सर्प जैसे बाणों से बाँध दिया और वे मृत से पड़े रहे। रावण ने सीता को विमान में बिठाकर रणभूमि के ऊपर से उन्हें दिखवाया। गरुड़ ने आकर दोनों भाइयों को मुक्त किया। बाद में इन्द्रजित् ने ब्रह्मास्त्र से सेना को गिरा दिया, हनुमान जड़ी-बूटियों वाला हिमालय का शिखर उठा लाए, और अन्तिम युद्ध में इन्द्रजित् लक्ष्मण के हाथों मारा गया।"
+   },
+   "note": {
+    "en": "His birth, his victory over Indra and his boon are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem. By that boon a chariot would rise from his fire offering, and he would be safe on it only if the offering was complete. Griffith summarizes the cantos of his death in a note.",
+    "hi": "उसका जन्म, इन्द्र पर विजय और वरदान उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं। उस वर के अनुसार उसकी अग्नि-आहुति से एक रथ प्रकट होता, और आहुति पूरी होने पर ही वह उस रथ पर सुरक्षित रहता। ग्रिफ़िथ ने उसकी मृत्यु वाले सर्गों का सारांश टिप्पणी में दिया है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXV (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३५ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XLVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ४८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto L (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Cantos LXXVI-XCII, as summarized in Griffith's note in his Canto LXXV",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७६ से ९२ (ग्रिफ़िथ का सारांश, खण्ड ७५ में)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XCIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ९३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "mandodari",
+   "en": "Mandodari",
+   "hi": "मन्दोदरी",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "lanka",
+   "bg": {
+    "en": "Chief queen of Ravana, daughter of the danava Maya and the apsara Hema, and mother of Indrajit.",
+    "hi": "रावण की प्रधान रानी, दानव मय और अप्सरा हेमा की पुत्री, और इन्द्रजित् की माता।"
+   },
+   "role": {
+    "en": "She advised Ravana to make peace after Hanuman burned Lanka. Over his body she said that Rama must have been Vishnu himself.",
+    "hi": "हनुमान के लंका जलाने के बाद उसने रावण को सन्धि की सलाह दी। उसके शव के पास उसने कहा कि राम स्वयं विष्णु ही रहे होंगे।"
+   },
+   "story": {
+    "en": "Searching Ravana's palace by night, Hanuman saw a queen of great beauty asleep at Ravana's side and for a moment took her for Sita. Then he reasoned that Sita would never lie at ease beside another, and searched on. That queen was Mandodari. After the last battle she came to the field, mourned Ravana, and said his desire for another man's wife had brought his death.",
+    "hi": "रात में रावण के महल की खोज करते हुए हनुमान ने रावण के पास सोई एक अत्यन्त सुन्दर रानी को देखा और क्षण भर के लिए उसे सीता समझ बैठे। फिर उन्होंने सोचा कि सीता किसी पराए के पास निश्चिन्त होकर कभी नहीं सोएँगी, और खोज जारी रखी। वह रानी मन्दोदरी थी। अन्तिम युद्ध के बाद वह रणभूमि में आई, रावण के लिए विलाप किया और कहा कि पराई स्त्री की कामना ही उसकी मृत्यु का कारण बनी।"
+   },
+   "note": {
+    "en": "Her parents and marriage are told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "उसके माता-पिता और विवाह की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto X (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry352.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XI (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CXIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ११३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "maya",
+   "en": "Maya",
+   "hi": "मय",
+   "aka": {
+    "en": "Maya Danava, Mayasura",
+    "hi": "मय दानव, मयासुर"
+   },
+   "epic": "both",
+   "kind": "asura",
+   "group": "asura",
+   "bg": {
+    "en": "A danava, called a son of Diti, and the chief builder of the danavas. He married the apsara Hema and was father of Mandodari, Mayavi and Dundubhi.",
+    "hi": "एक दानव, जिसे दिति का पुत्र कहा गया है, और दानवों का प्रधान शिल्पी। उसका विवाह अप्सरा हेमा से हुआ और वह मन्दोदरी, मायावी और दुन्दुभि का पिता था।"
+   },
+   "role": {
+    "en": "He gave his daughter Mandodari to Ravana with a spear that later struck down Lakshmana. In the Mahabharata, saved by Arjuna from the Khandava fire, he built the assembly hall of the Pandavas.",
+    "hi": "उसने अपनी पुत्री मन्दोदरी का विवाह रावण से किया और साथ में एक शक्ति दी जिससे बाद में लक्ष्मण गिरे। महाभारत में खाण्डव वन की आग से अर्जुन द्वारा बचाए जाने पर उसने पाण्डवों की सभा बनाई।"
+   },
+   "story": {
+    "en": "Ravana met Maya in a forest while hunting. Maya told him the gods had given him the apsara Hema, that she had been away for years on their business, and that he was looking for a husband for their daughter. Learning that Ravana was the son of the sage Vishrava, of Pulastya's line, he gave him Mandodari, and Ravana married her before a fire.",
+    "hi": "शिकार करते हुए रावण वन में मय से मिला। मय ने बताया कि देवताओं ने उसे अप्सरा हेमा दी थी, कि वह वर्षों से देवताओं के काम से बाहर है, और वह अपनी पुत्री के लिए वर खोज रहा है। यह जानकर कि रावण पुलस्त्य के वंश के ऋषि विश्रवा का पुत्र है, उसने मन्दोदरी उसे सौंप दी, और रावण ने अग्नि के सामने उससे विवाह किया।"
+   },
+   "note": {
+    "en": "The Kishkindha Kanda tells it differently: Maya built a golden grove under a boon from Brahma and was struck down by Indra's thunderbolt for his love of Hema. The marriage story is told in the Uttara Kanda, which scholars hold to be a later addition to Valmiki's poem.",
+    "hi": "किष्किन्धाकाण्ड में कथा भिन्न है: मय ने ब्रह्मा के वर से एक स्वर्णिम वन बनाया और हेमा से प्रेम के कारण इन्द्र के वज्र से मारा गया। विवाह की कथा उत्तरकाण्ड में है, जिसे विद्वान वाल्मीकि के काव्य में बाद में जोड़ा गया भाग मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CI (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड १ (गांगुली)",
+     "url": "https://archive.sacred-texts.com/hin/m02/m02001.htm"
+    }
+   ]
+  },
+  {
+   "id": "hema",
+   "en": "Hema",
+   "hi": "हेमा",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "asura",
+   "bg": {
+    "en": "An apsara whom, by Maya's account, the gods gave to the danava Maya as his wife.",
+    "hi": "एक अप्सरा, जिसे मय के कथन के अनुसार देवताओं ने दानव मय को पत्नी के रूप में दिया था।"
+   },
+   "role": {
+    "en": "Mother of Mandodari, and so Indrajit's grandmother. The Uttara Kanda also names Mayavi and Dundubhi as Maya's sons by her.",
+    "hi": "मन्दोदरी की माता, अर्थात् इन्द्रजित् की नानी। उत्तरकाण्ड मायावी और दुन्दुभि को भी उससे उत्पन्न मय के पुत्र बताता है।"
+   },
+   "story": {
+    "en": "In the Kishkindha Kanda the ascetic Svayamprabha tells the vanaras that Maya built a golden grove inside a cave, that Indra struck him down for loving Hema, and that Brahma then gave the grove to Hema. Svayamprabha guarded it on her behalf.",
+    "hi": "किष्किन्धाकाण्ड में तपस्विनी स्वयंप्रभा वानरों को बताती है कि मय ने एक गुफा के भीतर स्वर्णिम वन बनाया, कि हेमा से प्रेम के कारण इन्द्र ने उसे मार गिराया, और फिर ब्रह्मा ने वह वन हेमा को दे दिया। स्वयंप्रभा उसी की ओर से उसकी रखवाली करती थी।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "sarama",
+   "en": "Sarama",
+   "hi": "सरमा",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasi of Lanka, one of the women who took turns guarding Sita, who felt for her and became her friend.",
+    "hi": "लंका की एक राक्षसी, सीता की बारी-बारी से रखवाली करने वाली स्त्रियों में से एक, जिसे सीता पर दया आई और जो उनकी सखी बन गई।"
+   },
+   "role": {
+    "en": "She comforted Sita when Ravana tried to break her with a false head of Rama, and listened in on Ravana's council for her.",
+    "hi": "जब रावण ने राम के नकली सिर से सीता को तोड़ना चाहा, तब उसने सीता को ढाढ़स दिया, और उनके लिए रावण की सभा की बातें छिपकर सुनीं।"
+   },
+   "story": {
+    "en": "Ravana showed Sita a head made by magic to look like Rama's and told her Rama was dead. When he had gone, Sarama told Sita it was a trick and that Rama's army had crossed the sea. At Sita's request she went secretly to Ravana's council and came back to report that, though his mother and the elders had pleaded, Ravana would not let Sita go.",
+    "hi": "रावण ने सीता को माया से बना राम जैसा सिर दिखाकर कहा कि राम मारे गए। उसके जाने पर सरमा ने सीता को बताया कि यह छल है और राम की सेना समुद्र पार कर चुकी है। सीता के कहने पर वह छिपकर रावण की सभा में गई और लौटकर बताया कि माता और बड़े-बूढ़ों की विनती के बाद भी रावण सीता को नहीं छोड़ेगा।"
+   },
+   "note": {
+    "en": "The Uttara Kanda says Vibhishana married Sarama, daughter of the gandharva king Shailusha, born by lake Manasa. The Yuddha Kanda calls Sita's friend a rakshasi and does not call her his wife, so whether they are the same person is not stated.",
+    "hi": "उत्तरकाण्ड कहता है कि विभीषण का विवाह मानसरोवर के तट पर जन्मी, गन्धर्वराज शैलूष की पुत्री सरमा से हुआ। युद्धकाण्ड सीता की सखी को राक्षसी कहता है और उसे विभीषण की पत्नी नहीं कहता, इसलिए दोनों एक ही हैं या नहीं, यह स्पष्ट नहीं है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "trijata",
+   "en": "Trijata",
+   "hi": "त्रिजटा",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "An old rakshasi among Sita's guards in the Ashoka grove.",
+    "hi": "अशोक वाटिका में सीता की रखवाली करने वाली एक वृद्ध राक्षसी।"
+   },
+   "role": {
+    "en": "She stood up for Sita against the other guards, and later, on the battlefield, assured her that Rama and Lakshmana were alive.",
+    "hi": "उसने दूसरी रक्षिकाओं के सामने सीता का पक्ष लिया, और बाद में रणभूमि के ऊपर उन्हें भरोसा दिलाया कि राम और लक्ष्मण जीवित हैं।"
+   },
+   "story": {
+    "en": "When the guards threatened Sita, Trijata told them of a dream: Rama and Lakshmana in white on a chariot in the sky, Sita reunited with Rama, Ravana shaven and smeared with oil being carried south, and Lanka sinking into the sea. She told them to stop tormenting Sita and ask her forgiveness. Later, when Sita saw the brothers lying bound by Indrajit's arrows, Trijata pointed out that the vanaras' faces did not look like those of an army that had lost its leader.",
+    "hi": "जब रक्षिकाएँ सीता को धमका रही थीं, तब त्रिजटा ने उन्हें अपना स्वप्न सुनाया: आकाश में रथ पर श्वेत वस्त्रों में राम और लक्ष्मण, राम से मिली सीता, मुँड़ा हुआ और तेल से सना रावण दक्षिण की ओर ले जाया जाता हुआ, और समुद्र में डूबती लंका। उसने कहा कि सीता को सताना छोड़ो और उनसे क्षमा माँगो। बाद में जब सीता ने इन्द्रजित् के बाणों से बँधे दोनों भाइयों को पड़ा देखा, तब त्रिजटा ने कहा कि वानरों के चेहरे ऐसी सेना जैसे नहीं लगते जिसका नायक मारा गया हो।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XXVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "tataka",
+   "en": "Tataka",
+   "hi": "ताटका",
+   "aka": {
+    "en": "Tadaka",
+    "hi": "ताड़का"
+   },
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Daughter of the yaksha Suketu, born through Brahma's favour with the strength of a thousand elephants. She married Sunda and bore Maricha.",
+    "hi": "यक्ष सुकेतु की पुत्री, जो ब्रह्मा की कृपा से हज़ार हाथियों के बल के साथ जन्मी। उसका विवाह सुन्द से हुआ और उसने मारीच को जन्म दिया।"
+   },
+   "role": {
+    "en": "The first enemy Rama killed, at Vishvamitra's command, which freed the forest she had laid waste.",
+    "hi": "राम द्वारा मारी गई पहली शत्रु, विश्वामित्र के आदेश पर, जिससे उसके उजाड़े वन को मुक्ति मिली।"
+   },
+   "story": {
+    "en": "After Sunda died, Tataka and her son attacked the sage Agastya, who cursed them to become man-eating rakshasas. She then laid waste the land around Agastya's old home. Vishvamitra told Rama that a prince must protect his people and ordered him to kill her. Rama at first meant only to disable her, but when she kept attacking with showers of stones and magic, he killed her with an arrow.",
+    "hi": "सुन्द की मृत्यु के बाद ताटका और उसके पुत्र ने ऋषि अगस्त्य पर आक्रमण किया, और अगस्त्य ने उन्हें मनुष्य-भक्षी राक्षस होने का शाप दिया। फिर उसने अगस्त्य के पुराने निवास के आसपास के प्रदेश को उजाड़ दिया। विश्वामित्र ने राम से कहा कि राजकुमार का धर्म प्रजा की रक्षा है और उसे मारने का आदेश दिया। राम पहले उसे केवल अशक्त करना चाहते थे, पर जब वह पत्थरों की वर्षा और माया से आक्रमण करती रही, तब उन्होंने बाण से उसका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry028.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry030.htm"
+    }
+   ]
+  },
+  {
+   "id": "maricha",
+   "en": "Maricha",
+   "hi": "मारीच",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "Son of the yakshi Tataka and Sunda. He and his mother were turned into rakshasas by the sage Agastya's curse.",
+    "hi": "यक्षिणी ताटका और सुन्द का पुत्र। ऋषि अगस्त्य के शाप से वह और उसकी माता राक्षस बन गए।"
+   },
+   "role": {
+    "en": "Ravana's unwilling helper: he took the form of a golden deer to draw Rama away from Sita, and died by Rama's arrow.",
+    "hi": "रावण का अनिच्छुक सहायक: उसने सोने के हिरण का रूप लेकर राम को सीता से दूर खींचा, और राम के बाण से मारा गया।"
+   },
+   "story": {
+    "en": "Long before, Maricha had attacked Vishvamitra's sacrifice, and the boy Rama's arrow had hurled him a hundred leagues into the sea without killing him. Remembering this, he warned Ravana not to fight Rama, but Ravana would not listen. As a golden deer he led Rama deep into the forest. Struck by Rama's arrow, he cried out 'Sita, Lakshmana' in Rama's voice before he died.",
+    "hi": "बहुत पहले मारीच ने विश्वामित्र के यज्ञ पर आक्रमण किया था, और बालक राम के बाण ने उसे मारे बिना सौ योजन दूर समुद्र में फेंक दिया था। यह याद करके उसने रावण को राम से न लड़ने की चेतावनी दी, पर रावण ने नहीं सुना। सोने का हिरण बनकर वह राम को घने वन में दूर तक ले गया। राम का बाण लगने पर उसने मरने से पहले राम के स्वर में पुकारा, 'हे सीता, हे लक्ष्मण'।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry028.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड ३२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry034.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXXVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ३८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XLIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ४४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "subahu",
+   "en": "Subahu",
+   "hi": "सुबाहु",
+   "aka": {
+    "en": "Suvahu",
+    "hi": "सुवाहु"
+   },
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasa who, with Maricha, was sent by Ravana to spoil the sacrifices of the sages.",
+    "hi": "एक राक्षस, जिसे मारीच के साथ रावण ने ऋषियों के यज्ञ भंग करने भेजा था।"
+   },
+   "role": {
+    "en": "He was killed by Rama while Rama guarded Vishvamitra's sacrifice.",
+    "hi": "विश्वामित्र के यज्ञ की रक्षा करते हुए राम ने उसका वध किया।"
+   },
+   "story": {
+    "en": "On the sixth day of Vishvamitra's sacrifice, Maricha and Subahu came through the sky with their followers, raining blood on the altar. Rama hurled Maricha into the sea with one arrow, struck Subahu in the chest with a fiery weapon and killed him, then struck down the rest with the weapon of the Wind god.",
+    "hi": "विश्वामित्र के यज्ञ के छठे दिन मारीच और सुबाहु अपने साथियों के साथ आकाश से आए और वेदी पर रक्त बरसाने लगे। राम ने एक बाण से मारीच को समुद्र में फेंक दिया, अग्नि-अस्त्र से सुबाहु की छाती भेदकर उसे मार डाला, और फिर वायु के अस्त्र से बाकी राक्षसों को भी गिरा दिया।"
+   },
+   "note": {
+    "en": "In the Bala Kanda, Dasharatha speaks of Maricha and Subahu together as sons of Sunda and Upasunda.",
+    "hi": "बालकाण्ड में दशरथ मारीच और सुबाहु को साथ-साथ सुन्द और उपसुन्द के पुत्र कहते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड ३२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry034.htm"
+    }
+   ]
+  },
+  {
+   "id": "khara",
+   "en": "Khara",
+   "hi": "खर",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasa lord whom Ravana set over Janasthana in the Dandaka forest with fourteen thousand rakshasas, with Dushana as his general.",
+    "hi": "एक राक्षस सरदार, जिसे रावण ने चौदह हज़ार राक्षसों के साथ दण्डक वन के जनस्थान का स्वामी बनाया, और दूषण को उसका सेनापति।"
+   },
+   "role": {
+    "en": "He led the first great battle against Rama, at Janasthana, and fell there with his whole army.",
+    "hi": "उसने जनस्थान में राम के विरुद्ध पहला बड़ा युद्ध किया और वहीं अपनी पूरी सेना के साथ मारा गया।"
+   },
+   "story": {
+    "en": "When Shurpanakha came to him maimed, Khara first sent fourteen rakshasas, and Rama killed them. Then he marched out with his whole army and his commanders Dushana and Trishiras. Rama sent Lakshmana and Sita to shelter in a mountain cave and faced the army alone. He destroyed it, and when Khara attacked him with a club and then an uprooted tree, Rama killed him with a blazing arrow.",
+    "hi": "जब शूर्पणखा कटी-फटी दशा में उसके पास आई, तब खर ने पहले चौदह राक्षस भेजे, और राम ने उन्हें मार डाला। फिर वह पूरी सेना और अपने सेनापतियों दूषण और त्रिशिरा के साथ निकला। राम ने लक्ष्मण और सीता को पर्वत की गुफा में भेज दिया और अकेले सेना का सामना किया। उन्होंने सेना नष्ट कर दी, और जब खर ने गदा से और फिर उखाड़े हुए वृक्ष से आक्रमण किया, तब राम ने एक दहकते बाण से उसका वध किया।"
+   },
+   "note": {
+    "en": "Shurpanakha calls him her brother in the Aranya Kanda; the Uttara Kanda calls him her cousin and tells how Ravana gave him the Dandaka command.",
+    "hi": "अरण्यकाण्ड में शूर्पणखा उसे अपना भाई कहती है; उत्तरकाण्ड उसे शूर्पणखा का मौसेरा या चचेरा भाई कहता है और बताता है कि रावण ने उसे दण्डक का अधिकार कैसे दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XX (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXX (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ३० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "dushana",
+   "en": "Dushana",
+   "hi": "दूषण",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasa commander, Khara's general in the Dandaka forest. Shurpanakha names him with Khara among her brothers.",
+    "hi": "एक राक्षस सेनापति, दण्डक वन में खर का सेनानायक। शूर्पणखा उसे खर के साथ अपने भाइयों में गिनाती है।"
+   },
+   "role": {
+    "en": "He led the rakshasa army against Rama at Janasthana and was killed in that battle.",
+    "hi": "उसने जनस्थान में राम के विरुद्ध राक्षस सेना का नेतृत्व किया और उसी युद्ध में मारा गया।"
+   },
+   "story": {
+    "en": "Dushana rode against Rama at the head of five thousand rakshasas. Rama split his bow, killed his four horses and his charioteer, and wounded him with three arrows. When Dushana rushed at him on foot with a huge spiked mace, Rama cut off both his arms and he fell.",
+    "hi": "दूषण पाँच हज़ार राक्षसों के आगे राम पर चढ़ आया। राम ने उसका धनुष काट दिया, उसके चारों घोड़ों और सारथी को मार डाला, और तीन बाणों से उसे घायल किया। जब दूषण कीलों वाली भारी गदा लेकर पैदल उन पर झपटा, तब राम ने उसकी दोनों भुजाएँ काट दीं और वह गिर पड़ा।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "trishiras",
+   "en": "Trishiras",
+   "hi": "त्रिशिरा",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A three-headed rakshasa, one of Khara's commanders at Janasthana.",
+    "hi": "तीन सिर वाला एक राक्षस, जनस्थान में खर के सेनापतियों में से एक।"
+   },
+   "role": {
+    "en": "He asked to face Rama before Khara did, and was killed by him.",
+    "hi": "उसने खर से पहले राम से लड़ने की अनुमति माँगी, और राम के हाथों मारा गया।"
+   },
+   "story": {
+    "en": "Trishiras stopped Khara's chariot and asked to fight Rama first. He shot at Rama, but Rama said his arrows felt like the touch of flowers. Rama killed his horses and charioteer, struck him in the chest, and cut off his three heads with three arrows.",
+    "hi": "त्रिशिरा ने खर का रथ रोककर पहले स्वयं राम से लड़ने की अनुमति माँगी। उसने राम पर बाण चलाए, पर राम ने कहा कि उसके बाण फूलों के स्पर्श जैसे लगे। राम ने उसके घोड़ों और सारथी को मारा, उसकी छाती पर प्रहार किया और तीन बाणों से उसके तीनों सिर काट दिए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "aksha",
+   "en": "Akshaya Kumara",
+   "hi": "अक्षयकुमार",
+   "aka": {
+    "en": "Aksha, Akshakumara",
+    "hi": "अक्ष, अक्षकुमार"
+   },
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "lanka",
+   "bg": {
+    "en": "A young son of Ravana.",
+    "hi": "रावण का एक युवा पुत्र।"
+   },
+   "role": {
+    "en": "He rode out against Hanuman after Hanuman wrecked the Ashoka grove, and was killed by him.",
+    "hi": "हनुमान के अशोक वाटिका उजाड़ने के बाद वह उनसे लड़ने निकला और उनके हाथों मारा गया।"
+   },
+   "story": {
+    "en": "After Hanuman had wrecked the grove and killed the guards and captains sent against him, Ravana turned to young Aksha. Aksha came out in a jewelled chariot whose horses could fly, and wounded Hanuman with three arrows to the head. Hanuman rose into the air above the chariot and killed him with repeated blows.",
+    "hi": "जब हनुमान ने वाटिका उजाड़ दी और अपने विरुद्ध भेजे गए रक्षकों और सेनानायकों को मार डाला, तब रावण ने युवा अक्ष की ओर देखा। अक्ष रत्नों से जड़े रथ में निकला, जिसके घोड़े आकाश में उड़ सकते थे, और उसने तीन बाणों से हनुमान के सिर को घायल किया। हनुमान रथ के ऊपर आकाश में उठे और बार-बार प्रहार करके उसे मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XLVII (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ४७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry385.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XL (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "atikaya",
+   "en": "Atikaya",
+   "hi": "अतिकाय",
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "lanka",
+   "bg": {
+    "en": "A son of Ravana by his wife Dhanyamalini, huge in size, who relied on a boon from Brahma.",
+    "hi": "रावण की पत्नी धान्यमालिनी से उत्पन्न उसका पुत्र, विशाल शरीर वाला, जिसे ब्रह्मा के वर का भरोसा था।"
+   },
+   "role": {
+    "en": "One of Lanka's champions in the war; Lakshmana killed him.",
+    "hi": "युद्ध में लंका के प्रमुख योद्धाओं में से एक; लक्ष्मण ने उसका वध किया।"
+   },
+   "story": {
+    "en": "Atikaya rode out to avenge his fallen kinsmen. His armour turned every arrow Lakshmana shot. Then the Wind god came and told Lakshmana that only the weapon of Brahma would pierce it, and with that weapon Lakshmana killed him.",
+    "hi": "अतिकाय अपने मारे गए परिजनों का बदला लेने निकला। उसका कवच लक्ष्मण के हर बाण को रोक देता था। तब वायु देव ने आकर लक्ष्मण से कहा कि केवल ब्रह्मास्त्र ही उसे भेद सकेगा, और उसी अस्त्र से लक्ष्मण ने उसका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXI (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "simhika",
+   "en": "Simhika",
+   "hi": "सिंहिका",
+   "epic": "ramayana",
+   "kind": "rakshasa",
+   "group": "lanka",
+   "bg": {
+    "en": "A rakshasi living in the southern sea who could seize creatures by their shadows.",
+    "hi": "दक्षिणी समुद्र में रहने वाली एक राक्षसी, जो प्राणियों को उनकी छाया पकड़कर रोक लेती थी।"
+   },
+   "role": {
+    "en": "One of the dangers Hanuman overcame on his leap to Lanka. Sugriva had warned the search party about her.",
+    "hi": "लंका की छलाँग में हनुमान ने जिन संकटों को पार किया, उनमें से एक। सुग्रीव ने खोजी दल को उसके बारे में पहले ही सावधान किया था।"
+   },
+   "story": {
+    "en": "As Hanuman flew over the sea, Simhika caught hold of his shadow and stopped him in mid-air. He recognised the monster Sugriva had described. When she opened her vast mouth, he made himself small, went inside, tore her apart from within and came out again, and she died.",
+    "hi": "जब हनुमान समुद्र के ऊपर उड़ रहे थे, तब सिंहिका ने उनकी छाया पकड़कर उन्हें बीच आकाश में रोक दिया। उन्होंने पहचान लिया कि यह वही राक्षसी है जिसका वर्णन सुग्रीव ने किया था। जब उसने अपना विशाल मुँह खोला, तब वे छोटे होकर भीतर गए, उसे भीतर से फाड़कर बाहर निकल आए, और वह मर गई।"
+   },
+   "note": {
+    "en": "The Uttara Kanda calls Rahu 'Simhika's son'; it does not say whether this is the same Simhika.",
+    "hi": "उत्तरकाण्ड में राहु को 'सिंहिका का पुत्र' कहा गया है; यह वही सिंहिका है या नहीं, यह नहीं बताया गया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XLI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XL (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "lankini",
+   "en": "Lankini",
+   "hi": "लंकिनी",
+   "aka": {
+    "en": "Lanka, guardian of the city",
+    "hi": "लंका, नगर की रक्षिका"
+   },
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "lanka",
+   "bg": {
+    "en": "The guardian of the city of Lanka, who meets Hanuman at the gate in the form of a fearsome woman. In Valmiki's poem she speaks as Lanka herself.",
+    "hi": "लंका नगर की रक्षिका, जो एक भयानक स्त्री के रूप में द्वार पर हनुमान से मिलती है। वाल्मीकि के काव्य में वह स्वयं लंका के रूप में बोलती है।"
+   },
+   "role": {
+    "en": "Her defeat fulfilled Brahma's warning that the rakshasas' time of fear would come when a vanara overpowered her.",
+    "hi": "उसकी हार से ब्रह्मा की वह चेतावनी पूरी हुई कि जब कोई वानर उसे पराजित करेगा, तब राक्षसों के भय का समय आएगा।"
+   },
+   "story": {
+    "en": "Hanuman met her as he entered Lanka by night. She struck him, and he felled her with his fist. Then she told him what Brahma had foretold long ago, said that Lanka would fall for Sita's sake, and let him enter.",
+    "hi": "रात में लंका में प्रवेश करते समय हनुमान उससे मिले। उसने उन पर प्रहार किया, और उन्होंने मुक्के से उसे गिरा दिया। तब उसने बताया कि ब्रह्मा ने बहुत पहले क्या कहा था, कि सीता के कारण लंका का पतन होगा, और उन्हें भीतर जाने दिया।"
+   },
+   "note": {
+    "en": "The name Lankini is from Tulsidas's Ramcharitmanas (Sundar Kand, doha 4), where she is a night-roaming rakshasi at the gate; Valmiki calls her Lanka, the city's guardian.",
+    "hi": "लंकिनी नाम तुलसीदास के रामचरितमानस (सुन्दरकाण्ड, दोहा ४) से है, जहाँ वह द्वार पर रहने वाली एक निशाचरी है; वाल्मीकि उसे नगर की रक्षिका लंका कहते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto III (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Ramcharitmanas (Tulsidas), Sundar Kand, doha 4 (Belvedere Press 1925 text, as on this site)",
+     "hi": "रामचरितमानस (तुलसीदास), सुन्दरकाण्ड, दोहा ४ (बेलवेडियर प्रेस १९२५ का पाठ, इस साइट पर)",
+     "url": "https://mantra.amoebax.in/read/sundarkand/"
+    }
+   ]
+  },
+  {
+   "id": "vali",
+   "en": "Vali",
+   "hi": "वाली",
+   "aka": {
+    "en": "Bali",
+    "hi": "बाली"
+   },
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "King of the vanaras of Kishkindha, son of Indra and elder brother of Sugriva, famed for his strength. Indra gave him a golden chain.",
+    "hi": "किष्किन्धा के वानरों का राजा, इन्द्र का पुत्र और सुग्रीव का बड़ा भाई, जो अपने बल के लिए प्रसिद्ध था। इन्द्र ने उसे सोने की एक माला दी थी।"
+   },
+   "role": {
+    "en": "He drove Sugriva out and took his wife Ruma. Rama killed him during his fight with Sugriva, holding that taking a brother's wife broke the law.",
+    "hi": "उसने सुग्रीव को निकाल दिया और उसकी पत्नी रुमा को रख लिया। सुग्रीव से उसके युद्ध के बीच राम ने उसका वध किया, यह कहते हुए कि भाई की पत्नी को रखना धर्म के विरुद्ध है।"
+   },
+   "story": {
+    "en": "Vali killed the huge asura Dundubhi and flung the body a league away. Drops of its blood fell on the hermitage of the sage Matanga, who cursed Vali to die if he came near that forest, so Sugriva later took refuge there. Before Vali's last fight, Tara warned him that Sugriva now had Rama's help, but he went out anyway. Dying, he asked Sugriva to care for his son Angada and gave him his golden chain.",
+    "hi": "वाली ने विशाल असुर दुन्दुभि को मारा और उसका शव एक योजन दूर फेंक दिया। उसके रक्त की बूँदें ऋषि मतंग के आश्रम पर गिरीं, और मतंग ने शाप दिया कि यदि वाली उस वन के पास आया तो मर जाएगा; इसी कारण बाद में सुग्रीव ने वहाँ शरण ली। अन्तिम युद्ध से पहले तारा ने उसे चेताया कि अब सुग्रीव के साथ राम हैं, फिर भी वह लड़ने गया। मरते समय उसने सुग्रीव से अंगद की देखभाल करने को कहा और उसे अपनी सोने की माला दी।"
+   },
+   "note": {
+    "en": "The Uttara Kanda says that when Ravana tried to seize Vali at his evening prayers, Vali tucked him under his arm, carried him across the four oceans, and then made friends with him before a fire.",
+    "hi": "उत्तरकाण्ड कहता है कि जब रावण ने सन्ध्या-वन्दन करते वाली को पकड़ना चाहा, तब वाली ने उसे बगल में दबाकर चारों समुद्रों तक घुमाया, और फिर अग्नि को साक्षी मानकर उससे मित्रता की।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XV (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XLI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४१ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "sugriva",
+   "en": "Sugriva",
+   "hi": "सुग्रीव",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara, son of Surya, the sun god, and younger brother of Vali. Driven out by Vali, he lived in exile on Mount Rishyamuka with Hanuman and a few ministers.",
+    "hi": "एक वानर, सूर्य देव का पुत्र और वाली का छोटा भाई। वाली के निकाल देने पर वह हनुमान और कुछ मन्त्रियों के साथ ऋष्यमूक पर्वत पर रहता था।"
+   },
+   "role": {
+    "en": "Rama's ally. After Rama killed Vali and had him crowned, Sugriva sent the vanara armies to find Sita and led them in the war on Lanka.",
+    "hi": "राम का मित्र। राम द्वारा वाली के वध और अपने राज्याभिषेक के बाद सुग्रीव ने सीता की खोज में वानर सेनाएँ भेजीं और लंका के युद्ध में उनका नेतृत्व किया।"
+   },
+   "story": {
+    "en": "When Vali chased the asura Mayavi into a cave, Sugriva waited at the mouth for a year. Seeing blood pour out and hearing no sound of Vali, he believed his brother dead, blocked the cave and returned to rule. Vali came back, accused him of treachery, drove him out and took his wife Ruma. Later Sugriva and Rama swore friendship around a fire, and Rama killed Vali in Sugriva's next fight with him.",
+    "hi": "जब वाली असुर मायावी का पीछा करते हुए गुफा में गया, तब सुग्रीव एक वर्ष तक गुफा के मुँह पर रुका रहा। रक्त बहता देखकर और वाली की कोई आवाज़ न सुनकर उसने भाई को मरा समझा, गुफा का मुँह बन्द किया और लौटकर राज करने लगा। वाली लौटा, उसने उस पर विश्वासघात का दोष लगाया, उसे निकाल दिया और उसकी पत्नी रुमा को रख लिया। बाद में सुग्रीव और राम ने अग्नि की परिक्रमा कर मित्रता की, और सुग्रीव से अगले युद्ध में राम ने वाली का वध किया।"
+   },
+   "note": {
+    "en": "A later passage in the Uttara Kanda says the vanara Riksharaja, changed for a night into a woman, bore Vali to Indra and Sugriva to Surya.",
+    "hi": "उत्तरकाण्ड के एक बाद के प्रसंग में कहा गया है कि वानर ऋक्षराज एक रात के लिए स्त्री बना और उससे इन्द्र द्वारा वाली और सूर्य द्वारा सुग्रीव उत्पन्न हुए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto II (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto V (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto IX (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto X (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XLI (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४१ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "tara",
+   "en": "Tara",
+   "hi": "तारा",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "kishkindha",
+   "bg": {
+    "en": "Queen of Kishkindha, wife of Vali, mother of Angada and daughter of the vanara Sushena. Vali praised her skill in reading signs and in counsel.",
+    "hi": "किष्किन्धा की रानी, वाली की पत्नी, अंगद की माता और वानर सुषेण की पुत्री। वाली ने शकुन पहचानने और सलाह देने में उसकी निपुणता की प्रशंसा की थी।"
+   },
+   "role": {
+    "en": "She warned Vali not to fight Sugriva once Rama was his ally. After Vali's death she was Sugriva's queen, and she calmed Lakshmana's anger when Sugriva delayed the search.",
+    "hi": "राम के सुग्रीव का मित्र बनने पर उसने वाली को सुग्रीव से न लड़ने की चेतावनी दी। वाली की मृत्यु के बाद वह सुग्रीव की रानी बनी, और खोज में देर होने पर उसने लक्ष्मण का क्रोध शान्त किया।"
+   },
+   "story": {
+    "en": "When the rains ended and Sugriva, lost in pleasure, forgot his promise, Lakshmana came to Kishkindha in anger. Tara went out to meet him. She spoke gently, admitted the delay, and told him that a host of ten million vanaras and bears was already being gathered for Rama's war. Her words turned Lakshmana's anger aside.",
+    "hi": "वर्षा ऋतु बीत जाने पर जब सुख में डूबा सुग्रीव अपना वचन भूल गया, तब लक्ष्मण क्रोध में किष्किन्धा आए। तारा उनसे मिलने निकली। उसने विनम्रता से बात की, देर को स्वीकार किया और बताया कि राम के युद्ध के लिए एक करोड़ वानरों और रीछों की सेना इकट्ठी की जा रही है। उसकी बातों से लक्ष्मण का क्रोध शान्त हो गया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XV (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXXV (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ३५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "ruma",
+   "en": "Ruma",
+   "hi": "रुमा",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "kishkindha",
+   "bg": {
+    "en": "Wife of Sugriva.",
+    "hi": "सुग्रीव की पत्नी।"
+   },
+   "role": {
+    "en": "Vali took her when he drove Sugriva out, and Rama named this as the wrong for which he punished Vali. Tara later speaks of Sugriva as restored to Ruma.",
+    "hi": "सुग्रीव को निकालते समय वाली ने उसे रख लिया था, और राम ने इसी अपराध को वाली के दण्ड का कारण बताया। बाद में तारा कहती है कि सुग्रीव को रुमा फिर मिल गई।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto X (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXXV (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ३५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "angada",
+   "en": "Angada",
+   "hi": "अंगद",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "Son of Vali and Tara, made crown prince of Kishkindha by Sugriva on Rama's advice.",
+    "hi": "वाली और तारा का पुत्र, जिसे राम की सलाह पर सुग्रीव ने किष्किन्धा का युवराज बनाया।"
+   },
+   "role": {
+    "en": "He led the southern search party that brought news of Sita, and went to Ravana's court as Rama's envoy before the battle.",
+    "hi": "उसने दक्षिण दिशा के उस खोजी दल का नेतृत्व किया जो सीता का समाचार लाया, और युद्ध से पहले राम का दूत बनकर रावण की सभा में गया।"
+   },
+   "story": {
+    "en": "Before the battle Rama sent Angada to Ravana with a last offer: return Sita or face death. Angada gave the message in Ravana's hall. When four rakshasas seized him at Ravana's order, he let them hold him, then sprang onto the palace roof with them clinging to him, threw them off, broke away part of the roof and leapt back to Rama.",
+    "hi": "युद्ध से पहले राम ने अंगद को अन्तिम प्रस्ताव लेकर रावण के पास भेजा: सीता लौटाओ या मृत्यु का सामना करो। अंगद ने रावण की सभा में यह सन्देश दिया। रावण के आदेश पर जब चार राक्षसों ने उसे पकड़ा, तब उसने उन्हें पकड़ने दिया, फिर उन्हें लिए-लिए महल की छत पर कूद गया, उन्हें नीचे फेंक दिया, छत का एक भाग तोड़ दिया और छलाँग लगाकर राम के पास लौट आया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XLI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLI (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "hanuman",
+   "en": "Hanuman",
+   "hi": "हनुमान्",
+   "aka": {
+    "en": "Maruti, Anjaneya, son of the Wind",
+    "hi": "मारुति, आंजनेय, पवनपुत्र"
+   },
+   "epic": "both",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara, son of the wind god Vayu, born to Anjana, wife of the vanara chief Kesari. As a child he leapt at the rising sun, and Indra's thunderbolt broke his jaw, which gave him his name.",
+    "hi": "वानर, वायु देव का पुत्र, जो वानर-प्रमुख केसरी की पत्नी अंजना से जन्मे। बचपन में उन्होंने उगते सूर्य की ओर छलाँग लगाई और इन्द्र के वज्र से उनकी हनु (ठोड़ी) टूटी, जिससे उनका नाम हनुमान पड़ा।"
+   },
+   "role": {
+    "en": "Sugriva's minister, who brought Rama and Sugriva together. He crossed the sea, found Sita and burned Lanka, and in the war twice carried mountain peaks of healing herbs to the field.",
+    "hi": "सुग्रीव के मन्त्री, जिन्होंने राम और सुग्रीव को मिलाया। उन्होंने समुद्र पार किया, सीता को खोजा और लंका जलाई, और युद्ध में दो बार जड़ी-बूटियों वाले पर्वत-शिखर रणभूमि तक उठा लाए।"
+   },
+   "story": {
+    "en": "When the search party despaired at the southern sea, Jambavan reminded Hanuman of his birth and power. Hanuman grew to a vast size and leapt across the ocean, passing through Surasa's mouth and killing Simhika on the way. In Lanka he found Sita in the Ashoka grove and gave her Rama's ring. Captured, he had his tail set on fire, and with it he set the city ablaze.",
+    "hi": "जब खोजी दल दक्षिणी समुद्र के तट पर निराश बैठा था, तब जाम्बवान् ने हनुमान को उनके जन्म और बल की याद दिलाई। हनुमान ने विशाल रूप धारण किया और समुद्र लाँघ गए; रास्ते में वे सुरसा के मुँह से होकर निकले और सिंहिका को मारा। लंका में उन्होंने अशोक वाटिका में सीता को खोजा और उन्हें राम की अँगूठी दी। पकड़े जाने पर उनकी पूँछ में आग लगाई गई, और उसी से उन्होंने नगर में आग लगा दी।"
+   },
+   "note": {
+    "en": "In the Mahabharata (Vana Parva) Bhima, also a son of Vayu, finds the aged Hanuman lying across his path and cannot move his tail. Hanuman tells him Rama's story, calls him brother, and promises to roar from the flag of Arjuna's chariot in the war. In the Uttara Kanda he asks to live as long as Rama's story is told, and Rama grants it; the Mahabharata tells the same boon.",
+    "hi": "महाभारत (वन पर्व) में वायु के ही पुत्र भीम मार्ग में लेटे वृद्ध हनुमान को पाते हैं और उनकी पूँछ नहीं हटा पाते। हनुमान उन्हें राम की कथा सुनाते हैं, भाई कहते हैं, और वचन देते हैं कि युद्ध में अर्जुन के रथ की ध्वजा पर बैठकर गर्जना करेंगे। उत्तरकाण्ड में वे माँगते हैं कि जब तक राम की कथा कही जाए तब तक वे जीवित रहें, और राम यह वर देते हैं; महाभारत में भी यही वर बताया गया है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto II (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XXXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ३६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto LIII (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ५३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XL (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section L (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 146 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १४६ (गांगुली)",
+     "url": "https://archive.sacred-texts.com/hin/m03/m03146.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 147 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १४७ (गांगुली)",
+     "url": "https://archive.sacred-texts.com/hin/m03/m03147.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 150 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १५० (गांगुली)",
+     "url": "https://archive.sacred-texts.com/hin/m03/m03150.htm"
+    }
+   ]
+  },
+  {
+   "id": "anjana",
+   "en": "Anjana",
+   "hi": "अंजना",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "An apsara named Punjikasthala who, through a curse, was born as a vanara, daughter of the vanara Kunjara. She became the wife of the vanara chief Kesari.",
+    "hi": "पुंजिकस्थला नाम की एक अप्सरा, जो शाप के कारण वानर कुंजर की पुत्री होकर वानरी रूप में जन्मी। उसका विवाह वानर-प्रमुख केसरी से हुआ।"
+   },
+   "role": {
+    "en": "Mother of Hanuman by the wind god Vayu.",
+    "hi": "वायु देव से हनुमान की माता।"
+   },
+   "story": {
+    "en": "While Anjana, in human form, stood on a mountain top, Vayu saw her and was overcome by her beauty. She protested that she was faithful to her husband. Vayu told her he had done her no wrong and that she would bear a son as strong and swift as himself. She gave birth to Hanuman in a cave.",
+    "hi": "जब अंजना मनुष्य रूप में एक पर्वत-शिखर पर खड़ी थी, तब वायु ने उसे देखा और उसके सौन्दर्य पर मोहित हो गए। उसने कहा कि वह अपने पति के प्रति निष्ठावान है। वायु ने कहा कि उन्होंने उसका कोई अहित नहीं किया है और उसे अपने जैसा बलवान और वेगवान पुत्र प्राप्त होगा। उसने एक गुफा में हनुमान को जन्म दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XL (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "kesari",
+   "en": "Kesari",
+   "hi": "केसरी",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara chief, husband of Anjana. The Uttara Kanda says he ruled on Mount Sumeru.",
+    "hi": "एक वानर-प्रमुख, अंजना के पति। उत्तरकाण्ड कहता है कि वे सुमेरु पर्वत पर राज करते थे।"
+   },
+   "role": {
+    "en": "Named as Hanuman's father: Hanuman was born to his wife by the wind god and is called Kesari's son. When Sugriva summoned the vanaras, Kesari came at the head of his own legions.",
+    "hi": "हनुमान के पिता कहे गए: हनुमान उनकी पत्नी से वायु देव द्वारा उत्पन्न हुए और केसरी के पुत्र कहलाते हैं। जब सुग्रीव ने वानरों को बुलाया, तब केसरी अपनी सेनाओं के साथ आए।"
+   },
+   "note": {
+    "en": "Jambavan calls Hanuman Kesari's son born of his wife (kshetraja) and also the son of Vayu (Kishkindha Kanda, sarga 66).",
+    "hi": "जाम्बवान् हनुमान को केसरी का क्षेत्रज पुत्र और साथ ही वायु का पुत्र कहते हैं (किष्किन्धाकाण्ड, सर्ग ६६)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXXIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ३९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XL (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ४० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "jambavan",
+   "en": "Jambavan",
+   "hi": "जाम्बवान्",
+   "aka": {
+    "en": "Jambavant",
+    "hi": "जाम्बवन्त"
+   },
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "kishkindha",
+   "bg": {
+    "en": "King of the bears, who sprang from Brahma's mouth when Brahma yawned, long before the other vanara heroes were born. He was the oldest and wisest chief of the army.",
+    "hi": "रीछों के राजा, जो बाकी वानर वीरों के जन्म से बहुत पहले ब्रह्मा के जम्हाई लेने पर उनके मुख से उत्पन्न हुए। वे सेना के सबसे वृद्ध और बुद्धिमान प्रमुख थे।"
+   },
+   "role": {
+    "en": "He roused Hanuman to leap the ocean, and in the war, though badly wounded, sent Hanuman to the Himalaya for the healing herbs.",
+    "hi": "उन्होंने हनुमान को समुद्र लाँघने के लिए जगाया, और युद्ध में स्वयं गम्भीर रूप से घायल होते हुए भी हनुमान को जड़ी-बूटियों के लिए हिमालय भेजा।"
+   },
+   "story": {
+    "en": "After Indrajit's weapon of Brahma had struck down the army, Vibhishana searched the field by torchlight and found Jambavan barely alive. His first question was whether Hanuman lived, since if Hanuman lived, the army was not lost. He told Hanuman to fly to the mountain between Kailasa and Rishabha where four healing herbs grew. Hanuman brought back the whole peak.",
+    "hi": "जब इन्द्रजित् के ब्रह्मास्त्र से सेना गिर पड़ी, तब विभीषण ने मशालों के प्रकाश में रणभूमि खोजी और जाम्बवान् को किसी प्रकार जीवित पाया। उनका पहला प्रश्न था कि क्या हनुमान जीवित हैं, क्योंकि हनुमान जीवित हों तो सेना हारी नहीं है। उन्होंने हनुमान से कैलास और ऋषभ के बीच के उस पर्वत पर जाने को कहा जहाँ चार औषधियाँ उगती थीं। हनुमान पूरा शिखर ही उठा लाए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, sarga 17, verse 7 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १७, श्लोक ७ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_१७"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XLI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXIV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "nala",
+   "en": "Nala",
+   "hi": "नल",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara, son of Vishvakarma, the builder of the gods, from whom he inherited his skill.",
+    "hi": "एक वानर, देवताओं के शिल्पी विश्वकर्मा का पुत्र, जिसे पिता से उनका कौशल मिला।"
+   },
+   "role": {
+    "en": "He built the bridge across the sea to Lanka for Rama's army.",
+    "hi": "उसने राम की सेना के लिए समुद्र पर लंका तक सेतु बनाया।"
+   },
+   "story": {
+    "en": "When Rama threatened the Ocean for blocking the army, the Ocean appeared and told him that Nala, son of Vishvakarma, could build a bridge. Nala said Vishvakarma had promised his mother a son nearly as skilled as himself. The vanaras brought trees and rocks, and Nala built the bridge across the sea.",
+    "hi": "जब सेना का मार्ग रोकने पर राम ने समुद्र को दण्ड देने की ठानी, तब समुद्र प्रकट हुआ और बोला कि विश्वकर्मा का पुत्र नल सेतु बना सकता है। नल ने बताया कि विश्वकर्मा ने उसकी माता को लगभग अपने जैसे कुशल पुत्र का वर दिया था। वानर वृक्ष और चट्टानें लाए, और नल ने समुद्र पर सेतु बना दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "nila",
+   "en": "Nila",
+   "hi": "नील",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara, son of Agni, the fire god, and one of the leading commanders of Sugriva's army.",
+    "hi": "एक वानर, अग्नि देव का पुत्र, और सुग्रीव की सेना के प्रमुख सेनापतियों में से एक।"
+   },
+   "role": {
+    "en": "He led the vanguard on the march to the sea, and in the war killed Ravana's commander Prahasta.",
+    "hi": "समुद्र की ओर कूच में वह सेना के अग्रभाग का नायक था, और युद्ध में उसने रावण के सेनापति प्रहस्त को मारा।"
+   },
+   "story": {
+    "en": "When Prahasta led Lanka's army out, Nila met him and broke his bow. Prahasta leapt from his chariot and the two fought on foot, until Nila crushed him with a huge tree. When Ravana himself rode out soon after, Nila stood against him and hurled a mountain peak at him.",
+    "hi": "जब प्रहस्त लंका की सेना लेकर निकला, तब नील ने उसका सामना किया और उसका धनुष तोड़ दिया। प्रहस्त रथ से कूद पड़ा और दोनों पैदल लड़े, अन्त में नील ने एक विशाल वृक्ष से उसे कुचल दिया। कुछ ही समय बाद जब रावण स्वयं निकला, तब नील उसके सामने डटा और उस पर पर्वत का एक शिखर फेंका।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XLI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto IV (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LVIII, as summarized in Griffith's note after his Canto LIV",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५८ (ग्रिफ़िथ का सारांश, खण्ड ५४ के बाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LIX (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "sushena",
+   "en": "Sushena",
+   "hi": "सुषेण",
+   "epic": "ramayana",
+   "kind": "vanara",
+   "group": "kishkindha",
+   "bg": {
+    "en": "A vanara chief, son of Varuna, the god of waters, and father of Tara.",
+    "hi": "एक वानर-प्रमुख, जल के देवता वरुण का पुत्र, और तारा का पिता।"
+   },
+   "role": {
+    "en": "The healer of the vanara army. He treated Lakshmana when Ravana's spear struck him down, with herbs that Hanuman brought from the Mahodaya mountain.",
+    "hi": "वानर सेना का वैद्य। जब रावण की शक्ति से लक्ष्मण गिरे, तब उसने हनुमान द्वारा महोदय पर्वत से लाई गई औषधि से उनका उपचार किया।"
+   },
+   "story": {
+    "en": "When Lakshmana lay struck by Ravana's spear, Rama despaired. Sushena told him that Lakshmana's face showed he was still alive, and sent Hanuman to the Mahodaya peak for herbs. Hanuman tore up the whole mountain and brought it. Sushena found the herb, crushed it and held it to Lakshmana's face, and its scent revived him.",
+    "hi": "जब रावण की शक्ति से घायल लक्ष्मण पड़े थे, तब राम निराश हो गए। सुषेण ने कहा कि लक्ष्मण का मुख बताता है कि वे अभी जीवित हैं, और हनुमान को औषधि के लिए महोदय शिखर पर भेजा। हनुमान पूरा पर्वत उखाड़कर ले आए। सुषेण ने औषधि खोजी, उसे कूटा और लक्ष्मण के मुख के पास रखा, और उसकी गन्ध से वे जी उठे।"
+   },
+   "note": {
+    "en": "In the Uttara Kanda, Sushena is with Tara when Ravana comes to Kishkindha, and Rama calls him Sugriva's father-in-law.",
+    "hi": "उत्तरकाण्ड में रावण के किष्किन्धा आने पर सुषेण तारा के साथ है, और राम उसे सुग्रीव का श्वसुर कहते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto L (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CII (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XXXIX (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३९ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section L (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५० (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    }
+   ]
+  },
+  {
+   "id": "mayavi",
+   "en": "Mayavi",
+   "hi": "मायावी",
+   "epic": "ramayana",
+   "kind": "asura",
+   "group": "asura",
+   "bg": {
+    "en": "An asura, elder brother of Dundubhi. The Uttara Kanda names both as sons of the danava Maya and the apsara Hema.",
+    "hi": "एक असुर, दुन्दुभि का बड़ा भाई। उत्तरकाण्ड दोनों को दानव मय और अप्सरा हेमा के पुत्र बताता है।"
+   },
+   "role": {
+    "en": "His feud with Vali, which began over a woman, led to the break between Vali and Sugriva.",
+    "hi": "एक स्त्री के कारण वाली से शुरू हुआ उसका बैर ही वाली और सुग्रीव की फूट का कारण बना।"
+   },
+   "story": {
+    "en": "Mayavi came to Kishkindha's gate at night and challenged Vali. Vali chased him into a deep cave and made Sugriva wait at the entrance. After a year Vali found and killed him inside, but by then Sugriva, believing his brother dead, had sealed the cave.",
+    "hi": "मायावी रात में किष्किन्धा के द्वार पर आया और वाली को ललकारा। वाली उसका पीछा करते हुए एक गहरी गुफा में गया और सुग्रीव को द्वार पर रुकने को कहा। एक वर्ष बाद वाली ने उसे भीतर खोजकर मार डाला, पर तब तक सुग्रीव भाई को मरा समझकर गुफा का मुँह बन्द कर चुका था।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 9, verse 4 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ९, श्लोक ४ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_९"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto IX (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto X (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "dundubhi",
+   "en": "Dundubhi",
+   "hi": "दुन्दुभि",
+   "epic": "ramayana",
+   "kind": "asura",
+   "group": "asura",
+   "bg": {
+    "en": "An asura of great size and strength, younger brother of Mayavi; the Uttara Kanda names him a son of Maya and Hema.",
+    "hi": "विशाल शरीर और अपार बल वाला एक असुर, मायावी का छोटा भाई; उत्तरकाण्ड उसे मय और हेमा का पुत्र बताता है।"
+   },
+   "role": {
+    "en": "Vali killed him, and the curse that followed kept Vali away from Mount Rishyamuka, where Sugriva then took refuge.",
+    "hi": "वाली ने उसे मारा, और उसके बाद मिले शाप के कारण वाली ऋष्यमूक पर्वत के पास नहीं जा सकता था, जहाँ फिर सुग्रीव ने शरण ली।"
+   },
+   "story": {
+    "en": "Proud of his strength, Dundubhi challenged the Ocean, which sent him to the Himalaya, and the Himalaya sent him on to Vali. He came roaring to Kishkindha's gate, and Vali killed him and hurled the body far away.",
+    "hi": "अपने बल के घमण्ड में दुन्दुभि ने समुद्र को ललकारा, समुद्र ने उसे हिमालय के पास भेजा, और हिमालय ने उसे वाली के पास भेज दिया। वह गरजता हुआ किष्किन्धा के द्वार पर आया, और वाली ने उसे मारकर उसका शव दूर फेंक दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+     "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 9, verse 4 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ९, श्लोक ४ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_९"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "matanga",
+   "en": "Matanga",
+   "hi": "मतंग",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage whose hermitage lay in the forest by Mount Rishyamuka.",
+    "hi": "एक ऋषि, जिनका आश्रम ऋष्यमूक पर्वत के पास के वन में था।"
+   },
+   "role": {
+    "en": "His curse barred Vali from that forest, which made Rishyamuka a safe refuge for Sugriva.",
+    "hi": "उनके शाप के कारण वाली उस वन में नहीं आ सकता था, इसलिए ऋष्यमूक सुग्रीव के लिए सुरक्षित शरण बना।"
+   },
+   "story": {
+    "en": "When Vali flung the body of the asura Dundubhi, drops of its blood fell on Matanga's hermitage. Angered, the sage cursed that if Vali came within a league of the place he would die, and ordered Vali's vanaras to leave the forest.",
+    "hi": "जब वाली ने असुर दुन्दुभि का शव फेंका, तब उसके रक्त की बूँदें मतंग के आश्रम पर गिरीं। क्रोधित ऋषि ने शाप दिया कि यदि वाली उस स्थान से एक योजन के भीतर आया तो मर जाएगा, और वाली के वानरों को वन छोड़ने का आदेश दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "svayamprabha",
+   "en": "Svayamprabha",
+   "hi": "स्वयंप्रभा",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "kishkindha",
+   "bg": {
+    "en": "An ascetic woman, daughter of Merusavarni, who kept the golden grove that Maya built in a cave, on behalf of the apsara Hema.",
+    "hi": "मेरुसावर्णि की पुत्री एक तपस्विनी, जो अप्सरा हेमा की ओर से मय द्वारा गुफा में बनाए गए स्वर्णिम वन की रखवाली करती थी।"
+   },
+   "role": {
+    "en": "She fed the lost southern search party and brought them out of the cave by the power of her austerity.",
+    "hi": "उसने भटके हुए दक्षिणी खोजी दल को भोजन दिया और अपने तप के बल से उन्हें गुफा से बाहर पहुँचाया।"
+   },
+   "story": {
+    "en": "Hungry and thirsty, Hanuman, Angada and their companions followed birds wet with water into a dark cave and found a golden grove. Svayamprabha fed them and told them its story. When they feared they would miss Sugriva's deadline, she told them to close their eyes, and in a moment they stood outside by the sea.",
+    "hi": "भूखे-प्यासे हनुमान, अंगद और उनके साथी पानी से भीगे पक्षियों के पीछे एक अँधेरी गुफा में गए और वहाँ एक स्वर्णिम वन पाया। स्वयंप्रभा ने उन्हें भोजन दिया और उस स्थान की कथा सुनाई। जब उन्हें डर हुआ कि सुग्रीव की दी अवधि बीत जाएगी, तब उसने उनसे आँखें बन्द करने को कहा, और क्षण भर में वे बाहर समुद्र के पास खड़े थे।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LI (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LII (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+    }
+   ]
+  },
+  {
+   "id": "surasa",
+   "en": "Surasa",
+   "hi": "सुरसा",
+   "epic": "ramayana",
+   "kind": "naga",
+   "group": "naga",
+   "bg": {
+    "en": "Mother of the nagas, a daughter of Daksha.",
+    "hi": "नागों की माता, दक्ष की पुत्री।"
+   },
+   "role": {
+    "en": "Sent by the gods to test Hanuman's strength and wit as he crossed the ocean to Lanka.",
+    "hi": "लंका जाते समय समुद्र पार करते हनुमान के बल और बुद्धि की परीक्षा के लिए देवताओं ने उसे भेजा।"
+   },
+   "story": {
+    "en": "At the gods' request Surasa rose from the sea in a fearsome form and told Hanuman that a boon from Brahma let her eat him. Hanuman grew larger and larger, and her mouth widened to match. Then he shrank smaller than a thumb, darted into her mouth and out again, and so kept her boon. Pleased, she blessed his mission.",
+    "hi": "देवताओं के कहने पर सुरसा भयानक रूप में समुद्र से निकली और हनुमान से बोली कि ब्रह्मा के वर से वह उन्हें खा सकती है। हनुमान बड़े होते गए, और उसका मुँह भी उतना ही फैलता गया। तब वे अँगूठे से भी छोटे होकर उसके मुँह में गए और बाहर निकल आए, और इस तरह उसका वर भी रख लिया। प्रसन्न होकर उसने उनके कार्य के लिए आशीर्वाद दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+     "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "brahma",
+   "b": "pulastya",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XXXVIII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३८ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "pulastya",
+   "b": "vishrava",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section II (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड २ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "kubera",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section III (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "ravana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+   }
+  },
+  {
+   "a": "kaikasi",
+   "b": "ravana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "kumbhakarna",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kaikasi",
+   "b": "kumbhakarna",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "shurpanakha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kaikasi",
+   "b": "shurpanakha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "vibhishana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kaikasi",
+   "b": "vibhishana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "vishrava",
+   "b": "kaikasi",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "kumbhakarna",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "shurpanakha",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "vibhishana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kumbhakarna",
+   "b": "shurpanakha",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kumbhakarna",
+   "b": "vibhishana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "shurpanakha",
+   "b": "vibhishana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section IX (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ९ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "kubera",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry024.htm"
+   }
+  },
+  {
+   "a": "sumali",
+   "b": "kaikasi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "sumali",
+   "b": "prahasta",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "kaikasi",
+   "b": "prahasta",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "sumali",
+   "b": "malyavan",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section V (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "shurpanakha",
+   "b": "khara",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "shurpanakha",
+   "b": "dushana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "mandodari",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "hema",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "mandodari",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "hema",
+   "b": "mandodari",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "mayavi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "hema",
+   "b": "mayavi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "dundubhi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "hema",
+   "b": "dundubhi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "mayavi",
+   "b": "dundubhi",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 9, verse 4 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ९, श्लोक ४ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_९"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "indrajit",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "mandodari",
+   "b": "indrajit",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "aksha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XLVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ४७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry385.htm"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "atikaya",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXI (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vibhishana",
+   "b": "sarama",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "tataka",
+   "b": "maricha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "ravana",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XIV (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry016.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "kumbhakarna",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section X (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १० (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "vibhishana",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section X (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १० (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "kubera",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section III (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "indrajit",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XXXV (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "tataka",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "maya",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "surasa",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "hanuman",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+   }
+  },
+  {
+   "a": "indra",
+   "b": "hanuman",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "ravana",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XVI (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १६ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "hanuman",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section L (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५० (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "agastya",
+   "b": "tataka",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+   }
+  },
+  {
+   "a": "agastya",
+   "b": "maricha",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry029.htm"
+   }
+  },
+  {
+   "a": "nandi",
+   "b": "ravana",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XVI (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १६ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "matanga",
+   "b": "vali",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "tataka",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXVIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड २८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry030.htm"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "subahu",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड ३२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry034.htm"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "dushana",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "trishiras",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "khara",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXX (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ३० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "maricha",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XLIV (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ४४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "vali",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "kumbhakarna",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ६७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "ravana",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CX (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ११० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "atikaya",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LXXI (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ७१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "indrajit",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XCIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ९३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "simhika",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "aksha",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XLVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ४७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry385.htm"
+   }
+  },
+  {
+   "a": "nila",
+   "b": "prahasta",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto LVIII, as summarized in Griffith's note after his Canto LIV",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ५८ (ग्रिफ़िथ का सारांश, खण्ड ५४ के बाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vali",
+   "b": "mayavi",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto X (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vali",
+   "b": "dundubhi",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ११ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "jatayu",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto LI (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ५१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "kubera",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XV (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "indrajit",
+   "b": "indra",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XXXV (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ३५ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "indrajit",
+   "b": "hanuman",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XLVIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ४८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vibhishana",
+   "b": "ravana",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sugriva",
+   "b": "vali",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "lankini",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto III (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "angada",
+   "b": "ravana",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLI (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "khara",
+   "b": "dushana",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "khara",
+   "b": "trishiras",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XXVII (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड २७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "maricha",
+   "b": "subahu",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XXXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड ३२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry034.htm"
+   }
+  },
+  {
+   "a": "sugriva",
+   "b": "rama",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto V (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vibhishana",
+   "b": "rama",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XIX (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "kesari",
+   "b": "sugriva",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXXIX (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ३९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "indra",
+   "b": "vali",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "sugriva",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "vayu",
+   "b": "hanuman",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "vishvakarma",
+   "b": "nala",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "agni",
+   "b": "nila",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "sushena",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto XVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, खण्ड १६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry018.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "jambavan",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Bala Kanda, sarga 17, verse 7 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १७, श्लोक ७ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_१७"
+   }
+  },
+  {
+   "a": "anjana",
+   "b": "hanuman",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+   }
+  },
+  {
+   "a": "kesari",
+   "b": "hanuman",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+   }
+  },
+  {
+   "a": "kesari",
+   "b": "anjana",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Kishkindha Kanda, sarga 66 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६६ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/किष्किन्धाकाण्डम्/सर्गः_६६"
+   }
+  },
+  {
+   "a": "vali",
+   "b": "sugriva",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto IX (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vali",
+   "b": "tara",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sugriva",
+   "b": "ruma",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XVIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड १८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sugriva",
+   "b": "tara",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXXV (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ३५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "vali",
+   "b": "angada",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "tara",
+   "b": "angada",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sushena",
+   "b": "tara",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "daksha",
+   "b": "surasa",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto I (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड १ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry344.htm"
+   }
+  },
+  {
+   "a": "maricha",
+   "b": "ravana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto XLIV (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, खण्ड ४४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "ravana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section XII (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड १२ (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "maya",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Sabha Parva, Section 1 (Ganguli)",
+    "hi": "महाभारत, सभा पर्व, खण्ड १ (गांगुली)",
+    "url": "https://archive.sacred-texts.com/hin/m02/m02001.htm"
+   }
+  },
+  {
+   "a": "maya",
+   "b": "yudhishthira",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Sabha Parva, Section 1 (Ganguli)",
+    "hi": "महाभारत, सभा पर्व, खण्ड १ (गांगुली)",
+    "url": "https://archive.sacred-texts.com/hin/m02/m02001.htm"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book V (Sundara Kanda), Canto XXXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, सुन्दरकाण्ड, खण्ड ३६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "lakshmana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sushena",
+   "b": "lakshmana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "jambavan",
+   "b": "hanuman",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LXVI (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ६६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://archive.sacred-texts.com/hin/rama/ry341.htm"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "bhima",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 150 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड १५० (गांगुली)",
+    "url": "https://archive.sacred-texts.com/hin/m03/m03150.htm"
+   }
+  },
+  {
+   "a": "nala",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड २२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "sarama",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XXXIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ३३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "trijata",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto XLVIII (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड ४८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "vibhishana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto CI (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, खण्ड १०१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "svayamprabha",
+   "b": "hanuman",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "svayamprabha",
+   "b": "angada",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto LII (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, खण्ड ५२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://www.gutenberg.org/cache/epub/24869/pg24869.txt"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "rama",
+   "t": "devotee",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Section L (M. N. Dutt, 1894)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, खण्ड ५० (म. ना. दत्त का अनुवाद, १८९४)",
+    "url": "https://www.gutenberg.org/cache/epub/62496/pg62496.txt"
+   }
+  }
+ ],
+ "unsourced": [
+  "Kumbhakarna's sons Kumbha and Nikumbha: Griffith abridges their cantos and gives both deaths to Sugriva; the Sanskrit sargas were not opened, so they are left out.",
+  "Prahasta's death and Indrajit's death are sourced only through Griffith's prose summaries of cantos he did not translate (Yuddha 58 and 76-92); the Sanskrit sargas were not opened.",
+  "Vajrajvala (Kumbhakarna's wife), Vidyujjihva (Shurpanakha's husband) and Dhanyamalini (Atikaya's mother) are named in the sources but not given entries; they appear only in notes.",
+  "Hanuman's childhood boons from the gods in the Uttara Kanda: the section with them appears to be missing from the Gutenberg text of Dutt (his numbering jumps from XLI to XLIII); only the Kishkindha 66 account is used.",
+  "Sushena as Lanka's physician brought by Hanuman (a later tradition): not found in Valmiki, where Sushena is a vanara, son of Varuna; no later text was opened to cite it, so it is left out.",
+  "Mainda, Dvivida, Gandhamadana, Sharabha and the vanara Tara (sons of the Ashvins, Kubera, Parjanya and Brihaspati in Bala Kanda canto XVI) were not given entries."
+ ]
+}

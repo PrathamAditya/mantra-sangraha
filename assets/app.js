@@ -39,7 +39,8 @@
     }
   }
   async function share(title, text, url) {
-    if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { return; } }
+    // a share sheet the reader closed is the end of it; any other failure falls back to copying
+    if (navigator.share) { try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
     if (await copyText((text ? text + "\n" : "") + url)) toast(T("Link copied", "लिंक कॉपी हुआ"));
   }
 
@@ -76,7 +77,7 @@
     $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
   }
   // aria-labels are invisible but read aloud: translate the repeated ones (the English stays in data-al-en)
-  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर", "Filter results by kind": "प्रकार से परिणाम छाँटें" };
+  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर", "Filter results by kind": "प्रकार से परिणाम छाँटें", "Table": "तालिका", "Quick links": "मुख्य स्थान", "UPI QR code": "यूपीआई क्यूआर कोड", "Support this site": "इस साइट को सहयोग" };
   const MONHI = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितम्बर", October: "अक्टूबर", November: "नवम्बर", December: "दिसम्बर" };
   const labelHi = (en) => {
     if (LABELS[en]) return LABELS[en];
@@ -104,17 +105,41 @@
   setLang(lang());
   $$("#theme, [data-theme-btn]").forEach((b) => b.addEventListener("click", () => {
     const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = cur === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next); store.set("theme", next);
+    const next = cur === "dark" ? "light" : "dark", sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    if (next === sys) { root.removeAttribute("data-theme"); try { localStorage.removeItem("theme"); } catch (e) { /* no storage */ } }
+    else { root.setAttribute("data-theme", next); store.set("theme", next); }
   }));
-  // the menu panel with every section
+  // the menu panel with every section (links are loaded from /assets/menu.json on hover, idle, or first click)
   const menu = $("#menu");
+  let menuLoaded = false, menuP = null;
+  const loadMenu = () => {
+    if (menuLoaded) return Promise.resolve();
+    const box = menu && $("[data-menu-groups]", menu);
+    if (!box || box.children.length) { menuLoaded = true; return Promise.resolve(); }
+    if (!menuP) {
+      menuP = fetch("/assets/menu.json").then((r) => r.json()).then((groups) => {
+        box.innerHTML = groups.map((g) => `<section><h2>${Lh(esc(g.t.en), esc(g.t.hi))}</h2><div class="menu-links">${g.items.map(([h, o, d]) => `<a href="${h}"><b>${Lh(esc(o.en), esc(o.hi))}</b>${d ? `<small>${Lh(esc(d.en), esc(d.hi))}</small>` : ""}</a>`).join("")}</div></section>`).join("");
+        $$("a", box).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
+        menuLoaded = true;
+      }).catch(() => { menuP = null; });
+    }
+    return menuP;
+  };
   if (menu && menu.showModal) {
-    $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { menu.showModal(); document.body.classList.add("menu-open"); }));
+    $$("[data-menu]").forEach((b) => {
+      b.addEventListener("pointerenter", loadMenu, { once: true });
+      b.addEventListener("focus", loadMenu, { once: true });
+      b.addEventListener("click", () => { loadMenu(); menu.showModal(); document.body.classList.add("menu-open"); });
+    });
+    if ("requestIdleCallback" in window) requestIdleCallback(() => loadMenu(), { timeout: 2500 });
     menu.addEventListener("close", () => document.body.classList.remove("menu-open"));
     menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest("[data-menu-close]")) menu.close(); else if (e.target.closest("a[href^='#']")) menu.close(); });
     $$("a", menu).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
   } else $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { location.href = "/prayers/"; }));
+  // scrolled header depth (passive, zero layout thrash)
+  let wasScrolled = false;
+  const onScroll = () => { const sc = scrollY > 24; if (sc !== wasScrolled) { wasScrolled = sc; root.classList.toggle("scrolled", sc); } };
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
   // Gita: show or hide the Hindi meaning under each verse (remembered)
   if (store.get("ghi", "1") === "0") root.classList.add("noghi");
   $$("[data-ghi]").forEach((c) => {
@@ -135,8 +160,32 @@
   function paintFav(b) {
     const on = favs.has(b.dataset.fav);
     b.setAttribute("aria-pressed", String(on));
-    b.innerHTML = on ? Lh("Saved", "सहेजा गया") : Lh("Save", "सहेजें");
+    const ico = b.querySelector("svg");   // card buttons carry an icon before the label
+    b.innerHTML = (ico ? ico.outerHTML : "") + (on ? Lh("Saved", "सहेजा गया") : Lh("Save", "सहेजें"));
   }
+  /* A note about supporting the site, shown under the reading once the visitor has marked ten readings in this browser
+     (the count never leaves the browser). "Not now" hides it for six months, "I have contributed" (or a tap on a UPI
+     button on /support/) for a year. Never on arrival, never beside the text itself. */
+  function supportNote() {
+    const total = Object.values(paath).reduce((a, n) => a + (+n || 0), 0);
+    if (total < 10 || +store.get("askHide", 0) > Date.now() || $(".ask")) return;
+    const end = $(".r-end"); if (!end) return;
+    const box = document.createElement("aside"); box.className = "ask"; box.setAttribute("aria-label", T("Support this site", "इस साइट को सहयोग"));
+    box.innerHTML = `<p>${Lh(`You have marked ${total} readings here. The site has no ads and no paywall. If it has been useful to you, you can help with its costs or with checking the texts.`, `आपने यहाँ ${devNum(total)} पाठ पूरे किए हैं। इस साइट पर न विज्ञापन है, न कोई शुल्क। यदि यह आपके काम आई है, तो आप इसके खर्च में या पाठों की जाँच में सहयोग दे सकते हैं।`)}</p>
+      <div class="ask-acts"><a class="btn primary" href="/support/">${Lh("Ways to help", "सहयोग के तरीके")}</a><button type="button" class="btn ghost" data-ask="later">${Lh("Not now", "अभी नहीं")}</button><button type="button" class="btn ghost" data-ask="done">${Lh("I have contributed", "सहयोग दे दिया है")}</button></div>`;
+    end.after(box);
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ask]"); if (!b) return;
+      store.set("askHide", String(Date.now() + (b.dataset.ask === "done" ? 365 : 182) * 864e5)); box.remove();
+      toast(b.dataset.ask === "done" ? T("Thank you", "धन्यवाद") : T("Hidden for six months", "छह महीने के लिए छिपाया गया"));
+    });
+  }
+  // /support/: a tap on a UPI button says thank you and quietens the reading note for a year
+  document.addEventListener("click", (e) => {
+    const u = e.target.closest && e.target.closest("[data-upi]"); if (!u) return;
+    store.set("askHide", String(Date.now() + 365 * 864e5));
+    const t = $("[data-upi-thanks]"); if (t) t.hidden = false;
+  });
   $$("[data-fav]").forEach(paintFav);
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-fav]"); if (!b) return;
@@ -201,7 +250,7 @@
     const card = b.closest(".mcard"); if (!card) return;
     const id = card.dataset.id;
     if (b.dataset.act === "copy") {
-      const txt = [card.querySelector("h3 .l-" + lang()).textContent, "", card.querySelector(".sa").innerText, "", card.querySelector(".meaning .l-" + lang()).textContent].join("\n");
+      const txt = [card.querySelector("h3 .l-" + lang()).textContent, "", card.querySelector(".sa").innerText, "", card.querySelector(".meaning > .l-" + lang()).textContent, "", location.origin + location.pathname + "#" + card.id].join("\n");
       toast((await copyText(txt + "\n\nMantra Sangraha")) ? T("Copied", "कॉपी हुआ") : "…");
     } else if (b.dataset.act === "share") {
       share(card.querySelector("h3 .l-" + lang()).textContent, card.querySelector(".sa").innerText, location.origin + "/mantra/#" + id);
@@ -247,14 +296,15 @@
     const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; if (bar) bar.style.width = (h > 0 ? Math.min(100, (scrollY / h) * 100) : 100) + "%"; };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
     // wake lock
-    let lock = null;
+    let lock = null, idle = 0;
     const wake = async () => { try { if ("wakeLock" in navigator && !lock && document.visibilityState === "visible") { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } } catch (e) {} };
-    wake(); document.addEventListener("visibilitychange", wake);
+    const awake = () => { if (document.visibilityState !== "visible") return; wake(); clearTimeout(idle); idle = setTimeout(() => { if (lock && !auto) { lock.release().catch(() => {}); lock = null; } }, 5 * 60000); };
+    awake(); ["scroll", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, awake, { passive: true })); document.addEventListener("visibilitychange", awake);
     // auto-scroll
     const SPEEDS = [0, 18, 32, 50]; let auto = 0, raf = 0, last = 0, carry = 0;
     const autoBtn = $('[data-r="auto"]');
     function setAuto(l) {
-      auto = l; autoBtn.innerHTML = l ? Lh(`Scroll ${l}×`, `स्क्रॉल ${devNum(l)}×`) : Lh("Scroll", "स्क्रॉल"); autoBtn.classList.toggle("on", !!l);
+      auto = l; autoBtn.innerHTML = l ? Lh(`Auto-scroll ${l}×`, `स्वतः स्क्रॉल ${devNum(l)}×`) : Lh("Auto-scroll", "स्वतः स्क्रॉल"); autoBtn.classList.toggle("on", !!l);
       cancelAnimationFrame(raf);
       if (!l) return;
       last = performance.now(); carry = 0;
@@ -266,7 +316,7 @@
       };
       raf = requestAnimationFrame(step);
     }
-    ["touchstart", "wheel"].forEach((ev) => addEventListener(ev, () => { if (auto) setAuto(0); }, { passive: true }));
+    ["touchstart", "wheel"].forEach((ev) => addEventListener(ev, (e) => { if (auto && !(e.target.closest && e.target.closest(".rtools"))) setAuto(0); }, { passive: true }));
     // verse marking + resume
     const verses = $$(".verse", rw);
     const posKey = "pos:" + id;
@@ -402,6 +452,7 @@
         paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
         const goal = +(store.json("goals", {})[id] || 0);
         toast(goal && paath[id] === goal ? T("Goal reached", "संकल्प पूरा हुआ") : T("Marked as read", "पाठ दर्ज हुआ"));
+        supportNote();
         if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
       }
     });
@@ -498,7 +549,7 @@
         if (e.target.closest("[data-pm-next]")) return go(1);
         const cnt = e.target.closest("[data-pm-count]");
         if (cnt) {
-          paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts();
+          paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts(); supportNote();
           cnt.disabled = true; cnt.innerHTML = Lh("Added", "जोड़ दिया"); $("[data-pm-c]", dlg).innerHTML = Lh(`Read ${paath[id]} time${paath[id] > 1 ? "s" : ""}`, `${devNum(paath[id])} बार पढ़ा`);
           if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
           return;
@@ -577,8 +628,18 @@
   };
   skyNow(); setInterval(skyNow, MIN);
 
-  /* ---------- home: Today ---------- */
-  if (pageData && pageData.week) {
+  /* ---------- home: the kaal-chakra behind the masthead (decorative), inserted after first paint ---------- */
+  const chakraBox = $("[data-chakra]");
+  if (chakraBox) {
+    const v = ($("script[src*='/assets/app.js']")?.src.split("?")[1] || "");
+    const put = () => fetch("/assets/chakra.svg" + (v ? "?" + v : "")).then((r) => (r.ok ? r.text() : "")).then((t) => { if (t.startsWith("<svg")) chakraBox.innerHTML = t; }).catch(() => {});
+    if ("requestIdleCallback" in window) requestIdleCallback(put, { timeout: 1500 }); else setTimeout(put, 300);
+  }
+
+  /* ---------- home: Today (data loaded from /assets/home-data.json to keep / under 14 KB gz) ---------- */
+  let homeData = null, homeDataP = null;
+  function initHome(pd) {
+    if (!pd || !pd.week || !$("#dday")) return;
     const H12 = (ms) => { const d = new Date(ms), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return Lh(`${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`, `${devNum(String(h).padStart(2, "0"))}:${devNum(m)}`); };
     // the part of the day, from sunrise and sunset: Brahma muhurta, the two sandhyas, the three parts of daytime, night
     function dayPart(n, s) {
@@ -593,7 +654,7 @@
     }
     // which of the day's shlokas (puja vidhi, "Shlokas through the day") belongs to this moment
     function slotFor(part) {
-      const D = pageData.day, by = (id) => D.find((x) => x.id === id), h = new Date().getHours();
+      const D = pd.day, by = (id) => D.find((x) => x.id === id), h = new Date().getHours();
       if (part === "brahma" || part === "dawn") return by("wake") || D[0];
       if (part === "dusk") return by("lamp") || D[D.length - 1];
       let cur = D[0]; for (const x of D) if (h >= x.from) cur = x;
@@ -601,14 +662,12 @@
     }
     function renderNow() {
       const now = Date.now(), s = sunToday(now), part = dayPart(now, s), slot = slotFor(part[0]);
-      // the moment's shloka can be kept in My Sadhana when the puja vidhi gives it a real text or mantra id;
-      // otherwise the action is the puja vidhi page for the hour (the link below), never a made-up item
       const keep = slot.link && slot.link.id && (slot.link.type === "mantra" || slot.link.type === "text")
         ? `<button type="button" class="now-keep" data-sadhana-add='${JSON.stringify({ kind: slot.link.type, id: slot.link.id })}'></button>` : "";
       $("#now").innerHTML = `<div class="now-when"><p class="eyebrow">${Lh("Now", "अभी")}</p><h2>${Lh(part[1], part[2])}</h2><p class="when">${H12(now)}${s.real ? "" : ` · ${Lh("approximate", "अनुमानित")}`}</p></div>
         <div class="now-what"><h3>${Lh(esc(slot.en), esc(slot.hi))}</h3><p>${Lh(esc(slot.dEn), esc(slot.dHi))}</p>${slot.sa ? `<p class="sa" lang="sa">${nl(slot.sa)}</p><p class="rom">${nl(slot.rom)}</p>` : ""}
         ${keep}<a class="linkbtn" href="/puja-vidhi/#day">${Lh("Shlokas through the day", "दिन भर के श्लोक")}</a></div>`;
-      if (window.Sadhana && Sadhana.paint) Sadhana.paint();   // a re-render makes a new button: paint its kept state
+      if (window.Sadhana && Sadhana.paint) Sadhana.paint();
     }
     // the sun on its arc across the masthead, from sunrise (left) to sunset (right)
     function placeSun() {
@@ -616,19 +675,19 @@
       const now = Date.now(), s = sunToday(now), t = (now - s.sr) / (s.ss - s.sr);
       if (t < 0 || t > 1) { if (!el.classList.contains("moon")) el.hidden = true; return; }
       el.className = "sky-body sun"; el.hidden = false; el.innerHTML = "";
-      el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";   // the arc in the masthead: half-ellipse, rx 500, ry 288 of 1000 x 300
+      el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";
     }
     function renderHome() {
-      const d = new Date(), w = pageData.week[d.getDay()];
+      const d = new Date(), w = pd.week[d.getDay()];
       const pic = w.img ? `<span class="gimg"><img src="/assets/gods/${w.god}-s.webp" srcset="/assets/gods/${w.god}-s.webp 240w, /assets/gods/${w.god}-m.webp 480w" sizes="116px" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
         : `<span class="gimg gseal"><span lang="hi">${esc(w.glyph)}</span></span>`;
       $("#dday").innerHTML = `<a class="dday-pic" href="/gods/${w.god}/" aria-hidden="true" tabindex="-1">${pic}</a><div>
         <p class="eyebrow">${Lh("Today’s deity", "आज के देवता")}</p>
         <h2>${Lh(`${esc(w.en)} is ${esc(w.gEn)}’s day`, `${esc(w.hi)}, ${esc(w.gHi)} का दिन`)}</h2>
         <ul class="dlist">${w.items.map((x) => `<li><a href="${x.u}"><small>${Lh(x.kEn, x.kHi)}</small><b>${Lh(esc(x.en), esc(x.hi))}</b></a></li>`).join("")}</ul>
-        ${pageData.mala && w.items.find((x) => x.m) ? `<button type="button" class="btn" data-mala-open='${JSON.stringify({ id: w.items.find((x) => x.m).id, target: 1 })}'>${Lh("Japa of the day’s mantra", "आज के मन्त्र का जप")}</button> ` : ""}
+        ${pd.mala && w.items.find((x) => x.m) ? `<button type="button" class="btn" data-mala-open='${JSON.stringify({ id: w.items.find((x) => x.m).id, target: 1 })}'>${Lh("Japa of the day’s mantra", "आज के मन्त्र का जप")}</button> ` : ""}
         <a class="linkbtn" href="/gods/${w.god}/">${Lh(`About ${esc(w.gEn)}`, `${esc(w.gHi)} के बारे में`)}</a></div>`;
-      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pageData.votd[doy % pageData.votd.length];
+      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pd.votd[doy % pd.votd.length];
       $("#votd").innerHTML = `<p class="eyebrow">${Lh("Gita, verse of the day", "गीता, आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`${v.c}.${v.n}`, `${devNum(v.c)}.${devNum(v.n)}`)}</a></p>
         <p class="sa" lang="sa">${nl(v.sa)}</p><p class="rom">${nl(v.rom)}</p><p class="vmeaning">${Lh(esc(v.en), esc(v.hi))}</p>`;
       const rec = store.json("recent", []).slice(0, 4);
@@ -639,6 +698,17 @@
     document.addEventListener("suntimes", () => { renderNow(); placeSun(); });
     document.addEventListener("skychange", () => { renderNow(); placeSun(); });
     setInterval(() => { renderNow(); placeSun(); }, 5 * MIN);
+  }
+  if (pageData && pageData.week) {
+    homeData = pageData; initHome(pageData);
+  } else if (document.body.classList.contains("home") && $("#dday")) {
+    const v = ($("script[src*='/assets/app.js']")?.src.split("?")[1] || "");
+    homeDataP = fetch("/assets/home-data.json" + (v ? "?" + v : "")).then((r) => r.json()).then((d) => {
+      homeData = d;
+      if (window.MS) window.MS.homeData = d;
+      initHome(d);
+      return d;
+    }).catch(() => null);
   }
 
   /* ---------- search page ---------- */
@@ -665,7 +735,6 @@
   const sform = $("[data-search-form]");
   if (sform) {
     loadIndex(); // start fetching the small metadata index while the visitor reads or types
-    loadText(); // the full text follows in the background
     const input = sform.querySelector("input"), out = $("[data-results]"), status = $("[data-search-status]"), chipsBox = $("[data-skind]");
     input.value = new URLSearchParams(location.search).get("q") || "";
     sform.addEventListener("submit", (e) => e.preventDefault());
@@ -760,8 +829,10 @@
       else if (e.key === "Escape" && document.activeElement === input) { input.value = ""; run(); input.blur(); }
     });
     run();
-    // once the heavy text arrives, run the same query again so the results are refined
-    loadText().then(() => { if (input.value.trim()) run(); });
+    // the full text (about 570 KB compressed) is fetched only once three letters are typed, not on arrival;
+    // when it arrives the same query runs again so the results are refined
+    const wantText = () => { if (!textP && input.value.trim().length >= 3) loadText().then(() => { if (input.value.trim()) run(); }); };
+    input.addEventListener("input", wantText); wantText();
   }
 
   /* ---------- saved page ---------- */
@@ -1072,17 +1143,17 @@
     if (n.matches(DT_SEL)) hiField(n); else if (n.getElementsByTagName("input").length) n.querySelectorAll(DT_SEL).forEach(hiField);
   }))).observe(document.body, { childList: true, subtree: true });
 
-  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky };
+  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky, homeData, homeDataP };
   /* ---------- reminders: renew this browser's notification schedule once a month (assets/reminders-sync.js; only if notifications are on) ---------- */
   if (!$("[data-rm]") && Date.now() > +store.get("rm:refresh", "Infinity")) { const s = document.createElement("script"); s.src = "/assets/reminders-sync.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || ""); document.head.appendChild(s); }
 
   /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
   if ($("[data-panchang]")) {
     const v = ($("script[src*='/assets/app.js']").src.split("?")[1] || "");
-    (function load(list) {
-      if (!list.length) return;
-      const s = document.createElement("script"); s.src = list[0] + "?" + v; s.onload = () => load(list.slice(1)); document.head.appendChild(s);
-    })(["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-ui.js"]);
+    // all four are requested at once; async = false keeps them running in this order
+    for (const f of ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-ui.js"]) {
+      const s = document.createElement("script"); s.src = f + "?" + v; s.async = false; document.head.appendChild(s);
+    }
   }
 
   /* ---------- an anchor into a closed <details> opens it ---------- */

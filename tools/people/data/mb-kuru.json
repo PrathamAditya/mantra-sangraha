@@ -1,0 +1,3110 @@
+{
+ "cluster": "mb-kuru",
+ "people": [
+  {
+   "id": "dushyanta",
+   "en": "Dushyanta",
+   "hi": "दुष्यन्त",
+   "aka": {
+    "en": "Dushmanta",
+    "hi": "दुष्मन्त"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "A king of the Puru line, eldest of the five sons of Ilina and Rathantara. The epic calls him the founder of the Paurava line, whose kingdom knew no fear or want.",
+    "hi": "पुरु वंश के राजा, इलिन और रथन्तरा के पाँच पुत्रों में सबसे बड़े। महाभारत उन्हें पौरव वंश का प्रवर्तक कहता है, जिनके राज्य में न भय था, न अभाव।"
+   },
+   "role": {
+    "en": "Husband of Shakuntala and father of Bharata, after whom the Bharata line is named. The Kurus of Hastinapura descend from him.",
+    "hi": "शकुन्तला के पति और भरत के पिता, जिनके नाम पर भरत वंश कहलाया। हस्तिनापुर के कुरु उन्हीं के वंशज हैं।"
+   },
+   "story": {
+    "en": "While hunting, Dushyanta came to the hermitage of the sage Kanva on the river Malini and met Shakuntala. They married by the Gandharva rite, and he promised that her son would be his heir. Years later she brought the boy to his court, and he said he did not know her. A voice from the sky declared the child his son. He then accepted them both, saying he had waited so that his people would not doubt the boy.",
+    "hi": "शिकार करते हुए दुष्यन्त मालिनी नदी के तट पर ऋषि कण्व के आश्रम पहुँचे और शकुन्तला से मिले। दोनों ने गान्धर्व विवाह किया और राजा ने वचन दिया कि उसका पुत्र ही उनका उत्तराधिकारी होगा। वर्षों बाद वह बालक को लेकर राजसभा में आई, तो राजा ने कहा कि वे उसे नहीं जानते। तब आकाशवाणी ने बालक को उनका पुत्र बताया। राजा ने दोनों को स्वीकार किया और कहा कि उन्होंने इसलिए रुककर देखा ताकि प्रजा बालक पर संदेह न करे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 68 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01069.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 70 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01071.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 73 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01074.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 94 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01095.htm"
+    }
+   ]
+  },
+  {
+   "id": "shakuntala",
+   "en": "Shakuntala",
+   "hi": "शकुन्तला",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Daughter of the sage Vishvamitra and the apsara Menaka. Left as a newborn on the bank of the Malini, she was raised by the sage Kanva as his own daughter.",
+    "hi": "ऋषि विश्वामित्र और अप्सरा मेनका की पुत्री। जन्म के बाद उन्हें मालिनी नदी के तट पर छोड़ दिया गया था, और ऋषि कण्व ने उन्हें अपनी पुत्री की तरह पाला।"
+   },
+   "role": {
+    "en": "Wife of King Dushyanta and mother of Bharata, from whom the Bharata line takes its name.",
+    "hi": "राजा दुष्यन्त की पत्नी और भरत की माता, जिनके नाम पर भरत वंश कहलाया।"
+   },
+   "story": {
+    "en": "Birds (shakunta) guarded the abandoned baby until Kanva found her, so he named her Shakuntala. She agreed to marry Dushyanta by the Gandharva rite only if their son would be his heir. When she later brought their son to court, the king denied knowing her. She answered him firmly, speaking of truth and of a husband's duty to his son, until a voice from the sky confirmed her words.",
+    "hi": "छोड़ी हुई बच्ची की पक्षियों (शकुन्तों) ने तब तक रक्षा की जब तक कण्व उसे ले न आए, इसलिए उन्होंने उसका नाम शकुन्तला रखा। उसने दुष्यन्त से गान्धर्व विवाह इसी शर्त पर किया कि उनका पुत्र उत्तराधिकारी बनेगा। जब वह बाद में पुत्र को लेकर राजसभा पहुँची, तो राजा ने उसे पहचानने से मना कर दिया। उसने सत्य और पुत्र के प्रति पति के कर्तव्य की बात दृढ़ता से कही, और अंत में आकाशवाणी ने उसकी बात को सच बताया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01073.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 73 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01074.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01096.htm"
+    }
+   ]
+  },
+  {
+   "id": "bharata-dushyanta",
+   "en": "Bharata (son of Dushyanta)",
+   "hi": "भरत (दुष्यन्त-पुत्र)",
+   "aka": {
+    "en": "Sarvadamana",
+    "hi": "सर्वदमन"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of King Dushyanta and Shakuntala, born and raised in the hermitage of Kanva. As a child he tied lions and tigers to the trees, so the hermits called him Sarvadamana, the subduer of all.",
+    "hi": "राजा दुष्यन्त और शकुन्तला के पुत्र, जिनका जन्म और पालन कण्व के आश्रम में हुआ। बचपन में वे सिंहों और बाघों को पेड़ों से बाँध देते थे, इसलिए आश्रमवासियों ने उन्हें सर्वदमन, यानी सबको वश में करने वाला, कहा।"
+   },
+   "role": {
+    "en": "A world-ruling king (chakravarti) who gave his name to the Bharata line, the family of both the Kauravas and the Pandavas.",
+    "hi": "चक्रवर्ती सम्राट, जिनके नाम पर भरत वंश कहलाया, जिसमें कौरव और पाण्डव दोनों हुए।"
+   },
+   "story": {
+    "en": "When Dushyanta hesitated to accept the boy, a voice from the sky told him to cherish his son, and so the child was named Bharata, the cherished one. As king he brought all rulers under him and performed great sacrifices with Kanva as chief priest. None of his nine sons was like him, so through the grace of the sage Bharadvaja he obtained a son, Bhumanyu, and made him heir.",
+    "hi": "जब दुष्यन्त बालक को अपनाने में हिचके, तब आकाशवाणी ने उनसे पुत्र का भरण करने को कहा, इसीलिए बालक का नाम भरत पड़ा। राजा बनकर उन्होंने सब राजाओं को अपने अधीन किया और कण्व को मुख्य पुरोहित बनाकर बड़े यज्ञ किए। उनके नौ पुत्रों में कोई उनके समान न था, इसलिए ऋषि भरद्वाज की कृपा से उन्हें भूमन्यु नाम का पुत्र मिला, जिसे उन्होंने युवराज बनाया।"
+   },
+   "note": {
+    "en": "A second genealogy in Adi Parva Section 95 says Bhumanyu was born to Bharata's wife Sunanda, daughter of King Sarvasena of Kashi.",
+    "hi": "आदि पर्व के खण्ड ९५ की दूसरी वंशावली के अनुसार भूमन्यु भरत की पत्नी सुनन्दा से जन्मे, जो काशी के राजा सर्वसेन की पुत्री थीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 94 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01095.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01096.htm"
+    }
+   ]
+  },
+  {
+   "id": "pratipa",
+   "en": "Pratipa",
+   "hi": "प्रतीप",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "A king of the Kuru line, father of Devapi, Shantanu and Bahlika.",
+    "hi": "कुरु वंश के राजा, देवापि, शान्तनु और बाह्लीक के पिता।"
+   },
+   "role": {
+    "en": "Grandfather of Bhishma. He accepted the goddess Ganga as the future wife of his son Shantanu.",
+    "hi": "भीष्म के दादा। उन्होंने देवी गंगा को अपने पुत्र शान्तनु की भावी पत्नी के रूप में स्वीकार किया।"
+   },
+   "story": {
+    "en": "While Pratipa practised austerities at the source of the Ganga, the goddess rose from the water, sat on his right thigh and asked him to marry her. He refused, saying the right thigh is the seat of daughters and daughters-in-law, and asked her to marry his future son instead. A son, Shantanu, was born to him in old age. Before retiring to the forest, Pratipa told him to accept the celestial woman without asking who she was.",
+    "hi": "जब प्रतीप गंगा के उद्गम पर तप कर रहे थे, देवी जल से निकलकर उनकी दाहिनी जाँघ पर बैठ गईं और विवाह की इच्छा प्रकट की। उन्होंने मना किया, क्योंकि दाहिनी जाँघ पुत्री और पुत्रवधू का आसन है, और उनसे अपने होने वाले पुत्र से विवाह करने को कहा। वृद्धावस्था में उनके पुत्र शान्तनु हुए। वन जाने से पहले प्रतीप ने शान्तनु से कहा कि वे उस दिव्य स्त्री को बिना यह पूछे स्वीकार करें कि वह कौन है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 94 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01095.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01096.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 97 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01098.htm"
+    }
+   ]
+  },
+  {
+   "id": "ganga",
+   "en": "Ganga",
+   "hi": "गंगा",
+   "aka": {
+    "en": "Bhagirathi",
+    "hi": "भागीरथी"
+   },
+   "epic": "mahabharata",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Goddess of the river Ganga, called the daughter of Jahnu. When King Mahabhisha stared at her in Brahma's court, Brahma cursed him to be born on earth and said she too would go there.",
+    "hi": "गंगा नदी की देवी, जिन्हें जह्नु की पुत्री कहा गया है। ब्रह्मा की सभा में राजा महाभिष ने उन्हें एकटक देखा, तो ब्रह्मा ने उसे पृथ्वी पर जन्म लेने का शाप दिया और कहा कि वे भी वहाँ जाएँगी।"
+   },
+   "role": {
+    "en": "Wife of King Shantanu and mother of Bhishma. She bore the eight Vasus as human children to free them from a sage's curse.",
+    "hi": "राजा शान्तनु की पत्नी और भीष्म की माता। उन्होंने आठ वसुओं को एक ऋषि के शाप से छुड़ाने के लिए मनुष्य रूप में जन्म दिया।"
+   },
+   "story": {
+    "en": "The eight Vasus, cursed by the sage Vasishtha for stealing his cow Nandini, asked Ganga to be their mother and to free them at birth. She married Shantanu on the condition that he never question her, and cast seven newborn sons into the river. When he stopped her at the eighth, she told him who she was and left with the child. Years later she returned the boy, Devavrata, trained in the Vedas and in arms.",
+    "hi": "ऋषि वसिष्ठ की गाय नन्दिनी चुराने पर शापित आठ वसुओं ने गंगा से उनकी माता बनने और जन्म लेते ही मुक्त करने की प्रार्थना की। गंगा ने शान्तनु से इस शर्त पर विवाह किया कि वे कभी उनसे प्रश्न नहीं करेंगे, और सात नवजात पुत्रों को नदी में बहा दिया। आठवें पर शान्तनु ने उन्हें रोका, तो उन्होंने अपना परिचय दिया और बालक को लेकर चली गईं। वर्षों बाद उन्होंने वेद और शस्त्र में शिक्षित देवव्रत को लौटा दिया।"
+   },
+   "note": {
+    "en": "The epic calls the cursing sage both Vasishtha and Apava. In the Udyoga Parva she also tries to turn Amba from her vow against Bhishma.",
+    "hi": "महाभारत शाप देने वाले ऋषि को वसिष्ठ और आपव दोनों कहता है। उद्योग पर्व में वे अम्बा को भीष्म के विरुद्ध उसके व्रत से रोकने का प्रयास भी करती हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 96 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01097.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01099.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01100.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05188.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 189 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05189.htm"
+    }
+   ]
+  },
+  {
+   "id": "shantanu",
+   "en": "Shantanu",
+   "hi": "शान्तनु",
+   "aka": {
+    "en": "Santanu",
+    "hi": "सन्तनु"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "A Kuru king of Hastinapura, son of Pratipa. In an earlier life he was King Mahabhisha, sent to be born on earth by Brahma's curse.",
+    "hi": "हस्तिनापुर के कुरु राजा, प्रतीप के पुत्र। पूर्वजन्म में वे राजा महाभिष थे, जिन्हें ब्रह्मा के शाप से पृथ्वी पर जन्म लेना पड़ा।"
+   },
+   "role": {
+    "en": "Husband of Ganga and later of Satyavati; father of Bhishma, Chitrangada and Vichitravirya.",
+    "hi": "पहले गंगा और फिर सत्यवती के पति; भीष्म, चित्रांगद और विचित्रवीर्य के पिता।"
+   },
+   "story": {
+    "en": "Shantanu married Ganga on her condition and lost her when he stopped her from drowning their eighth son. Years later, on the Yamuna, he met Satyavati, daughter of the chief of the fishermen, but her father wanted her son to inherit the throne. When Devavrata gave up the throne and vowed never to marry, the marriage took place. Pleased, Shantanu gave his son the boon that death would come only when he allowed it.",
+    "hi": "शान्तनु ने गंगा की शर्त मानकर उनसे विवाह किया, पर जब उन्होंने आठवें पुत्र को बहाने से रोका तो गंगा चली गईं। वर्षों बाद यमुना के तट पर वे मछुआरों के मुखिया की पुत्री सत्यवती से मिले, पर उसके पिता चाहते थे कि उसी का पुत्र राजा बने। जब देवव्रत ने राज्य छोड़ दिया और कभी विवाह न करने का व्रत लिया, तब यह विवाह हुआ। प्रसन्न होकर शान्तनु ने पुत्र को वर दिया कि मृत्यु उसकी अनुमति से ही आएगी।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 96 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01097.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 97 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01098.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01099.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+    }
+   ]
+  },
+  {
+   "id": "satyavati",
+   "en": "Satyavati",
+   "hi": "सत्यवती",
+   "aka": {
+    "en": "Gandhavati, Yojanagandha, Kali",
+    "hi": "गन्धवती, योजनगन्धा, काली"
+   },
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Daughter of King Uparichara Vasu, born from a fish that was an apsara under a curse. She was raised by the chief of the fishermen and rowed a ferry on the Yamuna.",
+    "hi": "राजा उपरिचर वसु की पुत्री, जिनका जन्म एक मछली से हुआ जो शापग्रस्त अप्सरा थी। उनका पालन मछुआरों के मुखिया ने किया और वे यमुना पर नाव चलाती थीं।"
+   },
+   "role": {
+    "en": "Mother of Vyasa by the sage Parashara, and queen of King Shantanu. When her sons died without heirs, she called on Vyasa to continue the Kuru line.",
+    "hi": "ऋषि पराशर से व्यास की माता, और राजा शान्तनु की रानी। जब उनके पुत्र निःसन्तान मर गए, तो उन्होंने व्यास के द्वारा कुरु वंश आगे बढ़वाया।"
+   },
+   "story": {
+    "en": "The sage Parashara met her while crossing the Yamuna and gave her a sweet scent in place of her fishy smell; their son Vyasa was born on an island. Later King Shantanu sought her, and her father agreed only after Bhishma gave up the throne and marriage. When Vichitravirya died childless, she called Vyasa to father sons on the widows. After Pandu's death, warned by Vyasa of hard times ahead, she went to the forest with Ambika and Ambalika.",
+    "hi": "यमुना पार करते समय ऋषि पराशर उनसे मिले और उनकी मछली जैसी गन्ध को सुगन्ध में बदल दिया; उनके पुत्र व्यास का जन्म एक द्वीप पर हुआ। बाद में राजा शान्तनु ने उन्हें चाहा, और उनके पिता तभी माने जब भीष्म ने राज्य और विवाह दोनों त्याग दिए। विचित्रवीर्य के निःसन्तान मरने पर उन्होंने व्यास को बुलाया ताकि विधवाओं से पुत्र हों। पाण्डु की मृत्यु के बाद व्यास ने आने वाले कठिन समय की चेतावनी दी, तो वे अम्बिका और अम्बालिका के साथ वन चली गईं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 105 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01106.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 128 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01129.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 176 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05176.htm"
+    }
+   ]
+  },
+  {
+   "id": "uparichara-vasu",
+   "en": "Uparichara Vasu",
+   "hi": "उपरिचर वसु",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "chedi",
+   "bg": {
+    "en": "A king of the Puru line who conquered Chedi at Indra's bidding. Indra gave him a crystal chariot in which he moved through the sky, hence the name Uparichara.",
+    "hi": "पुरु वंश के राजा, जिन्होंने इन्द्र के कहने पर चेदि राज्य जीता। इन्द्र ने उन्हें स्फटिक का रथ दिया, जिससे वे आकाश में चलते थे, इसलिए वे उपरिचर कहलाए।"
+   },
+   "role": {
+    "en": "Father of Satyavati and of King Matsya, the twins born from a fish.",
+    "hi": "सत्यवती और राजा मत्स्य के पिता, जो एक मछली से जुड़वाँ जन्मे।"
+   },
+   "story": {
+    "en": "Out hunting and thinking of his wife Girika, the king sent his seed to her through a hawk. Another hawk attacked it, and the seed fell into the Yamuna, where the apsara Adrika, cursed to live as a fish, swallowed it. Fishermen later found twins inside the fish. The king kept the boy, who became King Matsya, and gave the girl, Satyavati, to the fishermen to raise.",
+    "hi": "शिकार के समय अपनी पत्नी गिरिका का स्मरण करते हुए राजा ने अपना वीर्य एक बाज़ के द्वारा उसके पास भेजा। दूसरे बाज़ ने उस पर झपट्टा मारा, और वह यमुना में गिर गया, जहाँ मछली बनकर रहने का शाप पाई अप्सरा अद्रिका ने उसे निगल लिया। बाद में मछुआरों को उस मछली के भीतर जुड़वाँ बच्चे मिले। राजा ने बालक को रखा, जो राजा मत्स्य बना, और बालिका सत्यवती को पालने के लिए मछुआरों को दे दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    }
+   ]
+  },
+  {
+   "id": "parashara",
+   "en": "Parashara",
+   "hi": "पराशर",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Son of Shakti, the eldest son of the sage Vasishtha, and of Adrishyanti. He was born after his father's death and grew up regarding Vasishtha as his father.",
+    "hi": "ऋषि वसिष्ठ के सबसे बड़े पुत्र शक्ति और अदृश्यन्ती के पुत्र। उनका जन्म पिता की मृत्यु के बाद हुआ और वे वसिष्ठ को ही अपना पिता मानकर बड़े हुए।"
+   },
+   "role": {
+    "en": "A great sage and the father of Vyasa by Satyavati.",
+    "hi": "एक महान ऋषि, और सत्यवती से व्यास के पिता।"
+   },
+   "story": {
+    "en": "Parashara was crossing the Yamuna in Satyavati's ferry when he desired her. She feared the sages on the banks, so he raised a fog around them; she feared for her maidenhood, so he promised she would remain a maiden. He also granted her wish that her body would carry a sweet scent instead of a fishy smell. Their son was born that day on an island and became the sage Vyasa.",
+    "hi": "पराशर सत्यवती की नाव में यमुना पार कर रहे थे, तब उन्होंने उसे चाहा। तटों पर बैठे ऋषियों के भय से उसने संकोच किया, तो उन्होंने चारों ओर कोहरा कर दिया; अपने कौमार्य की चिंता पर उन्होंने वचन दिया कि वह कुमारी ही रहेगी। उन्होंने उसकी यह इच्छा भी पूरी की कि उसके शरीर से मछली की नहीं, सुगन्ध आए। उसी दिन एक द्वीप पर उनका पुत्र जन्मा, जो ऋषि व्यास बने।"
+   },
+   "note": {
+    "en": "His name is explained in the epic as the one who revived the dead, because his grandfather Vasishtha gave up his wish to die on learning of the unborn child.",
+    "hi": "महाभारत में उनके नाम का अर्थ मृत को जीवन देने वाला बताया गया है, क्योंकि गर्भ में बालक के होने का पता चलने पर उनके दादा वसिष्ठ ने देह त्यागने का विचार छोड़ दिया था।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 178 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १७८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01179.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 179 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १७९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01180.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 180 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01181.htm"
+    }
+   ]
+  },
+  {
+   "id": "vyasa",
+   "en": "Vyasa",
+   "hi": "व्यास",
+   "aka": {
+    "en": "Krishna Dvaipayana, Vedavyasa",
+    "hi": "कृष्ण द्वैपायन, वेदव्यास"
+   },
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Son of the sage Parashara and Satyavati, born on an island in the Yamuna, hence Dvaipayana. He arranged the Vedas, and so was called Vyasa, the arranger.",
+    "hi": "ऋषि पराशर और सत्यवती के पुत्र, जिनका जन्म यमुना के एक द्वीप पर हुआ, इसलिए वे द्वैपायन कहलाए। उन्होंने वेदों का विभाजन किया, इसलिए व्यास कहलाए।"
+   },
+   "role": {
+    "en": "Teacher of the Mahabharata, which he taught to his disciples as a fifth Veda. At his mother's request he fathered Dhritarashtra, Pandu and Vidura, and he guided the family in its crises.",
+    "hi": "महाभारत के उपदेष्टा, जिसे उन्होंने अपने शिष्यों को पाँचवें वेद के रूप में पढ़ाया। माता के कहने पर वे धृतराष्ट्र, पाण्डु और विदुर के पिता बने, और संकट के समय परिवार का मार्गदर्शन करते रहे।"
+   },
+   "story": {
+    "en": "When Vichitravirya died without children, Satyavati called her first son, who had promised to come whenever she thought of him. Ambika shut her eyes at his grim look, so her son Dhritarashtra was born blind; Ambalika turned pale, so her son Pandu was pale. Ambika then sent her maid in her place, and the maid's son was the wise Vidura. Later Vyasa divided Gandhari's mass of flesh into a hundred and one parts, from which her children were born.",
+    "hi": "विचित्रवीर्य के निःसन्तान मरने पर सत्यवती ने अपने पहले पुत्र को स्मरण किया, जिन्होंने वचन दिया था कि स्मरण करते ही आ जाएँगे। उनके कठोर रूप को देखकर अम्बिका ने आँखें बंद कर लीं, इसलिए उसका पुत्र धृतराष्ट्र अंधा जन्मा; अम्बालिका पीली पड़ गई, इसलिए उसका पुत्र पाण्डु पीला था। फिर अम्बिका ने अपनी दासी को भेजा, जिसका पुत्र ज्ञानी विदुर हुआ। बाद में व्यास ने गान्धारी के मांसपिण्ड को एक सौ एक भागों में बाँटा, जिनसे उसकी सन्तानें जन्मीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 105 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01106.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01117.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 2 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06002.htm"
+    }
+   ]
+  },
+  {
+   "id": "bhishma",
+   "en": "Bhishma",
+   "hi": "भीष्म",
+   "aka": {
+    "en": "Devavrata, Gangeya, Gangadatta",
+    "hi": "देवव्रत, गांगेय, गंगादत्त"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of King Shantanu and the goddess Ganga, the eighth Vasu born on earth through a curse. He learned the Vedas from Vasishtha and the use of weapons from Parashurama.",
+    "hi": "राजा शान्तनु और देवी गंगा के पुत्र, शाप के कारण पृथ्वी पर जन्मे आठवें वसु। उन्होंने वसिष्ठ से वेद और परशुराम से शस्त्र-विद्या सीखी।"
+   },
+   "role": {
+    "en": "Elder of the Kuru house for generations, who raised Dhritarashtra, Pandu and Vidura and arranged the family's marriages. He led the Kaurava army in the war until he fell on the tenth day.",
+    "hi": "पीढ़ियों तक कुरु कुल के बड़े, जिन्होंने धृतराष्ट्र, पाण्डु और विदुर को पाला और परिवार के विवाह कराए। युद्ध में वे कौरव सेना के प्रधान रहे और दसवें दिन गिरे।"
+   },
+   "story": {
+    "en": "To let his father marry Satyavati, Devavrata gave up the throne and vowed never to marry, and the gods named him Bhishma, the one of the terrible vow. In the war he would not fight Shikhandi, who had been born a woman. On the tenth day Arjuna, shooting from behind Shikhandi, brought him down. He lay on a bed of arrows, and since the sun was in its southern course, he held on to life to wait for the northern course.",
+    "hi": "पिता का सत्यवती से विवाह कराने के लिए देवव्रत ने राज्य छोड़ा और कभी विवाह न करने का व्रत लिया, तब देवताओं ने उन्हें भीष्म कहा, यानी भीषण प्रतिज्ञा वाला। युद्ध में वे शिखण्डी से नहीं लड़े, जो स्त्री रूप में जन्मा था। दसवें दिन शिखण्डी के पीछे से बाण चलाते हुए अर्जुन ने उन्हें गिरा दिया। वे बाणों की शय्या पर लेटे रहे, और सूर्य दक्षिणायन में था, इसलिए उत्तरायण की प्रतीक्षा में उन्होंने प्राण रोके रखे।"
+   },
+   "note": {
+    "en": "The epic says Bhishma was the Vasu named Dyu, who had led the theft of Vasishtha's cow and so had to live long on earth without children. His death at the northern course of the sun is told later, in the Anushasana Parva, which was not checked for this entry.",
+    "hi": "महाभारत के अनुसार भीष्म द्यु नाम के वसु थे, जिन्होंने वसिष्ठ की गाय की चोरी की अगुआई की थी, इसलिए उन्हें पृथ्वी पर लंबे समय तक निःसन्तान रहना पड़ा। उत्तरायण में उनके देह-त्याग का वर्णन आगे अनुशासन पर्व में है, जिसे इस प्रविष्टि के लिए नहीं देखा गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01100.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05188.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 109 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड १०९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06109.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 120 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड १२० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06120.htm"
+    }
+   ]
+  },
+  {
+   "id": "chitrangada-kuru",
+   "en": "Chitrangada (Kuru prince)",
+   "hi": "चित्रांगद (कुरु राजकुमार)",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Elder son of King Shantanu and Satyavati.",
+    "hi": "राजा शान्तनु और सत्यवती के बड़े पुत्र।"
+   },
+   "role": {
+    "en": "King of the Kurus after Shantanu's death, placed on the throne by Bhishma. He died young and without children.",
+    "hi": "शान्तनु की मृत्यु के बाद भीष्म ने उन्हें कुरु राज्य के सिंहासन पर बैठाया। वे युवावस्था में ही निःसन्तान मर गए।"
+   },
+   "story": {
+    "en": "Chitrangada defeated many kings and thought no one his equal. A Gandharva king of the same name challenged him, and they fought for three years at Kurukshetra on the banks of the Sarasvati. The Gandharva, more skilled in illusion, killed him. Bhishma performed his funeral rites and placed the boy Vichitravirya on the throne.",
+    "hi": "चित्रांगद ने अनेक राजाओं को हराया और किसी को अपने बराबर नहीं माना। उसी नाम के एक गन्धर्वराज ने उन्हें ललकारा, और दोनों कुरुक्षेत्र में सरस्वती के तट पर तीन वर्ष तक लड़े। माया में अधिक कुशल गन्धर्व ने उन्हें मार डाला। भीष्म ने उनका अन्तिम संस्कार किया और बालक विचित्रवीर्य को राजा बनाया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+    }
+   ]
+  },
+  {
+   "id": "vichitravirya",
+   "en": "Vichitravirya",
+   "hi": "विचित्रवीर्य",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Younger son of King Shantanu and Satyavati, made king of the Kurus as a boy after his brother Chitrangada died.",
+    "hi": "राजा शान्तनु और सत्यवती के छोटे पुत्र, जिन्हें भाई चित्रांगद की मृत्यु के बाद बचपन में ही कुरु राजा बनाया गया।"
+   },
+   "role": {
+    "en": "Husband of Ambika and Ambalika. His death without children led to the birth of Dhritarashtra, Pandu and Vidura through Vyasa.",
+    "hi": "अम्बिका और अम्बालिका के पति। उनके निःसन्तान मरने से व्यास के द्वारा धृतराष्ट्र, पाण्डु और विदुर का जन्म हुआ।"
+   },
+   "story": {
+    "en": "Bhishma carried off the three daughters of the king of Kashi from their svayamvara for him. Amba, who loved the king of the Shalvas, was allowed to leave, and Vichitravirya married Ambika and Ambalika. After seven years with his wives he fell ill with consumption and died young, leaving the line without an heir.",
+    "hi": "भीष्म ने उनके लिए काशी के राजा की तीन पुत्रियों को स्वयंवर से हर लिया। शाल्वराज को चाहने वाली अम्बा को जाने दिया गया, और विचित्रवीर्य ने अम्बिका और अम्बालिका से विवाह किया। पत्नियों के साथ सात वर्ष बिताने के बाद उन्हें क्षय रोग हुआ और वे युवावस्था में ही चल बसे, वंश बिना उत्तराधिकारी के रह गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 105 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01106.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 175 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05175.htm"
+    }
+   ]
+  },
+  {
+   "id": "amba",
+   "en": "Amba",
+   "hi": "अम्बा",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "kashi",
+   "bg": {
+    "en": "Eldest daughter of the king of Kashi, sister of Ambika and Ambalika. She had chosen the king of the Shalvas as her husband in her heart.",
+    "hi": "काशी के राजा की सबसे बड़ी पुत्री, अम्बिका और अम्बालिका की बहन। उन्होंने मन ही मन शाल्वराज को पति चुन लिया था।"
+   },
+   "role": {
+    "en": "Her vow to destroy Bhishma led to her rebirth in Drupada's house as Shikhandi, behind whom Arjuna brought Bhishma down.",
+    "hi": "भीष्म के नाश के उनके संकल्प से उनका जन्म द्रुपद के घर शिखण्डी के रूप में हुआ, जिसके पीछे से अर्जुन ने भीष्म को गिराया।"
+   },
+   "story": {
+    "en": "Bhishma carried off the three sisters from their svayamvara for his brother, and let Amba go when she said she loved Shalva. Shalva refused her because another man had taken her. Blaming Bhishma, she sought help from Parashurama, who fought Bhishma and could not win. She then did fierce austerities; Shiva promised that she would kill Bhishma in another birth, and she entered a fire to be reborn in Drupada's house.",
+    "hi": "भीष्म ने अपने भाई के लिए तीनों बहनों को स्वयंवर से हर लिया, और अम्बा के यह कहने पर कि वह शाल्व से प्रेम करती है, उसे जाने दिया। शाल्व ने उसे यह कहकर ठुकरा दिया कि उसे कोई और ले गया था। भीष्म को दोषी मानकर उसने परशुराम से सहायता माँगी, जो भीष्म से लड़े पर जीत न सके। फिर उसने कठोर तप किया; शिव ने वचन दिया कि अगले जन्म में वह भीष्म को मारेगी, और वह द्रुपद के घर जन्म लेने के लिए अग्नि में प्रवेश कर गई।"
+   },
+   "note": {
+    "en": "In Ganguli's Adi Parva the king who chases Bhishma is named Salya, and Amba names the king of Saubha; the Udyoga Parva calls him the ruler of the Shalvas. The Udyoga Parva also says that, by Ganga's words, half of her became a seasonal river in Vatsabhumi.",
+    "hi": "गांगुली के आदि पर्व में भीष्म का पीछा करने वाले राजा का नाम शल्य लिखा है, और अम्बा सौभ के राजा का नाम लेती हैं; उद्योग पर्व उन्हें शाल्वों का राजा कहता है। उद्योग पर्व यह भी कहता है कि गंगा के वचन से उनका आधा शरीर वत्सभूमि में वर्षा ऋतु वाली नदी बन गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 175 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05175.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 176 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05176.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 177 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05177.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05188.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 189 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05189.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 190 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05190.htm"
+    }
+   ]
+  },
+  {
+   "id": "ambika",
+   "en": "Ambika",
+   "hi": "अम्बिका",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Second daughter of the king of Kashi, won by Bhishma at her svayamvara and married to King Vichitravirya.",
+    "hi": "काशी के राजा की दूसरी पुत्री, जिन्हें भीष्म स्वयंवर से लाए और राजा विचित्रवीर्य से उनका विवाह हुआ।"
+   },
+   "role": {
+    "en": "Mother of Dhritarashtra by Vyasa.",
+    "hi": "व्यास से धृतराष्ट्र की माता।"
+   },
+   "story": {
+    "en": "After her husband died, Satyavati asked her to receive Vyasa so that the line would continue. Frightened by the sage's grim look, she closed her eyes, and Vyasa said her son would be born blind. Asked to go to him again, she sent her maid in her place, and that maid became the mother of Vidura. After Pandu's death she went to the forest with Satyavati and Ambalika.",
+    "hi": "पति की मृत्यु के बाद सत्यवती ने उनसे व्यास को स्वीकार करने को कहा ताकि वंश चले। ऋषि का कठोर रूप देखकर डर से उन्होंने आँखें बंद कर लीं, और व्यास ने कहा कि उनका पुत्र अंधा जन्मेगा। दोबारा जाने को कहा गया तो उन्होंने अपनी जगह दासी को भेज दिया, और वही दासी विदुर की माता बनी। पाण्डु की मृत्यु के बाद वे सत्यवती और अम्बालिका के साथ वन चली गईं।"
+   },
+   "note": {
+    "en": "Ganguli's translation also calls her the princess of Kosala.",
+    "hi": "गांगुली के अनुवाद में उन्हें कोसल की राजकुमारी भी कहा गया है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 105 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01106.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 128 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01129.htm"
+    }
+   ]
+  },
+  {
+   "id": "ambalika",
+   "en": "Ambalika",
+   "hi": "अम्बालिका",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Youngest daughter of the king of Kashi, married to King Vichitravirya.",
+    "hi": "काशी के राजा की सबसे छोटी पुत्री, जिनका विवाह राजा विचित्रवीर्य से हुआ।"
+   },
+   "role": {
+    "en": "Mother of Pandu by Vyasa, and so grandmother of the Pandavas.",
+    "hi": "व्यास से पाण्डु की माता, और इस नाते पाण्डवों की दादी।"
+   },
+   "story": {
+    "en": "When Vyasa came to her, she turned pale with fear at his appearance. He told her that her son would be pale and would be called Pandu, the pale one. Her son grew up to excel all in archery and became king. When Pandu returned from his conquests, she embraced him with great joy. After his death she went to the forest with Satyavati and Ambika.",
+    "hi": "जब व्यास उनके पास आए, तो उनका रूप देखकर वे डर से पीली पड़ गईं। व्यास ने कहा कि उनका पुत्र पीले रंग का होगा और पाण्डु कहलाएगा। उनका पुत्र धनुर्विद्या में सबसे आगे निकला और राजा बना। जब पाण्डु दिग्विजय से लौटे, तो उन्होंने बड़े आनन्द से उन्हें गले लगाया। उनकी मृत्यु के बाद वे सत्यवती और अम्बिका के साथ वन चली गईं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 114 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01115.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 128 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01129.htm"
+    }
+   ]
+  },
+  {
+   "id": "dhritarashtra",
+   "en": "Dhritarashtra",
+   "hi": "धृतराष्ट्र",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Ambika, fathered by Vyasa after King Vichitravirya died. He was born blind because his mother shut her eyes before the sage, and he was raised by Bhishma.",
+    "hi": "अम्बिका के पुत्र, जिनके पिता राजा विचित्रवीर्य की मृत्यु के बाद व्यास बने। माता ने ऋषि के सामने आँखें बंद कर ली थीं, इसलिए वे अंधे जन्मे, और भीष्म ने उनका पालन किया।"
+   },
+   "role": {
+    "en": "Blind king of Hastinapura, husband of Gandhari and father of Duryodhana and his brothers. His love for his sons let their hostility to the Pandavas grow into war.",
+    "hi": "हस्तिनापुर के नेत्रहीन राजा, गान्धारी के पति और दुर्योधन व उसके भाइयों के पिता। पुत्रों के प्रति मोह के कारण पाण्डवों से उनका वैर युद्ध तक पहुँच गया।"
+   },
+   "story": {
+    "en": "When Duryodhana was born amid evil omens, Vidura and the Brahmanas urged the king to give up the child, but he could not. Before the war he declined Vyasa's offer of sight, and Sanjaya was given divine vision to tell him of the battle. After the war he crushed an iron statue that Krishna had put before him in place of Bhima, then wept. In old age he went to the forest and died in a forest fire with Gandhari and Kunti.",
+    "hi": "दुर्योधन के जन्म पर अपशकुन हुए, तो विदुर और ब्राह्मणों ने बालक को त्यागने की सलाह दी, पर राजा ऐसा न कर सके। युद्ध से पहले उन्होंने व्यास से दृष्टि लेना स्वीकार नहीं किया, तब संजय को दिव्य दृष्टि दी गई ताकि वह युद्ध का वर्णन करे। युद्ध के बाद कृष्ण ने भीम की जगह लोहे की मूर्ति आगे कर दी, जिसे धृतराष्ट्र ने बाँहों में भरकर तोड़ डाला और फिर रो पड़े। बुढ़ापे में वे वन गए और गान्धारी व कुन्ती के साथ दावानल में प्राण त्यागे।"
+   },
+   "note": {
+    "en": "The Adi Parva's list of incarnations links him with Hamsa, son of Arishta and king of the Gandharvas.",
+    "hi": "आदि पर्व की अवतार-सूची उन्हें अरिष्टा के पुत्र, गन्धर्वराज हंस से जोड़ती है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 2 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06002.htm"
+    },
+    {
+     "en": "Mahabharata, Stri Parva, Section 12 (Ganguli)",
+     "hi": "महाभारत, स्त्री पर्व, खण्ड १२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m11/m11012.htm"
+    },
+    {
+     "en": "Mahabharata, Ashramavasika Parva, Section 37 (Ganguli)",
+     "hi": "महाभारत, आश्रमवासिक पर्व, खण्ड ३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m15/m15037.htm"
+    }
+   ]
+  },
+  {
+   "id": "gandhari",
+   "en": "Gandhari",
+   "hi": "गान्धारी",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Daughter of King Subala of Gandhara and sister of Shakuni. She had worshipped Shiva and won the boon of a hundred sons.",
+    "hi": "गान्धार के राजा सुबल की पुत्री और शकुनि की बहन। उन्होंने शिव की आराधना करके सौ पुत्रों का वर पाया था।"
+   },
+   "role": {
+    "en": "Wife of Dhritarashtra and mother of Duryodhana, his brothers and their sister Duhshala.",
+    "hi": "धृतराष्ट्र की पत्नी और दुर्योधन, उसके भाइयों और उनकी बहन दुःशला की माता।"
+   },
+   "story": {
+    "en": "When she learned her husband was blind, she bound her own eyes out of respect for him. After two years of pregnancy she delivered a hard mass of flesh, which Vyasa divided into a hundred and one parts kept in pots of ghee. After the war, grieving for her sons, she cursed Krishna: since he had let the cousins kill each other, in the thirty-sixth year he would cause his own kinsmen's end. She later died in a forest fire.",
+    "hi": "पति के अंधे होने की बात जानकर उन्होंने उनके प्रति सम्मान में अपनी आँखों पर भी पट्टी बाँध ली। दो वर्ष के गर्भ के बाद उनसे एक कठोर मांसपिण्ड जन्मा, जिसे व्यास ने एक सौ एक भागों में बाँटकर घी के घड़ों में रखवाया। युद्ध के बाद पुत्रों के शोक में उन्होंने कृष्ण को शाप दिया कि उन्होंने भाइयों को आपस में मरने दिया, इसलिए छत्तीसवें वर्ष में वे अपने ही कुटुम्ब के अन्त का कारण बनेंगे। बाद में वे दावानल में मरीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01117.htm"
+    },
+    {
+     "en": "Mahabharata, Stri Parva, Section 25 (Ganguli)",
+     "hi": "महाभारत, स्त्री पर्व, खण्ड २५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m11/m11024.htm"
+    },
+    {
+     "en": "Mahabharata, Ashramavasika Parva, Section 37 (Ganguli)",
+     "hi": "महाभारत, आश्रमवासिक पर्व, खण्ड ३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m15/m15037.htm"
+    }
+   ]
+  },
+  {
+   "id": "pandu",
+   "en": "Pandu",
+   "hi": "पाण्डु",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Ambalika, fathered by Vyasa after King Vichitravirya died. He was born pale because his mother turned pale with fear, and he excelled all in archery.",
+    "hi": "अम्बालिका के पुत्र, जिनके पिता राजा विचित्रवीर्य की मृत्यु के बाद व्यास बने। माता भय से पीली पड़ गई थीं, इसलिए वे पीले रंग के जन्मे, और धनुर्विद्या में सबसे आगे थे।"
+   },
+   "role": {
+    "en": "King of Hastinapura, husband of Kunti and Madri, and father of the five Pandavas, who were born to his wives from gods.",
+    "hi": "हस्तिनापुर के राजा, कुन्ती और माद्री के पति, और पाँच पाण्डवों के पिता, जो देवताओं से उनकी पत्नियों को प्राप्त हुए।"
+   },
+   "story": {
+    "en": "Pandu conquered many kingdoms and then retired to the Himalayan forests with his wives. There he shot a deer that was the sage Kindama with his mate, and the dying sage cursed him to die if he ever approached his wife in love. Unable to father children, he asked Kunti to use her mantra, and five sons were born. One spring, forgetting the curse, he embraced Madri and died.",
+    "hi": "पाण्डु ने अनेक राज्य जीते और फिर पत्नियों के साथ हिमालय के वनों में चले गए। वहाँ उन्होंने एक हिरण पर बाण चलाया जो अपनी हिरणी के साथ था और असल में ऋषि किंदम थे; मरते हुए ऋषि ने शाप दिया कि पत्नी के पास प्रेम से जाते ही उनकी मृत्यु होगी। सन्तान न हो सकने पर उन्होंने कुन्ती से उसका मन्त्र प्रयोग करने को कहा, और पाँच पुत्र जन्मे। एक वसन्त में शाप भूलकर उन्होंने माद्री को आलिंगन किया और उनकी मृत्यु हो गई।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 113 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01114.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 114 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01115.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 118 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01119.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 125 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01126.htm"
+    }
+   ]
+  },
+  {
+   "id": "kunti",
+   "en": "Kunti",
+   "hi": "कुन्ती",
+   "aka": {
+    "en": "Pritha",
+    "hi": "पृथा"
+   },
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Daughter of Shura of the Yadavas, first named Pritha, and sister of Vasudeva. Her father gave her as a child to his childless cousin Kuntibhoja, who raised her.",
+    "hi": "यादव शूर की पुत्री, जिनका पहला नाम पृथा था, और वसुदेव की बहन। पिता ने उन्हें बचपन में अपने निःसन्तान फुफेरे भाई कुन्तिभोज को दे दिया, जिन्होंने उन्हें पाला।"
+   },
+   "role": {
+    "en": "Wife of Pandu and mother of Karna, Yudhishthira, Bhima and Arjuna. She shared her mantra with Madri, whose sons were Nakula and Sahadeva.",
+    "hi": "पाण्डु की पत्नी और कर्ण, युधिष्ठिर, भीम और अर्जुन की माता। उन्होंने अपना मन्त्र माद्री को भी दिया, जिनके पुत्र नकुल और सहदेव हुए।"
+   },
+   "story": {
+    "en": "Pleased by her care, the sage Durvasa gave her a mantra to call any god for a child. Out of curiosity she called Surya while unmarried and bore Karna, whom she placed in the water for fear of her family. She chose Pandu at her svayamvara, and after his curse she called Dharma, Vayu and Indra for sons. In old age she followed Dhritarashtra and Gandhari to the forest and died with them in a forest fire.",
+    "hi": "उनकी सेवा से प्रसन्न होकर ऋषि दुर्वासा ने उन्हें एक मन्त्र दिया जिससे वे किसी भी देवता को बुलाकर पुत्र पा सकती थीं। कौतूहल में उन्होंने अविवाहित रहते सूर्य को बुलाया और कर्ण को जन्म दिया, जिसे परिवार के भय से उन्होंने जल में बहा दिया। स्वयंवर में उन्होंने पाण्डु को चुना, और उनके शाप के बाद धर्म, वायु और इन्द्र को बुलाकर पुत्र पाए। बुढ़ापे में वे धृतराष्ट्र और गान्धारी के साथ वन गईं और उन्हीं के साथ दावानल में मरीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 112 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01113.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+    },
+    {
+     "en": "Mahabharata, Ashramavasika Parva, Section 37 (Ganguli)",
+     "hi": "महाभारत, आश्रमवासिक पर्व, खण्ड ३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m15/m15037.htm"
+    }
+   ]
+  },
+  {
+   "id": "madri",
+   "en": "Madri",
+   "hi": "माद्री",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "kuru",
+   "bg": {
+    "en": "Princess of Madra and sister of King Shalya. Bhishma obtained her for Pandu by giving rich gifts, as her family's custom required.",
+    "hi": "मद्र देश की राजकुमारी और राजा शल्य की बहन। उनके कुल की रीति के अनुसार भीष्म ने बहुत धन देकर उन्हें पाण्डु के लिए प्राप्त किया।"
+   },
+   "role": {
+    "en": "Second wife of Pandu and mother of the twins Nakula and Sahadeva.",
+    "hi": "पाण्डु की दूसरी पत्नी और जुड़वाँ भाइयों नकुल और सहदेव की माता।"
+   },
+   "story": {
+    "en": "Kunti let Madri use her mantra once; Madri called the twin Ashvins and bore twin sons. One spring day Pandu, forgetting the sage's curse, embraced her though she resisted, and died. Madri asked Kunti to raise her sons as her own and followed Pandu onto his funeral pyre.",
+    "hi": "कुन्ती ने माद्री को एक बार अपना मन्त्र प्रयोग करने दिया; माद्री ने जुड़वाँ अश्विनीकुमारों को बुलाया और जुड़वाँ पुत्र पाए। एक वसन्त के दिन ऋषि का शाप भूलकर पाण्डु ने उनके मना करने पर भी उन्हें आलिंगन किया और उनकी मृत्यु हो गई। माद्री ने कुन्ती से अपने पुत्रों को अपना मानकर पालने को कहा और पाण्डु की चिता पर चढ़ गईं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 113 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01114.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 125 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01126.htm"
+    }
+   ]
+  },
+  {
+   "id": "vidura",
+   "en": "Vidura",
+   "hi": "विदुर",
+   "aka": {
+    "en": "Kshatta",
+    "hi": "क्षत्ता"
+   },
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Vyasa and a maid of Queen Ambika, and half-brother of Dhritarashtra and Pandu. He was the god Dharma, born as a man through the curse of the sage Animandavya.",
+    "hi": "व्यास और रानी अम्बिका की एक दासी के पुत्र, धृतराष्ट्र और पाण्डु के सौतेले भाई। वे स्वयं धर्मदेव थे, जो ऋषि अणीमाण्डव्य के शाप से मनुष्य बनकर जन्मे।"
+   },
+   "role": {
+    "en": "Wise counsellor of Hastinapura, who spoke again and again for justice to the Pandavas and warned the king against Duryodhana.",
+    "hi": "हस्तिनापुर के ज्ञानी मन्त्री, जिन्होंने बार-बार पाण्डवों के साथ न्याय की बात कही और राजा को दुर्योधन के विषय में सावधान किया।"
+   },
+   "story": {
+    "en": "The sage Mandavya, wrongly impaled, learned from Dharma that it was the fruit of piercing an insect as a child. Calling this too harsh, he cursed Dharma to be born of a Shudra woman, and Dharma was born as Vidura. When the Pandavas left for Varanavata, Vidura warned Yudhishthira in a coded tongue that their house would be set on fire, and how to escape. In old age he lived as a forest ascetic, and at his end his spirit entered Yudhishthira's body.",
+    "hi": "ऋषि माण्डव्य को बिना दोष सूली पर चढ़ाया गया, तो धर्मदेव ने बताया कि यह बचपन में एक कीड़े को छेदने का फल है। इसे अत्यधिक कठोर दण्ड बताकर ऋषि ने धर्म को शूद्र स्त्री से जन्म लेने का शाप दिया, और धर्म विदुर बनकर जन्मे। जब पाण्डव वारणावत जा रहे थे, तब विदुर ने गुप्त भाषा में युधिष्ठिर को चेताया कि उनके घर में आग लगाई जाएगी, और बचने का उपाय बताया। बुढ़ापे में वे वन में तपस्वी बनकर रहे, और अन्त में उनका तेज युधिष्ठिर के शरीर में समा गया।"
+   },
+   "note": {
+    "en": "Bhishma married him to a daughter of King Devaka by a Shudra wife, and he had many sons by her.",
+    "hi": "भीष्म ने राजा देवक की शूद्र पत्नी से जन्मी पुत्री से उनका विवाह कराया, और उनसे उन्हें अनेक पुत्र हुए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 107 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01108.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 108 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01109.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 114 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01115.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 147 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १४७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01148.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02065.htm"
+    },
+    {
+     "en": "Mahabharata, Ashramavasika Parva, Section 26 (Ganguli)",
+     "hi": "महाभारत, आश्रमवासिक पर्व, खण्ड २६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m15/m15026.htm"
+    }
+   ]
+  },
+  {
+   "id": "sanjaya",
+   "en": "Sanjaya",
+   "hi": "संजय",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Gavalgana, of the Suta community, and the minister and charioteer of King Dhritarashtra.",
+    "hi": "सूत कुल के गवल्गण के पुत्र, और राजा धृतराष्ट्र के मन्त्री तथा सारथी।"
+   },
+   "role": {
+    "en": "Narrator of the war to the blind king. Vyasa gave him divine sight so that he could see and report every event of the battle.",
+    "hi": "अंधे राजा को युद्ध का वर्णन सुनाने वाले। व्यास ने उन्हें दिव्य दृष्टि दी ताकि वे युद्ध की हर घटना देखकर बता सकें।"
+   },
+   "story": {
+    "en": "Dhritarashtra did not wish to see his kin die but wanted to hear of the battle, so Vyasa gave Sanjaya divine vision: he would know all that happened, even men's thoughts, and no weapon would harm him. After Duryodhana's death that sight left him. Years later he went with Dhritarashtra, Gandhari and Kunti into the forest. When a forest fire came, the king sent him away; he escaped and went on to the Himalayas.",
+    "hi": "धृतराष्ट्र अपने कुटुम्ब को मरते देखना नहीं चाहते थे, पर युद्ध का हाल सुनना चाहते थे, इसलिए व्यास ने संजय को दिव्य दृष्टि दी: वह सब कुछ जान सकेगा, मन के विचार भी, और कोई शस्त्र उसे घायल नहीं करेगा। दुर्योधन की मृत्यु के बाद वह दृष्टि चली गई। वर्षों बाद वह धृतराष्ट्र, गान्धारी और कुन्ती के साथ वन गया। दावानल आने पर राजा ने उसे चले जाने को कहा; वह बच निकला और हिमालय की ओर चला गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 2 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06002.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
+    },
+    {
+     "en": "Mahabharata, Stri Parva, Section 12 (Ganguli)",
+     "hi": "महाभारत, स्त्री पर्व, खण्ड १२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m11/m11012.htm"
+    },
+    {
+     "en": "Mahabharata, Ashramavasika Parva, Section 37 (Ganguli)",
+     "hi": "महाभारत, आश्रमवासिक पर्व, खण्ड ३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m15/m15037.htm"
+    }
+   ]
+  },
+  {
+   "id": "subala",
+   "en": "Subala",
+   "hi": "सुबल",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "gandhara",
+   "bg": {
+    "en": "King of Gandhara.",
+    "hi": "गान्धार के राजा।"
+   },
+   "role": {
+    "en": "Father of Gandhari and Shakuni, and so grandfather of Duryodhana and his brothers.",
+    "hi": "गान्धारी और शकुनि के पिता, और इस नाते दुर्योधन और उसके भाइयों के नाना।"
+   },
+   "story": {
+    "en": "When Bhishma's messengers asked for Gandhari as wife for Dhritarashtra, Subala at first hesitated because the groom was blind. Thinking of the Kurus' birth, fame and conduct, he agreed. His son Shakuni brought Gandhari to Hastinapura and gave her away in marriage.",
+    "hi": "जब भीष्म के दूत धृतराष्ट्र के लिए गान्धारी का हाथ माँगने आए, तो वर के अंधे होने के कारण सुबल पहले हिचके। कुरुओं के कुल, यश और आचरण का विचार करके उन्होंने स्वीकृति दी। उनके पुत्र शकुनि गान्धारी को हस्तिनापुर लाए और विवाह में सौंपा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+    }
+   ]
+  },
+  {
+   "id": "shakuni",
+   "en": "Shakuni",
+   "hi": "शकुनि",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "gandhara",
+   "bg": {
+    "en": "Son of King Subala of Gandhara and brother of Gandhari. The epic says he was Dvapara, the spirit of the third age, born as a man.",
+    "hi": "गान्धार के राजा सुबल के पुत्र और गान्धारी के भाई। महाभारत के अनुसार वे तीसरे युग द्वापर के अंश थे, जो मनुष्य रूप में जन्मे।"
+   },
+   "role": {
+    "en": "Maternal uncle and adviser of Duryodhana. Playing dice for him, he won the Pandavas' kingdom and sent them into exile.",
+    "hi": "दुर्योधन के मामा और सलाहकार। उसके लिए जुआ खेलकर उन्होंने पाण्डवों का राज्य जीता और उन्हें वनवास भिजवाया।"
+   },
+   "story": {
+    "en": "Shakuni brought his sister Gandhari to Hastinapura for her marriage. He had no equal at dice, and in the gambling match he won all that Yudhishthira staked: wealth, kingdom, brothers, himself, and then Draupadi, whom Shakuni had urged him to stake. The Pandavas went into exile for twelve years and a thirteenth in hiding. In the final battle of the war Sahadeva, reminding him of his joy at the gambling, killed him.",
+    "hi": "शकुनि अपनी बहन गान्धारी को विवाह के लिए हस्तिनापुर लाए। जुए में उनकी बराबरी कोई नहीं कर सकता था, और द्यूत में युधिष्ठिर ने जो भी दाँव पर लगाया, वह सब उन्होंने जीत लिया: धन, राज्य, भाई, स्वयं युधिष्ठिर, और फिर द्रौपदी, जिसे दाँव पर लगाने को शकुनि ने ही उकसाया था। पाण्डवों को बारह वर्ष का वनवास और तेरहवाँ वर्ष अज्ञातवास में बिताना पड़ा। युद्ध की अन्तिम लड़ाई में सहदेव ने उसे द्यूत के समय की उसकी प्रसन्नता याद दिलाकर मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 61 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01062.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02066.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02067.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 28 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड २८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+    }
+   ]
+  },
+  {
+   "id": "duryodhana",
+   "en": "Duryodhana",
+   "hi": "दुर्योधन",
+   "aka": {
+    "en": "Suyodhana",
+    "hi": "सुयोधन"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "Eldest son of Dhritarashtra and Gandhari. Fearful omens at his birth led Vidura to advise that he be given up. The epic calls him a portion of Kali.",
+    "hi": "धृतराष्ट्र और गान्धारी के सबसे बड़े पुत्र। उनके जन्म पर हुए अपशकुनों के कारण विदुर ने उन्हें त्यागने की सलाह दी। महाभारत उन्हें कलि का अंश कहता है।"
+   },
+   "role": {
+    "en": "Leader of the Kauravas. His jealousy of the Pandavas led to the house of lac, the dice game, their exile and the Kurukshetra war.",
+    "hi": "कौरवों के अगुआ। पाण्डवों से उनकी ईर्ष्या के कारण लाक्षागृह, द्यूत, वनवास और कुरुक्षेत्र का युद्ध हुआ।"
+   },
+   "story": {
+    "en": "As a boy, jealous of Bhima's strength, he fed him poisoned food and threw him into the Ganga, but Bhima survived. He had a house of lac built to burn the Pandavas, and later took their kingdom through Shakuni's dice. At the end of the war Bhima broke his thighs with a mace, as he had vowed at the dice game. Lying wounded, he heard from Ashvatthama of the night raid on the Pandava camp and died.",
+    "hi": "बचपन में भीम के बल से जलकर उन्होंने उसे विष मिला भोजन खिलाया और गंगा में फेंक दिया, पर भीम बच गया। उन्होंने पाण्डवों को जलाने के लिए लाक्षागृह बनवाया, और बाद में शकुनि के जुए से उनका राज्य ले लिया। युद्ध के अन्त में भीम ने गदा से उनकी जाँघें तोड़ दीं, जैसा उसने द्यूत के समय प्रण किया था। घायल पड़े हुए उन्होंने अश्वत्थामा से पाण्डव शिविर पर रात के आक्रमण की बात सुनी और प्राण त्याग दिए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 61 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01062.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 128 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01129.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 146 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १४६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01147.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 58 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ५८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09058.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
+    }
+   ]
+  },
+  {
+   "id": "duhshasana",
+   "en": "Duhshasana",
+   "hi": "दुःशासन",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "A son of Dhritarashtra and Gandhari, named just after Duryodhana and Yuyutsu in the list of the king's sons, and one of the great chariot-warriors among them.",
+    "hi": "धृतराष्ट्र और गान्धारी के पुत्र, राजा के पुत्रों की सूची में दुर्योधन और युयुत्सु के बाद गिने गए, और उनमें से एक महारथी।"
+   },
+   "role": {
+    "en": "Duryodhana's close brother and helper, who dragged Draupadi into the assembly hall after the dice game.",
+    "hi": "दुर्योधन के निकट भाई और सहायक, जो द्यूत के बाद द्रौपदी को घसीटकर सभा में लाए।"
+   },
+   "story": {
+    "en": "After Yudhishthira lost Draupadi at dice, Duhshasana dragged her by her hair into the assembly and tried to pull off her garment, but more cloth kept appearing to cover her. Bhima vowed then to tear open his chest and drink his blood. In the war Bhima killed him and fulfilled that vow.",
+    "hi": "युधिष्ठिर के द्रौपदी को जुए में हारने के बाद दुःशासन उसे बाल पकड़कर सभा में घसीट लाया और उसका वस्त्र खींचने लगा, पर उसे ढकने के लिए वस्त्र पर वस्त्र आते गए। तब भीम ने प्रण किया कि वह उसकी छाती चीरकर उसका रक्त पिएगा। युद्ध में भीम ने उसे मारकर वह प्रण पूरा किया।"
+   },
+   "note": {
+    "en": "In Ganguli's text, while Draupadi calls on Krishna, it is Dharma, unseen, who covers her with garment after garment.",
+    "hi": "गांगुली के पाठ में जब द्रौपदी कृष्ण को पुकारती है, तब अदृश्य रहकर धर्म उसे एक के बाद एक वस्त्र से ढकते हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02066.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02067.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 83 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ८३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08083.htm"
+    }
+   ]
+  },
+  {
+   "id": "vikarna",
+   "en": "Vikarna",
+   "hi": "विकर्ण",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "A son of Dhritarashtra and Gandhari, counted among the great chariot-warriors of the brothers.",
+    "hi": "धृतराष्ट्र और गान्धारी के पुत्र, जिनकी गिनती भाइयों में महारथियों में होती थी।"
+   },
+   "role": {
+    "en": "The one son of Dhritarashtra who spoke for Draupadi in the dice hall, though he still fought for his brothers in the war.",
+    "hi": "धृतराष्ट्र के वे पुत्र जिन्होंने द्यूत-सभा में द्रौपदी के पक्ष में बात कही, यद्यपि युद्ध में वे अपने भाइयों की ओर से ही लड़े।"
+   },
+   "story": {
+    "en": "When Draupadi asked the assembly whether she had been lawfully won, the elders kept silent. Vikarna asked them to answer, then argued that she was not won, since Yudhishthira had staked her after losing himself, at Shakuni's urging, and she was the wife of all five brothers. Karna mocked him as a boy. In the war Bhima killed him and grieved bitterly, for Vikarna had been dear to him.",
+    "hi": "जब द्रौपदी ने सभा से पूछा कि क्या वह धर्म से जीती गई है, तो बड़े-बूढ़े चुप रहे। विकर्ण ने उनसे उत्तर देने को कहा, फिर तर्क दिया कि वह जीती नहीं गई, क्योंकि युधिष्ठिर ने स्वयं को हारने के बाद शकुनि के उकसाने पर उसे दाँव पर लगाया, और वह पाँचों भाइयों की पत्नी है। कर्ण ने उसे बालक कहकर उसका उपहास किया। युद्ध में भीम ने उसे मारा और बहुत दुःखी हुआ, क्योंकि विकर्ण उसे प्रिय था।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m02/m02067.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 136 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १३६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07133.htm"
+    }
+   ]
+  },
+  {
+   "id": "yuyutsu",
+   "en": "Yuyutsu",
+   "hi": "युयुत्सु",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Dhritarashtra by a Vaishya woman who served the king while Gandhari was pregnant.",
+    "hi": "धृतराष्ट्र के पुत्र, जिनकी माता एक वैश्य स्त्री थी जो गान्धारी के गर्भकाल में राजा की सेवा करती थी।"
+   },
+   "role": {
+    "en": "The one son of Dhritarashtra who fought on the Pandava side. After the war he was trusted with the kingdom.",
+    "hi": "धृतराष्ट्र के वे पुत्र जो पाण्डवों की ओर से लड़े। युद्ध के बाद राज्य उन्हें सौंपा गया।"
+   },
+   "story": {
+    "en": "Just before the battle began, Yudhishthira called out that whoever chose the Pandavas they would accept as an ally. Yuyutsu answered that he would fight under Yudhishthira against the sons of Dhritarashtra, and was welcomed. Years later, when the Pandavas set out on their last journey, Yudhishthira handed the kingdom over to him, with young Parikshit as king and Kripa as the boy's teacher.",
+    "hi": "युद्ध आरम्भ होने से ठीक पहले युधिष्ठिर ने पुकारा कि जो उन्हें चुनेगा, वे उसे सहयोगी मानेंगे। युयुत्सु ने कहा कि वे युधिष्ठिर के अधीन धृतराष्ट्र के पुत्रों से लड़ेंगे, और उनका स्वागत हुआ। वर्षों बाद जब पाण्डव अन्तिम यात्रा पर निकले, तो युधिष्ठिर ने राज्य उन्हें सौंपा, बालक परीक्षित को राजा और कृप को उसका गुरु बनाकर।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 43 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06043.htm"
+    },
+    {
+     "en": "Mahabharata, Mahaprasthanika Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, महाप्रस्थानिक पर्व, खण्ड १ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m17/m17001.htm"
+    }
+   ]
+  },
+  {
+   "id": "duhshala",
+   "en": "Duhshala",
+   "hi": "दुःशला",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "kuru",
+   "bg": {
+    "en": "The only daughter of Dhritarashtra and Gandhari, born from the one extra part of the mass of flesh.",
+    "hi": "धृतराष्ट्र और गान्धारी की एकमात्र पुत्री, जिनका जन्म मांसपिण्ड के एक अतिरिक्त भाग से हुआ।"
+   },
+   "role": {
+    "en": "Wife of Jayadratha, king of the Sindhus. When Jayadratha wronged Draupadi, the Pandavas spared his life for her sake.",
+    "hi": "सिन्धु देश के राजा जयद्रथ की पत्नी। जब जयद्रथ ने द्रौपदी का अपमान किया, तब पाण्डवों ने उन्हीं के कारण उसके प्राण छोड़ दिए।"
+   },
+   "story": {
+    "en": "While Vyasa was dividing the mass of flesh, Gandhari silently wished for a daughter too, so that she might know the joy of a daughter's sons. Vyasa counted a hundred parts and said the one extra part would become the daughter she wanted, and put it in a separate pot of ghee. When she grew up, Dhritarashtra gave her in marriage to Jayadratha on Shakuni's advice.",
+    "hi": "जब व्यास मांसपिण्ड को बाँट रहे थे, तब गान्धारी ने मन ही मन एक पुत्री की भी कामना की, ताकि उन्हें दौहित्रों का सुख मिले। व्यास ने सौ भाग गिने और कहा कि एक अतिरिक्त भाग से वह पुत्री जन्मेगी जिसकी उन्होंने इच्छा की है, और उसे घी के अलग घड़े में रखा। बड़ी होने पर धृतराष्ट्र ने शकुनि की सलाह से उसका विवाह जयद्रथ से किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01117.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 270 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २७० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03270.htm"
+    }
+   ]
+  },
+  {
+   "id": "jayadratha",
+   "en": "Jayadratha",
+   "hi": "जयद्रथ",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "sindhu",
+   "bg": {
+    "en": "King of the Sindhus, son of King Vriddhakshatra, who was told at his son's birth that a great warrior would one day cut off his son's head in battle.",
+    "hi": "सिन्धु देश के राजा, राजा वृद्धक्षत्र के पुत्र, जिन्हें पुत्र के जन्म पर बताया गया था कि एक दिन कोई महान योद्धा युद्ध में उसका सिर काटेगा।"
+   },
+   "role": {
+    "en": "Husband of Duhshala and ally of the Kauravas. He carried off Draupadi during the exile and later fought for Duryodhana.",
+    "hi": "दुःशला के पति और कौरवों के सहयोगी। वनवास के समय उसने द्रौपदी का हरण किया और बाद में दुर्योधन की ओर से लड़ा।"
+   },
+   "story": {
+    "en": "During the exile Jayadratha carried off Draupadi. The Pandavas rescued her; Bhima caught him, shaved his head leaving five tufts, and freed him only after he called himself their slave. He then did severe penance to Shiva, who granted that he could hold back the Pandavas, except Arjuna, once in battle. In the war Arjuna killed him before sunset and, on Krishna's advice, sent his head into his father's lap.",
+    "hi": "वनवास के समय जयद्रथ ने द्रौपदी का हरण किया। पाण्डवों ने उसे छुड़ाया; भीम ने जयद्रथ को पकड़ा, सिर मूँडकर पाँच चोटियाँ छोड़ीं, और तभी छोड़ा जब उसने स्वयं को उनका दास कहा। इसके बाद उसने शिव की कठोर तपस्या की, और शिव ने वर दिया कि वह अर्जुन को छोड़कर पाण्डवों को युद्ध में एक बार रोक सकेगा। युद्ध में अर्जुन ने सूर्यास्त से पहले उसे मारा और कृष्ण की सलाह से उसका सिर उसके पिता की गोद में पहुँचा दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 270 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २७० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03270.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 271 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २७१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03271.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 145 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
+    }
+   ]
+  },
+  {
+   "id": "kuntibhoja",
+   "en": "Kuntibhoja",
+   "hi": "कुन्तिभोज",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "yadava",
+   "bg": {
+    "en": "A king who had no children, the son of the paternal aunt of Shura of the Yadavas.",
+    "hi": "एक निःसन्तान राजा, जो यादव शूर की बुआ के पुत्र थे।"
+   },
+   "role": {
+    "en": "Adoptive father of Kunti (Pritha), who raised her and held her svayamvara.",
+    "hi": "कुन्ती (पृथा) के पालक पिता, जिन्होंने उनका पालन किया और उनका स्वयंवर रचा।"
+   },
+   "story": {
+    "en": "Shura had promised his first child to his childless cousin, and gave him his daughter Pritha. In Kuntibhoja's house she looked after Brahmanas and guests, among them the sage Durvasa, who gave her a mantra. When no king asked for her hand, Kuntibhoja held a svayamvara, and she chose Pandu. After the wedding he sent the couple to Hastinapura with much wealth.",
+    "hi": "शूर ने अपनी पहली सन्तान अपने निःसन्तान फुफेरे भाई को देने का वचन दिया था, और उन्हें अपनी पुत्री पृथा दे दी। कुन्तिभोज के घर में वह ब्राह्मणों और अतिथियों की सेवा करती थी, जिनमें ऋषि दुर्वासा भी थे, जिन्होंने उसे मन्त्र दिया। जब किसी राजा ने उसका हाथ नहीं माँगा, तो कुन्तिभोज ने स्वयंवर रचा, और उसने पाण्डु को चुना। विवाह के बाद उन्होंने बहुत धन देकर दम्पति को हस्तिनापुर भेजा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 112 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ११२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01113.htm"
+    }
+   ]
+  },
+  {
+   "id": "kripa",
+   "en": "Kripa",
+   "hi": "कृप",
+   "aka": {
+    "en": "Kripacharya, Sharadvata",
+    "hi": "कृपाचार्य, शारद्वत"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of the sage Sharadvan and grandson of Gautama, born with his twin sister Kripi. King Shantanu found the twins in the forest and raised them, naming them out of pity (kripa).",
+    "hi": "ऋषि शरद्वान के पुत्र और गौतम के पौत्र, जो अपनी जुड़वाँ बहन कृपी के साथ जन्मे। राजा शान्तनु को ये जुड़वाँ वन में मिले और उन्होंने कृपा (दया) से इन्हें पाला, इसलिए यही नाम रखा।"
+   },
+   "role": {
+    "en": "Teacher of arms to the Kaurava and Pandava princes. He fought for the Kauravas, survived the war, and later taught King Parikshit.",
+    "hi": "कौरव और पाण्डव राजकुमारों के शस्त्र-गुरु। वे कौरवों की ओर से लड़े, युद्ध के बाद जीवित बचे, और बाद में राजा परीक्षित के गुरु बने।"
+   },
+   "story": {
+    "en": "Sharadvan later came to Shantanu's palace, told the king who the twins were, and taught Kripa the four branches of the science of arms. Kripa became the teacher of the Kuru princes, the Pandavas and princes of other lands. After the war he was one of the three Kaurava warriors left alive, with Ashvatthama and Kritavarman. When the Pandavas left the world, he was made the teacher of young King Parikshit.",
+    "hi": "बाद में शरद्वान शान्तनु के महल आए, राजा को बताया कि ये जुड़वाँ कौन हैं, और कृप को धनुर्वेद के चारों अंग सिखाए। कृप कुरु राजकुमारों, पाण्डवों और दूसरे देशों के राजकुमारों के गुरु बने। युद्ध के बाद कौरव पक्ष के जो तीन योद्धा बचे, उनमें अश्वत्थामा और कृतवर्मा के साथ वे भी थे। जब पाण्डवों ने संसार छोड़ा, तो उन्हें बालक राजा परीक्षित का गुरु बनाया गया।"
+   },
+   "note": {
+    "en": "The Adi Parva's list of incarnations says he was born of the Rudras. Section 63 calls the twins children of Gautama, while Section 130 names their father Sharadvan, Gautama's son.",
+    "hi": "आदि पर्व की अवतार-सूची के अनुसार वे रुद्रों के अंश से जन्मे। खण्ड ६३ इन जुड़वाँ बच्चों को गौतम की सन्तान कहता है, जबकि खण्ड १३० उनके पिता का नाम गौतम के पुत्र शरद्वान बताता है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10016.htm"
+    },
+    {
+     "en": "Mahabharata, Mahaprasthanika Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, महाप्रस्थानिक पर्व, खण्ड १ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m17/m17001.htm"
+    }
+   ]
+  },
+  {
+   "id": "kripi",
+   "en": "Kripi",
+   "hi": "कृपी",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "kuru",
+   "bg": {
+    "en": "Twin sister of Kripa and daughter of the sage Sharadvan, found in the forest as an infant and raised in King Shantanu's palace.",
+    "hi": "कृप की जुड़वाँ बहन और ऋषि शरद्वान की पुत्री, जो शिशु अवस्था में वन में मिलीं और राजा शान्तनु के महल में पलीं।"
+   },
+   "role": {
+    "en": "Wife of Drona and mother of Ashvatthama.",
+    "hi": "द्रोण की पत्नी और अश्वत्थामा की माता।"
+   },
+   "story": {
+    "en": "Kripi and her brother were born after their father Sharadvan fled from an apsara sent by Indra to break his austerities. A soldier of Shantanu found the babies beside a bow and a deer-skin, and the king raised them. Drona, wishing for a son, married Kripi, a woman devoted to virtue and sacred rites. Their son neighed like a horse at birth, and a voice from the sky named him Ashvatthama.",
+    "hi": "कृपी और उसके भाई का जन्म तब हुआ जब उनके पिता शरद्वान इन्द्र द्वारा तप भंग करने भेजी गई अप्सरा से दूर चले गए। शान्तनु के एक सैनिक को ये शिशु एक धनुष और मृगछाला के पास मिले, और राजा ने इन्हें पाला। पुत्र की इच्छा से द्रोण ने धर्मपरायण और यज्ञ-कर्म में लगी रहने वाली कृपी से विवाह किया। उनका पुत्र जन्म लेते ही घोड़े की तरह हिनहिनाया, और आकाशवाणी ने उसका नाम अश्वत्थामा रखा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+    }
+   ]
+  },
+  {
+   "id": "drona",
+   "en": "Drona",
+   "hi": "द्रोण",
+   "aka": {
+    "en": "Dronacharya",
+    "hi": "द्रोणाचार्य"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of the sage Bharadvaja, born not from a woman but in a vessel called a drona. He studied the Vedas and arms, and received all of Parashurama's weapons.",
+    "hi": "ऋषि भरद्वाज के पुत्र, जिनका जन्म किसी स्त्री से नहीं, द्रोण नाम के पात्र में हुआ। उन्होंने वेद और शस्त्र-विद्या पढ़ी, और परशुराम से उनके सारे अस्त्र प्राप्त किए।"
+   },
+   "role": {
+    "en": "Teacher of arms to the Kaurava and Pandava princes, with Arjuna as his dearest pupil. He fought for the Kauravas in the Kurukshetra war.",
+    "hi": "कौरव और पाण्डव राजकुमारों के शस्त्र-गुरु, जिनके सबसे प्रिय शिष्य अर्जुन थे। कुरुक्षेत्र युद्ध में वे कौरवों की ओर से लड़े।"
+   },
+   "story": {
+    "en": "As boys, Drona and Prince Drupada studied together. Later, when Drona came to him as a friend, Drupada, now king, scorned him as a poor man. Drona became teacher of the Kuru princes and asked as his fee that they capture Drupada; he then gave back half the kingdom and kept the rest. In the war, told by Yudhishthira, in a half-truth about an elephant, that Ashvatthama was dead, he laid down his weapons, and Dhrishtadyumna killed him.",
+    "hi": "बचपन में द्रोण और राजकुमार द्रुपद साथ पढ़े थे। बाद में जब द्रोण मित्र बनकर उनके पास गए, तो राजा बन चुके द्रुपद ने उन्हें निर्धन कहकर अपमानित किया। द्रोण कुरु राजकुमारों के गुरु बने और गुरुदक्षिणा में द्रुपद को बन्दी बनाकर लाने को कहा; फिर उन्होंने आधा राज्य लौटा दिया और आधा अपने पास रखा। युद्ध में युधिष्ठिर ने हाथी की आड़ लेकर अधूरे सच में कहा कि अश्वत्थामा मारा गया, तो द्रोण ने शस्त्र रख दिए, और धृष्टद्युम्न ने उन्हें मार डाला।"
+   },
+   "note": {
+    "en": "The Adi Parva says he was born of a portion of Brihaspati, the teacher of the gods.",
+    "hi": "आदि पर्व के अनुसार उनका जन्म देवगुरु बृहस्पति के अंश से हुआ।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 132 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01133.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 137 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01138.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 140 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १४० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01141.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 192 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १९२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07188.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 197 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १९७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07193.htm"
+    }
+   ]
+  },
+  {
+   "id": "ashvatthama",
+   "en": "Ashvatthama",
+   "hi": "अश्वत्थामा",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Drona and Kripi. At birth he neighed like the horse Uchchaihshravas, and a voice from the sky named him Ashvatthama, the horse-voiced.",
+    "hi": "द्रोण और कृपी के पुत्र। जन्म लेते ही वे उच्चैःश्रवा घोड़े की तरह हिनहिनाए, और आकाशवाणी ने उनका नाम अश्वत्थामा, यानी घोड़े जैसी आवाज़ वाला, रखा।"
+   },
+   "role": {
+    "en": "A great warrior on the Kaurava side and one of its last three survivors. He led the night raid on the sleeping Pandava camp.",
+    "hi": "कौरव पक्ष के महान योद्धा और उसके अन्तिम तीन बचे हुए योद्धाओं में से एक। उन्होंने सोते हुए पाण्डव शिविर पर रात में आक्रमण किया।"
+   },
+   "story": {
+    "en": "Grieving for his father, he used the Narayana weapon against the Pandavas. After Duryodhana fell, he entered the sleeping Pandava camp at night with Kripa and Kritavarman and killed Dhrishtadyumna and many others. When he turned a weapon against the unborn child in the womb of Virata's daughter, Krishna cursed him to wander alone for three thousand years, and he gave up the gem he was born with.",
+    "hi": "पिता की मृत्यु के शोक में उन्होंने पाण्डवों पर नारायणास्त्र चलाया। दुर्योधन के गिरने के बाद वे कृप और कृतवर्मा के साथ रात में सोते हुए पाण्डव शिविर में घुसे और धृष्टद्युम्न सहित अनेक योद्धाओं को मार डाला। जब उन्होंने विराट की पुत्री के गर्भ में पल रहे शिशु पर अस्त्र चलाया, तो कृष्ण ने उन्हें तीन हज़ार वर्ष तक अकेले भटकने का शाप दिया, और उन्होंने जन्म से साथ आई मणि सौंप दी।"
+   },
+   "note": {
+    "en": "The Adi Parva says he was born of the joined portions of Mahadeva, Yama, Kama and Krodha.",
+    "hi": "आदि पर्व के अनुसार उनका जन्म महादेव, यम, काम और क्रोध के मिले हुए अंशों से हुआ।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 197 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १९७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07193.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10016.htm"
+    }
+   ]
+  },
+  {
+   "id": "kanva",
+   "en": "Kanva",
+   "hi": "कण्व",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great sage of Kashyapa's line, whose hermitage stood on the river Malini in the Himalayan foothills.",
+    "hi": "कश्यप कुल के एक महान ऋषि, जिनका आश्रम हिमालय की तलहटी में मालिनी नदी के तट पर था।"
+   },
+   "role": {
+    "en": "Foster father of Shakuntala, and later chief priest at the sacrifices of her son Bharata.",
+    "hi": "शकुन्तला के पालक पिता, और बाद में उसके पुत्र भरत के यज्ञों के मुख्य पुरोहित।"
+   },
+   "story": {
+    "en": "Kanva found a newborn girl on the bank of the Malini, guarded by birds, and raised her as his daughter, saying that one who gives life, one who protects and one who feeds are all fathers. When her son had grown strong, he sent mother and child to King Dushyanta so the boy could be made heir.",
+    "hi": "कण्व को मालिनी के तट पर पक्षियों से घिरी एक नवजात बालिका मिली, और उन्होंने उसे अपनी पुत्री की तरह पाला, यह कहते हुए कि जन्म देने वाला, रक्षा करने वाला और अन्न देने वाला, तीनों पिता हैं। जब उसका पुत्र बलवान हो गया, तो उन्होंने माता और पुत्र को राजा दुष्यन्त के पास भेजा ताकि बालक युवराज बने।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 70 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01071.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01073.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+    }
+   ]
+  },
+  {
+   "id": "sharadvan",
+   "en": "Sharadvan",
+   "hi": "शरद्वान्",
+   "aka": {
+    "en": "Saradwat, Gautama",
+    "hi": "शरद्वत, गौतम"
+   },
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Son of the sage Gautama, said to be born with arrows in hand. He mastered the science of arms through austerity, as other Brahmanas master the Vedas.",
+    "hi": "ऋषि गौतम के पुत्र, जिनके बारे में कहा गया है कि वे हाथ में बाण लिए जन्मे। जैसे दूसरे ब्राह्मण तप से वेद सीखते हैं, वैसे ही उन्होंने तप से धनुर्वेद सीखा।"
+   },
+   "role": {
+    "en": "Father of Kripa and Kripi, and teacher of arms to his son.",
+    "hi": "कृप और कृपी के पिता, और अपने पुत्र के शस्त्र-गुरु।"
+   },
+   "story": {
+    "en": "His skill in arms and his austerities alarmed Indra, who sent the apsara Janapadi to distract him. Shaken at the sight of her, he dropped his bow and left the place, and from his seed, fallen on a clump of reeds, twins were born. King Shantanu raised the infants. Sharadvan later came to the palace, told the king who they were, and taught Kripa all branches of arms.",
+    "hi": "उनकी शस्त्र-निपुणता और तप से इन्द्र डर गए और उन्हें विचलित करने के लिए अप्सरा जानपदी को भेजा। उसे देखकर वे विचलित हुए, धनुष गिरा दिया और वहाँ से चले गए, और सरकण्डों के झुरमुट पर गिरे उनके वीर्य से जुड़वाँ बच्चे जन्मे। राजा शान्तनु ने इन शिशुओं को पाला। बाद में शरद्वान महल आए, राजा को बताया कि वे कौन हैं, और कृप को शस्त्र-विद्या के सारे अंग सिखाए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "dushyanta",
+   "b": "shakuntala",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 73 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01074.htm"
+   }
+  },
+  {
+   "a": "dushyanta",
+   "b": "bharata-dushyanta",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+   }
+  },
+  {
+   "a": "shakuntala",
+   "b": "bharata-dushyanta",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 74 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01075.htm"
+   }
+  },
+  {
+   "a": "vishvamitra",
+   "b": "shakuntala",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01073.htm"
+   }
+  },
+  {
+   "a": "menaka",
+   "b": "shakuntala",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01073.htm"
+   }
+  },
+  {
+   "a": "kanva",
+   "b": "shakuntala",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01073.htm"
+   }
+  },
+  {
+   "a": "bharadvaja",
+   "b": "bharata-dushyanta",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 94 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01095.htm"
+   }
+  },
+  {
+   "a": "pratipa",
+   "b": "shantanu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 97 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01098.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "ganga",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01099.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "satyavati",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "bhishma",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01099.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "bhishma",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01099.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "chitrangada-kuru",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "satyavati",
+   "b": "chitrangada-kuru",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "vichitravirya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "satyavati",
+   "b": "vichitravirya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "bhishma",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "kripa",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "kripi",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "uparichara-vasu",
+   "b": "satyavati",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "parashara",
+   "b": "vyasa",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "satyavati",
+   "b": "vyasa",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "parashara",
+   "b": "satyavati",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "parashara",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 180 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १८० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01181.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "bhishma",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01100.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "bhishma",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 100 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01101.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "bhishma",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05188.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "parashurama",
+   "t": "enemy",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 187 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05187.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "chitrangada-kuru",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "vichitravirya",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "chitrangada-kuru",
+   "b": "vichitravirya",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 101 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01102.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "vichitravirya",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 105 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01106.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "vichitravirya",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "dhritarashtra",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "pandu",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "vidura",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 109 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01110.htm"
+   }
+  },
+  {
+   "a": "shikhandi",
+   "b": "bhishma",
+   "t": "enemy",
+   "src": {
+    "en": "Mahabharata, Bhishma Parva, Section 120 (Ganguli)",
+    "hi": "महाभारत, भीष्म पर्व, खण्ड १२० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06120.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "bhishma",
+   "t": "enemy",
+   "src": {
+    "en": "Mahabharata, Bhishma Parva, Section 120 (Ganguli)",
+    "hi": "महाभारत, भीष्म पर्व, खण्ड १२० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06120.htm"
+   }
+  },
+  {
+   "a": "vichitravirya",
+   "b": "ambika",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+   }
+  },
+  {
+   "a": "vichitravirya",
+   "b": "ambalika",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01103.htm"
+   }
+  },
+  {
+   "a": "amba",
+   "b": "ambika",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+   }
+  },
+  {
+   "a": "amba",
+   "b": "ambalika",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+   }
+  },
+  {
+   "a": "ambika",
+   "b": "ambalika",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 174 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05174.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "amba",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 189 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05189.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "amba",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 189 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05189.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "amba",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 190 (Ganguli)",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १९० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05190.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "dhritarashtra",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "ambika",
+   "b": "dhritarashtra",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "pandu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "ambalika",
+   "b": "pandu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "vidura",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "pandu",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "vidura",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "vidura",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 106 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01107.htm"
+   }
+  },
+  {
+   "a": "vidura",
+   "b": "dharma",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 108 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १०८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01109.htm"
+   }
+  },
+  {
+   "a": "vidura",
+   "b": "yudhishthira",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 147 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01148.htm"
+   }
+  },
+  {
+   "a": "subala",
+   "b": "gandhari",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+   }
+  },
+  {
+   "a": "subala",
+   "b": "shakuni",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "shakuni",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "gandhari",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "gandhari",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 110 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01111.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "gandhari",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "krishna",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Stri Parva, Section 25 (Ganguli)",
+    "hi": "महाभारत, स्त्री पर्व, खण्ड २५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m11/m11024.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "duryodhana",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "duryodhana",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "duhshasana",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "duhshasana",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "vikarna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "vikarna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "duhshala",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "duhshala",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 116 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01117.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "yuyutsu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01116.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "duhshasana",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "vikarna",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "duhshala",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "yuyutsu",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 117 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01118.htm"
+   }
+  },
+  {
+   "a": "jayadratha",
+   "b": "duhshala",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01068.htm"
+   }
+  },
+  {
+   "a": "shakuni",
+   "b": "duryodhana",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+    "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m02/m02067.htm"
+   }
+  },
+  {
+   "a": "karna",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 138 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01139.htm"
+   }
+  },
+  {
+   "a": "vikarna",
+   "b": "draupadi",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+    "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m02/m02067.htm"
+   }
+  },
+  {
+   "a": "yuyutsu",
+   "b": "yudhishthira",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Bhishma Parva, Section 43 (Ganguli)",
+    "hi": "महाभारत, भीष्म पर्व, खण्ड ४३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06043.htm"
+   }
+  },
+  {
+   "a": "sanjaya",
+   "b": "dhritarashtra",
+   "t": "charioteer",
+   "src": {
+    "en": "Mahabharata, Stri Parva, Section 12 (Ganguli)",
+    "hi": "महाभारत, स्त्री पर्व, खण्ड १२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m11/m11012.htm"
+   }
+  },
+  {
+   "a": "vyasa",
+   "b": "sanjaya",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Bhishma Parva, Section 2 (Ganguli)",
+    "hi": "महाभारत, भीष्म पर्व, खण्ड २ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06002.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "kunti",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 112 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01113.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "madri",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 113 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01114.htm"
+   }
+  },
+  {
+   "a": "shura",
+   "b": "kunti",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "kuntibhoja",
+   "b": "kunti",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "vasudeva",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "durvasa",
+   "b": "kunti",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "karna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "madri",
+   "b": "shalya",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 113 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ११३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01114.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "yudhishthira",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "yudhishthira",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "bhima",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "bhima",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "arjuna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "arjuna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01124.htm"
+   }
+  },
+  {
+   "a": "madri",
+   "b": "nakula",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "nakula",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+   }
+  },
+  {
+   "a": "madri",
+   "b": "sahadeva",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+   }
+  },
+  {
+   "a": "pandu",
+   "b": "sahadeva",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+   }
+  },
+  {
+   "a": "kunti",
+   "b": "madri",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01125.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "duryodhana",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Shalya Parva, Section 58 (Ganguli)",
+    "hi": "महाभारत, शल्य पर्व, खण्ड ५८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09058.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "duhshasana",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Karna Parva, Section 83 (Ganguli)",
+    "hi": "महाभारत, कर्ण पर्व, खण्ड ८३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08083.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "vikarna",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Drona Parva, Section 136 (Ganguli)",
+    "hi": "महाभारत, द्रोण पर्व, खण्ड १३६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07133.htm"
+   }
+  },
+  {
+   "a": "sahadeva",
+   "b": "shakuni",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Shalya Parva, Section 28 (Ganguli)",
+    "hi": "महाभारत, शल्य पर्व, खण्ड २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "jayadratha",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Drona Parva, Section 145 (Ganguli)",
+    "hi": "महाभारत, द्रोण पर्व, खण्ड १४५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "jayadratha",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 270 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड २७० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m03/m03270.htm"
+   }
+  },
+  {
+   "a": "dhrishtadyumna",
+   "b": "drona",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Drona Parva, Section 197 (Ganguli)",
+    "hi": "महाभारत, द्रोण पर्व, खण्ड १९७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07193.htm"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "dhrishtadyumna",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
+    "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "ashvatthama",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Sauptika Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, सौप्तिक पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10016.htm"
+   }
+  },
+  {
+   "a": "sharadvan",
+   "b": "kripa",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "sharadvan",
+   "b": "kripi",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "kripi",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "sharadvan",
+   "b": "kripa",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "duryodhana",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "arjuna",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 130 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01131.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "parikshit",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Mahaprasthanika Parva, Section 1 (Ganguli)",
+    "hi": "महाभारत, महाप्रस्थानिक पर्व, खण्ड १ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m17/m17001.htm"
+   }
+  },
+  {
+   "a": "bharadvaja",
+   "b": "drona",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "kripi",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "ashvatthama",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "kripi",
+   "b": "ashvatthama",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "drona",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "arjuna",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "duryodhana",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "yudhishthira",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "drupada",
+   "t": "enemy",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 140 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १४० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m01/m01141.htm"
+   }
+  }
+ ],
+ "unsourced": [
+  "Bhishma's death when the sun turned north (Anushasana Parva) and his teaching of Yudhishthira on the bed of arrows (Shanti and Anushasana Parvas): those chapters could not be fetched, so only his fall and his wish to wait are stated.",
+  "Amba's rebirth as Shikhandi has no fitting edge type (not parent, not avatar); it is told in Amba's role and story text only.",
+  "Duhshasana's death day (often said to be the 16th or 17th) and Drona's command after Bhishma fell: not stated in the chapters read, so left out.",
+  "Duhshala's later meeting with Arjuna during the horse sacrifice (Ashvamedhika Parva) was not fetched, so it is not told.",
+  "Gavalgana (Sanjaya's father), Devaka's daughter (Vidura's wife), Vriddhakshatra (Jayadratha's father), Kindama (who cursed Pandu) and Animandavya (who cursed Dharma) are named in the text but not given person entries or edges."
+ ]
+}

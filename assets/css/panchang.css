@@ -27,7 +27,7 @@
 /* ---------- day: the leaf ---------- */
 .pc-leaf { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-5) var(--sp-8); padding: var(--sp-5) var(--sp-6) var(--sp-5) var(--sp-8); border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
 .pc-leaf::before { content: ""; position: absolute; top: 14px; bottom: 14px; left: 14px; width: 5px; border-left: 1px solid var(--accent); border-right: 1px solid var(--accent); opacity: .55; }
-.pc-kicker { margin: 0; font: var(--fw-semi) var(--fs-xs)/var(--lh-snug) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.pc-kicker { margin: 0; font: var(--fw-semi) var(--fs-sm)/var(--lh-snug) var(--head); letter-spacing: 0; text-transform: none; color: var(--accent); }
 :root[data-lang="hi"] .pc-kicker { letter-spacing: 0; text-transform: none; font-size: var(--fs-md); }
 .pc-leaf h2, .pc-mhead h2 { margin: var(--sp-1) 0 var(--sp-15); font-size: clamp(var(--fs-3xl), 3.4vw, 1.95rem); line-height: var(--lh-snug); }
 .pc-hindu { margin: 0 0 var(--sp-15); font-family: var(--serif); font-size: var(--fs-lg); color: var(--sa); }

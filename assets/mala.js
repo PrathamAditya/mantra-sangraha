@@ -73,7 +73,7 @@
 
   /* ---------- the mantras ---------- */
   let DATA = null, DATA_P = null;
-  function pageData() { try { return JSON.parse($("#page-data").textContent); } catch (e) { return null; } }
+  function pageData() { try { const el = $("#page-data"); if (el) return JSON.parse(el.textContent); } catch (e) {} return (window.MS && window.MS.homeData) || null; }
   function indexData(list) {
     const byId = {}; list.forEach((m) => { byId[m.id] = m; });
     return { list, byId };
@@ -482,6 +482,7 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
       this.announce(T(`${k} of 108`, `१०८ में से ${devNum(k)}`));
     } else buzz(PAT.bead);
     if (this.msg && k !== 0 && !sig && this.msgT && now() > this.msgT) this.say("");
+    const tap = this.q("tap"); if (tap && !reduced()) { tap.classList.remove("ml-tap-hit"); void tap.offsetWidth; tap.classList.add("ml-tap-hit"); }
     this.awake();
     this.paint(true);
     this.after();

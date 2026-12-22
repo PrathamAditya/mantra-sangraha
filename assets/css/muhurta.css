@@ -25,7 +25,7 @@
 .mh-reasons li { font-size: var(--fs-md); line-height: var(--lh-body); }
 .mh-rl, .mh-rn { color: var(--muted); }
 .mh-src { font-size: var(--fs-xs); color: var(--muted); border: 1px solid var(--line2); border-radius: var(--r-xs); padding: 0 var(--sp-1); white-space: nowrap; }
-.mh-tag { display: inline-block; font-size: var(--fs-2xs); font-weight: var(--fw-semi); letter-spacing: .03em; text-transform: uppercase; border-radius: var(--r-xs); padding: var(--sp-px) var(--sp-15); vertical-align: 1px; border: 1px solid var(--line); }
+.mh-tag { display: inline-block; font-size: var(--fs-sm); font-weight: var(--fw-semi); letter-spacing: 0; text-transform: none; border-radius: var(--r-xs); padding: var(--sp-px) var(--sp-15); vertical-align: 1px; border: 1px solid var(--line); }
 .mh-tag-text { color: var(--sa); border-color: color-mix(in srgb, var(--sa) 40%, var(--line)); }
 .mh-tag-com { color: var(--muted); }
 :root[data-lang="hi"] .mh-tag { letter-spacing: 0; text-transform: none; font-size: var(--fs-xs); }

@@ -1,5 +1,7 @@
 # Mantra Sangraha Roadmap
 
+Newest first: see "Research, 22 Dec 2026" at the end of this file for the roadmap after the Shirorekha redesign.
+
 Date: 14 Dec 2026. Status: owner decisions taken (see below); open questions
 listed at the end are not decided yet. Implementation started 14 Dec 2026:
 Phase 1, Phase 6, Phase 2a aur Phase 2b done, build check ke saath live.
@@ -1160,3 +1162,100 @@ Done, 18 Dec 2026 (merged to main, checked, deployed):
   device, not a readable document. /saved/ points to the account page.
 - Full matrix after both merges: 344 pages 0 bad (EN 1280, HI dark 390),
   axe 0 (EN and HI dark 390), html-audit clean, contrast exit 0.
+
+
+## Research, 22 Dec 2026 (after the Shirorekha redesign)
+
+Seven research agents reported on 22 Dec 2026: the best scripture readers (Quran.com, Sefaria, Vedabase, Gita Supersite,
+Sundar Gutka, YouVersion), Hindu devotional apps and their reviews (Drik, Sri Mandir, Vama, Sadhguru, ISKCON apps, Insight
+Timer), a hands-on walk through every main flow at 390px, modern web platform features, how free sites ask for support,
+search demand and growth, and older readers on low-end Android phones. Tags as before: [DONE] [NEXT] [LATER] [OWNER] (needs a
+decision or an action by the owner).
+
+### Done in the redesign round (22 Dec)
+- [DONE] Filter chips reachable on /mantra/ /aarti/ /stotra/; Copy copies the meaning; card buttons are real buttons with
+  icons, Japa first; the reader toolbar wraps on phones; Auto-scroll and Text only labels; bookmark and note after the verse.
+- [DONE] Wake lock released after 5 idle minutes; theme toggle can return to the system setting; no English tooltips in Hindi.
+- [DONE] Service worker: 3 s timeout then cache, cache-first for fonts/pictures/versioned files, kept pages survive deploys,
+  no HTML for failed scripts, no 206 audio in the cache. `_headers` with 30-day caching for fonts, pictures, icons.
+- [DONE] /search/ loads the full text only after three letters; the panchang engine loads in parallel.
+- [DONE] Labelled bottom bar on phones (older readers fail with hidden menus: NN/g; PolyU study, ages 60-84).
+- [DONE] /support/ page with UPI amounts and a build-time QR; one note after the tenth reading, easy to dismiss.
+- [DONE] /who/ rebuilt as a page per person with sources (see AGENTS.md "Redesign, 22 Dec 2026").
+
+### Reading and reciting (ranked)
+1. [NEXT] Loop one verse, playback speed, "back to the playing verse", line highlighting while audio plays (Quran.com repeat,
+   Vignanam AudioSync, Gita Supersite continuous play). Small on the Gita player; medium per new text (timings by hand).
+2. [NEXT] Verse as an image: draw the current verse on a canvas with the site's own fonts, with source and URL printed on it,
+   share with Web Share (files) or save. The way devotional content travels in India is WhatsApp images. Medium.
+3. [NEXT] "Copy for WhatsApp" of today's panchang and the verse of the day (*bold* headings, link at the end). Small.
+4. [LATER] Parayan plans with the printed break points of the source edition (Ramcharitmanas navahna and masa parayan from the
+   Gita Press print; Durga Saptashati 9-day split, citing the edition). "Day 4 of 9: from X to Y", stored on the device, a missed
+   day carried over, no streaks. Medium.
+5. [LATER] Short and full recitation: tag viniyoga, nyasa, dhyana and phalashruti from the source edition so a reader can recite
+   the core text only (Sundar Gutka "bani length"). Medium.
+6. [NEXT] Long texts: a "go to verse" box and "13 of 72" in the toolbar, and open long texts where the reader stopped. Small.
+7. [LATER] Meaning-only view and text and meaning side by side on wide screens (Sefaria layouts). Small to medium.
+8. [LATER] Word-by-word meanings, Gita first, only from a published public-domain word gloss. Large for the data.
+9. [LATER] Vedic svara marks on or off where the source carries them (needs a font with the Vedic Extensions). Medium.
+10. [LATER] Room display mode (SikhiToTheMax presenter view): very large text, arrow keys or a clicker move the stanza. Small.
+- Avoid (from user reviews): streak guilt, upsell prompts while reading, changing the verse typeface, word highlighting that drifts.
+
+### Daily practice (ranked)
+1. [OWNER] Audio without ads. YouTube embeds can show ads ("no way to turn off ads on embedded videos", YouTube help 132596);
+   ads during an aarti are the top complaint in devotional app reviews. Rights-cleared recordings hosted on R2 (Wikimedia
+   Commons CC recordings, own recordings); until then label YouTube items "may show ads". Medium, mostly licensing.
+2. [NEXT] Sankalp text with today's details filled in (samvatsara, ayana, ritu, masa, paksha, tithi, vara, nakshatra, yoga,
+   karana; name and gotra typed and kept in the browser), from a cited printed paddhati. Small to medium.
+3. [NEXT] Eclipses with local sutak (12 h before a solar eclipse, 9 h before a lunar one, only where visible), from the Astronomy
+   Engine already vendored; rule from a cited text. Medium.
+4. [LATER] Guided puja mode from the existing puja vidhi: one step per screen, large text, screen kept awake. Medium.
+5. [LATER] Log practice done away from the site (rounds on a physical mala, yesterday's niyam). Small.
+6. [LATER] Live darshan directory: links out to official temple trust channels only (utsav.gov.in lists them). Small.
+7. [LATER] Aarti and darshan timings on tirtha pages, each with its official source and a "checked on" date. Small per temple.
+8. [LATER] A shared family sankalp (a household japa total, no leaderboard). Worker + D1. Medium.
+9. [LATER] Choghadiya and hora on /panchang/ (368K searches a month for "choghadiya"), labelled popular practice with a printed
+   source. Small.
+
+### Reach (ranked)
+1. [NEXT] Festival and vrat date pages per year (/festivals/<id>/2027/) with a table of cities including abroad and the ICS link
+   ("guru purnima 2026": 550K searches a month; 26% of Drik's visits come from outside India). Medium.
+2. [NEXT] A 1200x630 share card per page made at build time (deity painting + title, under 300 KB) and summary_large_image;
+   WhatsApp previews fail on the current 512px icon card. Small.
+3. [LATER] Separate Hindi URLs (/hi/...) with hreflang and Hindi-only titles (Google's guidance: one URL per language). Medium.
+4. [NEXT] One URL per mantra (/mantra/<id>/) instead of one 423 KB page. Small to medium.
+5. [NEXT] Search engine basics: Search Console, Bing Webmaster Tools, Cloudflare Crawler Hints (IndexNow), BreadcrumbList and
+   CreativeWork JSON-LD. Small. [OWNER] for the console accounts.
+6. [LATER] The same texts shown in Telugu, Kannada, Tamil, Bengali and Gujarati script at their own URLs (stotranidhi and
+   vignanam rank for "hanuman chalisa telugu", 450K a month). The script engine exists; needs a native reader's spot check.
+7. [LATER] Install button (beforeinstallprompt on Android, written steps for iPhone). Small.
+8. [LATER] Daily email (double opt-in, plain text, no tracking) and RSS of the verse of the day. Medium (email needs Workers Paid).
+9. [LATER] Marathi interface, then Gujarati (human translation). Large.
+- Left out on purpose: daily rashifal (no predictions), copyrighted modern bhajans.
+
+### Texts to add
+- [DONE 22 Dec] Six principal Upanishads from Sanskrit Wikisource (src/veda-upanishads.js, tools/upanishads/): Kena 35 verses,
+  Katha 119, Prashna 67, Mundaka 64, Aitareya 33, Shvetashvatara 113; counts checked against the commentary pages for all but
+  Shvetashvatara; every correction is in each text's credit. Not proof-read word by word: start with Prashna (37 corrections),
+  Shvetashvatara 3.5, 3.6, 3.12, 6.19, and Katha 2.3.10 (विचेष्टते or विचेष्टति).
+- [LATER] Taittiriya Upanishad: Sanskrit Wikisource has no clean copy (Shankara's commentary is mixed into the text); needs a
+  printed edition or a careful separation by hand.
+- [OWNER] Bajrang Baan (about 823K searches a month) and Lakshmi chalisa (60K): no free source found; Hindi Wikisource has neither.
+  Check Tulsi Granthavali Khand 2 on archive.org (Public Domain Mark) for Hanuman Bahuk; anonymous prints before 1966 are
+  candidates under Copyright Act s. 23. Typing and proof-reading must be done by a person.
+
+### Older readers and low-end phones (measured on Slow 4G with 4x CPU, 22 Dec)
+- Budget per page (compressed, cold cache): reader <= 200 KB, listings <= 150 KB, home <= 250 KB with today's panchang shown
+  within 3 s, panchang and japa <= 300 KB, search <= 150 KB until typing, repeat view <= 25 KB, layout shift <= 0.1.
+- [NEXT] Precompute about 400 days of New Delhi values into home-data.json (about 6 KB) so the home panchang shows at once;
+  run the engine only for other places. Medium.
+- [NEXT] Reserve the mala's space on /japa/ (layout shift 0.54 today). Small.
+- [LATER] Load sadhana.js and mala.js on tap on home and readers. Medium.
+- [LATER] A bilingual offline page that lists the texts kept offline (an unvisited page opened offline shows home today). Small.
+- [LATER] A larger text setting on every page (the reader's A+ in the header). Medium.
+
+### Support
+- [OWNER] Before taking money from abroad: ask a CA about FCRA (a person with a religious programme may need registration) and
+  income tax on gifts from non-relatives above Rs 50,000 a year. Then perhaps GitHub Sponsors (India supported) or a Razorpay
+  payment page; PayPal has no personal payments in India, Stripe India is invite-only.
+- [OWNER] Optional: show the year's costs and what readers gave, once a year, on /support/.

@@ -310,3 +310,15 @@ Status: wave 4 DONE (C10, C14).
   radial gradient).
 - Checks: 344 pages 0 bad at 320, 768, 1280 and HI dark 390; axe 0 (EN and
   HI dark 390); html-audit clean; contrast exit 0. DESIGN.md updated.
+
+## Shirorekha redesign, /support/, /who/ rebuilt, six Upanishads - 22 Dec 2026
+
+- Owner: "redesign the whole UI ... be creative ... full freedom", then "fire more agents to research", "add buttons here" (the
+  mantra card actions), "work on the contribute section", "integrate new reading materials" and a Ramayana/Mahabharata graph of
+  gods, devtas, rishis and people with background, role, story, parents and connections.
+- Fourteen agents: seven research reports (summarised in roadmap.md, "Research, 22 Dec 2026"), six people clusters
+  (tools/people/data/), one Upanishads build (tools/upanishads/).
+- Checks, 580 pages: page-check EN light 390, EN dark 1280, HI light 390 --roman: 0 bad; axe EN 390 and HI dark 390 (345 pages
+  before /who/) 0, axe /who/ 230 pages 0; html-audit clean; contrast-check exit 0. The UPI QR decodes to the right ID (zxing-cpp).
+- Not committed, not deployed (rule 8: the owner decides). The 19 Dec work that is live but was never committed is kept in
+  `git stash list` ("pre-redesign snapshot 2026-12-22") and as a patch in ~/local-backups/2026-12-22/.

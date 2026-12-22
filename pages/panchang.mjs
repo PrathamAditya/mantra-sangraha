@@ -76,7 +76,7 @@ ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
     <button type="button" class="btn ghost" data-pc-today>${L("Today", "आज")}</button>
     <button type="button" class="btn ghost pc-printbtn" data-pc-printbtn>${L("Print", "छापें")}</button>
   </div>
-  <div class="pc-place">
+  <div class="pc-place" id="place">
     <label class="kf"><span>${L("Place", "स्थान")}</span><select data-pc-places aria-label="Place"></select></label>
     <div class="pc-search" data-pc-search hidden>
       <label class="kf"><span>${L("Search for a town", "नगर खोजें")}</span><input type="search" data-pc-q autocomplete="off" data-ph-en="Town or city" data-ph-hi="नगर या शहर" placeholder="Town or city"></label>

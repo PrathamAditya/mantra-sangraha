@@ -125,7 +125,7 @@ window.BOOKS = [
   { id: "upanishads", t: { en: "The Upanishads", hi: "उपनिषद्" }, era: { en: "c. 800–200 BCE for the principal ones", hi: "प्रमुख उपनिषद् लगभग ८००–२०० ई.पू." },
     about: { en: "The ‘end of the Veda’ (Vedanta): dialogues and meditations on Brahman and Atman. The peace chants recited before study across India come from them.",
              hi: "‘वेद का अन्त’ (वेदान्त): ब्रह्म और आत्मा पर संवाद और चिन्तन। पूरे भारत में अध्ययन से पहले बोले जानेवाले शान्ति पाठ इन्हीं से आते हैं।" },
-    texts: ["isha-upanishad", "mandukya-upanishad", "ganapati-atharvashirsha", "universal-asato-ma", "universal-saha-navavatu", "universal-purnamadah"] },
+    texts: ["isha-upanishad", "kena-upanishad", "katha-upanishad", "prashna-upanishad", "mundaka-upanishad", "mandukya-upanishad", "aitareya-upanishad", "shvetashvatara-upanishad", "ganapati-atharvashirsha", "universal-asato-ma", "universal-saha-navavatu", "universal-purnamadah"] },
   { id: "mahabharata", t: { en: "Mahabharata", hi: "महाभारत" }, era: { en: "composed c. 400 BCE – 400 CE (scholarly estimate)", hi: "रचना लगभग ४०० ई.पू. – ४०० ई. (विद्वानों का अनुमान)" },
     about: { en: "Ved Vyasa’s epic of about 100,000 verses, the longest poem in the world. It contains the Bhagavad Gita (Bhishma Parva) and the Vishnu Sahasranama (Anushasana Parva).",
              hi: "वेदव्यास का लगभग एक लाख श्लोकों का महाकाव्य, विश्व की सबसे लम्बी कविता। इसमें भगवद्गीता (भीष्म पर्व) और विष्णु सहस्रनाम (अनुशासन पर्व) हैं।" },

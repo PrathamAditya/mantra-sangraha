@@ -42,7 +42,7 @@ const KINDS = {
   stotra:  { en: "Stotra", hi: "स्तोत्र", pl: { en: "Stotras", hi: "स्तोत्र" }, intro: { en: "Sanskrit hymns, many by Adi Shankaracharya, checked against old printed editions.", hi: "संस्कृत स्तोत्र, अधिकतर आदि शंकराचार्य के, पुराने मुद्रित संस्करणों से मिलाकर जाँचे हुए।" } },
   stuti:   { en: "Stuti", hi: "स्तुति", pl: { en: "Stutis", hi: "स्तुतियाँ" }, intro: { en: "Prayers of praise from Tulsidas, the Devi Mahatmya and Shankaracharya.", hi: "तुलसीदास, देवी माहात्म्य और शंकराचार्य की स्तुतियाँ।" } },
   paath:   { en: "Paath", hi: "पाठ", pl: { en: "Paath", hi: "पाठ" }, intro: { en: "Longer recitations such as the Vishnu Sahasranama, Shri Suktam and Aditya Hridayam.", hi: "लम्बे पाठ, जैसे विष्णु सहस्रनाम, श्री सूक्त और आदित्यहृदय।" } },
-  veda:    { en: "Veda & Upanishad", hi: "वेद व उपनिषद्", pl: { en: "Vedas & Upanishads", hi: "वेद व उपनिषद्" }, intro: { en: "Hymns from the Rigveda, Yajurveda, Samaveda and Atharvaveda, and two Upanishads.", hi: "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद के सूक्त, और दो उपनिषद्।" } },
+  veda:    { en: "Veda & Upanishad", hi: "वेद व उपनिषद्", pl: { en: "Vedas & Upanishads", hi: "वेद व उपनिषद्" }, intro: { en: "Hymns from the Rigveda, Yajurveda, Samaveda and Atharvaveda, and eight of the principal Upanishads: Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Aitareya and Shvetashvatara.", hi: "ऋग्वेद, यजुर्वेद, सामवेद और अथर्ववेद के सूक्त, और आठ प्रमुख उपनिषद्: ईश, केन, कठ, प्रश्न, मुण्डक, माण्डूक्य, ऐतरेय और श्वेताश्वतर।" } },
   bhajan:  { en: "Bhajan", hi: "भजन", pl: { en: "Bhajans of the saints", hi: "सन्तों के भजन" }, intro: { en: "Songs of Mirabai, Surdas, Tulsidas, Narsinh Mehta and Tukaram.", hi: "मीराबाई, सूरदास, तुलसीदास, नरसी मेहता और तुकाराम के पद।" } }
 };
 const TEXT_KINDS = ["chalisa", "aarti", "stotra", "stuti", "paath", "veda", "bhajan"];
@@ -127,6 +127,7 @@ const GROUPS = [
     ["/learn/", { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }, { en: "Letters and how to say them", hi: "अक्षर और उनका उच्चारण" }],
     ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }],
     ["/credits/", { en: "Credits for every text", hi: "हर पाठ का श्रेय" }, { en: "Composer, source, licence and what was checked", hi: "रचयिता, स्रोत, लाइसेंस और क्या जाँचा गया" }],
+    ["/support/", { en: "Support this work", hi: "इस कार्य में सहयोग" }, { en: "By UPI, or with your time: checking texts, recordings", hi: "यूपीआई से, या समय देकर: पाठ-जाँच, रिकॉर्डिंग" }],
     ["/account/", { en: "Account", hi: "खाता" }, { en: "Keep your progress on every device", hi: "अपनी प्रगति हर डिवाइस पर रखें" }]] }
 ];
 const ICON = {
@@ -138,15 +139,23 @@ const ICON = {
   copy: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></svg>`,
   share: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0-12L8 7m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>`,
   print: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M7 9V4h10v5M6 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2M7 14h10v6H7z"/></svg>`,
-  offline: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>`
+  offline: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>`,
+  book: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 5.5c3-1 6-1 8.5 1v13c-2.5-2-5.5-2-8.5-1zM20.5 5.5c-3-1-6-1-8.5 1v13c2.5-2 5.5-2 8.5-1z"/></svg>`,
+  cal: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><circle cx="15.5" cy="15" r="1.6" fill="currentColor"/></svg>`,
+  // a mala: beads on a loop, with the sumeru bead at the bottom
+  mala: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="3.6" r="1.6"/><circle cx="17.4" cy="5.8" r="1.6"/><circle cx="19.6" cy="11.2" r="1.6"/><circle cx="17.4" cy="16.4" r="1.6"/><circle cx="6.6" cy="16.4" r="1.6"/><circle cx="4.4" cy="11.2" r="1.6"/><circle cx="6.6" cy="5.8" r="1.6"/><circle cx="12" cy="19.6" r="2.4"/></g></svg>`
 };
 // a sculpted sacred lotus emblem, drawn in brass between sections
 const LOTUS = `<svg viewBox="0 0 56 28" width="44" height="22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M28 2.5c4.2 5.2 4.2 13.4 0 19.2c-4.2-5.8-4.2-14 0-19.2z"/><path d="M28 21.7c-1.8-6.4-6.4-11.2-12.5-12c.9 6.6 5.6 11.2 12.5 12z"/><path d="M28 21.7c1.8-6.4 6.4-11.2 12.5-12c-.9 6.6-5.6 11.2-12.5 12z"/><path d="M28 21.7c-5.2-3-11.8-3.8-18-1.4c4.8 3.6 11.4 3.8 18 1.4z"/><path d="M28 21.7c5.2-3 11.8-3.8 18-1.4c-4.8 3.6-11.4 3.8-18 1.4z"/><circle cx="28" cy="24.8" r="1.2" fill="currentColor" stroke="none"/><path d="M16 24.8h9.2M30.8 24.8H40" stroke-linecap="round"/></g></svg>`;
-// a sculpted antique brass & terracotta diya (oil lamp); layered flat aura + subtle flame flicker (off with reduced motion)
+// a sculpted antique brass & terracotta diya (oil lamp); breathing aura + gentle flame flicker (off with reduced motion)
 const DIYA = `<svg class="diya" viewBox="0 0 148 100" width="118" height="80" aria-hidden="true" focusable="false">
-<circle cx="74" cy="35" r="32" fill="#f3b659" opacity=".11"/>
-<circle cx="74" cy="35" r="21" fill="#f6c76e" opacity=".17"/>
-<circle cx="74" cy="37" r="12" fill="#ffe49e" opacity=".22"/>
+<g class="diya-aura">
+<circle cx="74" cy="35" r="34" fill="#f3b659" opacity=".12"/>
+<circle cx="74" cy="35" r="22" fill="#f6c76e" opacity=".19"/>
+<circle cx="74" cy="37" r="13" fill="#ffe49e" opacity=".24"/>
+</g>
 <g class="diya-flame">
 <path d="M74 9C82.4 23.5 83.6 36.2 74 50.5C64.4 36.2 65.6 23.5 74 9Z" fill="#db6c1a"/>
 <path d="M74 17.5C79.4 27.5 80.2 37 74 47.6C67.8 37 68.6 27.5 74 17.5Z" fill="#f5b03e"/>
@@ -167,9 +176,121 @@ const groupLinks = (g, withDesc = true) => g.items.map(([h, o, d]) => `<a href="
 const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div class="menu-in">
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
   <form class="search" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
-  <div class="menu-groups">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2><div class="menu-links">${groupLinks(g)}</div></section>`).join("")}</div>
+  <div class="menu-groups" data-menu-groups></div>
   <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><button type="button" class="btn ghost" data-menu-logout hidden>${L("Sign out", "साइन आउट")}</button><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
 </div></dialog>`;
+/* ---------- 14 KB first-RTT helpers: zero-dependency minifiers, critical CSS & per-module CSS ---------- */
+function minCSS(src) {
+  const saved = [];
+  const hold = (m) => (m.startsWith("/*") ? "" : `\0${saved.push(m) - 1}\0`);
+  let out = src.replace(/\/\*[\s\S]*?\*\/|url\(\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^)]*)\s*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, hold);
+  out = out
+    .replace(/\s+/g, " ")
+    .replace(/\s*([{}:;,>~])\s*/g, "$1")
+    .replace(/;}/g, "}")
+    .replace(/\s*!\s*important/g, "!important")
+    .replace(/(@(?:media|supports)[^{]+)\band\(/g, "$1and (")
+    .replace(/(@(?:media|supports)[^{]+)\bor\(/g, "$1or (")
+    .replace(/(@(?:media|supports)[^{]+)\snot\(/g, "$1 not (")
+    .trim();
+  return out.replace(/\0(\d+)\0/g, (_, i) => saved[+i]);
+}
+function minHTML(html) {
+  const saved = [];
+  const hold = (m) => `\0${saved.push(m) - 1}\0`;
+  let out = html.replace(/<(pre|script|style|textarea)\b[^>]*>[\s\S]*?<\/\1>/gi, hold);
+  out = out
+    .replace(/<!--(?!\[)[\s\S]*?-->/g, "")
+    .replace(/\r?\n[ \t]*/g, "\n")
+    .replace(/>[ \t]*\n+[ \t]*</g, "><")
+    .replace(/\n+/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+  return out.replace(/\0(\d+)\0/g, (_, i) => saved[+i]);
+}
+const RAW_CORE_CSS = fs.readFileSync(path.join(ASSETS, "style.css"), "utf8");
+const CORE_SECTIONS = {};
+{
+  const marks = [...RAW_CORE_CSS.matchAll(/^\/\* ---------- ([^-\n]+?)(?:[:\s].*)? ----------/gm)];
+  marks.forEach((m, i) => {
+    const start = m.index, end = i + 1 < marks.length ? marks[i + 1].index : RAW_CORE_CSS.length;
+    CORE_SECTIONS[m[1].trim().toLowerCase()] = RAW_CORE_CSS.slice(start, end);
+  });
+}
+// Brace-balanced CSS rule extractor so multi-line rules (like .leaf or @media blocks) are never split mid-block
+function cssRules(css, selRe) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const out = [];
+  let i = 0;
+  while (i < clean.length) {
+    while (i < clean.length && /\s/.test(clean[i])) i++;
+    if (i >= clean.length) break;
+    const start = i;
+    while (i < clean.length && clean[i] !== "{") i++;
+    if (i >= clean.length) break;
+    const sel = clean.slice(start, i).trim();
+    let depth = 1; i++;
+    const bodyStart = i;
+    while (i < clean.length && depth > 0) {
+      if (clean[i] === '"' || clean[i] === "'") {
+        const q = clean[i++];
+        while (i < clean.length && clean[i] !== q) { if (clean[i] === "\\") i++; i++; }
+        i++;
+      } else {
+        if (clean[i] === "{") depth++;
+        else if (clean[i] === "}") depth--;
+        i++;
+      }
+    }
+    const block = clean.slice(start, i);
+    if (sel.startsWith("@media") || sel.startsWith("@supports")) {
+      const inner = cssRules(clean.slice(bodyStart, i - 1), selRe);
+      if (inner) out.push(`${sel}{${inner}}`);
+    } else if (selRe.test(sel)) {
+      out.push(block);
+    }
+  }
+  return out.join("\n");
+}
+const stripCritHeavy = (css) => minCSS(css)
+  .replace(/--sky-stars:url\("[^"]*"\)/g, "--sky-stars:none")
+  .replace(/--grain:url\("[^"]*"\)/g, "--grain:none")
+  .replace(/--stars-foot:url\("[^"]*"\)/g, "--stars-foot:none")
+  .replace(/--paper-tex:url\("[^"]*"\)/g, "--paper-tex:none")
+  .replace(/--crest:url\("[^"]*"\)/g, "--crest:none")
+  .replace(/--eyes-[a-z-]+:[^;]+;/g, "")
+  .replace(/--svg-fs-[a-z]+:[^;]+;/g, "");
+const BASE_CRIT = stripCritHeavy([
+  RAW_CORE_CSS.slice(0, RAW_CORE_CSS.indexOf("/* ---------- menu panel")),
+  CORE_SECTIONS["band"] || ""
+].join("\n"));
+const CRIT_HOME = stripCritHeavy(
+  BASE_CRIT + "\n" +
+  cssRules(CORE_SECTIONS["home"] || "", /(?:^|,)\s*(?:\.sky-home|\.hero|\.hang-|\.dayline|\.dl-|\[data-lang="hi"\] \.sky|\.sky \.(?:invocation|tday-)|\.home-wrap|\.leaf\b|\.leaf-|\.tday-)/)
+);
+const CRIT_READ = stripCritHeavy(
+  BASE_CRIT + "\n" +
+  cssRules(RAW_CORE_CSS, /(?:^|,)\s*(?:\.crumbs|\.page-head|\.read-wrap|\.read-head|\.r-about|\.rtools\b|\.rtools-|\.rt-grp|\.tbtn\b|\.rtoggle|\.verses\b|\.reader \.verses|\.verse\b|\.vk\b|\.vx\b|\.vr\b|\.vref\b|\.speaker\b)/)
+);
+const CRIT_OTHER = stripCritHeavy(
+  BASE_CRIT + "\n" +
+  cssRules(RAW_CORE_CSS, /(?:^|,)\s*(?:\.crumbs|\.page-head|\.eyebrow|\.sec-title|\.wrap\b|\.doors\b|\.door\b|\.gtiles\b|\.gtile\b|\.gimg\b|\.filters\b|\.row\b|\.chip\b)/)
+);
+const MOD_CSS_RULES = [
+  ["beej.css", (p, b) => p.startsWith("/beej") || /class="[^"]*\bbj-/.test(b)],
+  ["calendar.css", (p, b) => p.startsWith("/calendar") || /class="[^"]*\bcl-/.test(b)],
+  ["granth.css", (p, b) => p.startsWith("/granth") || /class="[^"]*\bgr-/.test(b)],
+  ["muhurta.css", (p, b) => p.startsWith("/muhurta") || /class="[^"]*\bmh-/.test(b)],
+  ["panchang.css", (p, b) => p.startsWith("/panchang") || /class="[^"]*\bpc-/.test(b)],
+  ["reminders.css", (p, b) => p.startsWith("/reminders") || /class="[^"]*\brm-/.test(b)],
+  ["sanskar.css", (p, b) => p.startsWith("/sanskar") || /class="[^"]*\bsk-/.test(b)],
+  ["sources.css", (p, b) => p.startsWith("/sources") || /class="[^"]*\bsrc-/.test(b)],
+  ["tirtha.css", (p, b) => p.startsWith("/tirtha") || /class="[^"]*\btr-/.test(b)],
+  ["utsav.css", (p, b, bc) => bc.includes("utsav") || /^\/festivals\/[^/]+/.test(p) || /class="[^"]*\but-/.test(b)],
+  ["vrat.css", (p, b) => p.startsWith("/vrat") || /class="[^"]*\bvr-/.test(b)]
+];
+const SPEC_RULES = `{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/api/*","/stats*","/cal/*"]}}]},"eagerness":"moderate"}]}`;
+const asyncCSS = (href) => `<link rel="preload" as="style" href="${href}" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="${href}"></noscript>`;
 /* Inline, before first paint: language, theme, and the phase of the sky (dawn, day, dusk, night) for the title bands.
    The phase comes from the sunrise and sunset cached on the last visit (app.js writes them where the panchang engine runs),
    shifted to today; with nothing cached, from the clock. ?sky=dawn|day|dusk|night forces a phase (for checking the design).
@@ -181,9 +302,10 @@ k=n<r-96*M?'night':n<r+20*M?'dawn':n<e-30*M?'day':n<e+45*M?'dusk':'night'}d.setA
 // The title band: the breadcrumbs (when they come straight before it) and the first .page-head / .read-head of a page
 // are wrapped in <div class="sky">, whose background shows the sky of the moment (see INIT and .sky in style.css).
 const SKY_BG = `<div class="sky-bg" aria-hidden="true"></div>`;
-function skyWrap(body) {
+function skyWrap(body, title) {
   const re = /(<nav class="crumbs"[^>]*>(?:(?!<\/nav>)[\s\S])*<\/nav>\s*)?(<header class="(?:page-head|read-head)\b[^"]*"[^>]*>[\s\S]*?<\/header>)/;
-  return body.includes('class="sky') ? body : body.replace(re, (m, c, h) => `<div class="sky">${SKY_BG}${c || ""}${h}</div>`);
+  const hang = title && title.hi ? `<div class="hang-t l-en" lang="hi" aria-hidden="true">${hiDigits(esc(title.hi))}</div>` : "";
+  return body.includes('class="sky') ? body : body.replace(re, (m, c, h) => `<div class="sky">${SKY_BG}${c || ""}${hang ? h.replace(/^(<header\b[^>]*>)/, `$1${hang}`) : h}</div>`);
 }
 function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, data, scripts = [] }) {
   const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Today’s panchang, prayers, Gita";
@@ -195,7 +317,24 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
   // button at run time; on other pages (sadhana's japa links fall back to a plain link) it is dead weight
   const needMala = !scripts.includes("/assets/mala.js") || p === "/" || p === "/japa/" || /data-mala-open|data-act="japa"/.test(body);
   const nav = NAV.map(([h, o]) => `<a href="${h}"${on === h ? ' aria-current="page"' : ""}>${Lo(o)}</a>`).join("");
-  const html = `<!doctype html>
+  // Module CSS links: split out of style.css so each page loads only the styles it uses
+  const modLinks = [];
+  for (const [file, test] of MOD_CSS_RULES) {
+    if (test(p, body, bodyClass) && fs.existsSync(path.join(ASSETS, "css", file))) {
+      modLinks.push(asyncCSS(`/assets/css/${file}?${VERSION}`));
+    }
+  }
+  if (needSadhana && fs.existsSync(path.join(ASSETS, "css", "sadhana.css"))) modLinks.push(asyncCSS(`/assets/css/sadhana.css?${VERSION}`));
+  if (needMala && fs.existsSync(path.join(ASSETS, "css", "mala.css"))) modLinks.push(asyncCSS(`/assets/css/mala.css?${VERSION}`));
+  if (fs.existsSync(path.join(ASSETS, "css", "script.css"))) modLinks.push(asyncCSS(`/assets/css/script.css?${VERSION}`));
+  const critCSS = p === "/" ? CRIT_HOME : bodyClass.includes("reader") ? CRIT_READ : CRIT_OTHER;
+  // Externalize Home's heavy #page-data JSON so public/index.html stays comfortably under the 14 KB first-RTT budget
+  if (p === "/" && data) {
+    fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
+    fs.writeFileSync(path.join(OUT, "assets", "home-data.json"), JSON.stringify(data));
+    data = null;
+  }
+  const html = minHTML(`<!doctype html>
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
@@ -214,41 +353,52 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta name="twitter:card" content="summary">
 ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
 `}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1119" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239a2a17'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23fbe7b4'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1022" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23a9301a'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23fff8f0'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/tiro-deva.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?${VERSION}">
+<link rel="preload" href="/assets/fonts/eczar-deva-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/eczar-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+${p === "/" ? "" : `<link rel="preload" href="/assets/fonts/tiro-deva.woff2" as="font" type="font/woff2" crossorigin>
+`}
+<style>${critCSS}</style>
+${asyncCSS(`/assets/style.css?${VERSION}`)}${modLinks.join("")}
 <script>${INIT}</script>
+<script type="speculationrules">${SPEC_RULES}</script>
 </head>
 <body class="${bodyClass}"${theme ? ` style="--god:${theme[0]};--god2:${theme[1]}"` : ""}>
 <a class="skip" href="#main">${L("Skip to content", "मुख्य सामग्री पर जाएँ")}</a>
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="/"><span class="seal" aria-hidden="true">ॐ</span><b>${L("Mantra Sangraha", "मन्त्र संग्रह")}</b></a>
+    <a class="brand" href="/" aria-label="Mantra Sangraha, मन्त्र संग्रह"><span class="brand-dev" lang="hi">मन्त्र संग्रह</span><span class="brand-en l-en">Mantra Sangraha</span></a>
     <nav class="mainnav" aria-label="Main sections">${nav}</nav>
     <div class="tools">
-      <a class="icon" href="/search/" aria-label="Search" title="Search">${ICON.search}</a>
-      <a class="icon xwide-only" href="/saved/" aria-label="Saved" title="Saved">${ICON.star}</a>
+      <a class="icon" href="/search/" aria-label="Search">${ICON.search}</a>
+      <a class="icon xwide-only" href="/saved/" aria-label="Saved">${ICON.star}</a>
       <a class="acct xwide-only" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a>
       <div class="seg" role="group" aria-label="Language"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="hi" lang="hi">हिं</button></div>
-      <button id="theme" class="icon xwide-only" type="button" aria-label="Light or dark" title="Light or dark">${ICON.theme}</button>
+      <button id="theme" class="icon xwide-only" type="button" aria-label="Light or dark">${ICON.theme}</button>
       <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="Menu / मेन्यू">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
-      <a class="givebtn" href="/about/#contribute">${L("Contribute", "सहयोग")}</a>
+      <a class="givebtn" href="/support/">${L("Support", "सहयोग")}</a>
     </div>
   </div>
 </header>
+<nav class="tabbar" aria-label="Quick links">
+  <a href="/"${on === "/" ? ' aria-current="page"' : ""}>${ICON.sun}<span>${L("Today", "आज")}</span></a>
+  <a href="/prayers/"${on === "/prayers/" ? ' aria-current="page"' : ""}>${ICON.book}<span>${L("Prayers", "पाठ")}</span></a>
+  <a href="/japa/"${p === "/japa/" ? ' aria-current="page"' : ""}>${ICON.mala.replace(/width="16" height="16"/, 'width="22" height="22"')}<span>${L("Japa", "जप")}</span></a>
+  <a href="/panchang/"${on === "/panchang/" ? ' aria-current="page"' : ""}>${ICON.cal}<span>${L("Panchang", "पंचांग")}</span></a>
+  <button type="button" data-menu aria-haspopup="dialog">${ICON.menu.replace(/width="18" height="18"/, 'width="22" height="22"')}<span>${L("Menu", "मेनू")}</span></button>
+</nav>
 <main id="main">
-${skyWrap(body)}
+${skyWrap(body, title)}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="shanti">${orn}<p class="sa" lang="sa">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥</p><p class="rom">Sarve bhavantu sukhinah sarve santu niramayah, sarve bhadrani pashyantu ma kashchid duhkhabhag bhavet</p><p class="shanti-m">${L("May all be happy, may all be free from illness. May all see what is good, and may no one suffer.", "सब सुखी हों, सब निरोग हों। सब मंगल देखें, कोई भी दुःख का भागी न हो।")}</p></div>
+    <div class="shanti"><div class="foot-diya" aria-hidden="true">${DIYA}</div><p class="sa" lang="sa">सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।<br>सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥</p><p class="rom">Sarve bhavantu sukhinah sarve santu niramayah, sarve bhadrani pashyantu ma kashchid duhkhabhag bhavet</p><p class="shanti-m">${L("May all be happy, may all be free from illness. May all see what is good, and may no one suffer.", "सब सुखी हों, सब निरोग हों। सब मंगल देखें, कोई भी दुःख का भागी न हो।")}</p></div>
     <nav class="foot-groups" aria-label="All sections">${GROUPS.map((g) => `<section><h2>${Lo(g.t)}</h2>${groupLinks(g, false)}</section>`).join("")}</nav>
-    <div class="foot-base"><p class="foot-brand"><span class="seal sm" aria-hidden="true">ॐ</span> ${L("Mantra Sangraha", "मन्त्र संग्रह")}</p>
-      <p><a href="/about/#feedback">${L("Feedback", "सुझाव")}</a> · <a href="/about/#contribute">${L("Contribute", "सहयोग")}</a></p>
+    <div class="foot-base"><p class="foot-brand" lang="hi">मन्त्र संग्रह</p>
+      <p><a href="/about/#feedback">${L("Feedback", "सुझाव")}</a> <a href="/support/">${L("Support this site", "इस साइट को सहयोग दें")}</a></p>
       <p>${L("Free to use. No ads. No cookies unless you sign in. Visits are counted anonymously; see <a href=\"/about/\">About</a>.", "निःशुल्क। कोई विज्ञापन नहीं। साइन इन न करें तो कोई कुकी नहीं। विज़िट गुमनाम रूप से गिनी जाती हैं; <a href=\"/about/\">परिचय</a> देखें।")}</p></div>
   </div>
 </footer>
@@ -258,7 +408,7 @@ ${body.includes("data-yt") ? YT_DIALOG : ""}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
 ${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.js?${VERSION}" defer></script>\n` : ""}${scripts.includes("/assets/search-synonyms.js") ? `<script src="/assets/search-synonyms.js?${VERSION}" defer></script>\n` : ""}<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js" && s !== "/assets/search-key.js" && s !== "/assets/search-synonyms.js" && (s !== "/assets/mala.js" || needMala)).map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
 </body>
-</html>`;
+</html>`);
   const file = path.join(OUT, p, p.endsWith(".html") ? "" : "index.html");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html.replace(/[ \t]+$/gm, ""));
@@ -321,11 +471,11 @@ function mantraCard(m) {
   ${m.type === "beej" ? `<p class="use"><a href="/beej/">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}
   <div class="tagrow">${m.tags.map((x) => `<span>${Lo(TAGS[x])}</span>`).join("")}</div>
   <div class="actions">
-    <button type="button" class="act" data-act="copy">${L("Copy", "कॉपी")}</button>
-    <button type="button" class="act" data-act="fav" data-fav="${m.id}">${L("Save", "सहेजें")}</button>
-    ${VID[m.id] ? `<button type="button" class="act" data-act="listen" data-yt="${VID[m.id].v}" data-yt-label="${esc(m.t.en)}" data-yt-label-hi="${esc(m.t.hi)}">${L("Listen", "सुनें")}</button>` : ""}
-    <button type="button" class="act" data-act="japa">${L("Japa", "जप")}</button>
-    <button type="button" class="act" data-act="share">${L("Share", "साझा करें")}</button>
+    <button type="button" class="act act-japa" data-act="japa">${ICON.mala}${L("Japa", "जप")}</button>
+    ${VID[m.id] ? `<button type="button" class="act" data-act="listen" data-yt="${VID[m.id].v}" data-yt-label="${esc(m.t.en)}" data-yt-label-hi="${esc(m.t.hi)}">${ICON.play}${L("Listen", "सुनें")}</button>` : ""}
+    <button type="button" class="act" data-act="copy">${ICON.copy}${L("Copy", "कॉपी")}</button>
+    <button type="button" class="act" data-act="fav" data-fav="${m.id}">${ICON.star}${L("Save", "सहेजें")}</button>
+    <button type="button" class="act" data-act="share">${ICON.share}${L("Share", "साझा")}</button>
     <button type="button" class="act" data-sadhana-add='{"kind":"mantra","id":"${m.id}"}'></button>
   </div>
 </article>`;
@@ -379,6 +529,8 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
   ${labEn ? `<span class="vk">${L(esc(labEn), esc(labHi))}${famous ? ` <span class="star">${L("well-known verse", "प्रसिद्ध श्लोक")}</span>` : ""}</span>` : ""}
   ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
   <p class="vx" lang="${v.lang || lang}">${nl(text)}</p>
+  <p class="rom vr">${nl(translit(text, v.lang || lang))}</p>
+  ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${v.m ? `${v.m.en ? `<p class="vmeaning l-en">${esc(v.m.en)}</p>` : ""}${v.m.hi ? `<p class="vhi" lang="hi">${esc(v.m.hi)}</p>` : ""}` : ""}${ref}
   <div class="vacts">
     <button type="button" class="vmark" data-mark="${i}"><span class="vh">${L("Bookmark this verse", "इस श्लोक को चिह्नित करें")}</span></button>
     <button type="button" class="vnote-t" data-note="${i}" aria-expanded="false" aria-controls="vn-${i + 1}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="vn-t">${L("Note", "टिप्पणी")}</span></button>
@@ -388,8 +540,6 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
     <textarea id="vnx-${i + 1}" rows="2" maxlength="500" data-ph-en="A private note on this verse…" data-ph-hi="इस पद पर निजी टिप्पणी…"></textarea>
     <div class="vnote-row"><span class="vnote-state" role="status"></span><button type="button" class="vnote-rm" disabled>${L("Remove", "हटाएँ")}</button></div>
   </div>
-  <p class="rom vr">${nl(translit(text, v.lang || lang))}</p>
-  ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${v.m ? `${v.m.en ? `<p class="vmeaning l-en">${esc(v.m.en)}</p>` : ""}${v.m.hi ? `<p class="vhi" lang="hi">${esc(v.m.hi)}</p>` : ""}` : ""}${ref}
 </li>`;
   }).join("\n");
 }
@@ -400,8 +550,8 @@ function readerTools(id, isAarti) {
     <button type="button" class="tbtn pm-open" data-r="paath" aria-haspopup="dialog">${ICON.paath}<span>${L("Paath mode", "पाठ मोड")}</span></button>
     <button type="button" class="tbtn" data-r="smaller">${L("A−", "अ−")}<span class="vh">${L("smaller text", "छोटा अक्षर")}</span></button>
     <button type="button" class="tbtn" data-r="bigger">${L("A+", "अ+")}<span class="vh">${L("larger text", "बड़ा अक्षर")}</span></button>
-    <button type="button" class="tbtn" data-r="auto">${L("Scroll", "स्क्रॉल")}</button>
-    <button type="button" class="tbtn" data-r="straight" aria-pressed="false">${L("Straight", "सीधा पाठ")}</button>
+    <button type="button" class="tbtn" data-r="auto">${L("Auto-scroll", "स्वतः स्क्रॉल")}</button>
+    <button type="button" class="tbtn" data-r="straight" aria-pressed="false">${L("Text only", "केवल पाठ")}</button>
   </div>
   <span class="sep" aria-hidden="true"></span>
   <div class="rt-grp">
@@ -478,6 +628,28 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
 
 /* ---- home: Today (आज), a leaf of the panchang for the visitor's day ---- */
+/* The kaal-chakra behind the home masthead (decorative, aria-hidden): the 27 nakshatras by name on the outer ring (the names
+   are the panchang engine's own list), Asato ma sad gamaya (Brihadaranyaka Upanishad 1.3.28, the text of the site's own mantra
+   entry) on the middle ring, the yantra (assets/yantra.svg) at the centre, Ashvini at the top, clockwise. Written to
+   /assets/chakra.svg and inserted by app.js after first paint, so the home page stays inside its first-round-trip budget. */
+function chakraSVG() {
+  const src = fs.readFileSync(path.join(ASSETS, "panchang.js"), "utf8");
+  const lit = (src.match(/const NAKSHATRA = (\[[\s\S]*?\]\]);/) || [])[1];
+  const NAKS = lit ? new Function("return " + lit)() : [];
+  const asato = MANTRAS.find((m) => /^ॐ असतो मा/.test(m.sa));
+  const ring = asato ? asato.sa.replace(/\n/g, " ").replace(/\s+/g, " ").trim() : "";
+  const yfile = path.join(ASSETS, "yantra.svg"), y = fs.existsSync(yfile) ? fs.readFileSync(yfile, "utf8") : "";
+  const yInner = (y.match(/<svg[^>]*>([\s\S]*)<\/svg>/) || [])[1] || "";
+  const circ = (r) => `M0 ${-r}A${r} ${r} 0 1 1 -0.01 ${-r}Z`;
+  const ticks = NAKS.map((_, i) => { const a = (i * 2 * Math.PI) / NAKS.length, s = Math.sin(a), c = -Math.cos(a); return `<line x1="${(s * 336).toFixed(1)}" y1="${(c * 336).toFixed(1)}" x2="${(s * 392).toFixed(1)}" y2="${(c * 392).toFixed(1)}"/>`; }).join("");
+  const names = NAKS.map(([, hi], i) => `<text><textPath href="#ck-n" startOffset="${(((i + 0.5) / NAKS.length) * 100).toFixed(3)}%" text-anchor="middle">${esc(hi)}</textPath></text>`).join("");
+  return `<svg class="chakra" viewBox="-440 -440 880 880" focusable="false"><defs><path id="ck-n" d="${circ(356)}"/><path id="ck-m" d="${circ(312)}"/></defs>
+<g class="ck-rings" fill="none" stroke="currentColor"><circle r="392" stroke-width="1.6"/><circle r="386" stroke-width=".8"/><circle r="336" stroke-width="1.2"/><circle r="330" stroke-width=".7"/><circle r="296" stroke-width="1"/><g stroke-width="1">${ticks}</g></g>
+<g class="ck-names" fill="currentColor">${names}</g>
+${ring ? `<g class="ck-mantra" fill="currentColor"><text textLength="${(2 * Math.PI * 312 - 8).toFixed(0)}" lengthAdjust="spacing"><textPath href="#ck-m">${esc(ring)} ${esc(ring)}</textPath></text></g>` : ""}
+<g class="ck-yantra" transform="scale(1.38) translate(-200 -200)" style="color:inherit">${yInner.replace(/stroke="#000"/g, 'stroke="currentColor"').replace(/fill="#000"/g, 'fill="currentColor"')}</g>
+</svg>`;
+}
 {
   const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color, img: !!GOD_IMG[w.god], glyph: GOD_PROFILES[w.god].glyph,
     items: [...w.texts, ...w.mantras].map((id) => ({ id, m: !TEXT[id], u: itemUrl(id), en: itemTitle(id).en, hi: itemTitle(id).hi, kEn: KINDS[itemKind(id)].en, kHi: KINDS[itemKind(id)].hi })) }));
@@ -503,27 +675,31 @@ fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
   const WDN = JSON.stringify([["Sunday", "रविवार"], ["Monday", "सोमवार"], ["Tuesday", "मंगलवार"], ["Wednesday", "बुधवार"], ["Thursday", "गुरुवार"], ["Friday", "शुक्रवार"], ["Saturday", "शनिवार"]]);
   const MON = JSON.stringify([["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]]);
   const FILL = `(function(){var W=${WDN},M=${MON},d=new Date(),v=function(n){return String(n).replace(/\\d/g,function(x){return"०१२३४५६७८९"[x]})},L=function(e,h){return'<span class="l-en">'+e+'</span><span class="l-hi" lang="hi">'+h+'</span>'},q=function(s){return document.querySelector(s)};
-q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()))})();`;
-  const SKY_HOME_MANDALA = `<div class="sky-mandala" aria-hidden="true"><svg viewBox="0 0 420 420" focusable="false"><g fill="none" stroke="currentColor" stroke-width=".65"><circle cx="210" cy="210" r="196"/><circle cx="210" cy="210" r="181" stroke-dasharray="2 7"/><circle cx="210" cy="210" r="144"/><circle cx="210" cy="210" r="102"/><circle cx="210" cy="210" r="56"/><g opacity=".8"><path d="M210 14c19 34 19 67 0 90c-19-23-19-56 0-90z"/><path d="M210 406c19-34 19-67 0-90c-19 23-19 56 0 90z"/><path d="M14 210c34-19 67-19 90 0c-23 19-56 19-90 0z"/><path d="M406 210c-34-19-67-19-90 0c23 19 56 19 90 0z"/><path d="M71 71c38 11 61 34 72 72c-38-11-61-34-72-72z"/><path d="M349 71c-38 11-61 34-72 72c38-11 61-34 72-72z"/><path d="M71 349c38-11 61-34 72-72c-38 11-61 34-72 72z"/><path d="M349 349c-38-11-61-34-72-72c38 11 61 34 72 72z"/></g><polygon points="210,66 354,210 210,354 66,210"/><polygon points="108,108 312,108 312,312 108,312"/></g></svg></div>`;
+q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-hang-w]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()))})();`;
   page({ path: "/", bodyClass: "home", active: "/", scripts: MALA_JS, body: `
-<section class="sky sky-home" aria-labelledby="home-h"><div class="sky-bg" aria-hidden="true">${SKY_HOME_MANDALA}</div>
-  <div class="sky-dome" aria-hidden="true"><svg class="sky-arc" viewBox="0 0 1000 300" preserveAspectRatio="none" focusable="false"><path class="arc-main" d="M0 300A500 288 0 0 1 1000 300" vector-effect="non-scaling-stroke"/><path class="arc-ticks" d="M34 300A466 266 0 0 1 966 300" vector-effect="non-scaling-stroke"/></svg><span class="sky-body" data-sky-body hidden></span></div>
-  <div class="sky-in">
-    <p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p>
+<section class="sky sky-home" aria-labelledby="home-h"><div class="sky-bg" aria-hidden="true" data-chakra></div>
+  <div class="hero">
+    <div class="hero-top"><p class="invocation" lang="sa">॥ श्री गणेशाय नमः ॥</p><p class="hero-place"><span data-place-name></span><a href="/panchang/#place">${L("Change place", "स्थान बदलें")}</a></p></div>
     <h1 id="home-h" class="vh">${L("Mantra Sangraha: today’s panchang, prayers and scriptures", "मन्त्र संग्रह: आज का पंचांग, पाठ और ग्रन्थ")}</h1>
-    <p class="tday-wd" data-wd>${L("Mantra Sangraha", "मन्त्र संग्रह")}</p>
-    <p class="tday-lunar" data-lunar>${dash}</p>
-    <p class="tday-date"><span data-gdate></span><span class="tday-samvat" data-samvat></span></p>
+    <div class="hang-row">
+      <p class="hang-w" data-hang-w><span class="l-en">Today</span><span class="l-hi" lang="hi">आज</span></p>
+      <div class="hero-sub">
+        <p class="tday-wd" data-wd>${L("Today", "आज")}</p>
+        <p class="tday-date" data-gdate></p>
+        <p class="tday-lunar"><span class="tday-moon" data-moon aria-hidden="true"></span><span data-lunar>${dash}</span></p>
+        <p class="tday-samvat" data-samvat></p>
+      </div>
+    </div>
+    <div class="dayline" data-dayline></div>
   </div>
-  <div class="sky-diya">${DIYA}</div>
 </section>
 <script>${FILL}</script>
 <div class="wrap home-wrap">
   <section class="leaf" data-panchang="home" aria-labelledby="leaf-h">
-    <header class="leaf-h"><h2 id="leaf-h">${L("Panchang", "पंचांग")}</h2><p class="leaf-place"><span data-place-name></span> <a href="/panchang/">${L("Change place", "स्थान बदलें")}</a></p></header>
-    <dl class="leaf-grid">${cell("Tithi", "तिथि", "tithi")}${cell("Nakshatra", "नक्षत्र", "nak")}${cell("Sunrise", "सूर्योदय", "sun")}${cell("Rahu kaal", "राहुकाल", "rahu")}</dl>
+    <header class="leaf-h"><h2 id="leaf-h">${L("Today’s panchang", "आज का पंचांग")}</h2><p class="leaf-place"><span data-place-name></span> <a href="/panchang/#place">${L("Change place", "स्थान बदलें")}</a></p></header>
+    <dl class="leaf-grid">${cell("Tithi", "तिथि", "tithi")}${cell("Nakshatra", "नक्षत्र", "nak")}${cell("Yoga", "योग", "yoga")}${cell("Karana", "करण", "kar")}</dl>
     <div class="leaf-obs" data-l="obs"><b>${L("Today", "आज")}</b> ${dash}</div>
-    <p class="leaf-more"><a href="/panchang/">${L("Full panchang for today", "आज का पूरा पंचांग")}</a><noscript> ${L("The panchang is worked out in your browser, so JavaScript must be on.", "पंचांग आपके ब्राउज़र में बनता है, इसलिए जावास्क्रिप्ट चालू होनी चाहिए।")}</noscript></p>
+    <p class="leaf-more"><a href="/panchang/">${L("Full panchang for today", "आज का पूरा पंचांग")}</a> <button type="button" class="btn ghost" data-share-today hidden>${ICON.share}${L("Share today’s panchang", "आज का पंचांग भेजें")}</button><noscript> ${L("The panchang is worked out in your browser, so JavaScript must be on.", "पंचांग आपके ब्राउज़र में बनता है, इसलिए जावास्क्रिप्ट चालू होनी चाहिए।")}</noscript></p>
   </section>
   <section class="now" id="now" aria-label="Now"></section>
   <p class="recent" id="recent" hidden></p>
@@ -540,6 +716,7 @@ q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').
     <div class="csec">${orn}<p class="sa-kick" lang="sa">॥ अनुक्रमणिका ॥</p><h2 class="sec-title c" id="lib-h">${L("The library", "ग्रन्थालय")}</h2></div>
     <form class="search big" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search a god, a prayer, any line…" data-ph-hi="देवता, पाठ या कोई पंक्ति खोजें…" placeholder="Search a god, a prayer, any line…"></form>
     <nav class="doors" aria-label="The library">${doors}</nav>
+    ${W.PEOPLE && W.PEOPLE.length ? `<a class="door door-who" href="/who/"><span><span class="door-sa l-en" lang="hi" aria-hidden="true">कौन कौन है</span><b>${L("Who is who in the Ramayana and Mahabharata", "रामायण और महाभारत में कौन कौन है")}</b><small>${L("Gods, rishis, kings, queens, warriors, rakshasas and vanaras: who each one is, their parents, a short story, and how they connect. Every entry names its chapter.", "देवता, ऋषि, राजा, रानियाँ, योद्धा, राक्षस और वानर: कौन क्या है, उनके माता-पिता, एक छोटी कथा, और आपसी सम्बन्ध। हर प्रविष्टि में उसका अध्याय दिया है।")}</small></span><span class="door-who-n">${L(String(W.PEOPLE.length), devNum(W.PEOPLE.length))}<small>${L("people", "पात्र")}</small></span></a>` : ""}
     <p class="popular"><span>${L("Often read", "अधिक पढ़े जाने वाले")}</span>${popular}</p>
   </section>
 </div>`, data: { week, day, votd, fest, vrata, mala: MALA_JS.length > 0 } });
@@ -903,16 +1080,57 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 </ul>
 <p class="addr-row"><a class="btn" href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20feedback">${L("Write to me", "मुझे लिखें")}</a> <span class="addr" translate="no">prathamadityasalhotra@gmail.com</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra@gmail.com">${L("Copy address", "पता कॉपी करें")}</button></p>
 <p class="small muted">${L("What people asked for has shaped this site: the Hindi meaning of every Gita verse, “जी” after deity names, the Who is who page, and the slow flicker of the diya. A note about something that troubled you is just as welcome.", "लोगों के सुझावों से यह साइट बनी है: गीता के हर श्लोक का हिन्दी अर्थ, देवताओं के नाम के साथ ‘जी’, ‘कौन कौन है’ पृष्ठ, और दीये की धीमी लौ। किसी ऐसी बात पर भी लिखें जो आपको ठीक न लगी हो।")}</p>
-<h2 id="contribute">${L("Contribute", "सहयोग")}</h2>
-<p>${L("The site is free and has no ads, and it will stay that way. If it helps you and you wish to support the cost of keeping it running and the time that goes into proof-reading the texts, you may contribute by UPI. It is entirely optional, and no feature depends on it. Work is also welcome as contribution: if you want to add a text, correct or update something, or share your views on any page, please <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">write to me</a>. Tags suggested by readers are added after review.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यदि यह आपके काम आती है और आप इसे चलाए रखने के खर्च और पाठों की जाँच में लगनेवाले समय में सहयोग देना चाहें, तो यूपीआई से दे सकते हैं। यह पूरी तरह ऐच्छिक है, और कोई सुविधा इस पर निर्भर नहीं। कार्य के रूप में सहयोग भी स्वागत योग्य है: यदि आप कोई पाठ जोड़ना चाहते हैं, किसी बात को सुधारना या अद्यतन करना चाहते हैं, अथवा किसी पृष्ठ पर अपने विचार बताना चाहते हैं, तो कृपया <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%20contribution\">मुझे लिखें</a>। पाठकों के सुझाए टैग समीक्षा के बाद ही जोड़े जाते हैं।")}</p>
-<p class="addr-row"><span class="addr" translate="no">prathamadityasalhotra-1@oksbi</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra-1@oksbi">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button> <a class="btn" href="upi://pay?pa=prathamadityasalhotra-1@oksbi&amp;pn=Mantra%20Sangraha&amp;cu=INR">${L("Open in a UPI app", "यूपीआई ऐप में खोलें")}</a></p>
-<p class="addr-row"><span class="addr" translate="no">prathamadityasalhotra-1@okicici</span> <button type="button" class="btn ghost" data-copy="prathamadityasalhotra-1@okicici">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button> <a class="btn" href="upi://pay?pa=prathamadityasalhotra-1@okicici&amp;pn=Mantra%20Sangraha&amp;cu=INR">${L("Open in a UPI app", "यूपीआई ऐप में खोलें")}</a></p>
-<p class="small muted">${L("Either ID works. The button opens your UPI app on a phone; on a computer, copy the ID and pay from your phone. Check the ID before you pay.", "दोनों में से कोई भी आईडी चलेगी। बटन फ़ोन में आपका यूपीआई ऐप खोलता है; कम्प्यूटर पर आईडी कॉपी करके फ़ोन से भुगतान करें। भुगतान से पहले आईडी जाँच लें।")}</p>
+<h2 id="contribute">${L("Support", "सहयोग")}</h2>
+<p>${L("The site is free and has no ads, and it will stay that way. Ways to help, by UPI or with your time, are on <a href=\"/support/\">Support this work</a>.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यूपीआई से या समय देकर सहयोग के तरीके <a href=\"/support/\">इस कार्य में सहयोग</a> पृष्ठ पर हैं।")}</p>
 <h2>${L("A request", "एक निवेदन")}</h2>
 <p>${L("Please confirm with your family tradition or guru before formal use, especially for beej mantras and diksha mantras. If you find a mistake, it is our mistake, not the tradition’s.", "विधिवत उपयोग से पहले, विशेषकर बीज मन्त्रों और दीक्षा मन्त्रों के लिए, कृपया अपनी कुल-परम्परा या गुरु से पुष्टि कर लें। कोई त्रुटि मिले तो वह हमारी है, परम्परा की नहीं।")}</p>
 <p>${L("Roman letters are a reading aid only; they do not mark long vowels or retroflex sounds. See <a href=\"/learn/\">Reading Devanagari aloud</a>.", "रोमन लिपि केवल पढ़ने में सहायता के लिए है; उसमें दीर्घ स्वर या मूर्धन्य ध्वनियाँ नहीं दिखतीं। देखें <a href=\"/learn/\">देवनागरी उच्चारण</a>।")}</p>
 <p>${L("All fonts are served from this site itself, never from a font service, and any verse can be read in nine Indian scripts or in IAST from the script menu beside the text.", "सभी फ़ॉन्ट इसी साइट से आते हैं, किसी फ़ॉन्ट-सेवा से नहीं, और हर श्लोक को पाठ के पास की लिपि-सूची से नौ भारतीय लिपियों में या रोमन में पढ़ा जा सकता है।")}</p>
 </div></div>` });
+/* ---- support: UPI (amount links, a QR made at build time by tools/support/make_qr.py, the IDs), and seva of time.
+   Nothing here is fetched from another site; a tap on a UPI button only opens the visitor's own UPI app. ---- */
+{
+  const UPI = "prathamadityasalhotra-1@oksbi", UPI2 = "prathamadityasalhotra-1@okicici", note = "Mantra%20Sangraha";
+  const upi = (am) => `upi://pay?pa=${UPI}&amp;pn=${note}${am ? `&amp;am=${am}.00` : ""}&amp;cu=INR&amp;tn=${note}`;
+  const qrFile = path.join(ASSETS, "support", "upi-qr.svg");
+  const qr = fs.existsSync(qrFile) ? fs.readFileSync(qrFile, "utf8").replace(/ width="(\d+)" height="(\d+)"/, ' viewBox="0 0 $1 $2" role="img" aria-label="UPI QR code"').replace(/ class="segno"/, "") : "";
+  const amt = [51, 101, 251, 501].map((a) => `<a class="btn amount" href="${upi(a)}" data-upi>${L(`₹${a}`, `₹${devNum(a)}`)}</a>`).join("");
+  page({ path: "/support/", title: { en: "Support this work", hi: "इस कार्य में सहयोग" }, desc: "Mantra Sangraha is free and has no ads. Support it by UPI, or with your time: proof-reading texts, recordings, sharing.", body: `
+<div class="wrap narrow">${crumbs([[null, { en: "Support", hi: "सहयोग" }]])}
+<header class="page-head"><h1>${L("Support this work", "इस कार्य में सहयोग")}</h1>
+<p>${L("Mantra Sangraha is free, has no ads and no paywall, and will stay that way. It is run by one person. Most of what goes into it is time: checking each text against printed editions, working out and testing the panchang, and answering corrections. If it has helped your practice, you can share that work.", "मन्त्र संग्रह निःशुल्क है, इसमें न विज्ञापन है न कोई शुल्क, और आगे भी नहीं होगा। इसे एक व्यक्ति चलाते हैं। इसमें सबसे अधिक समय लगता है: हर पाठ को छपे संस्करणों से मिलाना, पंचांग की गणना बनाना और जाँचना, और सुधारों का उत्तर देना। यदि इससे आपकी साधना में सहायता मिली है, तो आप इस कार्य में हाथ बँटा सकते हैं।")}</p></header>
+<section class="sp-sec" aria-labelledby="sp-upi">
+<h2 class="sec-title" id="sp-upi">${L("Give by UPI", "यूपीआई से सहयोग")}</h2>
+<div class="sp-upi">
+  <div class="sp-pay">
+    <p class="sp-k">${L("On a phone, tap an amount: your UPI app opens with it filled in.", "फ़ोन पर कोई राशि चुनें: आपका यूपीआई ऐप वह राशि भरकर खुलेगा।")}</p>
+    <div class="amounts">${amt}<a class="btn amount any" href="${upi(0)}" data-upi>${L("Any amount", "कोई भी राशि")}</a></div>
+    <p class="sp-k">${L("On an iPhone or a computer, scan the code with any UPI app, or copy the ID.", "आईफ़ोन या कम्प्यूटर पर, किसी भी यूपीआई ऐप से कोड स्कैन करें, या आईडी कॉपी करें।")}</p>
+    <p class="addr-row"><span class="addr" translate="no">${UPI}</span> <button type="button" class="btn ghost" data-copy="${UPI}">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button></p>
+    <p class="addr-row"><span class="addr" translate="no">${UPI2}</span> <button type="button" class="btn ghost" data-copy="${UPI2}">${L("Copy UPI ID", "यूपीआई आईडी कॉपी करें")}</button></p>
+    <p class="small muted">${L("Either ID works. Your UPI app will show the account holder’s name, Pratham Aditya Salhotra: check it before you pay. Nothing on the site changes for those who give; every page stays the same for everyone.", "दोनों में से कोई भी आईडी चलेगी। आपका यूपीआई ऐप खाताधारक का नाम दिखाएगा, प्रथम आदित्य सलहोत्रा: भुगतान से पहले जाँच लें। सहयोग देने से साइट पर कुछ नहीं बदलता; हर पृष्ठ सबके लिए एक जैसा रहता है।")}</p>
+  </div>
+  ${qr ? `<figure class="sp-qr"><div class="qr">${qr}</div><figcaption>${L("Scan with any UPI app", "किसी भी यूपीआई ऐप से स्कैन करें")}<br><a href="/assets/support/upi-qr.png" download="mantra-sangraha-upi.png">${L("Save the code as a picture", "कोड को चित्र के रूप में सहेजें")}</a></figcaption></figure>` : ""}
+</div>
+<p class="sp-thanks" data-upi-thanks hidden role="status">${L("Thank you. If you write to me, I will reply myself: <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha\">prathamadityasalhotra@gmail.com</a>.", "धन्यवाद। आप मुझे लिखें तो मैं स्वयं उत्तर दूँगा: <a href=\"mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha\">prathamadityasalhotra@gmail.com</a>।")}</p>
+</section>
+<section class="sp-sec" aria-labelledby="sp-seva">
+<h2 class="sec-title" id="sp-seva">${L("Give your time", "समय देकर सेवा")}</h2>
+<p>${L("Checking a text is seva: every corrected verse helps everyone who reads it after you.", "किसी पाठ की जाँच सेवा है: हर सुधरा हुआ श्लोक आपके बाद पढ़ने वाले हर व्यक्ति के काम आता है।")}</p>
+<ul class="sp-list">
+  <li><b>${L("Check a text", "पाठ जाँचें")}</b> ${L("against a printed edition you trust, and send what differs. Every text page ends with “A word wrong, a verse missing? Tell me”, which opens a mail with the page filled in.", "किसी विश्वसनीय छपे संस्करण से मिलाकर, जो अलग हो वह भेजें। हर पाठ के अन्त में “कोई शब्द गलत, कोई श्लोक छूटा? मुझे बताइए” है, जो पृष्ठ के विवरण के साथ ईमेल खोलता है।")}</li>
+  <li><b>${L("Record a recitation", "पाठ रिकॉर्ड करें")}</b> ${L("of a text that has no recording yet, if you are free to share it.", "ऐसे पाठ का जिसकी अभी कोई रिकॉर्डिंग नहीं है, यदि आप उसे साझा कर सकते हैं।")}</li>
+  <li><b>${L("Suggest a text", "पाठ सुझाएँ")}</b> ${L("that has a free source: Wikisource, or a printed edition old enough to be out of copyright.", "जिसका मुक्त स्रोत हो: विकिस्रोत, या कोई इतना पुराना छपा संस्करण जो कॉपीराइट से बाहर हो।")}</li>
+  <li><b>${L("Share a page", "कोई पृष्ठ भेजें")}</b> ${L("with someone who prays every day.", "किसी ऐसे व्यक्ति को जो रोज़ पाठ करते हैं।")}</li>
+</ul>
+<p><a class="btn" href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20seva">${L("Write to me", "मुझे लिखें")}</a></p>
+</section>
+<section class="sp-sec" aria-labelledby="sp-abroad">
+<h2 class="sec-title" id="sp-abroad">${L("From outside India", "भारत के बाहर से")}</h2>
+<p>${L("If your Indian bank account gives you UPI abroad (many NRE and NRO accounts do), the code above works from anywhere. There is no card or PayPal option yet; if you would like one, write to me.", "यदि आपके भारतीय बैंक खाते से विदेश में भी यूपीआई चलता है (कई एनआरई और एनआरओ खातों में चलता है), तो ऊपर का कोड कहीं से भी काम करेगा। कार्ड या पेपाल से देने का विकल्प अभी नहीं है; चाहिए तो मुझे लिखें।")}</p>
+</section>
+</div>` });
+}
 page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ नहीं मिला" }, body: `<div class="wrap narrow">${crumbs([[null, { en: "Page not found", hi: "पृष्ठ नहीं मिला" }]])}
 <header class="page-head"><h1>${L("Page not found", "पृष्ठ नहीं मिला")}</h1><p>${L("This address has no page. It may have moved.", "इस पते पर कोई पृष्ठ नहीं है। हो सकता है वह कहीं और चला गया हो।")}</p></header>
 <p class="center"><a class="btn" href="/">${L("Today", "आज")}</a> <a class="btn" href="/prayers/">${L("Prayers", "पाठ")}</a> <a class="btn" href="/search/">${L("Search", "खोजें")}</a></p>
@@ -931,13 +1149,24 @@ if (fs.existsSync(path.join(ROOT, "pages")))
 
 /* ---------------- assets ---------------- */
 { const CSS = path.join(ASSETS, "css"), extra = fs.existsSync(CSS) ? fs.readdirSync(CSS).filter((f) => f.endsWith(".css")).sort() : [];
-  fs.writeFileSync(path.join(OUT, "assets", "style.css"), [fs.readFileSync(path.join(ASSETS, "style.css"), "utf8"), ...extra.map((f) => `/* ---- css/${f} ---- */\n` + fs.readFileSync(path.join(CSS, f), "utf8"))].join("\n")); }
+  fs.writeFileSync(path.join(OUT, "assets", "style.css"), minCSS(fs.readFileSync(path.join(ASSETS, "style.css"), "utf8")));
+  fs.mkdirSync(path.join(OUT, "assets", "css"), { recursive: true });
+  for (const f of extra) fs.writeFileSync(path.join(OUT, "assets", "css", f), minCSS(fs.readFileSync(path.join(CSS, f), "utf8")));
+  fs.writeFileSync(path.join(OUT, "assets", "menu.json"), JSON.stringify(GROUPS)); }
 for (const f of fs.readdirSync(ASSETS).filter((f) => f.endsWith(".js") && f !== "sw.js")) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"));
 for (const f of ["panchang.js", "panchang-ui.js", "kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
 fs.cpSync(path.join(ASSETS, "fonts"), path.join(OUT, "assets", "fonts"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"), path.join(OUT, "assets", "gods"), { recursive: true });
+// the kaal-chakra behind the home masthead, fetched by app.js after first paint
+fs.writeFileSync(path.join(OUT, "assets", "chakra.svg"), chakraSVG());
+// the line yantra behind the title bands and the Shanti mantra (tools/ornaments/yantra.mjs)
+if (fs.existsSync(path.join(ASSETS, "yantra.svg"))) fs.copyFileSync(path.join(ASSETS, "yantra.svg"), path.join(OUT, "assets", "yantra.svg"));
+if (fs.existsSync(path.join(ASSETS, "support"))) fs.cpSync(path.join(ASSETS, "support"), path.join(OUT, "assets", "support"), { recursive: true });
+// Cloudflare static-asset headers: fonts, deity pictures and icons are cached by the browser for 30 days, so a repeat visit
+// on a slow connection does not ask for them again (CSS and JS carry ?VERSION and stay revalidated)
+fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));

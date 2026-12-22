@@ -1,0 +1,2881 @@
+{
+ "cluster": "ra-ayodhya",
+ "people": [
+  {
+   "id": "dasharatha",
+   "en": "Dasharatha",
+   "hi": "दशरथ",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "King of Ayodhya in the Ikshvaku line, son of Aja. He had three chief queens, Kausalya, Kaikeyi and Sumitra, and for a long time had no son.",
+    "hi": "इक्ष्वाकु वंश में अयोध्या के राजा, अज के पुत्र। उनकी तीन प्रमुख रानियाँ थीं, कौशल्या, कैकेयी और सुमित्रा, और बहुत समय तक उनके कोई पुत्र नहीं था।"
+   },
+   "role": {
+    "en": "Father of Rama, Bharata, Lakshmana and Shatrughna. Bound by two boons he had once promised Kaikeyi, he sent Rama into exile and died of grief soon after.",
+    "hi": "राम, भरत, लक्ष्मण और शत्रुघ्न के पिता। कैकेयी को पहले दिए दो वरों से बँधकर उन्होंने राम को वनवास दिया और कुछ ही दिन बाद शोक से उनका देहान्त हो गया।"
+   },
+   "story": {
+    "en": "As a young prince Dasharatha liked to shoot at a sound without seeing the target. One night on the Sarayu he heard a pitcher filling, took it for an elephant drinking, and shot a hermit's son who was fetching water for his blind parents. The boy's father foretold that the king too would die grieving for a son. On the sixth night after Rama left for the forest, Dasharatha told this story to Kausalya and died.",
+    "hi": "युवा राजकुमार के रूप में दशरथ बिना देखे केवल शब्द सुनकर बाण चलाते थे। एक रात सरयू के तट पर घड़ा भरने की आवाज़ को हाथी के पानी पीने की आवाज़ समझकर उन्होंने बाण चलाया, और अपने अन्धे माता-पिता के लिए जल लेने आए एक तपस्वी के पुत्र की मृत्यु हो गई। बालक के पिता ने कहा कि राजा भी पुत्र के शोक में प्राण त्यागेंगे। राम के वन जाने के बाद छठी रात दशरथ ने यह कथा कौशल्या को सुनाई और देह त्याग दी।"
+   },
+   "note": {
+    "en": "The hermit's son is not named in these cantos; the name Shravana used in popular retellings does not come from them.",
+    "hi": "इन सर्गों में तपस्वी के पुत्र का नाम नहीं दिया गया है; लोक कथाओं में प्रचलित नाम श्रवण इन सर्गों से नहीं आता।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 63 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ६३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXIII:_The_Hermit's_Son"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 64 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ६४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXIV:_Das'aratha's_Death"
+    }
+   ]
+  },
+  {
+   "id": "kausalya",
+   "en": "Kausalya",
+   "hi": "कौशल्या",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Eldest queen of King Dasharatha. The king gave her the first half of the divine drink from the sacrificial fire that brought him sons.",
+    "hi": "राजा दशरथ की सबसे बड़ी रानी। यज्ञ की अग्नि से मिले दिव्य पेय का पहला आधा भाग राजा ने उन्हें दिया, जिससे पुत्र हुए।"
+   },
+   "role": {
+    "en": "Mother of Rama. She saw her son leave for exile and her husband die of grief beside her, and later cared for Bharata as her own.",
+    "hi": "राम की माता। उन्होंने पुत्र को वनवास जाते और पति को अपने पास शोक से प्राण त्यागते देखा, और बाद में भरत को अपने पुत्र की तरह सँभाला।"
+   },
+   "story": {
+    "en": "Kausalya gave birth to Rama on the ninth day of the month of Chaitra. When Rama went to the forest, Dasharatha spent his last night with her and died. Later, at Guha's camp on the Ganga, Bharata fell senseless on hearing how Rama had slept on the ground. Kausalya, worn with fasting, held him as a cow tends its calf and told him the whole family now depended on him.",
+    "hi": "कौशल्या ने चैत्र मास की नवमी को राम को जन्म दिया। राम के वन जाने पर दशरथ ने अपनी अन्तिम रात उन्हीं के पास बिताई और देह त्याग दी। बाद में गंगा के तट पर गुह के डेरे में, यह सुनकर कि राम भूमि पर सोए थे, भरत अचेत हो गए। उपवास से दुर्बल कौशल्या ने उन्हें वैसे ही सँभाला जैसे गाय अपने बछड़े को, और कहा कि अब पूरे परिवार का सहारा वही हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 15 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XV:_The_Nectar"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 64 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ६४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXIV:_Das'aratha's_Death"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 87 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ८७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXXVII:_Guha's_Story"
+    }
+   ]
+  },
+  {
+   "id": "kaikeyi",
+   "en": "Kaikeyi",
+   "hi": "कैकेयी",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Daughter of King Ashvapati of Kekaya and a queen of Dasharatha. Her brother Yudhajit took her son Bharata to stay at their father's court.",
+    "hi": "केकय के राजा अश्वपति की पुत्री और दशरथ की रानी। उनके भाई युधाजित उनके पुत्र भरत को अपने पिता के दरबार में ले गए।"
+   },
+   "role": {
+    "en": "Mother of Bharata. Urged by her maid Manthara, she claimed two old boons: that Bharata be crowned and Rama sent to the forest for fourteen years.",
+    "hi": "भरत की माता। अपनी दासी मन्थरा के कहने पर उन्होंने दो पुराने वर माँगे: भरत का राज्याभिषेक हो और राम चौदह वर्ष के लिए वन जाएँ।"
+   },
+   "story": {
+    "en": "Long before, Dasharatha went south to help Indra against the demon Shambara and was badly wounded. Kaikeyi carried him from the field and nursed him, and he promised her two boons, which she kept for later. On the eve of Rama's consecration Manthara reminded her of them. Kaikeyi lay on the floor of the chamber of sorrow, made the king swear, and then asked for Bharata's crowning and Rama's exile.",
+    "hi": "बहुत पहले दशरथ असुर शम्बर के विरुद्ध इन्द्र की सहायता के लिए दक्षिण गए और बुरी तरह घायल हुए। कैकेयी उन्हें रणभूमि से निकाल लाईं और उनकी सेवा की, और राजा ने उन्हें दो वर देने का वचन दिया, जो उन्होंने बाद के लिए रख लिए। राम के अभिषेक की पूर्व सन्ध्या पर मन्थरा ने उन्हें ये वर याद दिलाए। कैकेयी कोपभवन में भूमि पर लेट गईं, राजा से शपथ ली, और फिर भरत का अभिषेक और राम का वनवास माँगा।"
+   },
+   "note": {
+    "en": "After the war, Dasharatha appears from heaven, and at Rama's request he takes back the words with which he had cast Kaikeyi off (Book VI, Canto 121).",
+    "hi": "युद्ध के बाद दशरथ स्वर्ग से प्रकट होते हैं, और राम के कहने पर वे वे शब्द वापस लेते हैं जिनसे उन्होंने कैकेयी का त्याग किया था (युद्धकाण्ड, सर्ग १२१)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 77 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXVII:_Bharat's_Departure"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 10 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_X:_Das'aratha's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 11 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XI:_The_Queen's_Demand"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 31 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ३१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XXXI:_Lakshman's_Prayer"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 121 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग १२१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxxi-das-aratha"
+    }
+   ]
+  },
+  {
+   "id": "sumitra",
+   "en": "Sumitra",
+   "hi": "सुमित्रा",
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "A queen of King Dasharatha. She received two shares of the divine drink from the sacrifice and bore twin sons.",
+    "hi": "राजा दशरथ की रानी। यज्ञ से मिले दिव्य पेय के दो भाग उन्हें मिले और उन्होंने जुड़वाँ पुत्रों को जन्म दिया।"
+   },
+   "role": {
+    "en": "Mother of Lakshmana and Shatrughna. She sent Lakshmana with Rama into exile and comforted Kausalya after Rama left.",
+    "hi": "लक्ष्मण और शत्रुघ्न की माता। उन्होंने लक्ष्मण को राम के साथ वन भेजा और राम के जाने के बाद कौशल्या को धीरज दिया।"
+   },
+   "story": {
+    "en": "As Lakshmana bowed to her before leaving, Sumitra told him to guard Rama in good times and bad, since younger brothers serve the eldest. She asked him to look on Rama as Dasharatha, on Sita as his mother, and on the forest home as Ayodhya. Afterwards she consoled Kausalya, saying Rama had gone to keep his father's word and would come back to rule.",
+    "hi": "जाने से पहले जब लक्ष्मण ने उन्हें प्रणाम किया, सुमित्रा ने कहा कि सुख और दुख में राम की रक्षा करना, क्योंकि छोटे भाई बड़े भाई की सेवा करते हैं। उन्होंने कहा कि राम को दशरथ, सीता को अपनी माता और वन की कुटिया को अयोध्या समझना। बाद में उन्होंने कौशल्या को समझाया कि राम पिता का वचन निभाने गए हैं और लौटकर राज्य करेंगे।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 15 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XV:_The_Nectar"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 40 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ४० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XL:_R%C3%A1ma's_Departure"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 44 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ४४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XLIV:_Sumitra's_Speech"
+    }
+   ]
+  },
+  {
+   "id": "rama",
+   "en": "Rama",
+   "hi": "राम",
+   "aka": {
+    "en": "Raghava, Kakutstha",
+    "hi": "राघव, काकुत्स्थ"
+   },
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Eldest son of King Dasharatha and Kausalya, born on the ninth day of Chaitra. Valmiki describes him as born from half of Vishnu's power to end Ravana.",
+    "hi": "राजा दशरथ और कौशल्या के सबसे बड़े पुत्र, चैत्र की नवमी को जन्मे। वाल्मीकि उन्हें रावण के अन्त के लिए विष्णु के आधे तेज से जन्मा बताते हैं।"
+   },
+   "role": {
+    "en": "Hero of the Ramayana. He gave up the throne to keep his father's word, lived fourteen years in the forest, defeated Ravana to free Sita, and then ruled Ayodhya.",
+    "hi": "रामायण के नायक। उन्होंने पिता का वचन निभाने के लिए राज्य छोड़ा, चौदह वर्ष वन में रहे, सीता को छुड़ाने के लिए रावण को हराया और फिर अयोध्या पर राज्य किया।"
+   },
+   "story": {
+    "en": "On the eve of Rama's consecration as heir, Kaikeyi claimed her two boons. Rama accepted exile at once and left in bark clothes with Sita and Lakshmana. Bharata followed him to Chitrakuta to bring him back, but Rama said he would keep his father's word. He gave Bharata his sandals, and Bharata ruled in his name until he returned.",
+    "hi": "युवराज के रूप में राम के अभिषेक की पूर्व सन्ध्या पर कैकेयी ने अपने दो वर माँगे। राम ने तुरन्त वनवास स्वीकार किया और वल्कल वस्त्र पहनकर सीता और लक्ष्मण के साथ चल दिए। भरत उन्हें लौटाने चित्रकूट तक आए, पर राम ने कहा कि वे पिता का वचन निभाएँगे। उन्होंने भरत को अपनी पादुकाएँ दीं, और भरत ने उनके लौटने तक उन्हीं के नाम से राज्य चलाया।"
+   },
+   "note": {
+    "en": "After the war Brahma tells Rama that he is Narayana and that Sita is Lakshmi (Book VI, Canto 119).",
+    "hi": "युद्ध के बाद ब्रह्मा राम से कहते हैं कि वे नारायण हैं और सीता लक्ष्मी हैं (युद्धकाण्ड, सर्ग ११९)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 11 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XI:_The_Queen's_Demand"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 112 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXII:_The_Sandals"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxix-glory-to-vishnu"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 120 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग १२० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxx-sita-restored"
+    }
+   ]
+  },
+  {
+   "id": "lakshmana",
+   "en": "Lakshmana",
+   "hi": "लक्ष्मण",
+   "aka": {
+    "en": "Saumitri",
+    "hi": "सौमित्रि"
+   },
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of King Dasharatha and Sumitra, twin of Shatrughna. From childhood he was closest to Rama and would not eat or sleep without him.",
+    "hi": "राजा दशरथ और सुमित्रा के पुत्र, शत्रुघ्न के जुड़वाँ भाई। बचपन से वे राम के सबसे निकट थे और उनके बिना न खाते थे, न सोते थे।"
+   },
+   "role": {
+    "en": "He went with Rama into exile and guarded him and Sita. At Rama's word he disfigured Shurpanakha, and in the war he killed Ravana's son Indrajit.",
+    "hi": "वे राम के साथ वन गए और राम तथा सीता की रक्षा की। राम के कहने पर उन्होंने शूर्पणखा को कुरूप किया, और युद्ध में रावण के पुत्र इन्द्रजित का वध किया।"
+   },
+   "story": {
+    "en": "When Rama prepared to leave for the forest, Lakshmana clasped his feet and begged to go too. Rama asked him to stay and look after their mothers. Lakshmana answered that Bharata would care for them, and that he would walk ahead of Rama with his bow. He went, and stayed at Rama's side for the fourteen years.",
+    "hi": "जब राम वन जाने लगे, लक्ष्मण ने उनके चरण पकड़कर साथ चलने की विनती की। राम ने उनसे रुककर माताओं की देखभाल करने को कहा। लक्ष्मण ने उत्तर दिया कि भरत उनकी देखभाल करेंगे, और वे स्वयं धनुष लेकर राम के आगे चलेंगे। वे साथ गए और चौदह वर्ष राम के साथ रहे।"
+   },
+   "note": {
+    "en": "The Lakshmana rekha, a line drawn to protect Sita, is not in Valmiki: in Book III, Canto 45 he leaves her only after her harsh words. In the Uttara Kanda (Sarga 106), to keep Rama's word, he goes to the Sarayu and Indra takes him to heaven.",
+    "hi": "सीता की रक्षा के लिए खींची गई लक्ष्मण रेखा वाल्मीकि में नहीं है: अरण्यकाण्ड, सर्ग ४५ में वे सीता के कठोर वचन सुनकर ही उन्हें छोड़कर जाते हैं। उत्तरकाण्ड (सर्ग १०६) में राम के वचन की रक्षा के लिए वे सरयू के तट पर जाते हैं और इन्द्र उन्हें स्वर्ग ले जाते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 31 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ३१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XXXI:_Lakshman's_Prayer"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 18 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XVIII:_The_Mutilation"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 45 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ४५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-xlv-lakshman-s-departure"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 93 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ९३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-xciii-ravan-s-lament"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 106 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १०६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%A7%E0%A5%A6%E0%A5%AC"
+    }
+   ]
+  },
+  {
+   "id": "bharata",
+   "en": "Bharata",
+   "hi": "भरत",
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of King Dasharatha and Kaikeyi, married to Mandavi. He was away at his grandfather's court in Kekaya, with Shatrughna, when Rama was exiled.",
+    "hi": "राजा दशरथ और कैकेयी के पुत्र, माण्डवी के पति। जब राम को वनवास मिला, तब वे शत्रुघ्न के साथ केकय में अपने नाना के दरबार में थे।"
+   },
+   "role": {
+    "en": "He refused the throne his mother won for him, went to bring Rama back, and ruled for fourteen years from Nandigram in Rama's name, with Rama's sandals on the throne.",
+    "hi": "उन्होंने माता द्वारा दिलाया गया राज्य अस्वीकार किया, राम को लौटाने गए, और राम की पादुकाएँ सिंहासन पर रखकर नन्दिग्राम से चौदह वर्ष राम के नाम पर राज्य चलाया।"
+   },
+   "story": {
+    "en": "Bharata reproached Kaikeyi for causing his father's death and Rama's exile, then led the army to Chitrakuta. When Rama would not return, Bharata asked for his sandals. He carried them on his head to Nandigram, set them on the throne, wore bark and matted hair, and placed every matter of state before them.",
+    "hi": "भरत ने पिता की मृत्यु और राम के वनवास के लिए कैकेयी को धिक्कारा, फिर सेना लेकर चित्रकूट गए। जब राम नहीं लौटे, तो भरत ने उनकी पादुकाएँ माँगीं। वे उन्हें सिर पर रखकर नन्दिग्राम ले गए, सिंहासन पर स्थापित किया, वल्कल और जटा धारण की, और राज्य का हर कार्य उन्हीं के सामने रखा।"
+   },
+   "note": {
+    "en": "In the Uttara Kanda (Sarga 107), when Rama prepares to leave the world, Bharata again refuses the throne and asks that Kusha and Lava be crowned.",
+    "hi": "उत्तरकाण्ड (सर्ग १०७) में जब राम संसार छोड़ने की तैयारी करते हैं, भरत फिर राज्य अस्वीकार करते हैं और कुश तथा लव के अभिषेक की प्रार्थना करते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 77 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXVII:_Bharat's_Departure"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXIII:_Kaikey%C3%AD_Reproached"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 112 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXII:_The_Sandals"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 115 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXV:_Nandigr%C3%A1m."
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 107 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १०७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%A7%E0%A5%A6%E0%A5%AD"
+    }
+   ]
+  },
+  {
+   "id": "shatrughna",
+   "en": "Shatrughna",
+   "hi": "शत्रुघ्न",
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of King Dasharatha and Sumitra, twin of Lakshmana, married to Shrutakirti. He was as devoted to Bharata as Lakshmana was to Rama.",
+    "hi": "राजा दशरथ और सुमित्रा के पुत्र, लक्ष्मण के जुड़वाँ भाई, श्रुतकीर्ति के पति। जैसे लक्ष्मण राम के प्रति समर्पित थे, वैसे ही वे भरत के प्रति थे।"
+   },
+   "role": {
+    "en": "Bharata's constant companion. In the Uttara Kanda he kills the rakshasa Lavana and founds the city of Madhura on the Yamuna.",
+    "hi": "भरत के सदा के साथी। उत्तरकाण्ड में वे राक्षस लवण का वध करते हैं और यमुना के तट पर मधुरा नगरी बसाते हैं।"
+   },
+   "story": {
+    "en": "When the brothers came back to Ayodhya, a guard dragged in Manthara, dressed in fine clothes and jewels. Shatrughna seized her in anger as the cause of all their grief, and Kaikeyi ran to Bharata for help. Bharata stopped him, saying a woman must not be killed and that Rama would never forgive it. Shatrughna let her go.",
+    "hi": "जब दोनों भाई अयोध्या लौटे, एक द्वारपाल सुन्दर वस्त्रों और गहनों से सजी मन्थरा को पकड़कर लाया। शत्रुघ्न ने उसे सारे दुख की जड़ मानकर क्रोध में पकड़ लिया, और कैकेयी सहायता के लिए भरत के पास दौड़ीं। भरत ने उन्हें रोका और कहा कि स्त्री का वध नहीं करना चाहिए और राम इसे कभी क्षमा नहीं करेंगे। शत्रुघ्न ने उसे छोड़ दिया।"
+   },
+   "note": {
+    "en": "On the night he stayed at Valmiki's hermitage on his way to fight Lavana, Sita gave birth to Lava and Kusha (Uttara Kanda, Sarga 66).",
+    "hi": "लवण से लड़ने जाते समय जिस रात वे वाल्मीकि के आश्रम में ठहरे, उसी रात सीता ने लव और कुश को जन्म दिया (उत्तरकाण्ड, सर्ग ६६)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 78 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ७८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXVIII:_Manthar%C3%A1_Punished"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 69 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६९ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AF"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 70 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ७० (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AD%E0%A5%A6"
+    }
+   ]
+  },
+  {
+   "id": "sita",
+   "en": "Sita",
+   "hi": "सीता",
+   "aka": {
+    "en": "Janaki, Maithili, Vaidehi",
+    "hi": "जानकी, मैथिली, वैदेही"
+   },
+   "epic": "ramayana",
+   "kind": "queen",
+   "group": "mithila",
+   "bg": {
+    "en": "Found by King Janaka as an infant in the earth while he was ploughing, and raised as his daughter. Janaka promised her to whoever could string Shiva's bow.",
+    "hi": "राजा जनक को हल चलाते समय भूमि में शिशु रूप में मिलीं और उन्होंने उन्हें अपनी पुत्री के रूप में पाला। जनक ने वचन दिया था कि जो शिव का धनुष चढ़ाएगा, उसी से सीता का विवाह होगा।"
+   },
+   "role": {
+    "en": "Wife of Rama. She chose to share his exile, was carried off by Ravana and stayed faithful in Lanka. After the war she entered the fire, and the fire god returned her unharmed.",
+    "hi": "राम की पत्नी। उन्होंने वनवास में साथ जाना चुना, रावण उन्हें हर ले गया, और लंका में वे पतिव्रता रहीं। युद्ध के बाद वे अग्नि में गईं और अग्निदेव ने उन्हें सुरक्षित लौटा दिया।"
+   },
+   "story": {
+    "en": "Years after their return, Rama heard the people of Ayodhya speak ill of Sita and had Lakshmana leave her near Valmiki's hermitage on the Ganga. Valmiki took her in, and there she bore Lava and Kusha. At Rama's horse sacrifice Valmiki brought her before the gathering and vouched for her. Sita called on the Earth to receive her if she had been true, and the Earth goddess rose on a throne and took her below.",
+    "hi": "लौटने के वर्षों बाद राम ने अयोध्या के लोगों को सीता के विषय में बुरा कहते सुना और लक्ष्मण से उन्हें गंगा के तट पर वाल्मीकि के आश्रम के पास छुड़वा दिया। वाल्मीकि ने उन्हें आश्रय दिया, और वहीं उन्होंने लव और कुश को जन्म दिया। राम के अश्वमेध यज्ञ में वाल्मीकि उन्हें सभा में लाए और उनकी पवित्रता की साक्षी दी। सीता ने पृथ्वी से कहा कि यदि वे सच्ची हैं तो उन्हें स्थान दें, और पृथ्वी देवी सिंहासन पर प्रकट होकर उन्हें नीचे ले गईं।"
+   },
+   "note": {
+    "en": "The story above is told in the Uttara Kanda, which many scholars hold to be a later addition. In Book VI, Canto 119 Brahma says Sita is Lakshmi.",
+    "hi": "ऊपर की कथा उत्तरकाण्ड में है, जिसे अनेक विद्वान बाद में जोड़ा गया मानते हैं। युद्धकाण्ड, सर्ग ११९ में ब्रह्मा कहते हैं कि सीता लक्ष्मी हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 66 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXVI:_Janak's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 67 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXVII:_The_Breaking_of_The_Bow"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 117 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVII:_Anas%C3%BAy%C3%A1"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 118 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxviii-sita-s-reply"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxix-glory-to-vishnu"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 120 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग १२० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxx-sita-restored"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 45 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४५ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AB"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 47 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AD"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 49 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४९ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AF"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 97 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AD"
+    }
+   ]
+  },
+  {
+   "id": "urmila",
+   "en": "Urmila",
+   "hi": "ऊर्मिला",
+   "epic": "ramayana",
+   "kind": "princess",
+   "group": "mithila",
+   "bg": {
+    "en": "Daughter of King Janaka of Mithila and younger sister of Sita.",
+    "hi": "मिथिला के राजा जनक की पुत्री और सीता की छोटी बहन।"
+   },
+   "role": {
+    "en": "Wife of Lakshmana. She was married to him on the same day that her sister and her cousins married Rama, Bharata and Shatrughna.",
+    "hi": "लक्ष्मण की पत्नी। उनका विवाह उसी दिन हुआ जिस दिन उनकी बहन और चचेरी बहनों का विवाह राम, भरत और शत्रुघ्न से हुआ।"
+   },
+   "story": {
+    "en": "After Rama broke Shiva's bow, the sage Vasishtha recited the line of Ayodhya's kings and asked for Janaka's daughters for Rama and Lakshmana. Janaka recited his own line and agreed to give Sita to Rama and Urmila to Lakshmana. At the wedding fire he told Lakshmana to take Urmila's hand. In Ayodhya the three queens welcomed her with the other brides.",
+    "hi": "राम द्वारा शिव का धनुष तोड़ने के बाद ऋषि वसिष्ठ ने अयोध्या के राजाओं की वंशावली सुनाई और राम तथा लक्ष्मण के लिए जनक की पुत्रियाँ माँगीं। जनक ने अपनी वंशावली सुनाई और सीता को राम तथा ऊर्मिला को लक्ष्मण को देना स्वीकार किया। विवाह की अग्नि के सामने उन्होंने लक्ष्मण से ऊर्मिला का हाथ थामने को कहा। अयोध्या में तीनों रानियों ने अन्य वधुओं के साथ उनका स्वागत किया।"
+   },
+   "note": {
+    "en": "Valmiki says little more about her. The well-known story that she slept through the fourteen years is not in Valmiki's text.",
+    "hi": "वाल्मीकि उनके विषय में इससे अधिक कम ही बताते हैं। चौदह वर्ष सोते रहने की प्रसिद्ध कथा वाल्मीकि के पाठ में नहीं है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 77 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXVII:_Bharat's_Departure"
+    }
+   ]
+  },
+  {
+   "id": "mandavi",
+   "en": "Mandavi",
+   "hi": "माण्डवी",
+   "epic": "ramayana",
+   "kind": "princess",
+   "group": "mithila",
+   "bg": {
+    "en": "Daughter of Kushadhvaja, the younger brother of King Janaka, and sister of Shrutakirti.",
+    "hi": "राजा जनक के छोटे भाई कुशध्वज की पुत्री और श्रुतकीर्ति की बहन।"
+   },
+   "role": {
+    "en": "Wife of Bharata.",
+    "hi": "भरत की पत्नी।"
+   },
+   "story": {
+    "en": "After Sita and Urmila were promised to Rama and Lakshmana, Vishvamitra asked Janaka for Kushadhvaja's two daughters as brides for Bharata and Shatrughna. Vasishtha supported the request and Janaka agreed gladly. All four weddings were held on the same day, and at the fire Janaka told Bharata to take Mandavi's hand.",
+    "hi": "सीता और ऊर्मिला का विवाह राम और लक्ष्मण से तय होने के बाद विश्वामित्र ने भरत और शत्रुघ्न के लिए कुशध्वज की दोनों पुत्रियाँ माँगीं। वसिष्ठ ने इसका समर्थन किया और जनक ने प्रसन्नता से स्वीकार किया। चारों विवाह एक ही दिन हुए, और अग्नि के सामने जनक ने भरत से माण्डवी का हाथ थामने को कहा।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    }
+   ]
+  },
+  {
+   "id": "shrutakirti",
+   "en": "Shrutakirti",
+   "hi": "श्रुतकीर्ति",
+   "epic": "ramayana",
+   "kind": "princess",
+   "group": "mithila",
+   "bg": {
+    "en": "Daughter of Kushadhvaja, the younger brother of King Janaka, and sister of Mandavi.",
+    "hi": "राजा जनक के छोटे भाई कुशध्वज की पुत्री और माण्डवी की बहन।"
+   },
+   "role": {
+    "en": "Wife of Shatrughna.",
+    "hi": "शत्रुघ्न की पत्नी।"
+   },
+   "story": {
+    "en": "At the joint wedding in Mithila, after Sita, Urmila and Mandavi had been given, Janaka told Shatrughna to take Shrutakirti's hand. The four couples walked three times around the fire, and the princes led their brides to the palace Janaka had prepared. In Ayodhya the queens welcomed Kushadhvaja's daughters along with Sita and Urmila.",
+    "hi": "मिथिला के संयुक्त विवाह में सीता, ऊर्मिला और माण्डवी के बाद जनक ने शत्रुघ्न से श्रुतकीर्ति का हाथ थामने को कहा। चारों जोड़ों ने अग्नि की तीन परिक्रमाएँ कीं, और राजकुमार अपनी वधुओं को जनक के तैयार किए महल में ले गए। अयोध्या में रानियों ने सीता और ऊर्मिला के साथ कुशध्वज की पुत्रियों का भी स्वागत किया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 77 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXVII:_Bharat's_Departure"
+    }
+   ]
+  },
+  {
+   "id": "janaka",
+   "en": "Janaka",
+   "hi": "जनक",
+   "aka": {
+    "en": "Videha",
+    "hi": "विदेह"
+   },
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "mithila",
+   "bg": {
+    "en": "King of Mithila (Videha) in the line of King Nimi, elder son of Hrasvaroma and brother of Kushadhvaja. Shiva's great bow was kept in his house as an heirloom.",
+    "hi": "राजा निमि के वंश में मिथिला (विदेह) के राजा, ह्रस्वरोमा के बड़े पुत्र और कुशध्वज के भाई। शिव का महान धनुष उनके घर में कुल की धरोहर के रूप में रखा था।"
+   },
+   "role": {
+    "en": "He found Sita in the earth while ploughing and raised her as his daughter. He gave her to Rama when Rama broke the bow, and gave his daughter Urmila to Lakshmana.",
+    "hi": "हल चलाते समय उन्हें भूमि में सीता मिलीं और उन्होंने उन्हें पुत्री के रूप में पाला। राम के धनुष तोड़ने पर उन्होंने सीता का विवाह राम से किया, और अपनी पुत्री ऊर्मिला का विवाह लक्ष्मण से।"
+   },
+   "story": {
+    "en": "The bow had been Shiva's, used at Daksha's sacrifice, and came down to King Devarata, sixth from Nimi. Janaka vowed to give Sita only to a hero who could string it. Many kings failed, and some besieged Mithila for a year in anger. When Rama lifted it with ease and drew it until it broke in two, Janaka sent envoys to invite Dasharatha for the wedding.",
+    "hi": "यह धनुष शिव का था, जिसे उन्होंने दक्ष के यज्ञ में उठाया था, और यह निमि से छठे राजा देवरात के पास आया। जनक ने प्रण किया था कि सीता उसी वीर को देंगे जो इस पर प्रत्यंचा चढ़ा सके। अनेक राजा असफल हुए, और कुछ ने क्रोध में एक वर्ष तक मिथिला को घेरे रखा। जब राम ने उसे सहज ही उठाकर इतना खींचा कि वह दो टुकड़े हो गया, तब जनक ने दशरथ को विवाह के लिए बुलाने दूत भेजे।"
+   },
+   "note": {
+    "en": "Janaka also tells that Sudhanva, king of Sankashya, attacked Mithila to take the bow and Sita, and that Janaka killed him and made Kushadhvaja king there (Book I, Canto 71).",
+    "hi": "जनक यह भी बताते हैं कि सांकाश्य के राजा सुधन्वा ने धनुष और सीता को लेने के लिए मिथिला पर आक्रमण किया, और जनक ने उसे मारकर वहाँ कुशध्वज को राजा बनाया (बालकाण्ड, सर्ग ७१)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_L:_Janak"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 66 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXVI:_Janak's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 67 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXVII:_The_Breaking_of_The_Bow"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    }
+   ]
+  },
+  {
+   "id": "kushadhvaja",
+   "en": "Kushadhvaja",
+   "hi": "कुशध्वज",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "mithila",
+   "bg": {
+    "en": "Younger brother of King Janaka of Mithila and son of Hrasvaroma.",
+    "hi": "मिथिला के राजा जनक के छोटे भाई और ह्रस्वरोमा के पुत्र।"
+   },
+   "role": {
+    "en": "King of Sankashya on the Ikshumati river and father of Mandavi and Shrutakirti, who married Bharata and Shatrughna.",
+    "hi": "इक्षुमती नदी के तट पर बसे सांकाश्य के राजा और माण्डवी तथा श्रुतकीर्ति के पिता, जिनका विवाह भरत और शत्रुघ्न से हुआ।"
+   },
+   "story": {
+    "en": "After Sudhanva of Sankashya attacked Mithila and fell to Janaka, Janaka made Kushadhvaja king of Sankashya. When Rama broke the bow, Janaka sent fast riders to bring his brother to the celebrations. Kushadhvaja came, honoured Janaka and the priest Shatananda, and the two brothers sent the minister Sudaman to invite Dasharatha to their hall.",
+    "hi": "सांकाश्य के राजा सुधन्वा ने मिथिला पर आक्रमण किया और जनक के हाथों मारा गया, तब जनक ने कुशध्वज को सांकाश्य का राजा बनाया। राम के धनुष तोड़ने पर जनक ने अपने भाई को उत्सव में बुलाने के लिए तेज़ दूत भेजे। कुशध्वज आए, जनक और पुरोहित शतानन्द का सम्मान किया, और दोनों भाइयों ने मन्त्री सुदामन को दशरथ को अपनी सभा में बुलाने भेजा।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+    }
+   ]
+  },
+  {
+   "id": "lava",
+   "en": "Lava",
+   "hi": "लव",
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Younger of the twin sons of Rama and Sita, born in Valmiki's hermitage. Valmiki named him after the cut piece (lava) of kusha grass used in the rite that protected him.",
+    "hi": "राम और सीता के जुड़वाँ पुत्रों में छोटे, वाल्मीकि के आश्रम में जन्मे। उनकी रक्षा के अनुष्ठान में कुश घास का जो कटा भाग (लव) काम आया, उसी पर वाल्मीकि ने उनका नाम रखा।"
+   },
+   "role": {
+    "en": "With his brother he learned the Ramayana from Valmiki and sang it before Rama. Rama later crowned him king of the northern lands.",
+    "hi": "अपने भाई के साथ उन्होंने वाल्मीकि से रामायण सीखी और राम के सामने उसका गायन किया। बाद में राम ने उन्हें उत्तर के प्रदेशों का राजा बनाया।"
+   },
+   "story": {
+    "en": "Valmiki taught the whole poem to the twins, who had sweet voices and looked just like Rama. They sang it in gatherings of sages, who gave them small gifts in praise. When Rama was holding his horse sacrifice he heard of them, called them to his court, and listened with his brothers as they sang.",
+    "hi": "वाल्मीकि ने पूरा काव्य दोनों भाइयों को सिखाया, जिनके स्वर मधुर थे और जो बिल्कुल राम जैसे दिखते थे। वे ऋषियों की सभाओं में इसे गाते, और ऋषि प्रसन्न होकर उन्हें छोटे-छोटे उपहार देते। अश्वमेध यज्ञ के समय राम ने उनके बारे में सुना, उन्हें दरबार में बुलाया और भाइयों के साथ उनका गायन सुना।"
+   },
+   "note": {
+    "en": "His birth and kingdom are told in the Uttara Kanda, which many scholars hold to be a later addition. The Bala Kanda (Canto 4) already names the twins as Valmiki's pupils who resemble Rama.",
+    "hi": "उनका जन्म और राज्य उत्तरकाण्ड में बताए गए हैं, जिसे अनेक विद्वान बाद में जोड़ा गया मानते हैं। बालकाण्ड (सर्ग ४) में भी दोनों भाई वाल्मीकि के शिष्य और राम जैसे दिखने वाले बताए गए हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 4 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IV:_The_Rhapsodists"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 96 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AC"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 107 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १०७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%A7%E0%A5%A6%E0%A5%AD"
+    }
+   ]
+  },
+  {
+   "id": "kusha",
+   "en": "Kusha",
+   "hi": "कुश",
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Elder of the twin sons of Rama and Sita, born in Valmiki's hermitage. He was named Kusha because the sage's protective rite for him used kusha grass.",
+    "hi": "राम और सीता के जुड़वाँ पुत्रों में बड़े, वाल्मीकि के आश्रम में जन्मे। ऋषि ने उनकी रक्षा का अनुष्ठान कुश घास से किया, इसलिए उनका नाम कुश पड़ा।"
+   },
+   "role": {
+    "en": "With Lava he sang Valmiki's Ramayana. When Rama prepared to leave the world, he crowned Kusha king of Kosala.",
+    "hi": "लव के साथ उन्होंने वाल्मीकि की रामायण का गायन किया। संसार छोड़ने की तैयारी करते समय राम ने कुश को कोसल का राजा बनाया।"
+   },
+   "story": {
+    "en": "At Rama's horse sacrifice Valmiki brought Sita before the gathering and declared that the twins were Rama's own sons, staking all his years of penance on Sita's purity. Rama accepted that the boys were his. After Sita was taken by the Earth, Rama later crowned Kusha over Kosala and Lava over the north and gave each of them great wealth.",
+    "hi": "राम के अश्वमेध यज्ञ में वाल्मीकि सीता को सभा में लाए और कहा कि ये जुड़वाँ बालक राम के ही पुत्र हैं, और सीता की पवित्रता पर अपनी वर्षों की तपस्या दाँव पर लगा दी। राम ने स्वीकार किया कि बालक उनके हैं। सीता के पृथ्वी में समा जाने के बाद राम ने कुश को कोसल और लव को उत्तर का राजा बनाया और दोनों को बहुत धन दिया।"
+   },
+   "note": {
+    "en": "This is told in the Uttara Kanda, which many scholars hold to be a later addition.",
+    "hi": "यह उत्तरकाण्ड में बताया गया है, जिसे अनेक विद्वान बाद में जोड़ा गया मानते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 4 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IV:_The_Rhapsodists"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 96 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AC"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 97 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AD"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 107 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १०७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%A7%E0%A5%A6%E0%A5%AD"
+    }
+   ]
+  },
+  {
+   "id": "shanta",
+   "en": "Shanta",
+   "hi": "शान्ता",
+   "epic": "ramayana",
+   "kind": "princess",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Daughter of King Dasharatha, given by him to his childless friend Lomapada, king of Anga, who raised her.",
+    "hi": "राजा दशरथ की पुत्री, जिन्हें उन्होंने अपने निःसन्तान मित्र अंगराज लोमपाद को सौंप दिया, और लोमपाद ने उन्हें पाला।"
+   },
+   "role": {
+    "en": "Wife of the sage Rishyashringa. She came with him to Ayodhya when he led the sacrifice that brought Dasharatha his four sons.",
+    "hi": "ऋषि ऋष्यशृंग की पत्नी। जब ऋष्यशृंग ने दशरथ के लिए वह यज्ञ कराया जिससे चार पुत्र हुए, तब वे उनके साथ अयोध्या आईं।"
+   },
+   "story": {
+    "en": "Anga suffered a long drought, and its priests told Lomapada to bring the young hermit Rishyashringa and give him his daughter. When the hermit was brought to the city the rains came, and Lomapada married him to Shanta. Later Dasharatha asked his friend to send Shanta and her husband for his sacrifice. When Rishyashringa's father came to Ayodhya afterwards, he embraced Shanta as his own daughter.",
+    "hi": "अंग देश में लम्बा सूखा पड़ा, और वहाँ के पुरोहितों ने लोमपाद से कहा कि युवा तपस्वी ऋष्यशृंग को लाकर उन्हें अपनी पुत्री दें। तपस्वी के नगर में आते ही वर्षा हुई, और लोमपाद ने शान्ता का विवाह उनसे कर दिया। बाद में दशरथ ने अपने मित्र से शान्ता और उनके पति को अपने यज्ञ के लिए भेजने को कहा। फिर जब ऋष्यशृंग के पिता अयोध्या आए, तो उन्होंने शान्ता को अपनी पुत्री की तरह गले लगाया।"
+   },
+   "note": {
+    "en": "Valmiki's text is not uniform here: Book I, Canto 8 calls Shanta Lomapada's daughter, while Canto 10 says she was Dasharatha's daughter given to Lomapada.",
+    "hi": "यहाँ वाल्मीकि का पाठ एक जैसा नहीं है: बालकाण्ड, सर्ग ८ में शान्ता को लोमपाद की पुत्री कहा गया है, जबकि सर्ग १० में दशरथ की पुत्री, जिन्हें लोमपाद को दिया गया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VIII:_Sumantra's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IX:_Rishyas'ring"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 18 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XVIII:_Rishyas'ring's_Departure"
+    }
+   ]
+  },
+  {
+   "id": "rishyashringa",
+   "en": "Rishyashringa",
+   "hi": "ऋष्यशृंग",
+   "aka": {
+    "en": "Rishyasringa",
+    "hi": "ऋष्यश्रृंग"
+   },
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Son of the sage Vibhandaka, of Kashyapa's line, raised alone in the forest. Until he was grown he had seen no one but his father.",
+    "hi": "कश्यप के वंश के ऋषि विभाण्डक के पुत्र, जो वन में अकेले पले। बड़े होने तक उन्होंने अपने पिता के सिवा किसी को नहीं देखा था।"
+   },
+   "role": {
+    "en": "He married Shanta and was the chief priest of Dasharatha's horse sacrifice and the rite for sons, after which the four princes were born.",
+    "hi": "उन्होंने शान्ता से विवाह किया और दशरथ के अश्वमेध यज्ञ तथा पुत्र प्राप्ति के अनुष्ठान के प्रधान पुरोहित रहे, जिसके बाद चारों राजकुमार जन्मे।"
+   },
+   "story": {
+    "en": "To end a drought in Anga, King Lomapada sent young women dressed as hermits to the forest where Rishyashringa lived. Having never met anyone but his father, he welcomed them and ate their sweets, taking them for fruit. Drawn by them, he followed them to the city, and rain fell as soon as he arrived. Lomapada gave him his daughter Shanta, and later he went to Ayodhya to lead Dasharatha's sacrifice.",
+    "hi": "अंग का सूखा दूर करने के लिए राजा लोमपाद ने तपस्विनियों के वेश में युवतियों को उस वन में भेजा जहाँ ऋष्यशृंग रहते थे। पिता के सिवा किसी से न मिले ऋष्यशृंग ने उनका आतिथ्य किया और उनकी मिठाइयाँ फल समझकर खाईं। उनसे आकर्षित होकर वे उनके पीछे नगर तक आए, और उनके आते ही वर्षा हुई। लोमपाद ने उन्हें अपनी पुत्री शान्ता दी, और बाद में वे दशरथ का यज्ञ कराने अयोध्या गए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VIII:_Sumantra's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IX:_Rishyas'ring"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 13 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIII:_The_Sacrifice_Finished"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 18 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XVIII:_Rishyas'ring's_Departure"
+    }
+   ]
+  },
+  {
+   "id": "sumantra",
+   "en": "Sumantra",
+   "hi": "सुमन्त्र",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Minister and charioteer of King Dasharatha, one of the eight counsellors of his court.",
+    "hi": "राजा दशरथ के मन्त्री और सारथी, उनके दरबार के आठ मन्त्रियों में से एक।"
+   },
+   "role": {
+    "en": "He told the king the old prophecy that brought Rishyashringa to Ayodhya, drove Rama, Sita and Lakshmana into exile, and later drove Bharata's chariot.",
+    "hi": "उन्होंने राजा को वह पुरानी भविष्यवाणी सुनाई जिससे ऋष्यशृंग अयोध्या आए, राम, सीता और लक्ष्मण को रथ में वन तक ले गए, और बाद में भरत का रथ चलाया।"
+   },
+   "story": {
+    "en": "When the childless king planned a horse sacrifice, Sumantra recalled a prophecy of the sage Sanatkumara: a hermit named Rishyashringa would marry Shanta and win sons for Dasharatha. Years later he drove the exiles through the weeping city to the Ganga, where Rama sent him back. He reached Ayodhya on the third day at dusk, and crowds ran to his empty chariot asking for Rama.",
+    "hi": "जब निःसन्तान राजा ने अश्वमेध यज्ञ का विचार किया, तो सुमन्त्र ने ऋषि सनत्कुमार की एक भविष्यवाणी सुनाई: ऋष्यशृंग नाम के तपस्वी शान्ता से विवाह करेंगे और दशरथ को पुत्र दिलाएँगे। वर्षों बाद वे वनवासियों को रोते हुए नगर से गंगा तक ले गए, जहाँ राम ने उन्हें लौटा दिया। तीसरे दिन सन्ध्या को वे अयोध्या पहुँचे, और लोग उनके सूने रथ की ओर दौड़कर राम के बारे में पूछने लगे।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 7 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VII:_The_Ministers"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VIII:_Sumantra's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 40 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ४० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XL:_R%C3%A1ma's_Departure"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 57 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LVII:_Sumantra's_Return"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 115 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXV:_Nandigr%C3%A1m."
+    }
+   ]
+  },
+  {
+   "id": "manthara",
+   "en": "Manthara",
+   "hi": "मन्थरा",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "A maid of Queen Kaikeyi who had grown up with her in her father's house. The text describes her as hunchbacked.",
+    "hi": "रानी कैकेयी की दासी, जो उनके पिता के घर से उनके साथ पली थी। ग्रन्थ उसे कुबड़ी बताता है।"
+   },
+   "role": {
+    "en": "She persuaded Kaikeyi to use her two old boons to have Bharata crowned and Rama sent to the forest.",
+    "hi": "उसी ने कैकेयी को समझाया कि वे अपने दो पुराने वरों से भरत का अभिषेक और राम का वनवास माँगें।"
+   },
+   "story": {
+    "en": "From the palace terrace Manthara saw Ayodhya decorated and learned that Rama would be made heir the next morning. She woke Kaikeyi and warned her that she and Bharata would lose everything. Kaikeyi was at first glad for Rama, but Manthara argued until she agreed, and then reminded her of the boons from the battle with Shambara. Later Shatrughna seized her in anger, but Bharata made him let her go.",
+    "hi": "महल की छत से मन्थरा ने सजी हुई अयोध्या देखी और जाना कि अगली सुबह राम युवराज बनेंगे। उसने कैकेयी को जगाकर चेताया कि वे और भरत सब कुछ खो देंगे। पहले कैकेयी राम के लिए प्रसन्न हुईं, पर मन्थरा तब तक तर्क करती रही जब तक वे मान नहीं गईं, और फिर उसने शम्बर के युद्ध में मिले वर याद दिलाए। बाद में शत्रुघ्न ने क्रोध में उसे पकड़ा, पर भरत ने उसे छुड़वा दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 7 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_VII:_Manthar%C3%A1's_Lament"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_VIII:_Manthar%C3%A1's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 78 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ७८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXVIII:_Manthar%C3%A1_Punished"
+    }
+   ]
+  },
+  {
+   "id": "guha",
+   "en": "Guha",
+   "hi": "गुह",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "nishada",
+   "bg": {
+    "en": "King of the Nishada people on the bank of the Ganga and a dear friend of Rama.",
+    "hi": "गंगा के तट पर बसे निषाद लोगों के राजा और राम के प्रिय मित्र।"
+   },
+   "role": {
+    "en": "He welcomed Rama on the first nights of exile and gave him a boat across the Ganga. Later he guided Bharata's army across the river.",
+    "hi": "वनवास की आरम्भिक रातों में उन्होंने राम का स्वागत किया और गंगा पार करने के लिए नाव दी। बाद में उन्होंने भरत की सेना को नदी पार कराई।"
+   },
+   "story": {
+    "en": "When Bharata's army reached the Ganga, Guha feared Bharata meant to harm Rama and readied five hundred boats and armed men. He went to meet Bharata with gifts and, finding him loyal, told him how Rama had refused rich food and slept on the ground. Bharata fainted on hearing this, and on waking asked to see where Rama had slept.",
+    "hi": "जब भरत की सेना गंगा तक पहुँची, गुह को डर हुआ कि भरत राम का अहित करने आए हैं, और उन्होंने पाँच सौ नावें और सशस्त्र लोग तैयार रखे। फिर वे उपहार लेकर भरत से मिलने गए और उन्हें राम के प्रति निष्ठावान पाकर बताया कि राम ने स्वादिष्ट भोजन लौटा दिया था और भूमि पर सोए थे। यह सुनकर भरत अचेत हो गए, और होश में आने पर उन्होंने वह स्थान देखना चाहा जहाँ राम सोए थे।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_L:_The_Halt_Under_The_Ingud%C3%AD"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 52 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LII:_The_Crossing_of_Gang%C3%A1"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 84 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ८४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXXIV:_Guha's_Anger"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 87 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ८७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXXVII:_Guha's_Story"
+    }
+   ]
+  },
+  {
+   "id": "ahalya",
+   "en": "Ahalya",
+   "hi": "अहल्या",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "rishi",
+   "bg": {
+    "en": "Wife of the sage Gautama, living with him in a hermitage near Mithila, and mother of Shatananda.",
+    "hi": "ऋषि गौतम की पत्नी, जो उनके साथ मिथिला के पास एक आश्रम में रहती थीं, और शतानन्द की माता।"
+   },
+   "role": {
+    "en": "Cursed by her husband, she lived unseen in the hermitage for long years until Rama's visit freed her.",
+    "hi": "पति के शाप से वे बहुत वर्षों तक आश्रम में अदृश्य रहीं, जब तक राम के आने से वे मुक्त नहीं हुईं।"
+   },
+   "story": {
+    "en": "While Gautama was away, Indra came to the hermitage in Gautama's form. Ahalya knew who he was but yielded, and Indra fled. Gautama met him and cursed him, then cursed Ahalya to live unseen, fasting on air, until Rama came. When Rama entered the grove with Lakshmana and Vishvamitra, she was freed, and Gautama took her back.",
+    "hi": "गौतम की अनुपस्थिति में इन्द्र उनका रूप धरकर आश्रम में आए। अहल्या ने उन्हें पहचान लिया, फिर भी उनकी बात मान ली, और इन्द्र भाग गए। गौतम ने उन्हें मार्ग में देखकर शाप दिया, फिर अहल्या को शाप दिया कि वे राम के आने तक केवल वायु पर रहकर अदृश्य जीवन बिताएँगी। जब राम लक्ष्मण और विश्वामित्र के साथ उस वन में आए, वे मुक्त हुईं और गौतम ने उन्हें फिर अपना लिया।"
+   },
+   "note": {
+    "en": "In Valmiki she is not turned into stone; she lives unseen in the hermitage, fasting, until Rama arrives.",
+    "hi": "वाल्मीकि में वे पत्थर नहीं बनतीं; राम के आने तक वे उपवास करती हुई आश्रम में अदृश्य रहती हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 48 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLVIII:_Indra_And_Ahaly%C3%A1"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 49 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIX:_Ahaly%C3%A1_Freed"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 51 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-vis-vamitra"
+    }
+   ]
+  },
+  {
+   "id": "gautama-rishi",
+   "en": "Gautama",
+   "hi": "गौतम ऋषि",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage of great power whose hermitage stood near Mithila. His wife was Ahalya and his eldest son Shatananda, the priest of King Janaka.",
+    "hi": "बड़ी तपस्या वाले ऋषि, जिनका आश्रम मिथिला के पास था। उनकी पत्नी अहल्या थीं और बड़े पुत्र शतानन्द, जो राजा जनक के पुरोहित थे।"
+   },
+   "role": {
+    "en": "He cursed Indra and Ahalya after Indra came to her in his form, and declared that Rama's visit would end her curse.",
+    "hi": "जब इन्द्र उनका रूप धरकर अहल्या के पास आए, तो उन्होंने इन्द्र और अहल्या दोनों को शाप दिया, और कहा कि राम के आने पर अहल्या का शाप समाप्त होगा।"
+   },
+   "story": {
+    "en": "Coming back from his bath with firewood and sacred grass, Gautama met Indra leaving the hermitage in his own form and understood what had happened. He cursed Indra to lose his manhood and cursed Ahalya to live unseen in the grove, then went to the Himalaya for penance. When Rama freed Ahalya, Gautama returned, honoured Rama and took her back as his partner in penance.",
+    "hi": "स्नान करके समिधा और कुश लेकर लौटते समय गौतम ने इन्द्र को अपने ही रूप में आश्रम से निकलते देखा और सब समझ गए। उन्होंने इन्द्र को पुरुषत्व खोने का और अहल्या को वन में अदृश्य रहने का शाप दिया, फिर तपस्या के लिए हिमालय चले गए। जब राम ने अहल्या को मुक्त किया, गौतम लौटे, राम का सत्कार किया और अहल्या को फिर अपनी तपस्या की सहभागी बनाया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 48 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLVIII:_Indra_And_Ahaly%C3%A1"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 49 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIX:_Ahaly%C3%A1_Freed"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 51 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-vis-vamitra"
+    }
+   ]
+  },
+  {
+   "id": "bharadvaja",
+   "en": "Bharadvaja",
+   "hi": "भरद्वाज",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage whose hermitage stood at Prayag, where the Ganga and the Yamuna meet, surrounded by his disciples.",
+    "hi": "एक ऋषि, जिनका आश्रम प्रयाग में गंगा और यमुना के संगम पर था, जहाँ उनके शिष्य उनके साथ रहते थे।"
+   },
+   "role": {
+    "en": "He received Rama in exile and directed him to Chitrakuta, and later fed Bharata and his whole army.",
+    "hi": "उन्होंने वनवासी राम का स्वागत किया और उन्हें चित्रकूट का मार्ग बताया, और बाद में भरत तथा उनकी पूरी सेना को भोजन कराया।"
+   },
+   "story": {
+    "en": "Rama reached the hermitage at sunset and asked for a quieter place, since people would crowd to see him at Prayag. Bharadvaja told him of Chitrakuta, a holy hill some distance away. When Bharata came after Rama, he left his army behind out of respect for the hermitage. Bharadvaja insisted on hosting them all and gave the whole army a royal feast in the forest.",
+    "hi": "राम सूर्यास्त के समय आश्रम पहुँचे और कोई शान्त स्थान माँगा, क्योंकि प्रयाग में लोग उन्हें देखने उमड़ पड़ते। भरद्वाज ने उन्हें कुछ दूर स्थित पवित्र पर्वत चित्रकूट के बारे में बताया। जब भरत राम के पीछे आए, तो आश्रम के सम्मान में सेना को पीछे छोड़ आए। भरद्वाज ने सबका आतिथ्य करने का आग्रह किया और पूरी सेना को वन में राजसी भोज दिया।"
+   },
+   "note": {
+    "en": "In Book I, Canto 2 a pupil named Bharadvaja is with Valmiki when he speaks the first shloka; the text does not say whether he is the sage of Prayag.",
+    "hi": "बालकाण्ड, सर्ग २ में भरद्वाज नाम का एक शिष्य वाल्मीकि के साथ है जब वे पहला श्लोक कहते हैं; ग्रन्थ यह नहीं बताता कि वे प्रयाग वाले ऋषि ही हैं या नहीं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 54 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LIV:_Bharadv%C3%A1ja's_Hermitage"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 91 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XCI:_Bharadv%C3%A1ja's_Feast"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 2 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-ii-brahma-s-visit"
+    }
+   ]
+  },
+  {
+   "id": "atri",
+   "en": "Atri",
+   "hi": "अत्रि",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "An aged sage whose hermitage Rama visited after leaving Chitrakuta. His wife was the ascetic Anasuya.",
+    "hi": "एक वृद्ध ऋषि, जिनके आश्रम में राम चित्रकूट छोड़ने के बाद गए। उनकी पत्नी तपस्विनी अनसूया थीं।"
+   },
+   "role": {
+    "en": "He welcomed Rama, Sita and Lakshmana as a father welcomes a son and introduced Sita to Anasuya.",
+    "hi": "उन्होंने राम, सीता और लक्ष्मण का वैसे स्वागत किया जैसे पिता पुत्र का करता है, और सीता को अनसूया से मिलवाया।"
+   },
+   "story": {
+    "en": "Rama left Chitrakuta because it reminded him of Bharata's visit, and came to Atri's hermitage. Atri received him like a son and called Anasuya. He told Rama of her penance: in a drought of ten years she made roots and fruits grow and brought the Ganga there for the sages. He asked Rama to honour her as a mother.",
+    "hi": "चित्रकूट भरत के आगमन की याद दिलाता था, इसलिए राम उसे छोड़कर अत्रि के आश्रम आए। अत्रि ने उन्हें पुत्र की तरह अपनाया और अनसूया को बुलाया। उन्होंने राम को अनसूया की तपस्या के बारे में बताया: दस वर्ष के सूखे में उन्होंने कन्द और फल उगाए और ऋषियों के लिए गंगा को वहाँ बहाया। उन्होंने राम से कहा कि वे अनसूया को माता की तरह सम्मान दें।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 117 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVII:_Anas%C3%BAy%C3%A1"
+    }
+   ]
+  },
+  {
+   "id": "anasuya",
+   "en": "Anasuya",
+   "hi": "अनसूया",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Wife of the sage Atri, an aged ascetic known for her long penance.",
+    "hi": "ऋषि अत्रि की पत्नी, लम्बी तपस्या के लिए प्रसिद्ध एक वृद्ध तपस्विनी।"
+   },
+   "role": {
+    "en": "She spoke to Sita about a wife's duty, blessed her with gifts, and asked to hear how Rama had won her hand.",
+    "hi": "उन्होंने सीता से पत्नी के धर्म की बात की, उन्हें उपहार देकर आशीर्वाद दिया, और यह सुनना चाहा कि राम ने उनका हाथ कैसे जीता।"
+   },
+   "story": {
+    "en": "Anasuya praised Sita for leaving her home to follow Rama. Sita answered that she would never leave her husband and spoke of faithful wives such as Savitri and Rohini. Pleased, Anasuya offered her a gift, and when Sita asked for nothing, she gave her a heavenly robe, ornaments and a fragrant ointment.",
+    "hi": "अनसूया ने राम के साथ आने के लिए घर छोड़ने पर सीता की प्रशंसा की। सीता ने उत्तर दिया कि वे पति को कभी नहीं छोड़ेंगी, और सावित्री तथा रोहिणी जैसी पतिव्रताओं का उल्लेख किया। प्रसन्न होकर अनसूया ने उन्हें वर देना चाहा, और जब सीता ने कुछ नहीं माँगा, तो उन्होंने उन्हें दिव्य वस्त्र, आभूषण और सुगन्धित अंगराग दिए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 117 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVII:_Anas%C3%BAy%C3%A1"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 118 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVIII:_Anas%C3%BAy%C3%A1's_Gifts"
+    }
+   ]
+  },
+  {
+   "id": "agastya",
+   "en": "Agastya",
+   "hi": "अगस्त्य",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great sage of the south. Valmiki says the Vindhya mountain, which wished to block the sun's path, bowed down at his word, and that his presence kept rakshasas out of the southern lands.",
+    "hi": "दक्षिण के महान ऋषि। वाल्मीकि कहते हैं कि सूर्य का मार्ग रोकना चाहने वाला विन्ध्य पर्वत उनके कहने पर झुक गया, और उनके कारण दक्षिण के प्रदेशों में राक्षस नहीं आ पाते थे।"
+   },
+   "role": {
+    "en": "He welcomed Rama in exile, gave him the bow made for Vishnu with arrows and a sword, and sent him to live at Panchavati on the Godavari.",
+    "hi": "उन्होंने वनवासी राम का स्वागत किया, उन्हें विष्णु के लिए बना धनुष, बाण और खड्ग दिए, और गोदावरी के तट पर पंचवटी में रहने भेजा।"
+   },
+   "story": {
+    "en": "Two rakshasa brothers, Ilvala and Vatapi, killed sages by a trick. Ilvala, disguised as a Brahmin, cooked Vatapi in the form of a ram and fed him to his guests, then called his brother out, which killed them. Agastya ate the meal and digested Vatapi, so he never came out. When Ilvala rushed at him in rage, Agastya burned him to ashes with one glance.",
+    "hi": "दो राक्षस भाई, इल्वल और वातापि, छल से ऋषियों को मारते थे। ब्राह्मण का वेश धरकर इल्वल मेढ़े के रूप में वातापि को पकाकर अतिथियों को खिलाता, फिर भाई को पुकारता, जिससे अतिथि मर जाते। अगस्त्य ने वह भोजन खाया और वातापि को पचा लिया, इसलिए वह बाहर नहीं आ सका। जब इल्वल क्रोध में उन पर झपटा, तो अगस्त्य ने एक दृष्टि से उसे भस्म कर दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 11 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ११ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XI:_Agastya"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 12 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XII:_The_Heavenly_Bow"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 13 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIII:_Agastya's_Counsel"
+    }
+   ]
+  },
+  {
+   "id": "sharabhanga",
+   "en": "Sharabhanga",
+   "hi": "शरभंग",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "An aged sage of the Dandaka forest whom Indra came to visit.",
+    "hi": "दण्डक वन के एक वृद्ध ऋषि, जिनसे मिलने इन्द्र आए थे।"
+   },
+   "role": {
+    "en": "He waited to see Rama before leaving his body, then sent Rama to the sage Sutikshna.",
+    "hi": "उन्होंने देह त्यागने से पहले राम के दर्शन की प्रतीक्षा की, फिर राम को ऋषि सुतीक्ष्ण के पास भेजा।"
+   },
+   "story": {
+    "en": "As Rama approached, Indra was with Sharabhanga, and he left at once, saying Rama should not see him yet. Sharabhanga told Rama that Indra had come to take him to Brahma's world, but he had stayed to see Rama first. He told Rama the way to Sutikshna's hermitage, then entered the sacred fire and rose in a young, shining form to Brahma's world.",
+    "hi": "जब राम पास आए, इन्द्र शरभंग के पास थे, और यह कहकर तुरन्त चले गए कि अभी राम को उन्हें नहीं देखना चाहिए। शरभंग ने राम को बताया कि इन्द्र उन्हें ब्रह्मलोक ले जाने आए थे, पर वे पहले राम के दर्शन के लिए रुके थे। उन्होंने राम को सुतीक्ष्ण के आश्रम का मार्ग बताया, फिर पवित्र अग्नि में प्रवेश किया और तरुण, तेजस्वी रूप में ब्रह्मलोक चले गए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 5 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_V:_S'arabhanga"
+    }
+   ]
+  },
+  {
+   "id": "sutikshna",
+   "en": "Sutikshna",
+   "hi": "सुतीक्ष्ण",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage of the Dandaka forest who lived alone in a cottage hung with garments of bark.",
+    "hi": "दण्डक वन के एक ऋषि, जो वल्कल वस्त्रों से सजी कुटिया में अकेले रहते थे।"
+   },
+   "role": {
+    "en": "He had stayed in this world waiting for Rama, offered him the worlds his penance had won, and gave him shelter in his grove.",
+    "hi": "वे राम की प्रतीक्षा में इस संसार में रुके थे, उन्होंने अपनी तपस्या से जीते लोक राम को देने चाहे, और उन्हें अपने वन में आश्रय दिया।"
+   },
+   "story": {
+    "en": "Sutikshna embraced Rama and said he had not left this world because he was waiting for him. Indra had told him that his good works had won him any world he wished, and he offered these worlds to Rama, Sita and Lakshmana. Rama said he would win those worlds himself and asked only where to live, and Sutikshna invited him to stay in his peaceful grove.",
+    "hi": "सुतीक्ष्ण ने राम को गले लगाया और कहा कि वे उन्हीं की प्रतीक्षा में इस संसार से नहीं गए थे। इन्द्र ने उन्हें बताया था कि उनके पुण्य से उन्हें कोई भी लोक मिल सकता है, और वे लोक उन्होंने राम, सीता और लक्ष्मण को देने चाहे। राम ने कहा कि वे वे लोक स्वयं जीतेंगे और केवल रहने का स्थान पूछा, और सुतीक्ष्ण ने उन्हें अपने शान्त वन में रहने बुलाया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 5 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_V:_S'arabhanga"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 7 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ७ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_VII:_Sut%C3%ADkshna"
+    }
+   ]
+  },
+  {
+   "id": "shabari",
+   "en": "Shabari",
+   "hi": "शबरी",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "An aged woman ascetic who lived by Lake Pampa in the grove of the sage Matanga and had served its sages.",
+    "hi": "पम्पा सरोवर के पास मतंग ऋषि के वन में रहने वाली एक वृद्ध तपस्विनी, जिन्होंने वहाँ के ऋषियों की सेवा की थी।"
+   },
+   "role": {
+    "en": "Her teachers had told her to wait for Rama. She honoured him, showed him the grove, and then gave up her body in fire and rose to heaven.",
+    "hi": "उनके गुरुओं ने उनसे राम की प्रतीक्षा करने को कहा था। उन्होंने राम का सत्कार किया, उन्हें वन दिखाया, और फिर अग्नि में देह त्यागकर स्वर्ग गईं।"
+   },
+   "story": {
+    "en": "Following Kabandha's directions, Rama and Lakshmana reached Shabari's hermitage on the western side of Pampa. She welcomed them, washed their feet and said her teachers, as they rose to heaven, had told her Rama would come. She offered him fruits gathered by Pampa and showed the brothers the altar and seven lakes of the grove. Then, with Rama's leave, she entered the fire and rose to join her teachers.",
+    "hi": "कबन्ध के बताए मार्ग से राम और लक्ष्मण पम्पा के पश्चिमी तट पर शबरी के आश्रम पहुँचे। उन्होंने उनका स्वागत किया, उनके पैर धुलाए और कहा कि उनके गुरुओं ने स्वर्ग जाते समय बताया था कि राम आएँगे। उन्होंने पम्पा के पास से इकट्ठे किए फल राम को अर्पित किए और दोनों भाइयों को वन की वेदी और सात सरोवर दिखाए। फिर राम की आज्ञा से वे अग्नि में प्रविष्ट हुईं और अपने गुरुओं के पास चली गईं।"
+   },
+   "note": {
+    "en": "The popular story that she tasted each berry before giving it to Rama is not in Valmiki's account of her.",
+    "hi": "यह प्रचलित कथा कि उन्होंने हर बेर चखकर राम को दिया, वाल्मीकि के वर्णन में नहीं है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxxiii-kabandha-s-counsel"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 75 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ७५ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxxv-savari"
+    }
+   ]
+  },
+  {
+   "id": "jatayu",
+   "en": "Jatayu",
+   "hi": "जटायु",
+   "aka": {
+    "en": "Jatayus",
+    "hi": "जटायुः"
+   },
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "vulture",
+   "bg": {
+    "en": "King of the vultures, son of Aruna and Shyeni, and younger brother of Sampati. He had been a friend of King Dasharatha.",
+    "hi": "गिद्धों के राजा, अरुण और श्येनी के पुत्र, और सम्पाति के छोटे भाई। वे राजा दशरथ के मित्र थे।"
+   },
+   "role": {
+    "en": "He fought Ravana to stop him carrying Sita away and was mortally wounded. Before he died he told Rama who had taken her.",
+    "hi": "सीता को ले जाते रावण को रोकने के लिए वे उससे लड़े और प्राणघातक रूप से घायल हुए। मरने से पहले उन्होंने राम को बताया कि सीता को कौन ले गया।"
+   },
+   "story": {
+    "en": "Waking in a tree, Jatayu saw Ravana carrying off Sita and told him to let her go. When Ravana refused, the old bird broke his bow and chariot and struck down his driver. At last Ravana cut his wings with a sword. Rama found him dying and learned that Ravana had taken Sita south, then cremated him and offered funeral rites for him.",
+    "hi": "पेड़ पर नींद से जागकर जटायु ने रावण को सीता को ले जाते देखा और उन्हें छोड़ने को कहा। रावण के न मानने पर वृद्ध पक्षी ने उसका धनुष और रथ तोड़ दिया और सारथी को गिरा दिया। अन्त में रावण ने तलवार से उनके पंख काट दिए। राम ने उन्हें मरणासन्न पाया, जाना कि रावण सीता को दक्षिण की ओर ले गया है, और फिर उनका दाह संस्कार करके श्राद्ध किया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIV:_Jat%C3%A1yus"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-l-jatayus"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 51 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-the-combat"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 68 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ६८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxviii-jatayus"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 69 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ६९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxix-the-death-of-jatayus"
+    }
+   ]
+  },
+  {
+   "id": "sampati",
+   "en": "Sampati",
+   "hi": "सम्पाति",
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "vulture",
+   "bg": {
+    "en": "King of the vultures, elder brother of Jatayu and son of Aruna. His son Suparshva brought him food when he could no longer fly.",
+    "hi": "गिद्धों के राजा, जटायु के बड़े भाई और अरुण के पुत्र। जब वे उड़ नहीं सकते थे, तब उनका पुत्र सुपार्श्व उनके लिए भोजन लाता था।"
+   },
+   "role": {
+    "en": "Wingless on the Vindhya hills, he told Angada, Hanuman and the other vanaras that Sita was held in Lanka, a hundred leagues across the sea.",
+    "hi": "विन्ध्य पर्वत पर पंखहीन पड़े सम्पाति ने अंगद, हनुमान और अन्य वानरों को बताया कि सीता समुद्र के पार सौ योजन दूर लंका में बन्दी हैं।"
+   },
+   "story": {
+    "en": "Long ago the two brothers raced toward the sun. When Jatayu began to fail in the heat, Sampati spread his wings over him, and his own feathers burned away. He fell on the Vindhya hills, where the sage Nishakara told him to live on, as he would one day help Rama. When he had told the vanaras where Sita was, new wings grew from his sides.",
+    "hi": "बहुत पहले दोनों भाई सूर्य की ओर उड़े। जब गर्मी से जटायु थकने लगे, तो सम्पाति ने अपने पंख उन पर फैला दिए, और उनके अपने पंख जल गए। वे विन्ध्य पर्वत पर गिरे, जहाँ ऋषि निशाकर ने कहा कि वे जीवित रहें, क्योंकि एक दिन वे राम की सहायता करेंगे। जब उन्होंने वानरों को सीता का पता बताया, तो उनके नए पंख उग आए।"
+   },
+   "note": {
+    "en": "Book III, Canto 14 makes Aruna the father of both brothers; a footnote in Griffith's Book IV, Canto 56 calls Sampati a son of Garuda.",
+    "hi": "अरण्यकाण्ड, सर्ग १४ में अरुण को दोनों भाइयों का पिता बताया गया है; ग्रिफ़िथ के किष्किन्धाकाण्ड, सर्ग ५६ की एक टिप्पणी सम्पाति को गरुड़ का पुत्र कहती है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIV:_Jat%C3%A1yus"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 56 (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ५६ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lvi-sampati"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 58 (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ५८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lviii-tidings-of-sita"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 59 (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ५९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lix-sampati-s-story"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 60 (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lx-sampati-s-story"
+    },
+    {
+     "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 63 (Griffith)",
+     "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ६३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxiii-sampati-s-story"
+    }
+   ]
+  },
+  {
+   "id": "valmiki",
+   "en": "Valmiki",
+   "hi": "वाल्मीकि",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "The sage who composed the Ramayana, living in a hermitage by the Tamasa river near the Ganga. In the Uttara Kanda he calls himself the tenth son of Prachetas, and Lakshmana calls him a friend of Dasharatha.",
+    "hi": "रामायण के रचयिता ऋषि, जो गंगा के पास तमसा नदी के तट पर आश्रम में रहते थे। उत्तरकाण्ड में वे स्वयं को प्रचेता का दसवाँ पुत्र बताते हैं, और लक्ष्मण उन्हें दशरथ का मित्र कहते हैं।"
+   },
+   "role": {
+    "en": "Author of the Ramayana and teacher of Lava and Kusha. In the Uttara Kanda he shelters the exiled Sita and vouches for her before Rama.",
+    "hi": "रामायण के रचयिता और लव तथा कुश के गुरु। उत्तरकाण्ड में वे निर्वासित सीता को आश्रय देते हैं और राम के सामने उनकी पवित्रता की साक्षी देते हैं।"
+   },
+   "story": {
+    "en": "After the sage Narada told him the story of Rama, Valmiki went to bathe in the Tamasa. He saw a hunter shoot one of a pair of curlews, and his grief broke out in a verse of even, measured lines, the first shloka. Brahma then came to his hermitage and told him to tell the whole life of Rama in that metre, promising that no word of it would be false.",
+    "hi": "नारद से राम की कथा सुनने के बाद वाल्मीकि तमसा में स्नान करने गए। उन्होंने एक बहेलिये को क्रौंच पक्षियों के जोड़े में से एक को मारते देखा, और उनका शोक सम छन्द की पंक्तियों में फूट पड़ा, जो पहला श्लोक था। फिर ब्रह्मा उनके आश्रम आए और उनसे उसी छन्द में राम का पूरा जीवन कहने को कहा, और वचन दिया कि उसका कोई शब्द असत्य नहीं होगा।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 2 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-ii-brahma-s-visit"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 4 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IV:_The_Rhapsodists"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 47 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AD"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 49 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४९ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AF"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 96 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AC"
+    }
+   ]
+  },
+  {
+   "id": "ikshvaku",
+   "en": "Ikshvaku",
+   "hi": "इक्ष्वाकु",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of Manu, who was the son of Vivasvat, the Sun. He was the first king of Ayodhya.",
+    "hi": "मनु के पुत्र, और मनु विवस्वान (सूर्य) के पुत्र थे। वे अयोध्या के पहले राजा थे।"
+   },
+   "role": {
+    "en": "Founder of the royal line of Ayodhya, from which came Sagara, Bhagiratha, Raghu, Aja, Dasharatha and Rama. The family is often called by his name.",
+    "hi": "अयोध्या के राजवंश के संस्थापक, जिसमें सगर, भगीरथ, रघु, अज, दशरथ और राम हुए। यह परिवार प्रायः उन्हीं के नाम से पुकारा जाता है।"
+   },
+   "story": {
+    "en": "At Rama's wedding in Mithila, the sage Vasishtha recited the line of Ayodhya's kings before Janaka. He began with Brahma, Marichi, Kashyapa, Vivasvat and Manu, and named Ikshvaku as Manu's son and the first king of Ayodhya. From Ikshvaku came Kukshi and Vikukshi, and after many generations Aja and Dasharatha.",
+    "hi": "मिथिला में राम के विवाह के समय ऋषि वसिष्ठ ने जनक के सामने अयोध्या के राजाओं की वंशावली सुनाई। उन्होंने ब्रह्मा, मरीचि, कश्यप, विवस्वान और मनु से आरम्भ किया, और इक्ष्वाकु को मनु का पुत्र और अयोध्या का पहला राजा बताया। इक्ष्वाकु से कुक्षि और विकुक्षि हुए, और अनेक पीढ़ियों बाद अज और दशरथ।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 110 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CX:_The_Sons_of_Ikshva'ku"
+    }
+   ]
+  },
+  {
+   "id": "sagara",
+   "en": "Sagara",
+   "hi": "सगर",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "King of Ayodhya, son of King Asita, born to Asita's widow Kalindi after a rival queen had tried to poison her. He was named Sagara, 'with poison'. His queens were Keshini and Sumati.",
+    "hi": "अयोध्या के राजा, राजा असित के पुत्र, जो असित की विधवा कालिन्दी से तब जन्मे जब एक सौतन ने उन्हें विष देने का प्रयास किया था। इसीलिए उनका नाम सगर (विष सहित) पड़ा। उनकी रानियाँ केशिनी और सुमति थीं।"
+   },
+   "role": {
+    "en": "By the blessing of the sage Bhrigu he had one heir, Asamanja, by Keshini and sixty thousand sons by Sumati. His horse sacrifice led to the loss of those sons and, generations later, the descent of the Ganga.",
+    "hi": "ऋषि भृगु के आशीर्वाद से केशिनी से उन्हें एक उत्तराधिकारी असमंज और सुमति से साठ हज़ार पुत्र हुए। उनके अश्वमेध यज्ञ के कारण वे पुत्र नष्ट हुए, और पीढ़ियों बाद गंगा पृथ्वी पर आईं।"
+   },
+   "story": {
+    "en": "During Sagara's horse sacrifice, Indra in a demon's form drove off the horse. Sagara's sixty thousand sons dug through the earth searching for it and found it grazing near Vasudeva in the form of the sage Kapila. They rushed at him as the thief, and Kapila burned them all to ashes. Sagara completed the rite with the horse his grandson Anshuman brought back, but found no way to bring the Ganga down to purify their ashes.",
+    "hi": "सगर के अश्वमेध यज्ञ के समय इन्द्र राक्षस का रूप धरकर घोड़ा ले गए। सगर के साठ हज़ार पुत्रों ने उसे खोजते हुए पृथ्वी खोद डाली और उसे कपिल मुनि के रूप में वासुदेव के पास चरता पाया। वे उन्हें चोर समझकर उन पर टूट पड़े, और कपिल ने उन सबको भस्म कर दिया। सगर ने अपने पौत्र अंशुमान द्वारा लाए घोड़े से यज्ञ पूरा किया, पर उनकी भस्म को पवित्र करने के लिए गंगा को उतारने का कोई उपाय न पा सके।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 39 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XXXIX:_The_Sons_of_Sagar"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 40 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XL:_The_Cleaving_of_The_Earth"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 41 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLI:_Kapil"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 42 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLII:_Sagar's_Sacrifice"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    }
+   ]
+  },
+  {
+   "id": "asamanja",
+   "en": "Asamanja",
+   "hi": "असमंज",
+   "aka": {
+    "en": "Asamanj",
+    "hi": "असमञ्ज"
+   },
+   "epic": "ramayana",
+   "kind": "prince",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of King Sagara and Queen Keshini, raised as heir to the throne of Ayodhya.",
+    "hi": "राजा सगर और रानी केशिनी के पुत्र, जिन्हें अयोध्या के सिंहासन का उत्तराधिकारी बनाकर पाला गया।"
+   },
+   "role": {
+    "en": "Father of Anshuman. His cruelty to the people led his father to banish him.",
+    "hi": "अंशुमान के पिता। प्रजा के प्रति उनकी क्रूरता के कारण पिता ने उन्हें निर्वासित कर दिया।"
+   },
+   "story": {
+    "en": "Asamanja was raised with care as Sagara's heir, but he would throw the townspeople's children into the Sarayu for sport. Because he harmed the people and ignored the counsel of the wise, Sagara banished him from the kingdom. His son Anshuman, gentle in speech and loved by all, carried on the line.",
+    "hi": "असमंज को सगर के उत्तराधिकारी के रूप में सावधानी से पाला गया, पर वे खेल-खेल में नगरवासियों के बच्चों को सरयू में फेंक देते थे। प्रजा को कष्ट देने और ज्ञानियों की सलाह न मानने के कारण सगर ने उन्हें राज्य से निकाल दिया। उनके मृदुभाषी और सबके प्रिय पुत्र अंशुमान ने वंश को आगे बढ़ाया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 39 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XXXIX:_The_Sons_of_Sagar"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    }
+   ]
+  },
+  {
+   "id": "anshuman",
+   "en": "Anshuman",
+   "hi": "अंशुमान",
+   "aka": {
+    "en": "Amshuman",
+    "hi": "अंशुमान्"
+   },
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of Asamanja and grandson of King Sagara, later king of Ayodhya.",
+    "hi": "असमंज के पुत्र और राजा सगर के पौत्र, जो बाद में अयोध्या के राजा बने।"
+   },
+   "role": {
+    "en": "He found the lost sacrificial horse and learned the fate of his sixty thousand uncles. As king he spent his last years in penance for the Ganga, without success.",
+    "hi": "उन्होंने खोया हुआ यज्ञ का घोड़ा खोजा और अपने साठ हज़ार चाचाओं का अन्त जाना। राजा बनकर उन्होंने अन्तिम वर्ष गंगा के लिए तपस्या में बिताए, पर सफल नहीं हुए।"
+   },
+   "story": {
+    "en": "Sagara sent Anshuman down the path his uncles had dug. The great elephants that bear the earth blessed him on the way, and he found his uncles' ashes and the horse. Garuda, brother of Sagara's queen Sumati, told him that only the water of the Ganga could purify the ashes. Anshuman brought the horse back, and later, as king, he did penance in the Himalaya for the river.",
+    "hi": "सगर ने अंशुमान को उसी मार्ग से भेजा जो उनके चाचाओं ने खोदा था। पृथ्वी को धारण करने वाले दिग्गजों ने मार्ग में उन्हें आशीर्वाद दिया, और उन्हें अपने चाचाओं की भस्म और घोड़ा मिला। सगर की रानी सुमति के भाई गरुड़ ने उन्हें बताया कि केवल गंगा का जल ही उस भस्म को पवित्र कर सकता है। अंशुमान घोड़ा लौटा लाए, और बाद में राजा बनकर हिमालय में गंगा के लिए तपस्या की।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 42 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४२ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLII:_Sagar's_Sacrifice"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+    }
+   ]
+  },
+  {
+   "id": "dilipa",
+   "en": "Dilipa",
+   "hi": "दिलीप",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of Anshuman and king of Ayodhya in the Ikshvaku line.",
+    "hi": "अंशुमान के पुत्र और इक्ष्वाकु वंश में अयोध्या के राजा।"
+   },
+   "role": {
+    "en": "Father of Bhagiratha. He grieved for his kinsmen's ashes but could not bring the Ganga down.",
+    "hi": "भगीरथ के पिता। वे अपने पूर्वजों की भस्म के लिए दुखी रहे, पर गंगा को नहीं उतार सके।"
+   },
+   "story": {
+    "en": "When Dilipa learned what had befallen Sagara's sons, he pondered long how to bring the heavenly river to their ashes, but found no way. He performed many rites and ruled for thirty thousand years. When illness came, he left the kingdom to his son Bhagiratha and went to heaven.",
+    "hi": "जब दिलीप ने सगर के पुत्रों का हाल जाना, तो उन्होंने बहुत समय तक सोचा कि उस दिव्य नदी को उनकी भस्म तक कैसे लाया जाए, पर कोई उपाय नहीं मिला। उन्होंने अनेक यज्ञ किए और तीस हज़ार वर्ष राज्य किया। रोग आने पर वे राज्य अपने पुत्र भगीरथ को सौंपकर स्वर्ग चले गए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    }
+   ]
+  },
+  {
+   "id": "bhagiratha",
+   "en": "Bhagiratha",
+   "hi": "भगीरथ",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "Son of King Dilipa of Ayodhya and great-great-grandson of Sagara.",
+    "hi": "अयोध्या के राजा दिलीप के पुत्र और सगर के प्रपौत्र के पुत्र।"
+   },
+   "role": {
+    "en": "By long penance he brought the Ganga down from heaven to purify the ashes of Sagara's sixty thousand sons. The river is called Bhagirathi after him.",
+    "hi": "लम्बी तपस्या से वे गंगा को स्वर्ग से उतार लाए ताकि सगर के साठ हज़ार पुत्रों की भस्म पवित्र हो सके। उन्हीं के नाम पर नदी भागीरथी कहलाती है।"
+   },
+   "story": {
+    "en": "Bhagiratha left his kingdom to his ministers and did penance at Gokarna until Brahma granted his wish, telling him that only Shiva could bear the falling river. After another year of penance, Shiva caught the Ganga in his matted hair and later let her flow. She followed Bhagiratha's chariot to the sea and down to the ashes, and the spirits of Sagara's sons rose to heaven.",
+    "hi": "भगीरथ ने राज्य मन्त्रियों को सौंपा और गोकर्ण में तब तक तपस्या की जब तक ब्रह्मा ने उनकी इच्छा पूरी नहीं की, और कहा कि गिरती नदी को केवल शिव ही धारण कर सकते हैं। एक वर्ष और तपस्या के बाद शिव ने गंगा को अपनी जटाओं में थाम लिया और बाद में उन्हें बहने दिया। गंगा भगीरथ के रथ के पीछे समुद्र तक और फिर नीचे भस्म तक गईं, और सगर के पुत्रों की आत्माएँ स्वर्ग चली गईं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIV:_The_Descent_of_Gang%C3%A0"
+    }
+   ]
+  },
+  {
+   "id": "kakutstha",
+   "en": "Kakutstha",
+   "hi": "ककुत्स्थ",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "King of Ayodhya, son of Bhagiratha and father of Raghu.",
+    "hi": "अयोध्या के राजा, भगीरथ के पुत्र और रघु के पिता।"
+   },
+   "role": {
+    "en": "Rama and his brothers are often called Kakutstha, 'of Kakutstha's line', after him.",
+    "hi": "राम और उनके भाइयों को उन्हीं के नाम पर प्रायः काकुत्स्थ, अर्थात ककुत्स्थ के वंशज, कहा जाता है।"
+   },
+   "story": {
+    "en": "Valmiki tells no long story of Kakutstha. Vasishtha names him in the line of Ayodhya's kings, after Bhagiratha and before Raghu. In Book II Vasishtha reminds Rama that he still bears Kakutstha's name, and the poem often addresses Rama as Kakutstha.",
+    "hi": "वाल्मीकि ककुत्स्थ की कोई लम्बी कथा नहीं बताते। वसिष्ठ अयोध्या के राजाओं की वंशावली में उन्हें भगीरथ के बाद और रघु से पहले गिनाते हैं। अयोध्याकाण्ड में वसिष्ठ राम को याद दिलाते हैं कि वे अब भी ककुत्स्थ का नाम धारण करते हैं, और काव्य में राम को प्रायः काकुत्स्थ कहकर पुकारा गया है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 110 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CX:_The_Sons_of_Ikshva'ku"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 54 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५४ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LIV:_Bharadv%C3%A1ja's_Hermitage"
+    }
+   ]
+  },
+  {
+   "id": "raghu",
+   "en": "Raghu",
+   "hi": "रघु",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "King of Ayodhya in the Ikshvaku line, son of Kakutstha.",
+    "hi": "इक्ष्वाकु वंश में अयोध्या के राजा, ककुत्स्थ के पुत्र।"
+   },
+   "role": {
+    "en": "The family is named after him: Rama is called Raghava, 'son of Raghu', and the princes 'sons of Raghu'.",
+    "hi": "यह वंश उन्हीं के नाम से जाना जाता है: राम को राघव, अर्थात रघु के वंशज, और राजकुमारों को रघु के पुत्र कहा जाता है।"
+   },
+   "story": {
+    "en": "Valmiki gives Raghu no long story. In the line of kings recited by Vasishtha, Raghu is the son of Kakutstha and the father of Kalmashapada, and many generations separate him from Aja. Vasishtha tells Rama that he is called the son of Raghu because he is of that line.",
+    "hi": "वाल्मीकि रघु की कोई लम्बी कथा नहीं बताते। वसिष्ठ द्वारा सुनाई वंशावली में रघु ककुत्स्थ के पुत्र और कल्माषपाद के पिता हैं, और उनके तथा अज के बीच अनेक पीढ़ियाँ हैं। वसिष्ठ राम से कहते हैं कि इसी वंश के होने से वे रघु के पुत्र कहलाते हैं।"
+   },
+   "note": {
+    "en": "In Kalidasa's later poem Raghuvamsha (Canto 5) Aja is Raghu's own son; in Valmiki's list Aja is the son of Nabhaga.",
+    "hi": "कालिदास के बाद के काव्य रघुवंश (सर्ग ५) में अज रघु के ही पुत्र हैं; वाल्मीकि की वंशावली में अज नाभाग के पुत्र हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 110 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CX:_The_Sons_of_Ikshva'ku"
+    },
+    {
+     "en": "Kalidasa, Raghuvamsha, Canto 5, verses 35-36 (Sanskrit; a later poem, not Valmiki)",
+     "hi": "कालिदास, रघुवंश, सर्ग ५, श्लोक ३५-३६ (संस्कृत; बाद का काव्य, वाल्मीकि नहीं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%98%E0%A5%81%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%AE%E0%A5%8D/%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%AE%E0%A4%83_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83"
+    }
+   ]
+  },
+  {
+   "id": "aja",
+   "en": "Aja",
+   "hi": "अज",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "ikshvaku",
+   "bg": {
+    "en": "King of Ayodhya, son of Nabhaga and father of Dasharatha. Book II adds that he had a brother, Suvrata.",
+    "hi": "अयोध्या के राजा, नाभाग के पुत्र और दशरथ के पिता। अयोध्याकाण्ड में यह भी बताया गया है कि उनके एक भाई सुव्रत थे।"
+   },
+   "role": {
+    "en": "Father of Dasharatha and grandfather of Rama.",
+    "hi": "दशरथ के पिता और राम के पितामह।"
+   },
+   "story": {
+    "en": "Valmiki's poem says little of Aja beyond his place in the line. When Vasishtha recited the kings of Ayodhya at Mithila, he ended with Nabhaga's son Aja and Aja's son Dasharatha, whose sons were Rama and Lakshmana. In Book II Vasishtha repeats the list to persuade Rama to accept the throne.",
+    "hi": "वाल्मीकि का काव्य वंशावली में उनके स्थान के अतिरिक्त अज के बारे में कम ही बताता है। मिथिला में जब वसिष्ठ ने अयोध्या के राजाओं की सूची सुनाई, तो अन्त में नाभाग के पुत्र अज और अज के पुत्र दशरथ का नाम लिया, जिनके पुत्र राम और लक्ष्मण थे। अयोध्याकाण्ड में वसिष्ठ राम को राज्य स्वीकार करने के लिए मनाते हुए यह सूची फिर सुनाते हैं।"
+   },
+   "note": {
+    "en": "Kalidasa's Raghuvamsha (Canto 5), a later poem, makes Aja the son of Raghu; Valmiki makes him the son of Nabhaga.",
+    "hi": "कालिदास का बाद का काव्य रघुवंश (सर्ग ५) अज को रघु का पुत्र बताता है; वाल्मीकि उन्हें नाभाग का पुत्र बताते हैं।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+    },
+    {
+     "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 110 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CX:_The_Sons_of_Ikshva'ku"
+    },
+    {
+     "en": "Kalidasa, Raghuvamsha, Canto 5, verses 35-36 (Sanskrit; a later poem, not Valmiki)",
+     "hi": "कालिदास, रघुवंश, सर्ग ५, श्लोक ३५-३६ (संस्कृत; बाद का काव्य, वाल्मीकि नहीं)",
+     "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%98%E0%A5%81%E0%A4%B5%E0%A4%82%E0%A4%B6%E0%A4%AE%E0%A5%8D/%E0%A4%AA%E0%A4%9E%E0%A5%8D%E0%A4%9A%E0%A4%AE%E0%A4%83_%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83"
+    }
+   ]
+  },
+  {
+   "id": "lomapada",
+   "en": "Lomapada",
+   "hi": "लोमपाद",
+   "epic": "ramayana",
+   "kind": "king",
+   "group": "anga",
+   "bg": {
+    "en": "King of Anga and an old friend of King Dasharatha.",
+    "hi": "अंग के राजा और राजा दशरथ के पुराने मित्र।"
+   },
+   "role": {
+    "en": "He brought the young sage Rishyashringa to his drought-struck kingdom, married him to Shanta, and later sent them both to Ayodhya for Dasharatha's sacrifice.",
+    "hi": "वे सूखे से पीड़ित अपने राज्य में युवा ऋषि ऋष्यशृंग को लाए, उनका विवाह शान्ता से किया, और बाद में दोनों को दशरथ के यज्ञ के लिए अयोध्या भेजा।"
+   },
+   "story": {
+    "en": "Because of a fault of the king, no rain fell in Anga for many years. On his priests' advice Lomapada sent young women to draw Rishyashringa out of the forest, and the rains came when the sage arrived. Dasharatha later stayed with him for seven or eight days and asked him to send Shanta and her husband, and Lomapada agreed.",
+    "hi": "राजा की एक भूल के कारण अंग में कई वर्षों तक वर्षा नहीं हुई। पुरोहितों की सलाह पर लोमपाद ने युवतियों को भेजकर ऋष्यशृंग को वन से बुलवाया, और ऋषि के आते ही वर्षा हुई। बाद में दशरथ सात-आठ दिन उनके यहाँ ठहरे और शान्ता तथा उनके पति को भेजने का अनुरोध किया, और लोमपाद ने स्वीकार किया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VIII:_Sumantra's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IX:_Rishyas'ring"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+    }
+   ]
+  },
+  {
+   "id": "vibhandaka",
+   "en": "Vibhandaka",
+   "hi": "विभाण्डक",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A sage, son of Kashyapa, who lived in the forest with his son Rishyashringa.",
+    "hi": "कश्यप के पुत्र एक ऋषि, जो अपने पुत्र ऋष्यशृंग के साथ वन में रहते थे।"
+   },
+   "role": {
+    "en": "Father of Rishyashringa and father-in-law of Shanta.",
+    "hi": "ऋष्यशृंग के पिता और शान्ता के ससुर।"
+   },
+   "story": {
+    "en": "When his son spoke of strange visitors to the hermitage, Vibhandaka warned him that such beings come to disturb hermits. After his son had led Dasharatha's sacrifice, Vibhandaka came to Ayodhya. Dasharatha asked him not to be angry for drawing his son away, and the sage said he was pleased. He embraced Shanta as his daughter and returned to the forest.",
+    "hi": "जब पुत्र ने आश्रम में आए विचित्र अतिथियों की बात की, तो विभाण्डक ने चेताया कि ऐसे प्राणी तपस्वियों को विचलित करने आते हैं। पुत्र द्वारा दशरथ का यज्ञ कराए जाने के बाद विभाण्डक अयोध्या आए। दशरथ ने उनके पुत्र को बुला लेने के लिए क्षमा माँगी, और ऋषि ने कहा कि वे प्रसन्न हैं। उन्होंने शान्ता को पुत्री की तरह गले लगाया और वन लौट गए।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 8 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VIII:_Sumantra's_Speech"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 9 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IX:_Rishyas'ring"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 18 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १८ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XVIII:_Rishyas'ring's_Departure"
+    }
+   ]
+  },
+  {
+   "id": "shatananda",
+   "en": "Shatananda",
+   "hi": "शतानन्द",
+   "epic": "ramayana",
+   "kind": "rishi",
+   "group": "mithila",
+   "bg": {
+    "en": "Eldest son of the sage Gautama and Ahalya, and chief priest of King Janaka of Mithila.",
+    "hi": "ऋषि गौतम और अहल्या के ज्येष्ठ पुत्र, और मिथिला के राजा जनक के प्रधान पुरोहित।"
+   },
+   "role": {
+    "en": "He received Vishvamitra and the princes at Mithila and helped Vasishtha and Vishvamitra perform the four weddings.",
+    "hi": "उन्होंने मिथिला में विश्वामित्र और राजकुमारों का स्वागत किया और चारों विवाह कराने में वसिष्ठ और विश्वामित्र की सहायता की।"
+   },
+   "story": {
+    "en": "When Shatananda heard that Rama had freed his mother, he eagerly asked Vishvamitra whether Ahalya had honoured Rama as a guest and whether Gautama had taken her back. Vishvamitra told him that all had been done. Later, at the wedding fire, Shatananda assisted Vasishtha and Vishvamitra as the brides were given.",
+    "hi": "जब शतानन्द ने सुना कि राम ने उनकी माता को मुक्त किया है, तो उन्होंने उत्सुकता से विश्वामित्र से पूछा कि क्या अहल्या ने राम का अतिथि सत्कार किया और क्या गौतम ने उन्हें फिर अपना लिया। विश्वामित्र ने बताया कि सब हो गया है। बाद में विवाह की अग्नि के सामने शतानन्द ने कन्यादान के समय वसिष्ठ और विश्वामित्र की सहायता की।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५० (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_L:_Janak"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 51 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-vis-vamitra"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+     "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "manu",
+   "b": "ikshvaku",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+   }
+  },
+  {
+   "a": "sagara",
+   "b": "asamanja",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 39 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XXXIX:_The_Sons_of_Sagar"
+   }
+  },
+  {
+   "a": "asamanja",
+   "b": "anshuman",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 39 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XXXIX:_The_Sons_of_Sagar"
+   }
+  },
+  {
+   "a": "anshuman",
+   "b": "dilipa",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+   }
+  },
+  {
+   "a": "dilipa",
+   "b": "bhagiratha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+   }
+  },
+  {
+   "a": "bhagiratha",
+   "b": "kakutstha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+   }
+  },
+  {
+   "a": "kakutstha",
+   "b": "raghu",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 110 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CX:_The_Sons_of_Ikshva'ku"
+   }
+  },
+  {
+   "a": "aja",
+   "b": "dasharatha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 70 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXX:_The_Maidens_Sought"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "kausalya",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 15 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XV:_The_Nectar"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "kaikeyi",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 15 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XV:_The_Nectar"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "sumitra",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 15 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XV:_The_Nectar"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "rama",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "bharata",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "lakshmana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "shatrughna",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "kausalya",
+   "b": "rama",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "kaikeyi",
+   "b": "bharata",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "sumitra",
+   "b": "lakshmana",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "sumitra",
+   "b": "shatrughna",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "lakshmana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "bharata",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "shatrughna",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "shatrughna",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "bharata",
+   "b": "shatrughna",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "bharata",
+   "b": "lakshmana",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "shanta",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+   }
+  },
+  {
+   "a": "shanta",
+   "b": "rama",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+   }
+  },
+  {
+   "a": "lomapada",
+   "b": "shanta",
+   "t": "adopted",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+   }
+  },
+  {
+   "a": "rishyashringa",
+   "b": "shanta",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 10 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_X:_Rishyas'ring_Invited"
+   }
+  },
+  {
+   "a": "vibhandaka",
+   "b": "rishyashringa",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 9 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IX:_Rishyas'ring"
+   }
+  },
+  {
+   "a": "rishyashringa",
+   "b": "dasharatha",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 13 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIII:_The_Sacrifice_Finished"
+   }
+  },
+  {
+   "a": "sumantra",
+   "b": "dasharatha",
+   "t": "charioteer",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 7 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_VII:_The_Ministers"
+   }
+  },
+  {
+   "a": "sumantra",
+   "b": "rama",
+   "t": "charioteer",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 40 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ४० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XL:_R%C3%A1ma's_Departure"
+   }
+  },
+  {
+   "a": "sumantra",
+   "b": "bharata",
+   "t": "charioteer",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 115 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXV:_Nandigr%C3%A1m."
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "kaikeyi",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+   }
+  },
+  {
+   "a": "dasharatha",
+   "b": "indra",
+   "t": "ally",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+   }
+  },
+  {
+   "a": "manthara",
+   "b": "kaikeyi",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 9 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_IX:_The_Plot"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 31 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ३१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XXXI:_Lakshman's_Prayer"
+   }
+  },
+  {
+   "a": "janaka",
+   "b": "kushadhvaja",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+   }
+  },
+  {
+   "a": "janaka",
+   "b": "sita",
+   "t": "adopted",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 66 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६६ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXVI:_Janak's_Speech"
+   }
+  },
+  {
+   "a": "janaka",
+   "b": "urmila",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+   }
+  },
+  {
+   "a": "sita",
+   "b": "urmila",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 71 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXI:_Janak's_Pedigree"
+   }
+  },
+  {
+   "a": "kushadhvaja",
+   "b": "mandavi",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+   }
+  },
+  {
+   "a": "kushadhvaja",
+   "b": "shrutakirti",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+   }
+  },
+  {
+   "a": "mandavi",
+   "b": "shrutakirti",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 72 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXII:_The_Gift_of_Kine"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "sita",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "urmila",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+   }
+  },
+  {
+   "a": "bharata",
+   "b": "mandavi",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+   }
+  },
+  {
+   "a": "shatrughna",
+   "b": "shrutakirti",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 73 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_LXXIII:_The_Nuptials"
+   }
+  },
+  {
+   "a": "gautama-rishi",
+   "b": "ahalya",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 48 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLVIII:_Indra_And_Ahaly%C3%A1"
+   }
+  },
+  {
+   "a": "gautama-rishi",
+   "b": "shatananda",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 51 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-vis-vamitra"
+   }
+  },
+  {
+   "a": "ahalya",
+   "b": "shatananda",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 51 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-vis-vamitra"
+   }
+  },
+  {
+   "a": "gautama-rishi",
+   "b": "ahalya",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 48 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLVIII:_Indra_And_Ahaly%C3%A1"
+   }
+  },
+  {
+   "a": "gautama-rishi",
+   "b": "indra",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 48 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLVIII:_Indra_And_Ahaly%C3%A1"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "ahalya",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 49 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIX:_Ahaly%C3%A1_Freed"
+   }
+  },
+  {
+   "a": "sita",
+   "b": "lava",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+   }
+  },
+  {
+   "a": "sita",
+   "b": "kusha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "lava",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 97 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AD"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "kusha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 97 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ९७ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AF%E0%A5%AD"
+   }
+  },
+  {
+   "a": "kusha",
+   "b": "lava",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 66 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ६६ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AC%E0%A5%AC"
+   }
+  },
+  {
+   "a": "valmiki",
+   "b": "lava",
+   "t": "guru",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 4 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IV:_The_Rhapsodists"
+   }
+  },
+  {
+   "a": "valmiki",
+   "b": "kusha",
+   "t": "guru",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 4 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_IV:_The_Rhapsodists"
+   }
+  },
+  {
+   "a": "valmiki",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 49 (Sanskrit; many scholars hold the Uttara Kanda to be a later addition)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग ४९ (संस्कृत; अनेक विद्वान उत्तरकाण्ड को बाद में जोड़ा गया मानते हैं)",
+    "url": "https://sa.wikisource.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%A3%E0%A4%AE%E0%A5%8D/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%AE%E0%A5%8D/%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%83_%E0%A5%AA%E0%A5%AF"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "valmiki",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 2 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-ii-brahma-s-visit"
+   }
+  },
+  {
+   "a": "bhrigu",
+   "b": "sagara",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 39 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XXXIX:_The_Sons_of_Sagar"
+   }
+  },
+  {
+   "a": "garuda",
+   "b": "anshuman",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 42 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLII:_Sagar's_Sacrifice"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "bhagiratha",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIII:_Bhagirath"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "bhagiratha",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XLIV:_The_Descent_of_Gang%C3%A0"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "bharata",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "shatrughna",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_I/Canto_XIX:_The_Birth_of_The_Princes"
+   }
+  },
+  {
+   "a": "sita",
+   "b": "lakshmi",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-cxix-glory-to-vishnu"
+   }
+  },
+  {
+   "a": "guha",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 52 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LII:_The_Crossing_of_Gang%C3%A1"
+   }
+  },
+  {
+   "a": "guha",
+   "b": "bharata",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 84 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ८४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LXXXIV:_Guha's_Anger"
+   }
+  },
+  {
+   "a": "bharadvaja",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 54 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ५४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_LIV:_Bharadv%C3%A1ja's_Hermitage"
+   }
+  },
+  {
+   "a": "bharadvaja",
+   "b": "bharata",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 91 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ९१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_XCI:_Bharadv%C3%A1ja's_Feast"
+   }
+  },
+  {
+   "a": "atri",
+   "b": "anasuya",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 117 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVII:_Anas%C3%BAy%C3%A1"
+   }
+  },
+  {
+   "a": "atri",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 117 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVII:_Anas%C3%BAy%C3%A1"
+   }
+  },
+  {
+   "a": "anasuya",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book II (Ayodhya Kanda), Canto 118 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अयोध्याकाण्ड, सर्ग ११८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_II/Canto_CXVIII:_Anas%C3%BAy%C3%A1's_Gifts"
+   }
+  },
+  {
+   "a": "sharabhanga",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 5 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_V:_S'arabhanga"
+   }
+  },
+  {
+   "a": "sutikshna",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 7 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ७ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_VII:_Sut%C3%ADkshna"
+   }
+  },
+  {
+   "a": "agastya",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 12 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १२ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XII:_The_Heavenly_Bow"
+   }
+  },
+  {
+   "a": "shabari",
+   "b": "rama",
+   "t": "devotee",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 75 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ७५ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxxv-savari"
+   }
+  },
+  {
+   "a": "aruna",
+   "b": "jatayu",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIV:_Jat%C3%A1yus"
+   }
+  },
+  {
+   "a": "aruna",
+   "b": "sampati",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIV:_Jat%C3%A1yus"
+   }
+  },
+  {
+   "a": "sampati",
+   "b": "jatayu",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://en.wikisource.org/wiki/The_Ramayana/Book_III/Canto_XIV:_Jat%C3%A1yus"
+   }
+  },
+  {
+   "a": "jatayu",
+   "b": "sita",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 50 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५० (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-l-jatayus"
+   }
+  },
+  {
+   "a": "jatayu",
+   "b": "ravana",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 51 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ५१ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-li-the-combat"
+   }
+  },
+  {
+   "a": "ravana",
+   "b": "jatayu",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 68 (Griffith)",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ६८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lxviii-jatayus"
+   }
+  },
+  {
+   "a": "sampati",
+   "b": "angada",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book IV (Kishkindha Kanda), Canto 58 (Griffith)",
+    "hi": "वाल्मीकि रामायण, किष्किन्धाकाण्ड, सर्ग ५८ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-lviii-tidings-of-sita"
+   }
+  },
+  {
+   "a": "lakshmana",
+   "b": "indrajit",
+   "t": "killed",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 93 (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ९३ (ग्रिफ़िथ का अनुवाद)",
+    "url": "https://sacred-texts.com/book/ramayan-of-valmiki/canto-xciii-ravan-s-lament"
+   }
+  }
+ ],
+ "unsourced": [
+  "Parents of Kausalya and Sumitra, and the mother of Sita's sister Urmila: not named in the cantos read.",
+  "Mothers of Mandavi and Shrutakirti (Kushadhvaja's wife): not named in the cantos read.",
+  "Parents of Atri, Anasuya, Agastya, Bharadvaja, Gautama, Sharabhanga, Sutikshna and Shabari: not given in the Valmiki cantos read; Mahabharata/Purana accounts not opened, so left out.",
+  "Epic is set to 'ramayana' for Agastya, Atri, Bharadvaja, Gautama, Sagara and Bhagiratha, who also appear in the Mahabharata, because only Valmiki was read for them.",
+  "Valmiki's identity with the robber Ratnakara and Shravana Kumar's name for the hermit's son: later traditions, no later text opened, so only mentioned as not in Valmiki (Shravana) or left out (Ratnakara).",
+  "Shatrughna killed Lavana (Uttara Kanda, Sarga 69): told in his entry, but no edge because no 'lavana' person exists in any cluster list I was given.",
+  "Kaikeyi's father Ashvapati and brother Yudhajit, Sagara's queens Keshini and Sumati, Shatananda's role beyond the wedding: named in text only, not made into people.",
+  "Shiva's bow and Vasishtha/Vishvamitra links to Rama (guru, named the princes): left to the vasishtha and vishvamitra clusters."
+ ]
+}

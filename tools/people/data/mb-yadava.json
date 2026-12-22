@@ -1,0 +1,2380 @@
+{
+ "cluster": "mb-yadava",
+ "people": [
+  {
+   "id": "krishna",
+   "en": "Krishna",
+   "hi": "कृष्ण",
+   "aka": {
+    "en": "Vasudeva, Keshava, Govinda, Janardana, Madhava",
+    "hi": "वासुदेव, केशव, गोविन्द, जनार्दन, माधव"
+   },
+   "epic": "mahabharata",
+   "kind": "god",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Vasudeva and Devaki of the Vrishni clan, raised by Nanda and Yashoda among the cowherds of Vraja. The Mahabharata calls him a portion of Narayana born among men.",
+    "hi": "वृष्णि वंश के वसुदेव और देवकी के पुत्र, जिनका पालन व्रज के ग्वालों के बीच नन्द और यशोदा ने किया। महाभारत उन्हें मनुष्यों में जन्मे नारायण का अंश कहता है।"
+   },
+   "role": {
+    "en": "Friend, counsellor and charioteer of Arjuna. He went to the Kuru court as a peace envoy, spoke the Bhagavad Gita at Kurukshetra, and promised not to fight in the war himself.",
+    "hi": "अर्जुन के सखा, सलाहकार और सारथी। वे शान्ति-दूत बनकर कौरवों की सभा में गए, कुरुक्षेत्र में भगवद्गीता का उपदेश दिया, और स्वयं युद्ध में न लड़ने का वचन दिया।"
+   },
+   "story": {
+    "en": "Before the war, Arjuna and Duryodhana both came to Dvaraka for help and found Krishna asleep. He offered one side his army of cowherd warriors, the Narayanas, and the other himself, unarmed and not fighting. Arjuna chose Krishna, Duryodhana gladly took the army, and Krishna agreed to drive Arjuna's chariot. When peace talks later failed and Duryodhana tried to seize him in the Kuru court, Krishna laughed and showed a blazing form from which gods poured out.",
+    "hi": "युद्ध से पहले अर्जुन और दुर्योधन दोनों सहायता माँगने द्वारका पहुँचे और उन्होंने कृष्ण को सोते हुए पाया। कृष्ण ने एक पक्ष को नारायण नाम की अपनी ग्वाला-सेना दी और दूसरे को स्वयं को, निःशस्त्र और युद्ध न करने वाला। अर्जुन ने कृष्ण को चुना, दुर्योधन ने प्रसन्न होकर सेना ली, और कृष्ण अर्जुन का रथ हाँकने को तैयार हुए। बाद में जब सन्धि की बात विफल हुई और दुर्योधन ने कौरव सभा में उन्हें बन्दी बनाना चाहा, तब कृष्ण हँसे और ऐसा तेजस्वी रूप दिखाया जिससे देवता निकल पड़े।"
+   },
+   "note": {
+    "en": "His childhood among the cowherds is told in the Harivamsa and the Bhagavata Purana; the Mahabharata only refers to it, as when Shishupala mocks him for killing Putana and holding up Govardhana (Sabha Parva 40). In Ganguli's text of Sabha Parva 67, Draupadi called on Krishna when Duhshasana dragged at her garment, and Dharma, unseen, kept covering her with new cloth.",
+    "hi": "ग्वालों के बीच उनका बचपन हरिवंश और भागवत पुराण में आता है; महाभारत में उसका केवल उल्लेख है, जैसे सभा पर्व ४० में शिशुपाल पूतना-वध और गोवर्धन उठाने को लेकर उनका उपहास करता है। गांगुली के सभा पर्व ६७ के पाठ में, दुःशासन के वस्त्र खींचने पर द्रौपदी ने कृष्ण को पुकारा, और धर्म अदृश्य रहकर उन्हें नए-नए वस्त्रों से ढकते रहे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-vii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-cxxxi"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 25 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २५ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-6-bhishma-parva/section-xxv-bhagavad-gita-chapter-i"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 40 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ४० (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-xl"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 4 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-4"
+    },
+    {
+     "en": "Bhagavata Purana 10.3 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+    }
+   ]
+  },
+  {
+   "id": "balarama",
+   "en": "Balarama",
+   "hi": "बलराम",
+   "aka": {
+    "en": "Baladeva, Sankarshana, Haladhara, Rama",
+    "hi": "बलदेव, संकर्षण, हलधर, राम"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Vasudeva and Rohini and elder brother of Krishna. The Mahabharata calls him a portion of the serpent Shesha. His weapon was the plough and his banner bore a palm tree.",
+    "hi": "वसुदेव और रोहिणी के पुत्र तथा कृष्ण के बड़े भाई। महाभारत उन्हें शेषनाग का अंश कहता है। उनका शस्त्र हल था और उनके ध्वज पर ताड़ का चिह्न था।"
+   },
+   "role": {
+    "en": "Teacher of the mace to both Bhima and Duryodhana. He would not fight for either side in the war and spent it on a pilgrimage along the Sarasvati river.",
+    "hi": "भीम और दुर्योधन दोनों के गदा-गुरु। उन्होंने युद्ध में किसी पक्ष से लड़ना स्वीकार नहीं किया और युद्ध के समय सरस्वती नदी के किनारे तीर्थयात्रा पर रहे।"
+   },
+   "story": {
+    "en": "Balarama came back from his pilgrimage just in time to watch the mace duel between his two pupils, Bhima and Duryodhana. When Bhima struck Duryodhana on the thighs, below the navel, Balarama called it a breach of the rules and rushed at Bhima with his plough raised. Krishna held him back and reminded him of Bhima's vow. Balarama was not convinced, praised Duryodhana as a fair fighter, and left for Dvaraka.",
+    "hi": "बलराम तीर्थयात्रा से ठीक उस समय लौटे जब उनके दो शिष्यों, भीम और दुर्योधन, का गदा-युद्ध होने वाला था। जब भीम ने नाभि के नीचे दुर्योधन की जाँघों पर प्रहार किया, तो बलराम ने इसे नियम का उल्लंघन कहा और हल उठाकर भीम की ओर दौड़े। कृष्ण ने उन्हें पकड़कर रोका और भीम की प्रतिज्ञा याद दिलाई। बलराम सन्तुष्ट नहीं हुए, उन्होंने दुर्योधन को धर्म से लड़ने वाला कहा और द्वारका चले गए।"
+   },
+   "note": {
+    "en": "When Arjuna carried off their sister Subhadra, Balarama at first wanted war on the Kurus, but agreed to the marriage after Krishna calmed the Yadavas. At his end, in the Mausala Parva, a great white serpent with a thousand heads left his mouth and went into the sea.",
+    "hi": "जब अर्जुन उनकी बहन सुभद्रा को ले गए, तब बलराम पहले कौरवों से युद्ध करना चाहते थे, पर कृष्ण के समझाने पर विवाह के लिए मान गए। मौसल पर्व में, उनके अन्त के समय, सहस्र फनों वाला एक विशाल श्वेत नाग उनके मुख से निकलकर समुद्र में चला गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-vii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-clviii"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 34 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ३४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-9-shalya-parva/section-34"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 60 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ६० (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-9-shalya-parva/section-60"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 222 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२२ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxiii"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 4 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-4"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    }
+   ]
+  },
+  {
+   "id": "vasudeva",
+   "en": "Vasudeva",
+   "hi": "वसुदेव",
+   "aka": {
+    "en": "Anakadundubhi, Shauri",
+    "hi": "आनकदुन्दुभि, शौरि"
+   },
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of the Yadava chief Shura and brother of Kunti. He married Devaki, Rohini and other wives, and was the father of Krishna, Balarama and Subhadra.",
+    "hi": "यादव प्रमुख शूर के पुत्र और कुन्ती के भाई। उन्होंने देवकी, रोहिणी और अन्य पत्नियों से विवाह किया; कृष्ण, बलराम और सुभद्रा उनकी सन्तान थे।"
+   },
+   "role": {
+    "en": "Krishna's father and the Pandavas' maternal uncle. He lived to see the Yadavas destroy one another, died at Dvaraka soon after, and Arjuna performed his last rites.",
+    "hi": "कृष्ण के पिता और पाण्डवों के मामा। उन्होंने यादवों का आपसी विनाश देखा, उसके कुछ ही समय बाद द्वारका में देह त्यागी, और अर्जुन ने उनका अन्तिम संस्कार किया।"
+   },
+   "story": {
+    "en": "At his wedding, a voice from the sky told Kamsa, who was driving the couple's chariot, that Devaki's eighth child would kill him. Kamsa drew his sword on her, and Vasudeva calmed him by promising to hand over every child she bore. When Krishna was born, the prison doors opened by themselves and Vasudeva carried the baby through heavy rain across the Yamuna to Gokula. He laid him beside Yashoda and brought her newborn daughter back to Devaki.",
+    "hi": "विवाह के समय, दम्पती का रथ हाँक रहे कंस से आकाशवाणी ने कहा कि देवकी की आठवीं सन्तान उसे मारेगी। कंस ने देवकी पर तलवार उठाई, तब वसुदेव ने हर सन्तान उसे सौंप देने का वचन देकर उसे शान्त किया। कृष्ण के जन्म पर कारागार के द्वार अपने आप खुल गए और वसुदेव शिशु को भारी वर्षा में यमुना पार गोकुल ले गए। उन्होंने उसे यशोदा के पास सुलाया और उनकी नवजात कन्या को देवकी के पास ले आए।"
+   },
+   "note": {
+    "en": "In Ganguli's English translation the same spelling, Vasudeva, usually means Krishna himself; the father is often called Anakadundubhi, because the drums of the gods sounded at his birth (Bhagavata 9.24).",
+    "hi": "गांगुली के अंग्रेज़ी अनुवाद में यही नाम प्रायः स्वयं कृष्ण (वासुदेव) के लिए आता है; पिता को अक्सर आनकदुन्दुभि कहा गया है, क्योंकि उनके जन्म पर देवताओं के नगाड़े बजे थे (भागवत ९.२४)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 221 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२१ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxi"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-6"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    },
+    {
+     "en": "Bhagavata Purana 10.1 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय १",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_१"
+    },
+    {
+     "en": "Bhagavata Purana 10.3 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    }
+   ]
+  },
+  {
+   "id": "devaki",
+   "en": "Devaki",
+   "hi": "देवकी",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "yadava",
+   "bg": {
+    "en": "Daughter of Devaka of the Yadava line and wife of Vasudeva. Kamsa, the son of Ugrasena, called her his sister.",
+    "hi": "यादव वंश के देवक की पुत्री और वसुदेव की पत्नी। उग्रसेन का पुत्र कंस उन्हें अपनी बहन कहता था।"
+   },
+   "role": {
+    "en": "Mother of Krishna. Kamsa killed her first six sons; her seventh child, Balarama, was moved to Rohini's womb, and the eighth, Krishna, was carried to Gokula on the night he was born.",
+    "hi": "कृष्ण की माता। कंस ने उनके पहले छह पुत्रों को मार डाला; सातवीं सन्तान बलराम रोहिणी के गर्भ में पहुँचाए गए, और आठवें, कृष्ण, जन्म की रात ही गोकुल ले जाए गए।"
+   },
+   "story": {
+    "en": "Kamsa kept Devaki and Vasudeva in chains and killed each son as soon as it was born. After Krishna was carried away, the baby girl left in his place cried, and the guards called Kamsa. Devaki begged him to spare one daughter, but he dashed the child against a stone. She rose into the sky as an eight-armed goddess and told him his killer was already born elsewhere. Shaken, Kamsa freed the couple and asked their forgiveness.",
+    "hi": "कंस ने देवकी और वसुदेव को बेड़ियों में रखा और हर पुत्र को जन्म लेते ही मार डाला। कृष्ण के ले जाए जाने के बाद उनकी जगह रखी गई कन्या रोई और पहरेदारों ने कंस को बुलाया। देवकी ने एक कन्या को छोड़ देने की विनती की, पर कंस ने शिशु को पत्थर पर पटक दिया। वह आठ भुजाओं वाली देवी बनकर आकाश में उठ गई और बोली कि उसे मारने वाला कहीं और जन्म ले चुका है। विचलित होकर कंस ने दोनों को मुक्त किया और उनसे क्षमा माँगी।"
+   },
+   "note": {
+    "en": "The Mahabharata (Drona Parva 143) tells it differently: Shini, Satyaki's grandfather, won Devaki at her svayamvara for Vasudeva, defeating Somadatta. In the Mausala Parva she is one of the four wives cremated with Vasudeva at Dvaraka.",
+    "hi": "महाभारत (द्रोण पर्व १४३) में कथा भिन्न है: सात्यकि के दादा शिनि ने स्वयंवर में सोमदत्त को हराकर वसुदेव के लिए देवकी को जीता। मौसल पर्व में वे उन चार पत्नियों में हैं जिनका वसुदेव के साथ द्वारका में दाह हुआ।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.1 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय १",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_१"
+    },
+    {
+     "en": "Bhagavata Purana 10.2 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय २",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_२"
+    },
+    {
+     "en": "Bhagavata Purana 10.4 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 143 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-7-drona-parva/section-cxliii"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    }
+   ]
+  },
+  {
+   "id": "rohini",
+   "en": "Rohini",
+   "hi": "रोहिणी",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "A wife of Vasudeva. While Kamsa ruled Mathura she lived in Nanda's cowherd settlement at Gokula.",
+    "hi": "वसुदेव की एक पत्नी। कंस के मथुरा पर राज के समय वे गोकुल में नन्द की बस्ती में रहती थीं।"
+   },
+   "role": {
+    "en": "Mother of Balarama, and in the Bhagavata also of Gada and Sarana. Balarama is called Sankarshana because he was drawn from Devaki's womb into hers.",
+    "hi": "बलराम की माता, और भागवत के अनुसार गद और सारण की भी। बलराम को संकर्षण इसलिए कहते हैं कि वे देवकी के गर्भ से खींचकर उनके गर्भ में रखे गए।"
+   },
+   "story": {
+    "en": "When Devaki carried her seventh child, Vishnu sent his power Yogamaya to Gokula. She drew the unborn child out of Devaki and placed it in Rohini's womb, and the people of Mathura grieved, thinking Devaki had lost the child. Rohini's son grew up in Gokula with Krishna, and the Yadava priest Garga named both boys there. In the Mahabharata she is one of the four wives cremated with Vasudeva.",
+    "hi": "जब देवकी सातवीं बार गर्भवती हुईं, तब विष्णु ने अपनी शक्ति योगमाया को गोकुल भेजा। उसने अजन्मे शिशु को देवकी के गर्भ से निकालकर रोहिणी के गर्भ में रख दिया, और मथुरा के लोग यह सोचकर दुखी हुए कि देवकी का गर्भ गिर गया। रोहिणी का पुत्र गोकुल में कृष्ण के साथ बड़ा हुआ, और यादवों के पुरोहित गर्ग ने वहीं दोनों बालकों का नामकरण किया। महाभारत में वे उन चार पत्नियों में हैं जिनका वसुदेव के साथ दाह हुआ।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.2 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय २",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_२"
+    },
+    {
+     "en": "Bhagavata Purana 10.8 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ८",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_८"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    }
+   ]
+  },
+  {
+   "id": "nanda",
+   "en": "Nanda",
+   "hi": "नन्द",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "vraja",
+   "bg": {
+    "en": "Chief of the cowherds of Vraja on the Yamuna, husband of Yashoda, and a close friend of Vasudeva, who called him brother.",
+    "hi": "यमुना तट पर बसे व्रज के ग्वालों के मुखिया, यशोदा के पति और वसुदेव के घनिष्ठ मित्र, जिन्हें वसुदेव भाई कहते थे।"
+   },
+   "role": {
+    "en": "Krishna's foster father. Krishna and Balarama grew up in his settlement until they left for Mathura.",
+    "hi": "कृष्ण के पालक पिता। कृष्ण और बलराम मथुरा जाने तक उनकी बस्ती में पले-बढ़े।"
+   },
+   "story": {
+    "en": "Nanda held a great birth festival for the baby he took to be his own son and gave cows to Brahmins. Soon after, he went to Mathura to pay the yearly tax to Kamsa. Vasudeva met him there, asked after his own son Balarama living in Nanda's home, and warned him of trouble in Gokula, so Nanda hurried back. The Bhagavata says Nanda and Yashoda had been the Vasu Drona and his wife Dhara, who asked Brahma for deep devotion to Vishnu when born on earth.",
+    "hi": "नन्द ने उस शिशु के लिए, जिसे वे अपना पुत्र मानते थे, जन्म का बड़ा उत्सव किया और ब्राह्मणों को गौएँ दान कीं। इसके बाद वे कंस को वार्षिक कर देने मथुरा गए। वहाँ वसुदेव उनसे मिले, अपने पुत्र बलराम का हाल पूछा जो नन्द के घर रहता था, और गोकुल पर संकट की चेतावनी दी, तो नन्द शीघ्र लौट आए। भागवत कहता है कि नन्द और यशोदा पूर्वजन्म में वसु द्रोण और उनकी पत्नी धरा थे, जिन्होंने ब्रह्मा से माँगा था कि पृथ्वी पर जन्म लेकर उन्हें विष्णु की गहरी भक्ति मिले।"
+   },
+   "note": {
+    "en": "Nanda and Yashoda belong to the Harivamsa and the Bhagavata; the main Mahabharata text does not tell their story.",
+    "hi": "नन्द और यशोदा की कथा हरिवंश और भागवत में है; महाभारत की मुख्य कथा उनका वृत्तान्त नहीं देती।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.5 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_५"
+    },
+    {
+     "en": "Bhagavata Purana 10.8 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ८",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_८"
+    },
+    {
+     "en": "Bhagavata Purana 10.45 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+    }
+   ]
+  },
+  {
+   "id": "yashoda",
+   "en": "Yashoda",
+   "hi": "यशोदा",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "vraja",
+   "bg": {
+    "en": "Wife of Nanda, the cowherd chief of Vraja. A daughter was born to her on the same night as Krishna.",
+    "hi": "व्रज के ग्वालों के मुखिया नन्द की पत्नी। जिस रात कृष्ण जन्मे, उसी रात उनके यहाँ एक कन्या जन्मी।"
+   },
+   "role": {
+    "en": "Krishna's foster mother, who raised him in Gokula as her own son.",
+    "hi": "कृष्ण की पालक माता, जिन्होंने गोकुल में उन्हें अपने पुत्र की तरह पाला।"
+   },
+   "story": {
+    "en": "When the other boys said Krishna had eaten earth, Yashoda told him to open his mouth. Inside it she saw the whole universe, with its mountains, oceans, sun, moon and stars. Another day, after some mischief, she tried to tie him to a wooden mortar, but every rope fell two fingers short. Only when he saw her tired and sweating did he let himself be bound.",
+    "hi": "जब दूसरे बालकों ने कहा कि कृष्ण ने मिट्टी खाई है, तो यशोदा ने उनसे मुँह खोलने को कहा। उसमें उन्होंने पूरा ब्रह्माण्ड देखा, पर्वत, समुद्र, सूर्य, चन्द्रमा और तारों सहित। एक और दिन, उनकी शरारत पर, उन्होंने कृष्ण को ओखली से बाँधना चाहा, पर हर रस्सी दो अंगुल छोटी पड़ गई। जब कृष्ण ने उन्हें थकी और पसीने से भीगी देखा, तभी वे बँधने को तैयार हुए।"
+   },
+   "note": {
+    "en": "Her story is told in the Harivamsa and the Bhagavata, not in the main Mahabharata text.",
+    "hi": "उनकी कथा हरिवंश और भागवत में है, महाभारत की मुख्य कथा में नहीं।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.3 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+    },
+    {
+     "en": "Bhagavata Purana 10.8 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ८",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_८"
+    },
+    {
+     "en": "Bhagavata Purana 10.9 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ९",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_९"
+    }
+   ]
+  },
+  {
+   "id": "kamsa",
+   "en": "Kamsa",
+   "hi": "कंस",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Ugrasena of the Bhoja clan at Mathura. The Mahabharata says he was the asura Kalanemi born again as a man.",
+    "hi": "मथुरा के भोज वंशी उग्रसेन का पुत्र। महाभारत कहता है कि वह मनुष्य रूप में फिर जन्मा कालनेमि असुर था।"
+   },
+   "role": {
+    "en": "Krishna's maternal uncle and enemy. He imprisoned his father, took the throne and killed Devaki's sons, until Krishna killed him. He was also Jarasandha's son-in-law.",
+    "hi": "कृष्ण का मामा और शत्रु। उसने अपने पिता को बन्दी बनाकर राज्य लिया और देवकी के पुत्रों को मारा, अन्त में कृष्ण ने उसे मारा। वह जरासन्ध का दामाद भी था।"
+   },
+   "story": {
+    "en": "A voice from the sky told Kamsa that Devaki's eighth child would kill him, so he imprisoned her and Vasudeva and killed their sons. Years later he had Krishna and Balarama brought to a wrestling festival in Mathura. After they defeated his wrestlers Chanura and Mushtika, Kamsa ordered them driven out, Nanda bound and Vasudeva killed. Krishna leapt onto his high platform, pulled him down by the hair and killed him.",
+    "hi": "आकाशवाणी ने कंस से कहा कि देवकी की आठवीं सन्तान उसे मारेगी, इसलिए उसने देवकी और वसुदेव को बन्दी बनाया और उनके पुत्रों को मार डाला। वर्षों बाद उसने कृष्ण और बलराम को मथुरा में मल्ल-उत्सव में बुलवाया। जब उन्होंने उसके पहलवान चाणूर और मुष्टिक को हरा दिया, तो कंस ने आदेश दिया कि दोनों को नगर से निकाला जाए, नन्द को बाँधा जाए और वसुदेव को मारा जाए। कृष्ण उछलकर उसके ऊँचे मंच पर पहुँचे, उसे बालों से पकड़कर नीचे गिराया और मार डाला।"
+   },
+   "note": {
+    "en": "In the Sabha Parva, Krishna himself says he killed Kamsa with Balarama's help, that Kamsa had married Asti and Prapti, daughters of Jarasandha, and that Jarasandha's later attacks drove the Yadavas from Mathura to the west.",
+    "hi": "सभा पर्व में कृष्ण स्वयं कहते हैं कि उन्होंने बलराम की सहायता से कंस को मारा, कि कंस ने जरासन्ध की पुत्रियों अस्ति और प्राप्ति से विवाह किया था, और जरासन्ध के बाद के आक्रमणों के कारण यादव मथुरा छोड़कर पश्चिम चले गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 14 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड १४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-xiv"
+    },
+    {
+     "en": "Bhagavata Purana 10.1 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय १",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_१"
+    },
+    {
+     "en": "Bhagavata Purana 10.44 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४४"
+    }
+   ]
+  },
+  {
+   "id": "ugrasena",
+   "en": "Ugrasena",
+   "hi": "उग्रसेन",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Ahuka and king of the Yadu, Bhoja and Andhaka clans at Mathura; father of Kamsa.",
+    "hi": "आहुक के पुत्र और मथुरा में यदु, भोज और अन्धक वंशों के राजा; कंस के पिता।"
+   },
+   "role": {
+    "en": "Kamsa deposed and imprisoned him. After Kamsa's death Krishna made him king again, and he was still king of the Yadavas at their end.",
+    "hi": "कंस ने उन्हें गद्दी से हटाकर बन्दी बनाया। कंस की मृत्यु के बाद कृष्ण ने उन्हें फिर राजा बनाया, और यादवों के अन्त के समय भी वही उनके राजा थे।"
+   },
+   "story": {
+    "en": "When the sages cursed Samba to bring forth an iron bolt that would destroy the Vrishnis and Andhakas, the bolt was reported to the king. He had it ground to powder and thrown into the sea. The city was told that no one might brew liquor, on pain of death. The curse came true all the same, at a drinking feast at Prabhasa.",
+    "hi": "जब ऋषियों ने साम्ब को शाप दिया कि वह वृष्णियों और अन्धकों का नाश करने वाला लोहे का मूसल जनेगा, तो यह बात राजा तक पहुँची। उन्होंने मूसल को चूर्ण कराकर समुद्र में फिंकवा दिया। नगर में घोषणा हुई कि कोई मदिरा न बनाए, नहीं तो उसे मृत्युदण्ड मिलेगा। फिर भी प्रभास में एक मदिरा-उत्सव में शाप सच हुआ।"
+   },
+   "note": {
+    "en": "Ganguli's text of Mausala Parva 1 names the king who gave the order as Ahuka, adding 'Ugrasena' in brackets; in the Bhagavata, Ahuka is Ugrasena's father.",
+    "hi": "गांगुली के मौसल पर्व १ के पाठ में आदेश देने वाले राजा का नाम आहुक है, और कोष्ठक में 'उग्रसेन' जोड़ा गया है; भागवत में आहुक उग्रसेन के पिता हैं।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    },
+    {
+     "en": "Bhagavata Purana 10.1 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय १",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_१"
+    },
+    {
+     "en": "Bhagavata Purana 10.45 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड १ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 221 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२१ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxi"
+    }
+   ]
+  },
+  {
+   "id": "rukmini",
+   "en": "Rukmini",
+   "hi": "रुक्मिणी",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "yadava",
+   "bg": {
+    "en": "Daughter of King Bhishmaka of Vidarbha and sister of Rukmi. The Mahabharata says she was born from a portion of the goddess Shri.",
+    "hi": "विदर्भ के राजा भीष्मक की पुत्री और रुक्मी की बहन। महाभारत कहता है कि वे देवी श्री के अंश से जन्मी थीं।"
+   },
+   "role": {
+    "en": "Krishna's queen and the mother of Pradyumna.",
+    "hi": "कृष्ण की रानी और प्रद्युम्न की माता।"
+   },
+   "story": {
+    "en": "Rukmini had set her heart on Krishna, but her brother Rukmi arranged to marry her to Shishupala of Chedi. She sent a Brahmin to Dvaraka with a message, and Krishna drove to Vidarbha in a single night. He carried her off in his chariot, and the Yadavas drove back the kings who pursued them. When Krishna was about to kill Rukmi, Rukmini fell at his feet and begged for her brother's life.",
+    "hi": "रुक्मिणी का मन कृष्ण पर लगा था, पर उनके भाई रुक्मी ने उनका विवाह चेदि के शिशुपाल से तय कर दिया। उन्होंने एक ब्राह्मण के हाथ द्वारका सन्देश भेजा, और कृष्ण एक ही रात में रथ से विदर्भ पहुँचे। वे उन्हें रथ में ले गए, और पीछा करने वाले राजाओं को यादवों ने खदेड़ दिया। जब कृष्ण रुक्मी को मारने वाले थे, तब रुक्मिणी ने उनके चरणों में गिरकर भाई के प्राण माँगे।"
+   },
+   "note": {
+    "en": "After Krishna's death, Rukmini ascended the funeral pyre (Mausala Parva 7).",
+    "hi": "कृष्ण के देहत्याग के बाद रुक्मिणी चिता पर चढ़ीं (मौसल पर्व ७)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Bhagavata Purana 10.52 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५२",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५२"
+    },
+    {
+     "en": "Bhagavata Purana 10.53 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५३"
+    },
+    {
+     "en": "Bhagavata Purana 10.54 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५४"
+    },
+    {
+     "en": "Bhagavata Purana 10.55 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५५"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    }
+   ]
+  },
+  {
+   "id": "rukmi",
+   "en": "Rukmi",
+   "hi": "रुक्मी",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "vidarbha",
+   "bg": {
+    "en": "Eldest son of King Bhishmaka of Vidarbha and elder brother of Rukmini.",
+    "hi": "विदर्भ के राजा भीष्मक का ज्येष्ठ पुत्र और रुक्मिणी का बड़ा भाई।"
+   },
+   "role": {
+    "en": "An enemy of Krishna who wanted Rukmini married to Shishupala. Balarama later killed him after a quarrel over a game of dice.",
+    "hi": "कृष्ण का विरोधी, जो रुक्मिणी का विवाह शिशुपाल से कराना चाहता था। बाद में पासे के खेल पर हुए झगड़े में बलराम ने उसे मार डाला।"
+   },
+   "story": {
+    "en": "When Krishna carried off Rukmini, Rukmi chased him with an army, vowing not to return to his city Kundina until he had killed Krishna. Krishna defeated him and, at Rukmini's plea, spared his life but shaved his hair and beard to shame him. Unable to go home, Rukmi built a new city, Bhojakata, and lived there. Years later, at his granddaughter's wedding to Aniruddha, he cheated Balarama at dice and mocked him, and Balarama struck him dead.",
+    "hi": "जब कृष्ण रुक्मिणी को ले गए, तब रुक्मी सेना लेकर पीछे दौड़ा और प्रतिज्ञा की कि कृष्ण को मारे बिना अपनी नगरी कुण्डिन नहीं लौटेगा। कृष्ण ने उसे हरा दिया और रुक्मिणी की विनती पर प्राण तो छोड़ दिए, पर लज्जित करने के लिए उसके केश और दाढ़ी मूँड़ दिए। घर न लौट सकने के कारण रुक्मी ने भोजकट नाम की नई नगरी बसाई और वहीं रहा। वर्षों बाद, अनिरुद्ध से अपनी पौत्री के विवाह पर, उसने बलराम से पासे में छल किया और उनका उपहास किया, तब बलराम ने प्रहार करके उसे मार डाला।"
+   },
+   "note": {
+    "en": "In the Udyoga Parva, Rukmi came to the war with his bow Vijaya and offered to help the Pandavas if they were afraid. Arjuna refused, Duryodhana also turned him away, and he took no part in the war.",
+    "hi": "उद्योग पर्व में रुक्मी अपना विजय धनुष लेकर युद्ध में आया और पाण्डवों से कहा कि यदि वे डरते हों तो वह सहायता करेगा। अर्जुन ने मना कर दिया, दुर्योधन ने भी उसे लौटा दिया, और उसने युद्ध में भाग नहीं लिया।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.52 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५२",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५२"
+    },
+    {
+     "en": "Bhagavata Purana 10.54 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५४"
+    },
+    {
+     "en": "Bhagavata Purana 10.61 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ६१",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६१"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 159 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५९ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-clix"
+    }
+   ]
+  },
+  {
+   "id": "satyabhama",
+   "en": "Satyabhama",
+   "hi": "सत्यभामा",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "Daughter of the Yadava Satrajit. The Sun god had given Satrajit the shining Syamantaka jewel.",
+    "hi": "यादव सत्राजित की पुत्री। सूर्यदेव ने सत्राजित को चमकती स्यमन्तक मणि दी थी।"
+   },
+   "role": {
+    "en": "A wife of Krishna, called his favourite in the Mahabharata. Her talk with Draupadi about how a wife wins her husband's goodwill is a known chapter of the Vana Parva.",
+    "hi": "कृष्ण की पत्नी, जिन्हें महाभारत उनकी प्रिय पत्नी कहता है। द्रौपदी के साथ उनका संवाद, कि पत्नी पति का स्नेह कैसे पाती है, वन पर्व का प्रसिद्ध अध्याय है।"
+   },
+   "story": {
+    "en": "Satrajit once suspected Krishna of killing his brother Prasena for the Syamantaka jewel. When Krishna cleared his name by bringing the jewel back from Jambavan's cave, the ashamed Satrajit gave him Satyabhama in marriage along with the jewel. Later Shatadhanva killed Satrajit in his sleep and took the jewel, and Satyabhama went to Krishna at Hastinapura to tell him. After Krishna's death she went to live as an ascetic in the forest beyond the Himalaya.",
+    "hi": "सत्राजित ने एक बार सन्देह किया कि कृष्ण ने स्यमन्तक मणि के लिए उसके भाई प्रसेन को मारा है। जब कृष्ण ने जाम्बवान की गुफा से मणि लाकर अपना नाम निर्दोष सिद्ध किया, तब लज्जित सत्राजित ने मणि के साथ सत्यभामा का विवाह उनसे कर दिया। बाद में शतधन्वा ने सोते हुए सत्राजित को मारकर मणि ले ली, और सत्यभामा ने हस्तिनापुर जाकर कृष्ण को यह बताया। कृष्ण के देहत्याग के बाद वे हिमालय के पार वन में तपस्विनी बनकर रहने चली गईं।"
+   },
+   "note": {
+    "en": "At the drinking feast at Prabhasa, Satyaki reminded Krishna of Kritavarma's part in Satrajit's killing, and Satyabhama, in tears, added to Krishna's anger (Mausala Parva 3).",
+    "hi": "प्रभास के मदिरा-उत्सव में सात्यकि ने कृष्ण को सत्राजित की हत्या में कृतवर्मा का हाथ याद दिलाया, और सत्यभामा ने रोते हुए कृष्ण का क्रोध और बढ़ाया (मौसल पर्व ३)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 231 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २३१ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-ccxxxi"
+    },
+    {
+     "en": "Bhagavata Purana 10.56 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+    },
+    {
+     "en": "Bhagavata Purana 10.57 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५७",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५७"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    }
+   ]
+  },
+  {
+   "id": "jambavati",
+   "en": "Jambavati",
+   "hi": "जाम्बवती",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "yadava",
+   "bg": {
+    "en": "Daughter of Jambavan, king of the bears.",
+    "hi": "ऋक्षराज जाम्बवान की पुत्री।"
+   },
+   "role": {
+    "en": "A wife of Krishna and mother of Samba. In the Mahabharata, Krishna goes to the hermitage of the sage Upamanyu to worship Shiva because she asked him for a son.",
+    "hi": "कृष्ण की पत्नी और साम्ब की माता। महाभारत में उन्होंने कृष्ण से पुत्र माँगा, इसलिए कृष्ण शिव की आराधना के लिए ऋषि उपमन्यु के आश्रम गए।"
+   },
+   "story": {
+    "en": "Krishna followed the trail of the lost Syamantaka jewel into Jambavan's cave, where Jambavan's child was playing with it. Not knowing who Krishna was, Jambavan wrestled with him for twenty-eight days. At last he recognised him as the Lord who, as Rama, had bridged the ocean and burned Lanka, and gave him the jewel and his daughter Jambavati. After Krishna's death she ascended the funeral pyre.",
+    "hi": "खोई हुई स्यमन्तक मणि की खोज में कृष्ण जाम्बवान की गुफा में पहुँचे, जहाँ जाम्बवान का बालक उससे खेल रहा था। कृष्ण को न पहचानते हुए जाम्बवान ने अट्ठाईस दिन तक उनसे मल्लयुद्ध किया। अन्त में उन्होंने पहचाना कि यही वे प्रभु हैं जिन्होंने राम रूप में समुद्र पर सेतु बँधवाया और लंका जलाई, और उन्होंने मणि के साथ अपनी पुत्री जाम्बवती उन्हें सौंप दी। कृष्ण के देहत्याग के बाद वे चिता पर चढ़ीं।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.56 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+    },
+    {
+     "en": "Mahabharata, Anushasana Parva, Section 14 (Ganguli)",
+     "hi": "महाभारत, अनुशासन पर्व, खण्ड १४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-13-anusasana-parva/section-xiv"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-7"
+    }
+   ]
+  },
+  {
+   "id": "pradyumna",
+   "en": "Pradyumna",
+   "hi": "प्रद्युम्न",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Krishna and Rukmini. The Mahabharata calls him a portion of Sanatkumara; the Bhagavata says he was Kama, the god of love, born again.",
+    "hi": "कृष्ण और रुक्मिणी के पुत्र। महाभारत उन्हें सनत्कुमार का अंश कहता है; भागवत के अनुसार वे फिर से जन्मे कामदेव थे।"
+   },
+   "role": {
+    "en": "A leading Yadava warrior and the father of Aniruddha. He died in the fight among the Yadavas at Prabhasa while trying to save Satyaki.",
+    "hi": "यादवों के प्रमुख योद्धा और अनिरुद्ध के पिता। प्रभास में यादवों के आपसी संघर्ष में सात्यकि को बचाते हुए उनकी मृत्यु हुई।"
+   },
+   "story": {
+    "en": "When Pradyumna was a newborn, the asura Shambara stole him and threw him into the sea. A large fish swallowed him; fishermen caught it and gave it to Shambara, and the cooks found the child inside. Mayavati, who was really Rati, the wife of Kama, raised him. When he grew up he challenged and killed Shambara, then flew back through the sky with her to Dvaraka, where Rukmini sensed that he was her lost son.",
+    "hi": "जब प्रद्युम्न नवजात थे, तब शम्बर असुर ने उन्हें चुराकर समुद्र में फेंक दिया। एक बड़ी मछली उन्हें निगल गई; मछुआरों ने उसे पकड़कर शम्बर को भेंट किया, और रसोइयों को उसके पेट में बालक मिला। मायावती ने, जो वास्तव में कामदेव की पत्नी रति थीं, उनका पालन किया। बड़े होकर उन्होंने शम्बर को ललकारकर मारा और मायावती के साथ आकाश मार्ग से द्वारका लौटे, जहाँ रुक्मिणी को लगा कि यही उनका खोया हुआ पुत्र है।"
+   },
+   "note": {
+    "en": "The two texts differ on whose portion he was: Sanatkumara in the Mahabharata (Adi Parva 67), Kama in the Bhagavata (10.55).",
+    "hi": "दोनों ग्रन्थ इस पर भिन्न हैं कि वे किसके अंश थे: महाभारत (आदि पर्व ६७) में सनत्कुमार, भागवत (१०.५५) में कामदेव।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Bhagavata Purana 10.55 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५५"
+    },
+    {
+     "en": "Bhagavata Purana 10.61 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ६१",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६१"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "aniruddha",
+   "en": "Aniruddha",
+   "hi": "अनिरुद्ध",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Pradyumna and Rukmavati, the daughter of Rukmi, and so a grandson of Krishna. He married Rochana, Rukmi's granddaughter.",
+    "hi": "प्रद्युम्न और रुक्मी की पुत्री रुक्मवती के पुत्र, अतः कृष्ण के पौत्र। उनका विवाह रुक्मी की पौत्री रोचना से हुआ।"
+   },
+   "role": {
+    "en": "Known for his love story with Usha, daughter of the asura king Bana. He was killed in the Yadava fight at Prabhasa.",
+    "hi": "असुरराज बाण की पुत्री ऊषा के साथ प्रेम-कथा के लिए प्रसिद्ध। प्रभास में यादवों के आपसी संघर्ष में वे मारे गए।"
+   },
+   "story": {
+    "en": "Bana's daughter Usha saw a young man in a dream and woke longing for him. Her friend Chitralekha painted many princes until Usha pointed to Aniruddha, then carried him asleep through the air from Dvaraka to Usha's rooms. When Bana's guards found him, he fought them with an iron bar until Bana bound him with serpent nooses. Four months later the Yadavas besieged Bana's city, and Krishna defeated Bana, sparing him at Shiva's request, and brought Aniruddha and Usha home.",
+    "hi": "बाण की पुत्री ऊषा ने स्वप्न में एक युवक को देखा और जागकर उसके लिए व्याकुल हो उठी। उसकी सखी चित्रलेखा ने कई राजकुमारों के चित्र बनाए, ऊषा ने अनिरुद्ध को पहचाना, और चित्रलेखा उन्हें सोते हुए आकाश मार्ग से द्वारका से ऊषा के महल ले आई। बाण के रक्षकों ने उन्हें पाया तो वे लोहे के परिघ से लड़े, तब बाण ने उन्हें नागपाश में बाँध दिया। चार महीने बाद यादवों ने बाण की नगरी घेरी, कृष्ण ने बाण को हराया और शिव की विनती पर उसे जीवित छोड़ा, फिर अनिरुद्ध और ऊषा को घर ले आए।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.61 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ६१",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६१"
+    },
+    {
+     "en": "Bhagavata Purana 10.62 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ६२",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६२"
+    },
+    {
+     "en": "Bhagavata Purana 10.63 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ६३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६३"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "samba",
+   "en": "Samba",
+   "hi": "साम्ब",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "yadava",
+   "bg": {
+    "en": "Son of Krishna and Jambavati.",
+    "hi": "कृष्ण और जाम्बवती के पुत्र।"
+   },
+   "role": {
+    "en": "The Yadava prince whose prank on visiting sages brought the curse that ended the Yadavas.",
+    "hi": "वह यादव राजकुमार जिसकी ऋषियों से की गई ठिठोली के कारण यादवों के विनाश का शाप मिला।"
+   },
+   "story": {
+    "en": "When the sages Vishvamitra, Kanva and Narada visited Dvaraka, young Yadavas dressed Samba as a woman and asked what this wife of Babhru would bear. Angered, the sages said Samba would bring forth an iron bolt that would destroy the Vrishnis and Andhakas, sparing only Balarama and Krishna. The next day Samba brought forth the bolt. Years later at Prabhasa, every blade of eraka grass the drunken Yadavas picked up became an iron club, and Samba died in the fight.",
+    "hi": "जब विश्वामित्र, कण्व और नारद ऋषि द्वारका आए, तो कुछ यादव युवकों ने साम्ब को स्त्री वेश पहनाया और पूछा कि बभ्रु की यह पत्नी क्या जनेगी। क्रोधित ऋषियों ने कहा कि साम्ब लोहे का ऐसा मूसल जनेगा जो बलराम और कृष्ण को छोड़कर वृष्णियों और अन्धकों का नाश करेगा। अगले दिन साम्ब ने वह मूसल जना। वर्षों बाद प्रभास में मदिरा पिए यादवों ने जो भी एरका घास उठाई, वह लोहे का मूसल बन गई, और उस संघर्ष में साम्ब भी मारे गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Anushasana Parva, Section 14 (Ganguli)",
+     "hi": "महाभारत, अनुशासन पर्व, खण्ड १४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-13-anusasana-parva/section-xiv"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड १ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "uddhava",
+   "en": "Uddhava",
+   "hi": "उद्धव",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "A Yadava of the Vrishni clan, Krishna's close friend and counsellor. Both the Mahabharata and the Bhagavata call him a disciple of Brihaspati.",
+    "hi": "वृष्णि वंश के यादव, कृष्ण के घनिष्ठ मित्र और मन्त्री। महाभारत और भागवत दोनों उन्हें बृहस्पति का शिष्य कहते हैं।"
+   },
+   "role": {
+    "en": "Krishna sent him to Vraja with a message to comfort Nanda, Yashoda and the gopis. The Bhagavata says Krishna gave his final teaching to Uddhava before leaving the world.",
+    "hi": "कृष्ण ने उन्हें सन्देश देकर नन्द, यशोदा और गोपियों को सान्त्वना देने व्रज भेजा। भागवत कहता है कि संसार छोड़ने से पहले कृष्ण ने अपना अन्तिम उपदेश उद्धव को दिया।"
+   },
+   "story": {
+    "en": "After Krishna settled in Mathura, he took Uddhava's hand and asked him to carry his message to his parents and the gopis, who were pining for him. Uddhava drove to Nanda's village and arrived at sunset, as the cattle came home. Long afterwards, when the Yadavas gathered at Prabhasa before their end, Uddhava, who was skilled in yoga, took leave of Krishna and departed. Krishna, knowing what was coming, did not stop him.",
+    "hi": "मथुरा में बसने के बाद कृष्ण ने उद्धव का हाथ पकड़कर उनसे कहा कि वे उनका सन्देश उनके माता-पिता और विरह में व्याकुल गोपियों तक पहुँचाएँ। उद्धव रथ से नन्द के गाँव पहुँचे, सूर्यास्त के समय, जब गौएँ घर लौट रही थीं। बहुत बाद में, जब यादव अपने अन्त से पहले प्रभास में एकत्र हुए, तब योग में निपुण उद्धव कृष्ण से विदा लेकर चले गए। जो होने वाला था उसे जानते हुए कृष्ण ने उन्हें नहीं रोका।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxiii"
+    },
+    {
+     "en": "Bhagavata Purana 10.46 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४६",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४६"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "akrura",
+   "en": "Akrura",
+   "hi": "अक्रूर",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "A Yadava elder, son of Shvaphalka and Gandini. The Mahabharata calls him the commander of the Vrishni army.",
+    "hi": "यादवों के एक वरिष्ठ पुरुष, श्वफल्क और गान्दिनी के पुत्र। महाभारत उन्हें वृष्णि सेना का सेनापति कहता है।"
+   },
+   "role": {
+    "en": "He brought Krishna and Balarama from Vraja to Mathura, where they would face Kamsa, and on the way was granted a vision of Vishnu.",
+    "hi": "वे कृष्ण और बलराम को व्रज से मथुरा लाए, जहाँ उनका कंस से सामना होना था, और रास्ते में उन्हें विष्णु के दर्शन हुए।"
+   },
+   "story": {
+    "en": "On the way to Mathura, Akrura stopped the chariot at the Yamuna to bathe. Under the water he saw the two boys, though they were sitting in the chariot. Diving again, he saw the thousand-headed serpent Ananta and, in his lap, the four-armed Vishnu in yellow silk, praised by siddhas and gandharvas.",
+    "hi": "मथुरा जाते समय अक्रूर ने स्नान के लिए यमुना पर रथ रोका। जल के भीतर उन्होंने दोनों बालकों को देखा, जबकि वे रथ में बैठे थे। फिर डुबकी लगाने पर उन्होंने सहस्र फनों वाले अनन्त नाग को देखा, और उनकी गोद में पीले रेशमी वस्त्र पहने चतुर्भुज विष्णु को, जिनकी सिद्ध और गन्धर्व स्तुति कर रहे थे।"
+   },
+   "note": {
+    "en": "In the Bhagavata (10.57), Akrura and Kritavarma urged Shatadhanva to kill Satrajit for the Syamantaka jewel.",
+    "hi": "भागवत (१०.५७) में अक्रूर और कृतवर्मा ने स्यमन्तक मणि के लिए शतधन्वा को सत्राजित को मारने के लिए उकसाया।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    },
+    {
+     "en": "Bhagavata Purana 10.39 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ३९",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३९"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxiii"
+    },
+    {
+     "en": "Bhagavata Purana 10.57 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५७",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५७"
+    }
+   ]
+  },
+  {
+   "id": "shura",
+   "en": "Shura",
+   "hi": "शूर",
+   "aka": {
+    "en": "Sura",
+    "hi": "सूर"
+   },
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "A chief of the Yadavas. In the Bhagavata his wife Marisha bore him ten sons, among them Vasudeva, and he had five daughters, among them Pritha.",
+    "hi": "यादवों के एक प्रमुख। भागवत के अनुसार उनकी पत्नी मारिषा से उनके दस पुत्र हुए, जिनमें वसुदेव थे, और पाँच पुत्रियाँ, जिनमें पृथा थीं।"
+   },
+   "role": {
+    "en": "Father of Vasudeva and of Pritha, who became Kunti, so the paternal grandfather of Krishna and the maternal grandfather of the Pandavas.",
+    "hi": "वसुदेव और पृथा (कुन्ती) के पिता, अतः कृष्ण के दादा और पाण्डवों के नाना।"
+   },
+   "story": {
+    "en": "Shura had promised his childless cousin and friend Kuntibhoja, the son of his father's sister, that he would give him his first-born child. He kept his word and gave him his daughter Pritha. She grew up as Kunti in Kuntibhoja's house, where she served the sage Durvasa and received from him the mantra to call the gods.",
+    "hi": "शूर ने अपने निःसन्तान फुफेरे भाई और मित्र कुन्तिभोज को वचन दिया था कि अपनी पहली सन्तान उन्हें देंगे। उन्होंने वचन निभाया और अपनी पुत्री पृथा उन्हें दे दी। वह कुन्तिभोज के घर कुन्ती के नाम से पली, जहाँ उसने ऋषि दुर्वासा की सेवा की और उनसे देवताओं को बुलाने का मन्त्र पाया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    }
+   ]
+  },
+  {
+   "id": "satrajit",
+   "en": "Satrajit",
+   "hi": "सत्राजित",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "A Yadava and devotee of the Sun god, who as a friend gave him the Syamantaka jewel.",
+    "hi": "एक यादव और सूर्यदेव के भक्त, जिन्हें सूर्य ने मित्रभाव से स्यमन्तक मणि दी।"
+   },
+   "role": {
+    "en": "Father of Satyabhama, whom he gave to Krishna in marriage.",
+    "hi": "सत्यभामा के पिता, जिन्होंने उनका विवाह कृष्ण से किया।"
+   },
+   "story": {
+    "en": "Satrajit wore the jewel into Dvaraka and shone so brightly that people took him for the Sun. His brother Prasena wore it hunting and was killed by a lion, and people whispered that Krishna had killed him for it. Krishna recovered the jewel from Jambavan's cave, and the ashamed Satrajit gave him both the jewel and Satyabhama; Krishna returned the jewel. Later Shatadhanva, urged on by Akrura and Kritavarma, killed Satrajit in his sleep and took it.",
+    "hi": "सत्राजित मणि पहनकर द्वारका आए तो ऐसे चमके कि लोगों ने उन्हें सूर्य समझा। उनका भाई प्रसेन उसे पहनकर शिकार पर गया और एक सिंह ने उसे मार डाला, तब लोग कानाफूसी करने लगे कि कृष्ण ने मणि के लिए उसे मारा है। कृष्ण जाम्बवान की गुफा से मणि वापस लाए, और लज्जित सत्राजित ने मणि और सत्यभामा दोनों उन्हें दे दिए; कृष्ण ने मणि लौटा दी। बाद में अक्रूर और कृतवर्मा के उकसाने पर शतधन्वा ने सोते हुए सत्राजित को मारकर मणि ले ली।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.56 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+    },
+    {
+     "en": "Bhagavata Purana 10.57 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५७",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५७"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 231 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २३१ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-ccxxxi"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "sandipani",
+   "en": "Sandipani",
+   "hi": "सान्दीपनि",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A Brahmin teacher of the Kashya line who lived at Avanti.",
+    "hi": "काश्य कुल के एक ब्राह्मण गुरु, जो अवन्ती में रहते थे।"
+   },
+   "role": {
+    "en": "Teacher of Krishna and Balarama after Kamsa's death.",
+    "hi": "कंस की मृत्यु के बाद कृष्ण और बलराम के गुरु।"
+   },
+   "story": {
+    "en": "After Kamsa's death, Krishna and Balarama received the sacred thread and went to live in Sandipani's house as students. They served him with devotion, and he taught them the Vedas with the Upanishads, archery, law and statecraft. As their fee, the brothers brought back his son who had died.",
+    "hi": "कंस की मृत्यु के बाद कृष्ण और बलराम का उपनयन हुआ और वे शिष्य बनकर सान्दीपनि के घर रहने गए। उन्होंने भक्ति से गुरु की सेवा की, और गुरु ने उन्हें उपनिषदों सहित वेद, धनुर्वेद, धर्म और नीति सिखाई। गुरुदक्षिणा में दोनों भाई उनके मृत पुत्र को वापस ले आए।"
+   },
+   "note": {
+    "en": "Told in the Bhagavata; Sandipani does not appear in the passages of the Mahabharata read for this graph.",
+    "hi": "यह कथा भागवत में है; इस ग्राफ के लिए पढ़े गए महाभारत के अंशों में सान्दीपनि नहीं आते।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.45 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+    }
+   ]
+  },
+  {
+   "id": "daruka",
+   "en": "Daruka",
+   "hi": "दारुक",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "yadava",
+   "bg": {
+    "en": "Krishna's charioteer, who drove his chariot yoked to the horses Shaibya, Sugriva, Meghapushpa and Balahaka.",
+    "hi": "कृष्ण के सारथी, जो शैब्य, सुग्रीव, मेघपुष्प और बलाहक नाम के घोड़ों से जुते उनके रथ को हाँकते थे।"
+   },
+   "role": {
+    "en": "After the Yadavas destroyed one another, he carried the news to the Pandavas and brought Arjuna to Dvaraka.",
+    "hi": "यादवों के आपसी विनाश के बाद वे यह समाचार पाण्डवों तक ले गए और अर्जुन को द्वारका लाए।"
+   },
+   "story": {
+    "en": "When Rukmini's message came, Krishna told Daruka to yoke the chariot at once, and they reached Vidarbha in a single night. Before the end of the Yadavas, Daruka saw Krishna's chariot and horses run off over the surface of the sea. Krishna then sent him to the Kurus to fetch Arjuna, and Daruka returned with him to a city full of grieving women.",
+    "hi": "जब रुक्मिणी का सन्देश आया, कृष्ण ने दारुक से तुरन्त रथ जोतने को कहा, और वे एक ही रात में विदर्भ पहुँच गए। यादवों के अन्त से पहले दारुक ने देखा कि कृष्ण का रथ और घोड़े समुद्र की सतह पर भागते हुए चले गए। फिर कृष्ण ने उन्हें अर्जुन को लाने कुरुओं के पास भेजा, और दारुक अर्जुन के साथ शोक में डूबी स्त्रियों से भरी नगरी में लौटे।"
+   },
+   "src": [
+    {
+     "en": "Bhagavata Purana 10.53 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५३",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५३"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 4 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-4"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-5"
+    }
+   ]
+  },
+  {
+   "id": "jara",
+   "en": "Jara",
+   "hi": "जरा",
+   "epic": "mahabharata",
+   "kind": "other",
+   "group": "other",
+   "bg": {
+    "en": "A hunter, named in the sages' curse on the Yadavas.",
+    "hi": "एक व्याध, जिसका नाम यादवों पर दिए ऋषियों के शाप में आया था।"
+   },
+   "role": {
+    "en": "His arrow ended Krishna's life on earth, as the curse had foretold.",
+    "hi": "शाप के अनुसार उसी के बाण से कृष्ण का पृथ्वी पर जीवन समाप्त हुआ।"
+   },
+   "story": {
+    "en": "After Balarama left his body, Krishna lay down on the bare earth in deep yoga in a lonely forest. Jara, looking for deer, mistook him for one and shot him in the heel. Coming close, he saw a man in yellow robes with many arms, and in fear he touched Krishna's feet. Krishna comforted him and rose to heaven, filling the sky with light.",
+    "hi": "बलराम के देह छोड़ने के बाद कृष्ण एक निर्जन वन में गहरे योग में भूमि पर लेट गए। हिरण खोजते जरा ने उन्हें हिरण समझकर उनकी एड़ी में बाण मारा। पास आने पर उसने पीले वस्त्र पहने, अनेक भुजाओं वाले पुरुष को देखा और डरकर कृष्ण के चरण छुए। कृष्ण ने उसे सान्त्वना दी और आकाश को प्रकाश से भरते हुए स्वर्ग चले गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Mausala Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड १ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 4 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-4"
+    }
+   ]
+  },
+  {
+   "id": "satyaki",
+   "en": "Satyaki",
+   "hi": "सात्यकि",
+   "aka": {
+    "en": "Yuyudhana, Shaineya",
+    "hi": "युयुधान, शैनेय"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "A Vrishni warrior and grandson of Shini, also called Yuyudhana. The Mahabharata calls him a portion of the Maruts, and Arjuna calls him his pupil and dear kinsman.",
+    "hi": "वृष्णि वंश के योद्धा और शिनि के पौत्र, जिन्हें युयुधान भी कहते हैं। महाभारत उन्हें मरुद्गणों का अंश कहता है, और अर्जुन उन्हें अपना शिष्य और प्रिय सम्बन्धी कहते हैं।"
+   },
+   "role": {
+    "en": "A firm ally of the Pandavas: he brought a full army to their side and commanded one of their seven divisions. At Prabhasa he killed Kritavarma and was then killed himself.",
+    "hi": "पाण्डवों के दृढ़ सहयोगी: वे एक पूरी अक्षौहिणी सेना लेकर उनके पक्ष में आए और उनकी सात सेनाओं में से एक के सेनापति बने। प्रभास में उन्होंने कृतवर्मा को मारा और फिर स्वयं मारे गए।"
+   },
+   "story": {
+    "en": "In the war, Bhurishravas threw Satyaki down and raised his sword to behead him. Arjuna, from a distance, cut off Bhurishravas's sword arm. Bhurishravas then sat down to fast unto death, but Satyaki rose and beheaded him, and the warriors on the field did not applaud the act. The feud went back a generation: Satyaki's grandfather Shini had humbled Bhurishravas's father Somadatta while winning Devaki for Vasudeva.",
+    "hi": "युद्ध में भूरिश्रवा ने सात्यकि को गिराकर उनका सिर काटने के लिए तलवार उठाई। अर्जुन ने दूर से भूरिश्रवा की तलवार वाली भुजा काट दी। तब भूरिश्रवा आमरण उपवास के लिए बैठ गए, पर सात्यकि ने उठकर उनका सिर काट दिया, और रणभूमि के योद्धाओं ने इस कर्म की प्रशंसा नहीं की। यह वैर एक पीढ़ी पुराना था: सात्यकि के दादा शिनि ने वसुदेव के लिए देवकी को जीतते समय भूरिश्रवा के पिता सोमदत्त को अपमानित किया था।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-xix"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-clviii"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 142 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४२ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-7-drona-parva/section-cxlii"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 143 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-7-drona-parva/section-cxliii"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "kritavarma",
+   "en": "Kritavarma",
+   "hi": "कृतवर्मा",
+   "aka": {
+    "en": "Hardikya",
+    "hi": "हार्दिक्य"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "A warrior of the Bhoja branch of the Yadavas, son of Hridika. The Mahabharata calls him a portion of the Maruts.",
+    "hi": "यादवों की भोज शाखा के योद्धा, हृदिक के पुत्र। महाभारत उन्हें मरुद्गणों का अंश कहता है।"
+   },
+   "role": {
+    "en": "He gave Duryodhana a full army and fought on the Kaurava side. After the war he joined Ashvatthama's night attack on the sleeping Pandava camp, and later died at Prabhasa.",
+    "hi": "उन्होंने दुर्योधन को एक पूरी अक्षौहिणी सेना दी और कौरव पक्ष से लड़े। युद्ध के बाद वे सोते हुए पाण्डव शिविर पर अश्वत्थामा के रात्रि-आक्रमण में साथ थे, और बाद में प्रभास में मारे गए।"
+   },
+   "story": {
+    "en": "When Ashvatthama entered the Pandava camp at night, Kritavarma and Kripa waited at the gate. They struck down those who tried to escape and set the camp on fire in three places. Years later, at the drinking feast at Prabhasa, Satyaki mocked Kritavarma for killing sleeping men, and Kritavarma retorted that Satyaki had killed Bhurishravas while he sat fasting. Satyaki also reminded Krishna of Kritavarma's part in Satrajit's death, then rose and beheaded him, starting the fight that destroyed the Yadavas.",
+    "hi": "जब अश्वत्थामा रात में पाण्डव शिविर में घुसा, तब कृतवर्मा और कृप द्वार पर खड़े रहे। उन्होंने भागने वालों को मार गिराया और शिविर में तीन स्थानों पर आग लगा दी। वर्षों बाद प्रभास के मदिरा-उत्सव में सात्यकि ने सोते लोगों को मारने के लिए कृतवर्मा का उपहास किया, और कृतवर्मा ने पलटकर कहा कि सात्यकि ने उपवास में बैठे भूरिश्रवा को मारा था। सात्यकि ने कृष्ण को सत्राजित की मृत्यु में कृतवर्मा का हाथ भी याद दिलाया, फिर उठकर उनका सिर काट दिया, और इसी से वह संघर्ष शुरू हुआ जिसमें यादव नष्ट हो गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 7 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-vii"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-xix"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-10-sauptika-parva/section-8"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    },
+    {
+     "en": "Bhagavata Purana 9.24 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध ९, अध्याय २४",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+    }
+   ]
+  },
+  {
+   "id": "dharma",
+   "en": "Dharma",
+   "hi": "धर्म",
+   "aka": {
+    "en": "Dharmaraja, the lord of justice",
+    "hi": "धर्मराज, न्याय के स्वामी"
+   },
+   "epic": "mahabharata",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "The god of dharma, justice and right conduct, called the lord of justice in Ganguli's translation.",
+    "hi": "धर्म, न्याय और सदाचार के देवता, जिन्हें गांगुली के अनुवाद में न्याय का स्वामी कहा गया है।"
+   },
+   "role": {
+    "en": "Father of Yudhishthira, born to Kunti through Durvasa's mantra. Vidura was Dharma himself, born as a man because of the sage Mandavya's curse.",
+    "hi": "युधिष्ठिर के पिता, जिनका जन्म दुर्वासा के मन्त्र से कुन्ती से हुआ। ऋषि माण्डव्य के शाप के कारण धर्म स्वयं विदुर बनकर मनुष्य रूप में जन्मे।"
+   },
+   "story": {
+    "en": "Late in the exile, a deer ran off with a Brahmin's fire-sticks, and the Pandavas chased it to a lake. A voice told each brother to answer its questions before drinking; four drank anyway and fell dead. Yudhishthira answered every question, and when told only one brother could live, chose Nakula, so that both his mothers would have a son. The speaker then revealed himself as Dharma, his father, revived all four, and granted that no one would recognise them in their thirteenth year.",
+    "hi": "वनवास के अन्तिम समय एक हिरण एक ब्राह्मण की अरणी लेकर भागा, और पाण्डव उसका पीछा करते हुए एक सरोवर तक पहुँचे। एक वाणी ने हर भाई से कहा कि पानी पीने से पहले उसके प्रश्नों का उत्तर दो; चारों ने बिना उत्तर दिए पानी पिया और प्राणहीन होकर गिर पड़े। युधिष्ठिर ने हर प्रश्न का उत्तर दिया, और जब उनसे कहा गया कि केवल एक भाई जीवित हो सकता है, तो उन्होंने नकुल को चुना ताकि दोनों माताओं का एक-एक पुत्र रहे। तब वक्ता ने प्रकट होकर बताया कि वह उनका पिता धर्म है, चारों को जीवित किया और वर दिया कि तेरहवें वर्ष में उन्हें कोई नहीं पहचानेगा।"
+   },
+   "note": {
+    "en": "The sage Mandavya, wrongly impaled on a stake, learned from Dharma that it was for piercing an insect as a child, and cursed him to be born among men; Dharma was born as Vidura (Adi Parva 107-108). At the end of the epic, the dog that followed Yudhishthira to heaven's gate turned out to be Dharma (Mahaprasthanika Parva 3).",
+    "hi": "ऋषि माण्डव्य को भूल से सूली पर चढ़ाया गया; धर्म से यह जानकर कि यह बचपन में एक कीड़े को छेदने का फल था, उन्होंने धर्म को मनुष्य रूप में जन्म लेने का शाप दिया, और धर्म विदुर बनकर जन्मे (आदि पर्व १०७-१०८)। महाकाव्य के अन्त में जो कुत्ता युधिष्ठिर के साथ स्वर्ग के द्वार तक गया, वह धर्म निकले (महाप्रास्थानिक पर्व ३)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 107 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cvii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 108 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cviii"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 309 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३०९ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccix"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 310 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३१० (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccx"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 311 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३११ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccxi"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 312 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३१२ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccxii"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Mahaprasthanika Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, महाप्रास्थानिक पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-17-mahaprasthanika-parva/section-3"
+    }
+   ]
+  },
+  {
+   "id": "vayu",
+   "en": "Vayu",
+   "hi": "वायु",
+   "aka": {
+    "en": "Pavana",
+    "hi": "पवन"
+   },
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "The god of the wind.",
+    "hi": "पवन के देवता।"
+   },
+   "role": {
+    "en": "Father of Bhima, born to Kunti, and of Hanuman. In the Vana Parva, Hanuman and Bhima meet and recognise each other as brothers, both sons of Vayu.",
+    "hi": "कुन्ती से जन्मे भीम के पिता, और हनुमान के भी। वन पर्व में हनुमान और भीम मिलते हैं और एक-दूसरे को भाई के रूप में पहचानते हैं, क्योंकि दोनों वायु के पुत्र हैं।"
+   },
+   "story": {
+    "en": "Pandu told Kunti that a Kshatriya must be strong and asked her for a son of great strength. She called Vayu, who came riding on a deer, and Bhima was born of him. Soon after, Kunti was startled by a tiger and the infant fell from her lap onto a mountain rock. The rock broke into a hundred pieces and the baby was unhurt.",
+    "hi": "पाण्डु ने कुन्ती से कहा कि क्षत्रिय को बलवान होना चाहिए, और महान बल वाला पुत्र माँगा। कुन्ती ने वायु का आवाहन किया, जो हिरण पर सवार होकर आए, और उनसे भीम का जन्म हुआ। कुछ ही समय बाद एक बाघ से चौंककर कुन्ती उठीं और शिशु उनकी गोद से पर्वत की चट्टान पर गिर पड़ा। चट्टान सौ टुकड़ों में टूट गई और शिशु को कोई चोट नहीं आई।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 146 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १४६ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cxlvi"
+    }
+   ]
+  },
+  {
+   "id": "indra",
+   "en": "Indra",
+   "hi": "इन्द्र",
+   "aka": {
+    "en": "Shakra, Vasava, Purandara",
+    "hi": "शक्र, वासव, पुरन्दर"
+   },
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "King of the gods, who wields the thunderbolt.",
+    "hi": "देवताओं के राजा, जो वज्र धारण करते हैं।"
+   },
+   "role": {
+    "en": "Father of Arjuna. To protect his son he came to Karna disguised as a Brahmin and took his natural armour and earrings, giving him in return a dart that could kill one enemy.",
+    "hi": "अर्जुन के पिता। अपने पुत्र की रक्षा के लिए वे ब्राह्मण वेश में कर्ण के पास गए और उसका जन्मजात कवच और कुण्डल ले लिए, बदले में एक शक्ति दी जो एक शत्रु को मार सकती थी।"
+   },
+   "story": {
+    "en": "Pandu stood on one leg from morning to evening for a year to please Indra, who promised him a son famous in the three worlds; Kunti then called Indra and Arjuna was born. During the exile Arjuna went to Indra's heaven. Indra embraced him, seated him on his own throne and could not stop gazing at him. Arjuna lived there five years, received Indra's thunderbolt and other weapons, and learned music and dance from the gandharva Chitrasena.",
+    "hi": "पाण्डु ने इन्द्र को प्रसन्न करने के लिए एक वर्ष तक सुबह से शाम तक एक पैर पर खड़े होकर तप किया; इन्द्र ने तीनों लोकों में प्रसिद्ध पुत्र का वचन दिया, और कुन्ती के आवाहन पर अर्जुन जन्मे। वनवास में अर्जुन इन्द्र के लोक गए। इन्द्र ने उन्हें गले लगाया, अपने ही आसन पर बिठाया और उन्हें निहारते नहीं थके। अर्जुन वहाँ पाँच वर्ष रहे, इन्द्र से वज्र और अन्य अस्त्र पाए, और गन्धर्व चित्रसेन से संगीत और नृत्य सीखा।"
+   },
+   "note": {
+    "en": "At the burning of the Khandava forest, Indra, who guarded it for his friend the naga Takshaka, poured heavy rain on the fire, but the rain dried up in the sky (Adi Parva 225, 228).",
+    "hi": "खाण्डव वन के दाह के समय इन्द्र ने, जो अपने मित्र तक्षक नाग के लिए उस वन की रक्षा करते थे, आग पर भारी वर्षा की, पर वर्षा आकाश में ही सूख गई (आदि पर्व २२५, २२८)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 123 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 43 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ४३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-xliii"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 44 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ४४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-xliv"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 308 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३०८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccviii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 225 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२५ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxv"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 228 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxviii"
+    }
+   ]
+  },
+  {
+   "id": "ashvins",
+   "en": "Ashvins",
+   "hi": "अश्विनीकुमार",
+   "aka": {
+    "en": "Ashvin, Ashvinau",
+    "hi": "अश्विन, अश्विनौ"
+   },
+   "epic": "mahabharata",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Twin gods, famed for their beauty.",
+    "hi": "जुड़वाँ देवता, जो अपने सौन्दर्य के लिए प्रसिद्ध हैं।"
+   },
+   "role": {
+    "en": "Fathers of the twins Nakula and Sahadeva, born to Madri. The Mahabharata calls the twins portions of the Ashvins.",
+    "hi": "माद्री से जन्मे जुड़वाँ नकुल और सहदेव के पिता। महाभारत इन जुड़वाँ भाइयों को अश्विनीकुमारों का अंश कहता है।"
+   },
+   "story": {
+    "en": "At Pandu's request, Kunti gave Madri the use of her mantra for one call. Madri thought of the twin Ashvins, and from them she bore twin sons, Nakula and Sahadeva. A voice declared that the boys would surpass even the Ashvins in energy and beauty. Kunti refused to share the mantra again, fearing Madri would have more sons than she had.",
+    "hi": "पाण्डु के कहने पर कुन्ती ने माद्री को एक बार के लिए अपना मन्त्र दिया। माद्री ने जुड़वाँ अश्विनीकुमारों का ध्यान किया, और उनसे जुड़वाँ पुत्र नकुल और सहदेव जन्मे। एक वाणी ने कहा कि ये बालक तेज और सौन्दर्य में अश्विनीकुमारों से भी बढ़कर होंगे। कुन्ती ने फिर मन्त्र देने से मना कर दिया, इस डर से कि माद्री के पुत्र उनसे अधिक हो जाएँगे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiv"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+    }
+   ]
+  },
+  {
+   "id": "surya",
+   "en": "Surya",
+   "hi": "सूर्य",
+   "aka": {
+    "en": "Vivasvan, Arka, Tapana",
+    "hi": "विवस्वान, अर्क, तपन"
+   },
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "The Sun god. Yudhishthira praised him with a hymn of one hundred and eight names.",
+    "hi": "सूर्यदेव। युधिष्ठिर ने एक सौ आठ नामों वाले स्तोत्र से उनकी स्तुति की।"
+   },
+   "role": {
+    "en": "Father of Karna, born to Kunti before her marriage. He gave Yudhishthira a copper vessel that kept the exiles fed, and in the Bhagavata gave Satrajit the Syamantaka jewel.",
+    "hi": "कर्ण के पिता, जिनका जन्म विवाह से पहले कुन्ती से हुआ। उन्होंने युधिष्ठिर को ताँबे का पात्र दिया जिससे वनवास में सबका भोजन चलता रहा, और भागवत के अनुसार सत्राजित को स्यमन्तक मणि दी।"
+   },
+   "story": {
+    "en": "When the young Kunti tried Durvasa's mantra out of curiosity, Surya appeared before her. She begged to be excused, but he said a call to a god could not be in vain, and Karna was born wearing armour and earrings. Years later Surya came to Karna in a dream and warned him that Indra would ask for these. Karna said he would never refuse a Brahmin, so Surya told him at least to ask Indra for his unfailing dart in exchange.",
+    "hi": "जब किशोरी कुन्ती ने जिज्ञासा से दुर्वासा का मन्त्र आज़माया, तो सूर्य उनके सामने प्रकट हुए। कुन्ती ने क्षमा माँगी, पर सूर्य ने कहा कि देवता का आवाहन व्यर्थ नहीं जा सकता, और कवच-कुण्डल के साथ कर्ण का जन्म हुआ। वर्षों बाद सूर्य ने स्वप्न में कर्ण को चेताया कि इन्द्र ये माँगने आएँगे। कर्ण ने कहा कि वह ब्राह्मण को कभी मना नहीं करेगा, तो सूर्य ने कहा कि कम से कम बदले में इन्द्र की अचूक शक्ति माँग लेना।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-iii"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 300 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३०० (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-ccc"
+    },
+    {
+     "en": "Bhagavata Purana 10.56 (Sanskrit, Wikisource)",
+     "hi": "श्रीमद्भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+     "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+    }
+   ]
+  },
+  {
+   "id": "agni",
+   "en": "Agni",
+   "hi": "अग्नि",
+   "aka": {
+    "en": "Pavaka, Hutashana, Havyavahana",
+    "hi": "पावक, हुताशन, हव्यवाहन"
+   },
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "The god of fire, who carries the offerings of sacrifice to the gods.",
+    "hi": "अग्नि के देवता, जो यज्ञ की आहुतियाँ देवताओं तक पहुँचाते हैं।"
+   },
+   "role": {
+    "en": "He burned the Khandava forest with the help of Krishna and Arjuna. For that task he had Varuna give Arjuna the Gandiva bow and chariot, and himself gave Krishna his discus.",
+    "hi": "उन्होंने कृष्ण और अर्जुन की सहायता से खाण्डव वन जलाया। इस काम के लिए उन्होंने वरुण से अर्जुन को गाण्डीव धनुष और रथ दिलवाया, और स्वयं कृष्ण को चक्र दिया।"
+   },
+   "story": {
+    "en": "King Shvetaki poured clarified butter into the sacred fire without a break for twelve years, and Agni grew pale and sick from surfeit. Brahma told him to cure himself by consuming the Khandava forest, but Indra guarded it for his friend the naga Takshaka and put out the flames with rain. Agni came to Krishna and Arjuna by the Yamuna as a tall Brahmin and asked them for food. Armed with the weapons he obtained for them, they held off Indra while he burned the forest.",
+    "hi": "राजा श्वेतकि ने बारह वर्ष तक बिना रुके यज्ञ की अग्नि में घी डाला, और अधिक खाने से अग्नि पीले और रोगी हो गए। ब्रह्मा ने उन्हें खाण्डव वन खाकर स्वस्थ होने को कहा, पर इन्द्र अपने मित्र तक्षक नाग के लिए उस वन की रक्षा करते थे और वर्षा से आग बुझा देते थे। तब अग्नि लम्बे ब्राह्मण के रूप में यमुना तट पर कृष्ण और अर्जुन के पास आए और भोजन माँगा। अग्नि के दिलाए अस्त्रों से सज्जित होकर दोनों ने इन्द्र को रोके रखा और अग्नि ने वन जला दिया।"
+   },
+   "note": {
+    "en": "The Mausala Parva says Krishna's discus, given by Agni, rose into the sky and vanished among the omens before the Yadavas' end.",
+    "hi": "मौसल पर्व कहता है कि यादवों के अन्त से पहले के अपशकुनों में अग्नि का दिया कृष्ण का चक्र आकाश में उठकर चला गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 224 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२४ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxiv"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 225 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२५ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxv"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 226 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२६ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvi"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 227 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२७ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 228 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२८ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxviii"
+    },
+    {
+     "en": "Mahabharata, Mausala Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, मौसल पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "shura",
+   "b": "vasudeva",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 111 (Ganguli)",
+    "hi": "आदि पर्व १११ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+   }
+  },
+  {
+   "a": "shura",
+   "b": "kunti",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 111 (Ganguli)",
+    "hi": "आदि पर्व १११ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "kunti",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 111 (Ganguli)",
+    "hi": "आदि पर्व १११ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "devaki",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.1",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय १",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_१"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "rohini",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.2",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय २",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_२"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "krishna",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.3",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ३",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+   }
+  },
+  {
+   "a": "devaki",
+   "b": "krishna",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.3",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ३",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "balarama",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 9.24",
+    "hi": "भागवत पुराण, स्कन्ध ९, अध्याय २४",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+   }
+  },
+  {
+   "a": "rohini",
+   "b": "balarama",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.2",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय २",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_२"
+   }
+  },
+  {
+   "a": "devaki",
+   "b": "balarama",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.2",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय २",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_२"
+   }
+  },
+  {
+   "a": "vasudeva",
+   "b": "subhadra",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 221 (Ganguli)",
+    "hi": "आदि पर्व २२१ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxi"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "balarama",
+   "t": "sibling",
+   "src": {
+    "en": "Bhagavata Purana 9.24",
+    "hi": "भागवत पुराण, स्कन्ध ९, अध्याय २४",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_९/अध्यायः_२४"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "subhadra",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 221 (Ganguli)",
+    "hi": "आदि पर्व २२१ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxi"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "subhadra",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 221 (Ganguli)",
+    "hi": "आदि पर्व २२१ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxi"
+   }
+  },
+  {
+   "a": "nanda",
+   "b": "yashoda",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.9",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ९",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_९"
+   }
+  },
+  {
+   "a": "nanda",
+   "b": "krishna",
+   "t": "adopted",
+   "src": {
+    "en": "Bhagavata Purana 10.5",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_५"
+   }
+  },
+  {
+   "a": "yashoda",
+   "b": "krishna",
+   "t": "adopted",
+   "src": {
+    "en": "Bhagavata Purana 10.3",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ३",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३"
+   }
+  },
+  {
+   "a": "nanda",
+   "b": "balarama",
+   "t": "adopted",
+   "src": {
+    "en": "Bhagavata Purana 10.5",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_५"
+   }
+  },
+  {
+   "a": "ugrasena",
+   "b": "kamsa",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 67 (Ganguli)",
+    "hi": "आदि पर्व ६७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "rukmini",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.54",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५४",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५४"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "satyabhama",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.56",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "jambavati",
+   "t": "spouse",
+   "src": {
+    "en": "Bhagavata Purana 10.56",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+   }
+  },
+  {
+   "a": "rukmi",
+   "b": "rukmini",
+   "t": "sibling",
+   "src": {
+    "en": "Bhagavata Purana 10.52",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५२",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५२"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "pradyumna",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.55",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५५"
+   }
+  },
+  {
+   "a": "rukmini",
+   "b": "pradyumna",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.55",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५५"
+   }
+  },
+  {
+   "a": "pradyumna",
+   "b": "aniruddha",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.61",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ६१",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६१"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "samba",
+   "t": "parent",
+   "src": {
+    "en": "Anushasana Parva 14 (Ganguli)",
+    "hi": "अनुशासन पर्व १४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-13-anusasana-parva/section-xiv"
+   }
+  },
+  {
+   "a": "jambavati",
+   "b": "samba",
+   "t": "parent",
+   "src": {
+    "en": "Anushasana Parva 14 (Ganguli)",
+    "hi": "अनुशासन पर्व १४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-13-anusasana-parva/section-xiv"
+   }
+  },
+  {
+   "a": "jambavan",
+   "b": "jambavati",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.56",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+   }
+  },
+  {
+   "a": "satrajit",
+   "b": "satyabhama",
+   "t": "parent",
+   "src": {
+    "en": "Bhagavata Purana 10.56",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Adi Parva 67 (Ganguli)",
+    "hi": "आदि पर्व ६७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "shesha",
+   "t": "avatar",
+   "src": {
+    "en": "Adi Parva 67 (Ganguli)",
+    "hi": "आदि पर्व ६७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+   }
+  },
+  {
+   "a": "rukmini",
+   "b": "lakshmi",
+   "t": "avatar",
+   "src": {
+    "en": "Adi Parva 67 (Ganguli)",
+    "hi": "आदि पर्व ६७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-lxvii"
+   }
+  },
+  {
+   "a": "vidura",
+   "b": "dharma",
+   "t": "avatar",
+   "src": {
+    "en": "Adi Parva 108 (Ganguli)",
+    "hi": "आदि पर्व १०८ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cviii"
+   }
+  },
+  {
+   "a": "dharma",
+   "b": "yudhishthira",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 123 (Ganguli)",
+    "hi": "आदि पर्व १२३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+   }
+  },
+  {
+   "a": "vayu",
+   "b": "bhima",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 123 (Ganguli)",
+    "hi": "आदि पर्व १२३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+   }
+  },
+  {
+   "a": "indra",
+   "b": "arjuna",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 123 (Ganguli)",
+    "hi": "आदि पर्व १२३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiii"
+   }
+  },
+  {
+   "a": "ashvins",
+   "b": "nakula",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 124 (Ganguli)",
+    "hi": "आदि पर्व १२४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiv"
+   }
+  },
+  {
+   "a": "ashvins",
+   "b": "sahadeva",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 124 (Ganguli)",
+    "hi": "आदि पर्व १२४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxxiv"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "karna",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 111 (Ganguli)",
+    "hi": "आदि पर्व १११ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cxi"
+   }
+  },
+  {
+   "a": "vayu",
+   "b": "hanuman",
+   "t": "parent",
+   "src": {
+    "en": "Vana Parva 146 (Ganguli)",
+    "hi": "वन पर्व १४६ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cxlvi"
+   }
+  },
+  {
+   "a": "hanuman",
+   "b": "bhima",
+   "t": "sibling",
+   "src": {
+    "en": "Vana Parva 146 (Ganguli)",
+    "hi": "वन पर्व १४६ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cxlvi"
+   }
+  },
+  {
+   "a": "dharma",
+   "b": "yudhishthira",
+   "t": "boon",
+   "src": {
+    "en": "Vana Parva 312 (Ganguli)",
+    "hi": "वन पर्व ३१२ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccxii"
+   }
+  },
+  {
+   "a": "dharma",
+   "b": "draupadi",
+   "t": "helped",
+   "src": {
+    "en": "Sabha Parva 67 (Ganguli)",
+    "hi": "सभा पर्व ६७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-lxvii"
+   }
+  },
+  {
+   "a": "mandavya",
+   "b": "dharma",
+   "t": "cursed",
+   "src": {
+    "en": "Adi Parva 108 (Ganguli)",
+    "hi": "आदि पर्व १०८ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-cviii"
+   }
+  },
+  {
+   "a": "indra",
+   "b": "karna",
+   "t": "boon",
+   "src": {
+    "en": "Vana Parva 308 (Ganguli)",
+    "hi": "वन पर्व ३०८ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-cccviii"
+   }
+  },
+  {
+   "a": "indra",
+   "b": "arjuna",
+   "t": "boon",
+   "src": {
+    "en": "Vana Parva 44 (Ganguli)",
+    "hi": "वन पर्व ४४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-xliv"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "yudhishthira",
+   "t": "boon",
+   "src": {
+    "en": "Vana Parva 3 (Ganguli)",
+    "hi": "वन पर्व ३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-iii"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "karna",
+   "t": "helped",
+   "src": {
+    "en": "Vana Parva 300 (Ganguli)",
+    "hi": "वन पर्व ३०० (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-3-vana-parva/section-ccc"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "satrajit",
+   "t": "boon",
+   "src": {
+    "en": "Bhagavata Purana 10.56",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५६"
+   }
+  },
+  {
+   "a": "agni",
+   "b": "arjuna",
+   "t": "boon",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "agni",
+   "b": "krishna",
+   "t": "boon",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "arjuna",
+   "t": "boon",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "krishna",
+   "t": "boon",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "agni",
+   "t": "helped",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "agni",
+   "t": "helped",
+   "src": {
+    "en": "Adi Parva 227 (Ganguli)",
+    "hi": "आदि पर्व २२७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-1-adi-parva/section-ccxxvii"
+   }
+  },
+  {
+   "a": "gandhari",
+   "b": "krishna",
+   "t": "cursed",
+   "src": {
+    "en": "Stri Parva 25 (Ganguli)",
+    "hi": "स्त्री पर्व २५ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-11-stri-parva/section-25"
+   }
+  },
+  {
+   "a": "narada",
+   "b": "samba",
+   "t": "cursed",
+   "src": {
+    "en": "Mausala Parva 1 (Ganguli)",
+    "hi": "मौसल पर्व १ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+   }
+  },
+  {
+   "a": "vishvamitra",
+   "b": "samba",
+   "t": "cursed",
+   "src": {
+    "en": "Mausala Parva 1 (Ganguli)",
+    "hi": "मौसल पर्व १ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+   }
+  },
+  {
+   "a": "kanva",
+   "b": "samba",
+   "t": "cursed",
+   "src": {
+    "en": "Mausala Parva 1 (Ganguli)",
+    "hi": "मौसल पर्व १ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-1"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "ugrasena",
+   "t": "helped",
+   "src": {
+    "en": "Bhagavata Purana 10.45",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+   }
+  },
+  {
+   "a": "pradyumna",
+   "b": "satyaki",
+   "t": "helped",
+   "src": {
+    "en": "Mausala Parva 3 (Ganguli)",
+    "hi": "मौसल पर्व ३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+   }
+  },
+  {
+   "a": "kritavarma",
+   "b": "ashvatthama",
+   "t": "helped",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-10-sauptika-parva/section-8"
+   }
+  },
+  {
+   "a": "sandipani",
+   "b": "krishna",
+   "t": "guru",
+   "src": {
+    "en": "Bhagavata Purana 10.45",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+   }
+  },
+  {
+   "a": "sandipani",
+   "b": "balarama",
+   "t": "guru",
+   "src": {
+    "en": "Bhagavata Purana 10.45",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ४५",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४५"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "bhima",
+   "t": "guru",
+   "src": {
+    "en": "Shalya Parva 34 (Ganguli)",
+    "hi": "शल्य पर्व ३४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-9-shalya-parva/section-34"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "duryodhana",
+   "t": "guru",
+   "src": {
+    "en": "Shalya Parva 34 (Ganguli)",
+    "hi": "शल्य पर्व ३४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-9-shalya-parva/section-34"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "satyaki",
+   "t": "guru",
+   "src": {
+    "en": "Drona Parva 142 (Ganguli)",
+    "hi": "द्रोण पर्व १४२ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-7-drona-parva/section-cxlii"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "arjuna",
+   "t": "guru",
+   "src": {
+    "en": "Bhishma Parva 25 (Ganguli)",
+    "hi": "भीष्म पर्व २५ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-6-bhishma-parva/section-xxv-bhagavad-gita-chapter-i"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "arjuna",
+   "t": "charioteer",
+   "src": {
+    "en": "Udyoga Parva 7 (Ganguli)",
+    "hi": "उद्योग पर्व ७ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-vii"
+   }
+  },
+  {
+   "a": "daruka",
+   "b": "krishna",
+   "t": "charioteer",
+   "src": {
+    "en": "Bhagavata Purana 10.53",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५३",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५३"
+   }
+  },
+  {
+   "a": "uddhava",
+   "b": "krishna",
+   "t": "devotee",
+   "src": {
+    "en": "Bhagavata Purana 10.46",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ४६",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४६"
+   }
+  },
+  {
+   "a": "akrura",
+   "b": "krishna",
+   "t": "devotee",
+   "src": {
+    "en": "Bhagavata Purana 10.39",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ३९",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_३९"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "kamsa",
+   "t": "killed",
+   "src": {
+    "en": "Bhagavata Purana 10.44",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ४४",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/पूर्वार्धः/अध्यायः_४४"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "shishupala",
+   "t": "killed",
+   "src": {
+    "en": "Sabha Parva 44 (Ganguli)",
+    "hi": "सभा पर्व ४४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-xliv"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "rukmi",
+   "t": "killed",
+   "src": {
+    "en": "Bhagavata Purana 10.61",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ६१",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_६१"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "bhurishravas",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 142 (Ganguli)",
+    "hi": "द्रोण पर्व १४२ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-7-drona-parva/section-cxlii"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "kritavarma",
+   "t": "killed",
+   "src": {
+    "en": "Mausala Parva 3 (Ganguli)",
+    "hi": "मौसल पर्व ३ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-3"
+   }
+  },
+  {
+   "a": "jara",
+   "b": "krishna",
+   "t": "killed",
+   "src": {
+    "en": "Mausala Parva 4 (Ganguli)",
+    "hi": "मौसल पर्व ४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-16-mausala-parva/section-4"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "rukmi",
+   "t": "enemy",
+   "src": {
+    "en": "Bhagavata Purana 10.54",
+    "hi": "भागवत पुराण, स्कन्ध १०, अध्याय ५४",
+    "url": "https://sa.wikisource.org/wiki/श्रीमद्भागवतपुराणम्/स्कन्धः_१०/उत्तरार्धः/अध्यायः_५४"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "jarasandha",
+   "t": "enemy",
+   "src": {
+    "en": "Sabha Parva 14 (Ganguli)",
+    "hi": "सभा पर्व १४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-xiv"
+   }
+  },
+  {
+   "a": "kamsa",
+   "b": "jarasandha",
+   "t": "ally",
+   "src": {
+    "en": "Sabha Parva 14 (Ganguli)",
+    "hi": "सभा पर्व १४ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-2-sabha-parva/section-xiv"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "bhishma",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 59 (Ganguli)",
+    "hi": "भीष्म पर्व ५९ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-6-bhishma-parva/section-lix"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-xix"
+   }
+  },
+  {
+   "a": "kritavarma",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://sacred-texts.com/book/the-mahabharata-book-5-udyoga-parva/section-xix"
+   }
+  }
+ ],
+ "unsourced": [
+  "Radha: left out; she is not named in the Mahabharata or the Bhagavata, and no later text was read for her.",
+  "Dharma as Yama: no passage read in this session equates the two, so Yama is not in his aka list.",
+  "Harivamsa (Dutt 1897) was not opened; Krishna's childhood is sourced from the Bhagavata Purana (Sanskrit) instead.",
+  "Uddhava's parents and Satyaki's father (Satyaka) were not confirmed in a text read, so they are left out.",
+  "Samba's birth after Shiva's boon: only the start of the episode (Anushasana 14) was read; the boon itself (Anushasana 15 onward) was not.",
+  "Vajra, Krishna's grandson who was made king at Indraprastha (Mausala 7), and Balarama's wife Revati (Adi 221) were not added as people.",
+  "Indra's boons to Krishna and Arjuna at the end of the Khandava burning: the section was not located, so no edge.",
+  "Krishna's embassy speeches in Udyoga Parva 83-130 and his talk with Karna (Udyoga 140) were not summarised beyond the Vishvarupa scene."
+ ]
+}

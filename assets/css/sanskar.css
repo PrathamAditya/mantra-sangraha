@@ -20,7 +20,7 @@
 
 /* a verse on a leaf: Sanskrit, roman, meaning, source */
 .sk-verse { position: relative; margin: var(--sp-4) 0; padding: var(--sp-4) var(--sp-10) var(--sp-3); background: var(--leaf); border: 1px solid var(--line); border-radius: var(--r-sm); text-align: center; }
-.sk-verse::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 12px; right: 12px; border-left: 3px double color-mix(in srgb, var(--rule) 55%, transparent); border-right: 3px double color-mix(in srgb, var(--rule) 55%, transparent); pointer-events: none; }
+.sk-verse::before { display: none; }
 .sk-verse .sa { font-size: var(--fs-xl); line-height: var(--lh-verse); margin: var(--sp-05) 0 var(--sp-1); }
 .sk-verse .rom { margin: 0 0 var(--sp-2); }
 .sk-verse > p:not(.sa):not(.rom):not(.cite) { margin: var(--sp-15) auto var(--sp-2); max-width: 62ch; font-size: var(--fs-md); }
@@ -51,7 +51,7 @@
 .sk-when b { color: var(--ink); font-weight: var(--fw-semi); }
 
 .sk-today { padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--line); background: color-mix(in srgb, var(--bg2) 60%, var(--card)); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: var(--fs-md); }
-.sk-tag { display: inline-block; margin-right: var(--sp-15); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+.sk-tag { display: inline-block; margin-right: var(--sp-15); font-size: var(--fs-sm); font-weight: var(--fw-semi); letter-spacing: 0; text-transform: none; color: var(--gold); }
 [data-lang="hi"] .sk-tag { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
 .sk-src-d { margin-top: var(--sp-15); border-top: 1px solid var(--line2); }
 .sk-src-d > summary { cursor: pointer; padding: var(--sp-15) 0 var(--sp-05); color: var(--accent); font-weight: var(--fw-semi); font-size: var(--fs-md); }
@@ -87,7 +87,7 @@
 .sk-who { margin: 0 0 var(--sp-3); font-size: var(--fs-base); }
 .sk-leaf { position: relative; background: var(--leaf); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-4) var(--sp-6) var(--sp-3); outline: 1px solid color-mix(in srgb, var(--rule) 50%, transparent); outline-offset: -7px; }
 .sk-leaf-h { padding: 0 0 var(--sp-2); border-bottom: 1px solid var(--line); }
-.sk-leaf-h h2 { margin: 0; font: var(--fw-semi) var(--fs-xs)/var(--lh-snug) var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--kumkum); }
+.sk-leaf-h h2 { margin: 0; font: var(--fw-semi) var(--fs-sm)/var(--lh-snug) var(--head); letter-spacing: 0; text-transform: none; color: var(--kumkum); }
 [data-lang="hi"] .sk-leaf-h h2 { font: var(--fw-normal) var(--fs-base)/var(--lh-normal) var(--display); letter-spacing: .02em; text-transform: none; }
 .sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
 .sk-grid > div { padding: var(--sp-3) var(--sp-4) var(--sp-2); border-left: 1px solid var(--line); min-width: 0; }

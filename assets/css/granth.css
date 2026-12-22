@@ -1,7 +1,7 @@
 /* granth: long texts (Sundarkand and others). Section headings inside a text and the list of sections above it.
    Markup (build.mjs reader): <nav class="gr-toc"> before <ol class="verses">; <li class="gr-sec"><h2> before the first verse of a section. */
 .gr-toc { margin: 0 0 var(--sp-5); padding: var(--sp-4) var(--sp-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
-.gr-toc h2 { margin: 0 0 var(--sp-2); font: var(--fw-semi) var(--fs-sm)/var(--lh-snug) var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.gr-toc h2 { margin: 0 0 var(--sp-2); font: var(--fw-semi) var(--fs-sm)/var(--lh-snug) var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .gr-toc ol { margin: 0; padding: 0 0 0 1.6em; columns: 2 16rem; column-gap: var(--sp-8); }
 .gr-toc li { break-inside: avoid; padding: var(--sp-05) 0; font-size: var(--fs-md); line-height: var(--lh-normal); }
 .gr-toc li::marker { color: var(--muted); font-size: .85em; }

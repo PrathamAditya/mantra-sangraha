@@ -1,0 +1,2963 @@
+{
+ "cluster": "devas-rishis",
+ "people": [
+  {
+   "id": "brahma",
+   "en": "Brahma",
+   "hi": "ब्रह्मा",
+   "aka": {
+    "en": "Grandsire, Pitamaha, Prajapati",
+    "hi": "पितामह, प्रजापति"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "The creator god, called the Grandsire. The Mahabharata says he rose on a lotus from the navel of Vishnu, who sleeps on the serpent Shesha.",
+    "hi": "सृष्टि के रचयिता देव, जिन्हें पितामह कहा जाता है। महाभारत के अनुसार वे शेषनाग पर सोए विष्णु की नाभि से निकले कमल पर प्रकट हुए।"
+   },
+   "role": {
+    "en": "He grants boons and sets events moving. His boon makes Ravana safe from gods and demons but not from men, so the gods ask Vishnu to be born as a man.",
+    "hi": "वे वरदान देते हैं और घटनाओं को आगे बढ़ाते हैं। उनके वर से रावण देवों और दानवों से तो सुरक्षित हुआ पर मनुष्य से नहीं, इसलिए देवताओं ने विष्णु से मनुष्य रूप में जन्म लेने की प्रार्थना की।"
+   },
+   "story": {
+    "en": "Valmiki saw a hunter shoot one of a pair of curlews and, in grief, spoke a curse that came out as a measured verse. Brahma then came to his hermitage. He told Valmiki that the verse had come by his grace and asked him to tell the whole life of Rama, as Narada had told it to him.",
+    "hi": "वाल्मीकि ने एक बहेलिए को क्रौंच पक्षियों के जोड़े में से एक को मारते देखा और शोक में जो शाप दिया, वह छन्दबद्ध श्लोक बन गया। तब ब्रह्मा उनके आश्रम आए। उन्होंने कहा कि यह श्लोक उनकी कृपा से निकला है और वाल्मीकि से राम का पूरा चरित्र कहने को कहा, जैसा नारद ने उन्हें सुनाया था।"
+   },
+   "note": {
+    "en": "Adi Parva 66 names six mind-born sons of Brahma: Marichi, Atri, Angiras, Pulastya, Pulaha and Kratu. Daksha came from his right toe, Dharma from his right breast and Bhrigu from his breast.",
+    "hi": "आदि पर्व ६६ में ब्रह्मा के छह मानस पुत्र बताए गए हैं: मरीचि, अत्रि, अंगिरा, पुलस्त्य, पुलह और क्रतु। दक्ष उनके दाहिने अँगूठे से, धर्म दाहिने स्तन से और भृगु वक्ष से उत्पन्न हुए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 202 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २०२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03202.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 2 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry004.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry016.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    }
+   ]
+  },
+  {
+   "id": "vishnu",
+   "en": "Vishnu",
+   "hi": "विष्णु",
+   "aka": {
+    "en": "Narayana, Hari",
+    "hi": "नारायण, हरि"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "The preserver god, also called Narayana and Hari. The Mahabharata lists him as the youngest of the twelve Adityas, the sons of Aditi and Kashyapa.",
+    "hi": "पालनकर्ता देव, जिन्हें नारायण और हरि भी कहते हैं। महाभारत उन्हें अदिति और कश्यप के बारह आदित्यों में सबसे छोटा बताता है।"
+   },
+   "role": {
+    "en": "He takes birth on earth in many forms. Narayana himself lists them to Narada: boar, man-lion, dwarf, Rama of Bhrigu's line, Rama son of Dasharatha, and Krishna.",
+    "hi": "वे अनेक रूपों में पृथ्वी पर जन्म लेते हैं। नारायण स्वयं नारद को ये रूप बताते हैं: वराह, नृसिंह, वामन, भृगुवंशी राम, दशरथपुत्र राम और कृष्ण।"
+   },
+   "story": {
+    "en": "When the gods and asuras churned the ocean with Mount Mandara, the mountain sank into the depths. Vishnu took the form of a tortoise and held it on his back. When the amrita rose and the two sides fought over it, he used his power of illusion, in the form of an enchanting woman, and took the amrita away for the gods.",
+    "hi": "जब देवों और असुरों ने मन्दर पर्वत से समुद्र मथा, तो पर्वत नीचे धँसने लगा। विष्णु ने कच्छप रूप लेकर उसे अपनी पीठ पर थामा। अमृत निकलने पर दोनों पक्ष उसके लिए लड़ने लगे, तब उन्होंने मोहिनी रूप की माया से अमृत देवताओं के लिए ले लिया।"
+   },
+   "note": {
+    "en": "As the dwarf Vamana he was born to Aditi and Kashyapa (Valmiki Bala Kanda 29; Shanti Parva 340), which is why the graph shows them as his parents.",
+    "hi": "वामन रूप में उनका जन्म अदिति और कश्यप से हुआ (वाल्मीकि बालकाण्ड २९; शान्ति पर्व ३४०), इसीलिए यहाँ उन्हें उनके माता पिता के रूप में दिखाया गया है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 45 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry045.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 45 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_४५"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 18 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01019.htm"
+    }
+   ]
+  },
+  {
+   "id": "shiva",
+   "en": "Shiva",
+   "hi": "शिव",
+   "aka": {
+    "en": "Mahadeva, Rudra, Shankara, Nilakantha",
+    "hi": "महादेव, रुद्र, शंकर, नीलकण्ठ"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "The great god Mahadeva, also called Rudra and Shankara. His wife is Uma, daughter of the mountain king Himavat.",
+    "hi": "महान देव महादेव, जिन्हें रुद्र और शंकर भी कहते हैं। उनकी पत्नी उमा हैं, जो पर्वतराज हिमवान की पुत्री हैं।"
+   },
+   "role": {
+    "en": "He drinks the poison raised by the churning of the ocean, holds the falling Ganga in his hair, and gives weapons and boons, among others to Arjuna, Vishvamitra and Ravana.",
+    "hi": "वे समुद्र मन्थन से निकला विष पीते हैं, उतरती गंगा को अपनी जटाओं में थामते हैं, और अर्जुन, विश्वामित्र और रावण सहित अनेक को अस्त्र और वरदान देते हैं।"
+   },
+   "story": {
+    "en": "To test Arjuna in the Himalaya, Shiva came as a Kirata hunter with Uma beside him. Both shot at the same boar, the demon Muka, and then fought over it, and Arjuna could not overcome the hunter. Pleased with his courage, Shiva showed his true form and gave him the Pashupata weapon.",
+    "hi": "हिमालय में अर्जुन की परीक्षा लेने शिव किरात शिकारी के वेश में उमा के साथ आए। दोनों ने एक ही वराह, मूक दानव, पर बाण चलाया और फिर उसके लिए लड़े, पर अर्जुन शिकारी को हरा न सके। उनके साहस से प्रसन्न होकर शिव ने अपना वास्तविक रूप दिखाया और उन्हें पाशुपत अस्त्र दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 39 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03039.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 40 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ४० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03040.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry044.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 45 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_४५"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 18 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01019.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 16 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/उत्तरकाण्डम्/सर्गः_१६"
+    }
+   ]
+  },
+  {
+   "id": "parvati",
+   "en": "Parvati",
+   "hi": "पार्वती",
+   "aka": {
+    "en": "Uma",
+    "hi": "उमा"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "Uma, younger daughter of the mountain king Himavat and Mena, and sister of Ganga. After long austerities she was given in marriage to Rudra.",
+    "hi": "उमा, पर्वतराज हिमवान और मेना की छोटी पुत्री और गंगा की बहन। लम्बी तपस्या के बाद उनका विवाह रुद्र से हुआ।"
+   },
+   "role": {
+    "en": "Shiva's wife and companion. In the Mahabharata she goes with him as a Kirata woman when he tests Arjuna, and her grief moves him to act against Daksha's sacrifice.",
+    "hi": "शिव की पत्नी और संगिनी। महाभारत में अर्जुन की परीक्षा के समय वे किरात स्त्री बनकर उनके साथ जाती हैं, और उनके दुःख से शिव दक्ष के यज्ञ के विरुद्ध कदम उठाते हैं।"
+   },
+   "story": {
+    "en": "When the gods stopped Shiva and Uma from having a child, she cursed them in anger: their own wives would bear no children. She also cursed the Earth, which had received Shiva's energy, to have many husbands and no joy of a son. That energy, carried by Agni and Ganga, later became Kartikeya.",
+    "hi": "जब देवताओं ने शिव और उमा को सन्तान से रोका, तो उमा ने क्रोध में शाप दिया कि उनकी अपनी पत्नियों को सन्तान नहीं होगी। उन्होंने शिव का तेज ग्रहण करने वाली पृथ्वी को भी शाप दिया कि उसके अनेक पति होंगे पर पुत्र का सुख नहीं मिलेगा। वही तेज बाद में अग्नि और गंगा के द्वारा कार्तिकेय बना।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 36 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३६"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 39 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ३९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03039.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 284 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड २८४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12b111.htm"
+    }
+   ]
+  },
+  {
+   "id": "lakshmi",
+   "en": "Lakshmi",
+   "hi": "लक्ष्मी",
+   "aka": {
+    "en": "Sri",
+    "hi": "श्री"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "Goddess of fortune and beauty, also called Sri. The Mahabharata calls her the sister of Dhatri and Vidhatri and says she dwells among lotuses.",
+    "hi": "सौभाग्य और सौन्दर्य की देवी, जिन्हें श्री भी कहते हैं। महाभारत उन्हें धाता और विधाता की बहन बताता है और कहता है कि वे कमलों में निवास करती हैं।"
+   },
+   "role": {
+    "en": "Wife of Vishnu. A portion of her is born on earth as Rukmini, Krishna's queen, and in the Ramayana Brahma tells Rama that Sita is Lakshmi.",
+    "hi": "विष्णु की पत्नी। उनका एक अंश पृथ्वी पर कृष्ण की रानी रुक्मिणी के रूप में जन्मा, और रामायण में ब्रह्मा राम से कहते हैं कि सीता ही लक्ष्मी हैं।"
+   },
+   "story": {
+    "en": "When the gods and asuras churned the ocean, Lakshmi rose from it dressed in white. With her came the moon, the white horse and the Kaustubha gem. Griffith's Ramayana tells the same rising, with Lakshmi holding a lotus and going to Vishnu.",
+    "hi": "जब देवों और असुरों ने समुद्र मथा, तो लक्ष्मी श्वेत वस्त्र पहने प्रकट हुईं। उनके साथ चन्द्रमा, श्वेत अश्व और कौस्तुभ मणि निकले। ग्रिफ़िथ की रामायण में भी यही प्रसंग है, जहाँ लक्ष्मी हाथ में कमल लिए विष्णु के पास जाती हैं।"
+   },
+   "note": {
+    "en": "The Sanskrit Bala Kanda 45 on Wikisource does not include Lakshmi's rising; Griffith's translation does. The Vishnu Purana (Book I, Chapter 8) makes her the daughter of Bhrigu and Khyati.",
+    "hi": "विकिस्रोत पर संस्कृत बालकाण्ड ४५ में लक्ष्मी के प्रकट होने का प्रसंग नहीं है, ग्रिफ़िथ के अनुवाद में है। विष्णु पुराण (प्रथम अंश, अध्याय ८) उन्हें भृगु और ख्याति की पुत्री बताता है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 18 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01019.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 45 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry045.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 45 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_४५"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry490.htm"
+    },
+    {
+     "en": "Vishnu Purana, Book I, Chapter 8 (Wilson 1840; the epics do not name her parents)",
+     "hi": "विष्णु पुराण, प्रथम अंश, अध्याय ८ (विल्सन, १८४०; महाकाव्य उनके माता पिता का नाम नहीं देते)",
+     "url": "https://sacred-texts.com/hin/vp/vp042.htm"
+    }
+   ]
+  },
+  {
+   "id": "kartikeya",
+   "en": "Kartikeya",
+   "hi": "कार्तिकेय",
+   "aka": {
+    "en": "Skanda, Kumara, Mahasena, Guha",
+    "hi": "स्कन्द, कुमार, महासेन, गुह"
+   },
+   "epic": "both",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "The six-faced commander of the gods' army. He was born from Shiva's energy, which Agni carried and Ganga held, and was nursed by the six Krittikas, hence the name Kartikeya.",
+    "hi": "छह मुख वाले देवसेना के सेनापति। उनका जन्म शिव के तेज से हुआ, जिसे अग्नि ने उठाया और गंगा ने धारण किया, और छह कृत्तिकाओं ने उन्हें दूध पिलाया, इसलिए वे कार्तिकेय कहलाए।"
+   },
+   "role": {
+    "en": "The gods make him their general against the asuras. Vishvamitra tells his birth to young Rama, and in the Mahabharata Markandeya and Vaishampayana tell it again.",
+    "hi": "देवता उन्हें असुरों के विरुद्ध अपना सेनापति बनाते हैं। विश्वामित्र बालक राम को उनके जन्म की कथा सुनाते हैं, और महाभारत में मार्कण्डेय और वैशम्पायन इसे फिर कहते हैं।"
+   },
+   "story": {
+    "en": "The gods asked Brahma for a general, and he said Agni would beget one in Ganga. Agni placed Shiva's energy in Ganga, who could not bear it and left it on the side of the Himalaya, which turned to gold. The six Krittikas nursed the child, and he grew six faces to drink from all of them. He defeated the daitya armies and was made general of the gods.",
+    "hi": "देवताओं ने ब्रह्मा से सेनापति माँगा, तो उन्होंने कहा कि अग्नि गंगा में उसे उत्पन्न करेंगे। अग्नि ने शिव का तेज गंगा में रखा, पर गंगा उसे सह न सकीं और उसे हिमालय की तलहटी में छोड़ दिया, जहाँ सब स्वर्णमय हो गया। छह कृत्तिकाओं ने शिशु को दूध पिलाया और वह सबका दूध पीने को छह मुख वाला हो गया। उसने दैत्य सेनाओं को हराया और देवताओं का सेनापति बना।"
+   },
+   "note": {
+    "en": "The Mahabharata gives several accounts. Adi Parva 66 calls him Agni's son. Vana Parva 224-228 says Svaha took the forms of the rishis' wives, and that he is called Rudra's son because Rudra entered Agni; his wife is Devasena. Shalya Parva 44 follows the Ramayana account.",
+    "hi": "महाभारत में कई वर्णन हैं। आदि पर्व ६६ उन्हें अग्नि का पुत्र कहता है। वन पर्व २२४ से २२८ में स्वाहा ऋषिपत्नियों का रूप लेती हैं, और रुद्र के अग्नि में प्रवेश के कारण उन्हें रुद्र का पुत्र कहा गया है; उनकी पत्नी देवसेना हैं। शल्य पर्व ४४ रामायण वाली कथा कहता है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 36 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३६"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 37 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३७ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३७"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 224 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २२४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03224.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 228 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २२८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03228.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 44 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ४४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m09/m09044.htm"
+    }
+   ]
+  },
+  {
+   "id": "ganesha",
+   "en": "Ganesha",
+   "hi": "गणेश",
+   "aka": {
+    "en": "Ganapati",
+    "hi": "गणपति"
+   },
+   "epic": "mahabharata",
+   "kind": "god",
+   "group": "deva",
+   "bg": {
+    "en": "The god who removes obstacles and leads the ganas. The Shiva Purana says Parvati made him from the dirt of her body and named him her son.",
+    "hi": "विघ्न दूर करने वाले और गणों के नायक देव। शिव पुराण के अनुसार पार्वती ने उन्हें अपने शरीर के मैल से बनाया और अपना पुत्र कहा।"
+   },
+   "role": {
+    "en": "In Ganguli's text of the Mahabharata he is the scribe who writes down the poem as Vyasa recites it.",
+    "hi": "गांगुली के महाभारत पाठ में वे लेखक हैं, जो व्यास के बोलते जाने पर काव्य लिखते हैं।"
+   },
+   "story": {
+    "en": "Brahma told Vyasa to think of Ganesha as the writer of his poem. Ganesha agreed on one condition: his pen must not stop for a moment. Vyasa asked in turn that he write nothing he had not understood. Vyasa then wove closely knotted verses, and while Ganesha paused over them, Vyasa composed more.",
+    "hi": "ब्रह्मा ने व्यास से कहा कि अपने काव्य के लेखन के लिए गणेश का स्मरण करें। गणेश ने एक शर्त पर हामी भरी कि उनकी लेखनी एक क्षण भी न रुके। व्यास ने भी कहा कि जो वे न समझें, उसे न लिखें। फिर व्यास ने गूढ़ श्लोक रचे, और जब गणेश उन पर विचार करते रुके, तब व्यास ने और श्लोक रच लिए।"
+   },
+   "note": {
+    "en": "The scribe scene appears only in some manuscripts; the Critical Edition of the Mahabharata leaves it out of its text. Ganguli includes it in Adi Parva, Section 1. The Shiva Purana chapter also says that in another age his head was cut off after Shani looked at him and an elephant face was joined on, and that in this age Shiva cut off his head.",
+    "hi": "लेखक वाला प्रसंग केवल कुछ पाण्डुलिपियों में है; महाभारत का समीक्षित संस्करण इसे अपने पाठ में नहीं रखता। गांगुली इसे आदि पर्व, खण्ड १ में देते हैं। शिव पुराण का वही अध्याय यह भी कहता है कि एक अन्य कल्प में शनि की दृष्टि से उनका सिर कटा और हाथी का मुख जोड़ा गया, और इस कल्प में शिव ने उनका सिर काटा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 1 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01002.htm"
+    },
+    {
+     "en": "Shiva Purana, Rudra Samhita, Kumara Khanda, Chapter 13 (Sanskrit, Wikisource; the epics do not tell his birth in the passages read)",
+     "hi": "शिव पुराण, रुद्र संहिता, कुमार खण्ड, अध्याय १३ (संस्कृत, विकिस्रोत; पढ़े गए महाकाव्य अंशों में उनके जन्म की कथा नहीं है)",
+     "url": "https://sa.wikisource.org/wiki/शिवपुराणम्/संहिता_२_(रुद्रसंहिता)/खण्डः_४_(कुमारखण्डः)/अध्यायः_१३"
+    }
+   ]
+  },
+  {
+   "id": "varuna",
+   "en": "Varuna",
+   "hi": "वरुण",
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "God of the waters and guardian of the western quarter, who carries a noose. He is one of the twelve Adityas born of Aditi and Kashyapa.",
+    "hi": "जल के देवता और पश्चिम दिशा के रक्षक, जो पाश धारण करते हैं। वे अदिति और कश्यप के बारह आदित्यों में से एक हैं।"
+   },
+   "role": {
+    "en": "He gives weapons to heroes. At Agni's request he gives Arjuna the Gandiva bow, two endless quivers and the chariot with the ape banner, and later his noose weapons.",
+    "hi": "वे वीरों को अस्त्र देते हैं। अग्नि के कहने पर वे अर्जुन को गाण्डीव धनुष, दो अक्षय तूणीर और कपिध्वज रथ देते हैं, और बाद में अपने पाश अस्त्र भी।"
+   },
+   "story": {
+    "en": "Agni wished to burn the Khandava forest and needed Arjuna and Krishna to keep Indra's rain away. Agni called Varuna and asked for the bow, quivers and chariot that had come from Soma. Varuna gave them, and Arjuna took up Gandiva, first made by Brahma. Agni himself gave Krishna a discus.",
+    "hi": "अग्नि खाण्डव वन जलाना चाहते थे और इन्द्र की वर्षा रोकने के लिए उन्हें अर्जुन और कृष्ण की आवश्यकता थी। अग्नि ने वरुण को बुलाकर सोम से मिला धनुष, तूणीर और रथ माँगा। वरुण ने उन्हें दे दिया और अर्जुन ने ब्रह्मा द्वारा रचा गाण्डीव उठाया। अग्नि ने स्वयं कृष्ण को चक्र दिया।"
+   },
+   "note": {
+    "en": "The Mahabharata also calls the rishis Vasishtha (Adi Parva 99) and Agastya (Vana Parva 104) sons of Varuna.",
+    "hi": "महाभारत ऋषि वसिष्ठ (आदि पर्व ९९) और अगस्त्य (वन पर्व १०४) को भी वरुण का पुत्र कहता है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 227 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01228.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 41 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ४१ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03041.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry490.htm"
+    }
+   ]
+  },
+  {
+   "id": "kashyapa",
+   "en": "Kashyapa",
+   "hi": "कश्यप",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great rishi, son of Marichi and grandson of Brahma. He married thirteen daughters of Daksha, and the gods, asuras, birds and serpents descend from him.",
+    "hi": "महान ऋषि, मरीचि के पुत्र और ब्रह्मा के पौत्र। उन्होंने दक्ष की तेरह पुत्रियों से विवाह किया, और देव, असुर, पक्षी और नाग उन्हीं से उत्पन्न हुए।"
+   },
+   "role": {
+    "en": "Father of the Adityas by Aditi, the daityas by Diti, Garuda by Vinata and the nagas by Kadru. Parashurama later gave the whole earth to him.",
+    "hi": "अदिति से आदित्यों, दिति से दैत्यों, विनता से गरुड़ और कद्रू से नागों के पिता। बाद में परशुराम ने पूरी पृथ्वी उन्हें दान कर दी।"
+   },
+   "story": {
+    "en": "Kashyapa once offered his wives Kadru and Vinata a boon each. Kadru asked for a thousand serpent sons. Vinata asked for two sons stronger than all of Kadru's. He granted both, told them to guard the eggs with care, and went into the forest.",
+    "hi": "कश्यप ने एक बार अपनी पत्नियों कद्रू और विनता को एक एक वर देने को कहा। कद्रू ने हज़ार नाग पुत्र माँगे। विनता ने ऐसे दो पुत्र माँगे जो कद्रू के सब पुत्रों से अधिक बलवान हों। उन्होंने दोनों वर दिए, अण्डों की सावधानी से रक्षा करने को कहा और वन चले गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 117 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03117.htm"
+    }
+   ]
+  },
+  {
+   "id": "aditi",
+   "en": "Aditi",
+   "hi": "अदिति",
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Daughter of Daksha and wife of Kashyapa. She is the mother of the twelve Adityas, among them Indra, Varuna, Vivasvat the sun, and Vishnu.",
+    "hi": "दक्ष की पुत्री और कश्यप की पत्नी। वे बारह आदित्यों की माता हैं, जिनमें इन्द्र, वरुण, सूर्य विवस्वान और विष्णु हैं।"
+   },
+   "role": {
+    "en": "Mother of the gods. Her sons and the sons of her sister Diti are rivals for heaven and fight over the amrita after the churning of the ocean.",
+    "hi": "देवताओं की माता। उनके पुत्र और उनकी बहन दिति के पुत्र स्वर्ग के लिए प्रतिद्वन्द्वी हैं और समुद्र मन्थन के बाद अमृत के लिए लड़ते हैं।"
+   },
+   "story": {
+    "en": "Bali, son of Virochana, had taken the three worlds from Indra. Kashyapa and Aditi asked Vishnu to be born as their son and Indra's younger brother. Vishnu was born from Aditi as the dwarf Vamana. He asked Bali for three steps of land, crossed the worlds in three strides and gave them back to Indra.",
+    "hi": "विरोचन के पुत्र बलि ने इन्द्र से तीनों लोक छीन लिए थे। कश्यप और अदिति ने विष्णु से अपना पुत्र और इन्द्र का छोटा भाई बनकर जन्म लेने की प्रार्थना की। विष्णु अदिति से वामन रूप में जन्मे। उन्होंने बलि से तीन पग भूमि माँगी, तीन पगों में लोकों को नाप लिया और उन्हें इन्द्र को लौटा दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 29 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २९ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_२९"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 31 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३१ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry033.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 45 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry045.htm"
+    }
+   ]
+  },
+  {
+   "id": "diti",
+   "en": "Diti",
+   "hi": "दिति",
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Daughter of Daksha and wife of Kashyapa, mother of the daityas. Her son Hiranyakashipu heads the line of Prahlada, Virochana and Bali.",
+    "hi": "दक्ष की पुत्री और कश्यप की पत्नी, दैत्यों की माता। उनके पुत्र हिरण्यकशिपु से प्रह्लाद, विरोचन और बलि का वंश चला।"
+   },
+   "role": {
+    "en": "Mother of the gods' rivals. In the Ramayana her grief after the war over the amrita leads to the birth of the Maruts, the storm gods.",
+    "hi": "देवताओं के प्रतिद्वन्द्वियों की माता। रामायण में अमृत के युद्ध के बाद उनके शोक से मरुद्गणों का जन्म होता है।"
+   },
+   "story": {
+    "en": "After her sons were killed in the war over the amrita, Diti asked Kashyapa for a son who could kill Indra. He promised one if she stayed pure for a thousand years. Indra came and served her through those years. Before the end he cut the unborn child into seven parts, and at Diti's request these became the Maruts, who serve Indra.",
+    "hi": "अमृत के युद्ध में पुत्रों के मारे जाने के बाद दिति ने कश्यप से ऐसा पुत्र माँगा जो इन्द्र को मार सके। उन्होंने कहा कि यदि वह हज़ार वर्ष पवित्र रहे तो ऐसा पुत्र होगा। इन्द्र आकर उन वर्षों में उसकी सेवा करते रहे। अवधि पूरी होने से पहले उन्होंने गर्भ के सात भाग कर दिए, और दिति के कहने पर वे मरुद्गण बने, जो इन्द्र की सेवा करते हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 46 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry046.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 47 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४७ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry047.htm"
+    }
+   ]
+  },
+  {
+   "id": "daksha",
+   "en": "Daksha",
+   "hi": "दक्ष",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A Prajapati, a lord of creatures. Adi Parva 66 says he came from Brahma's right toe; Shanti Parva 284 calls him the son of Prachetas. He had fifty daughters.",
+    "hi": "एक प्रजापति। आदि पर्व ६६ के अनुसार वे ब्रह्मा के दाहिने अँगूठे से उत्पन्न हुए; शान्ति पर्व २८४ उन्हें प्रचेता का पुत्र कहता है। उनकी पचास पुत्रियाँ थीं।"
+   },
+   "role": {
+    "en": "Through his daughters he is grandfather of most beings: thirteen married Kashyapa, ten married Dharma, and twenty-seven, the nakshatras, married the Moon.",
+    "hi": "पुत्रियों के द्वारा वे अधिकांश प्राणियों के नाना हैं: तेरह का विवाह कश्यप से, दस का धर्म से और सत्ताईस नक्षत्रों का चन्द्रमा से हुआ।"
+   },
+   "story": {
+    "en": "Daksha held a great horse sacrifice on the Himalaya and gave no share to Shiva. The rishi Dadhichi warned him and left. Seeing Uma's grief, Shiva created Virabhadra from his mouth, who destroyed the sacrifice. Daksha then bowed to Shiva, praised him and received a boon. Valmiki says the bow Rama broke was the one Shiva held there.",
+    "hi": "दक्ष ने हिमालय पर बड़ा अश्वमेध यज्ञ किया और शिव को कोई भाग नहीं दिया। ऋषि दधीचि ने चेतावनी दी और चले गए। उमा का दुःख देखकर शिव ने अपने मुख से वीरभद्र को उत्पन्न किया, जिसने यज्ञ नष्ट कर दिया। तब दक्ष ने शिव को प्रणाम कर उनकी स्तुति की और वर पाया। वाल्मीकि कहते हैं कि राम ने जो धनुष तोड़ा, वह वही था जो शिव ने वहाँ धारण किया था।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 284 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड २८४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12b111.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 66 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    }
+   ]
+  },
+  {
+   "id": "narada",
+   "en": "Narada",
+   "hi": "नारद",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A celestial rishi who travels between the worlds, visiting gods and kings with news and advice.",
+    "hi": "देवर्षि, जो लोकों के बीच विचरते हैं और देवताओं तथा राजाओं के पास समाचार और परामर्श लेकर जाते हैं।"
+   },
+   "role": {
+    "en": "He tells Valmiki the story of Rama, the seed of the Ramayana. In the Mahabharata he advises Yudhishthira, tells how Karna was cursed, and stops Bhishma from using the Praswapa weapon on Parashurama.",
+    "hi": "वे वाल्मीकि को राम की कथा सुनाते हैं, जो रामायण का बीज है। महाभारत में वे युधिष्ठिर को परामर्श देते हैं, कर्ण को मिले शाप की कथा सुनाते हैं, और भीष्म को परशुराम पर प्रस्वाप अस्त्र चलाने से रोकते हैं।"
+   },
+   "story": {
+    "en": "Narada visited the Pandavas at Indraprastha after their marriage to Draupadi. He sent her away and told the brothers to make a rule among themselves so they would not fall out over her. He told them of Sunda and Upasunda, asura brothers who could be killed only by each other and who did kill each other over the apsara Tilottama.",
+    "hi": "द्रौपदी से विवाह के बाद नारद इन्द्रप्रस्थ में पाण्डवों के पास आए। उन्होंने द्रौपदी को भीतर भेजकर भाइयों से कहा कि आपस में ऐसा नियम बना लें जिससे उसके कारण फूट न पड़े। उन्होंने सुन्द और उपसुन्द की कथा सुनाई, दो असुर भाई जो केवल एक दूसरे के हाथ मर सकते थे और अप्सरा तिलोत्तमा के लिए एक दूसरे को मार बैठे।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 1 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry003.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 210 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २१० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01211.htm"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m02/m02005.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 2 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड २ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12a002.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m05/m05188.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+    }
+   ]
+  },
+  {
+   "id": "brihaspati",
+   "en": "Brihaspati",
+   "hi": "बृहस्पति",
+   "aka": {
+    "en": "Vrihaspati, Devaguru",
+    "hi": "वृहस्पति, देवगुरु"
+   },
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Priest and teacher of the gods, son of the rishi Angiras.",
+    "hi": "देवताओं के पुरोहित और गुरु, ऋषि अंगिरा के पुत्र।"
+   },
+   "role": {
+    "en": "He leads the gods' rites and pours the offerings when Kartikeya is made their general. Drona is born from a portion of him, and the Ramayana recalls him healing wounded gods with herbs.",
+    "hi": "वे देवताओं के यज्ञ कराते हैं और कार्तिकेय के सेनापति अभिषेक में आहुति देते हैं। द्रोण उनके अंश से जन्मे, और रामायण में उल्लेख है कि उन्होंने घायल देवताओं को औषधियों से स्वस्थ किया।"
+   },
+   "story": {
+    "en": "The asuras' priest Shukra could bring their dead back to life, and Brihaspati could not do the same for the gods. So the gods sent Brihaspati's eldest son Kacha to become Shukra's pupil and learn that art. After many trials Kacha learned it and returned, and the gods honoured him.",
+    "hi": "असुरों के पुरोहित शुक्र अपने मृतकों को जीवित कर सकते थे, पर बृहस्पति देवताओं के लिए ऐसा नहीं कर पाते थे। इसलिए देवताओं ने बृहस्पति के ज्येष्ठ पुत्र कच को शुक्र का शिष्य बनकर वह विद्या सीखने भेजा। अनेक कठिनाइयों के बाद कच विद्या सीखकर लौटे और देवताओं ने उनका सम्मान किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 45 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ४५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m09/m09045.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ५० (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry449.htm"
+    }
+   ]
+  },
+  {
+   "id": "shukra",
+   "en": "Shukra",
+   "hi": "शुक्र",
+   "aka": {
+    "en": "Shukracharya, Usanas, Kavya",
+    "hi": "शुक्राचार्य, उशना, काव्य"
+   },
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Priest of the asuras, also called Usanas and Kavya. Adi Parva 66 calls him Bhrigu's son and says he became a planet, guiding both daityas and gods.",
+    "hi": "असुरों के पुरोहित, जिन्हें उशना और काव्य भी कहते हैं। आदि पर्व ६६ उन्हें भृगु का पुत्र बताता है और कहता है कि वे ग्रह बने और दैत्यों तथा देवों दोनों के मार्गदर्शक हुए।"
+   },
+   "role": {
+    "en": "He knows Sanjivani, the art of bringing the dead back to life, which keeps the asuras strong. His daughter Devayani marries King Yayati, and his curse makes Yayati old.",
+    "hi": "वे संजीवनी विद्या जानते हैं, जिससे मृतक जीवित होते हैं और असुर बलवान बने रहते हैं। उनकी पुत्री देवयानी का विवाह राजा ययाति से होता है, और उनके शाप से ययाति वृद्ध हो जाते हैं।"
+   },
+   "story": {
+    "en": "Kacha, son of Brihaspati, served Shukra to learn Sanjivani. The asuras killed him three times; the last time they burned him and mixed his ashes into Shukra's wine. Kacha answered from inside Shukra's stomach. Shukra taught him the art, Kacha came out, and he then brought his teacher back to life. Shukra declared that a Brahmana who drinks wine falls from virtue.",
+    "hi": "बृहस्पति के पुत्र कच संजीवनी सीखने के लिए शुक्र की सेवा में रहे। असुरों ने उन्हें तीन बार मारा; अन्तिम बार जलाकर उनकी राख शुक्र की मदिरा में मिला दी। कच ने शुक्र के उदर के भीतर से उत्तर दिया। शुक्र ने उन्हें विद्या सिखाई, कच बाहर निकले और फिर अपने गुरु को जीवित किया। तब शुक्र ने घोषणा की कि मदिरा पीने वाला ब्राह्मण धर्म से गिर जाता है।"
+   },
+   "note": {
+    "en": "Adi Parva 66 calls him Bhrigu's son, while Adi Parva 83 calls him the son of Kavi.",
+    "hi": "आदि पर्व ६६ उन्हें भृगु का पुत्र कहता है, जबकि आदि पर्व ८३ उन्हें कवि का पुत्र कहता है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 83 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ८३ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01084.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 84 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ८४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01085.htm"
+    }
+   ]
+  },
+  {
+   "id": "bhrigu",
+   "en": "Bhrigu",
+   "hi": "भृगु",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great rishi born of Brahma. Adi Parva 66 says he came out of Brahma's breast; Adi Parva 5 says Brahma produced him from the fire at Varuna's sacrifice. His wife is Puloma.",
+    "hi": "ब्रह्मा से उत्पन्न महान ऋषि। आदि पर्व ६६ के अनुसार वे ब्रह्मा के वक्ष से निकले; आदि पर्व ५ कहता है कि ब्रह्मा ने उन्हें वरुण के यज्ञ की अग्नि से उत्पन्न किया। उनकी पत्नी पुलोमा थीं।"
+   },
+   "role": {
+    "en": "Founder of the Bhargava line: father of Shukra and Chyavana, and ancestor of Jamadagni and Parashurama. His curse makes Agni devour all things.",
+    "hi": "भार्गव वंश के प्रवर्तक: शुक्र और च्यवन के पिता, और जमदग्नि तथा परशुराम के पूर्वज। उनके शाप से अग्नि सर्वभक्षी हुए।"
+   },
+   "story": {
+    "en": "While Bhrigu was away, a rakshasa also named Puloma asked Agni whose wife Puloma was, and Agni told the truth. The rakshasa carried her off, but her unborn son fell from her womb, shining, and the rakshasa was burnt to ashes. That child was Chyavana. When Bhrigu learned that Agni had pointed her out, he cursed Agni to eat all things.",
+    "hi": "भृगु की अनुपस्थिति में पुलोमा नाम के ही एक राक्षस ने अग्नि से पूछा कि पुलोमा किसकी पत्नी है, और अग्नि ने सच बता दिया। राक्षस उसे उठा ले गया, पर उसका गर्भस्थ पुत्र तेजस्वी होकर गिर पड़ा और राक्षस भस्म हो गया। वही बालक च्यवन था। जब भृगु को पता चला कि अग्नि ने पत्नी का पता बताया था, तो उन्होंने अग्नि को सर्वभक्षी होने का शाप दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01006.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01007.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+    }
+   ]
+  },
+  {
+   "id": "jamadagni",
+   "en": "Jamadagni",
+   "hi": "जमदग्नि",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A rishi of Bhrigu's line, son of Richika and Satyavati, the sister of Vishvamitra. He mastered the Vedas and also knew the arts of war without being taught.",
+    "hi": "भृगुवंशी ऋषि, ऋचीक और विश्वामित्र की बहन सत्यवती के पुत्र। उन्होंने वेदों में निपुणता पाई और बिना सिखाए युद्धकला भी जानते थे।"
+   },
+   "role": {
+    "en": "Husband of Renuka and father of Parashurama. His killing by the kin of Kartavirya Arjuna sets off Parashurama's war on the Kshatriyas.",
+    "hi": "रेणुका के पति और परशुराम के पिता। कार्तवीर्य अर्जुन के सम्बन्धियों द्वारा उनकी हत्या से परशुराम का क्षत्रियों से युद्ध आरम्भ होता है।"
+   },
+   "story": {
+    "en": "Jamadagni married Renuka, daughter of King Prasenajit. One day she came back from bathing with her mind stirred by desire for a king she had seen. Jamadagni ordered his sons one by one to kill her. The four elder sons could not, and he cursed them; Rama, the youngest, struck off her head. Pleased, Jamadagni granted his wishes: Renuka lived again and his brothers were restored.",
+    "hi": "जमदग्नि ने राजा प्रसेनजित की पुत्री रेणुका से विवाह किया। एक दिन वे स्नान से लौटीं तो एक राजा को देखकर उनका मन विचलित था। जमदग्नि ने एक एक करके पुत्रों को उन्हें मारने का आदेश दिया। चार बड़े पुत्र ऐसा न कर सके और उन्होंने उन्हें शाप दिया; सबसे छोटे राम ने उनका सिर काट दिया। प्रसन्न होकर जमदग्नि ने उनकी इच्छाएँ पूरी कीं: रेणुका फिर जीवित हुईं और भाई पहले जैसे हो गए।"
+   },
+   "note": {
+    "en": "Adi Parva 66 says Jamadagni had four sons; Vana Parva 116 says five, with Rama the fifth.",
+    "hi": "आदि पर्व ६६ के अनुसार जमदग्नि के चार पुत्र थे; वन पर्व ११६ पाँच बताता है, जिनमें राम पाँचवें थे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 75 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_७५"
+    }
+   ]
+  },
+  {
+   "id": "renuka",
+   "en": "Renuka",
+   "hi": "रेणुका",
+   "epic": "mahabharata",
+   "kind": "princess",
+   "group": "rishi",
+   "bg": {
+    "en": "Daughter of King Prasenajit and wife of the rishi Jamadagni, with whom she lived and practised austerities in a hermitage.",
+    "hi": "राजा प्रसेनजित की पुत्री और ऋषि जमदग्नि की पत्नी, जिनके साथ वे आश्रम में रहकर तप करती थीं।"
+   },
+   "role": {
+    "en": "Mother of five sons, the youngest of whom is Parashurama.",
+    "hi": "पाँच पुत्रों की माता, जिनमें सबसे छोटे परशुराम हैं।"
+   },
+   "story": {
+    "en": "Coming back from her bath, Renuka saw King Chitraratha at play in the water and felt desire for him. Jamadagni saw this and ordered his sons to kill her, and only Parashurama obeyed. When his father offered him a boon, Parashurama asked first that she be brought back to life and that he be free of the memory and sin of the act. Jamadagni granted this.",
+    "hi": "स्नान से लौटते हुए रेणुका ने राजा चित्ररथ को जल में क्रीड़ा करते देखा और उनके मन में कामना जागी। जमदग्नि ने यह जानकर पुत्रों को उन्हें मारने का आदेश दिया, और केवल परशुराम ने आज्ञा मानी। जब पिता ने वर देना चाहा, तो परशुराम ने सबसे पहले माँगा कि माता जीवित हो जाएँ और उन्हें उस कर्म की स्मृति और पाप न लगे। जमदग्नि ने यह वर दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+    }
+   ]
+  },
+  {
+   "id": "parashurama",
+   "en": "Parashurama",
+   "hi": "परशुराम",
+   "aka": {
+    "en": "Rama Jamadagnya, Bhargava Rama",
+    "hi": "जामदग्न्य राम, भार्गव राम"
+   },
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Rama of Bhrigu's line, youngest son of Jamadagni and Renuka, who carries an axe. Narayana names him among his own births.",
+    "hi": "भृगुवंशी राम, जमदग्नि और रेणुका के सबसे छोटे पुत्र, जो परशु धारण करते हैं। नारायण उन्हें अपने अवतारों में गिनाते हैं।"
+   },
+   "role": {
+    "en": "To avenge his father he cleared the earth of Kshatriyas many times and gave it to Kashyapa. He teaches arms to Drona, Bhishma and Karna, and in the Ramayana he challenges the young Rama.",
+    "hi": "पिता की हत्या का बदला लेने के लिए उन्होंने कई बार पृथ्वी को क्षत्रियों से रहित किया और उसे कश्यप को दान कर दिया। वे द्रोण, भीष्म और कर्ण को शस्त्रविद्या सिखाते हैं, और रामायण में युवा राम को चुनौती देते हैं।"
+   },
+   "story": {
+    "en": "After Rama broke Shiva's bow, Parashurama met the wedding party on the road with his axe and the bow of Vishnu, and challenged Rama to draw it. Rama strung it and fitted an arrow, but out of respect for a Brahmana he did not aim at him. The arrow instead closed Parashurama's way to the worlds he had won by penance. Parashurama hailed Rama as the lord of the gods and went back to Mount Mahendra.",
+    "hi": "राम द्वारा शिव का धनुष तोड़ने के बाद परशुराम परशु और विष्णु का धनुष लेकर मार्ग में बारात से मिले और राम को उसे चढ़ाने की चुनौती दी। राम ने धनुष चढ़ाकर बाण साधा, पर ब्राह्मण होने के कारण उन पर नहीं चलाया। उस बाण ने परशुराम के तप से जीते लोकों का मार्ग रोक दिया। परशुराम ने राम को देवों का स्वामी मानकर प्रणाम किया और महेन्द्र पर्वत लौट गए।"
+   },
+   "note": {
+    "en": "Adi Parva 64 says he cleared the earth of Kshatriyas twenty-one times; Vana Parva 117 says seven. He fought Bhishma for many days over Amba until Narada, the gods and his own ancestors stopped them, saying neither could kill the other (Udyoga Parva 178-188).",
+    "hi": "आदि पर्व ६४ के अनुसार उन्होंने इक्कीस बार पृथ्वी को क्षत्रियों से रहित किया; वन पर्व ११७ सात बार कहता है। अम्बा के कारण उन्होंने भीष्म से कई दिन युद्ध किया, जब तक नारद, देवताओं और उनके अपने पितरों ने यह कहकर नहीं रोका कि दोनों में से कोई दूसरे को नहीं मार सकता (उद्योग पर्व १७८ से १८८)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 74 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry074.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 75 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry075.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 76 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry076.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 117 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03117.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 64 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01065.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01132.htm"
+    },
+    {
+     "en": "Mahabharata, Shanti Parva, Section 3 (Ganguli)",
+     "hi": "महाभारत, शान्ति पर्व, खण्ड ३ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m12/m12a003.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 178 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m05/m05178.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m05/m05188.htm"
+    }
+   ]
+  },
+  {
+   "id": "vasishtha",
+   "en": "Vasishtha",
+   "hi": "वसिष्ठ",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great Brahmarshi and family priest of the Ikshvaku kings of Ayodhya. Valmiki calls him Brahma's son; the Mahabharata calls him a son of Varuna, or of Mitra and Varuna.",
+    "hi": "महान ब्रह्मर्षि और अयोध्या के इक्ष्वाकु राजाओं के कुलगुरु। वाल्मीकि उन्हें ब्रह्मा का पुत्र कहते हैं; महाभारत उन्हें वरुण का, या मित्र और वरुण का पुत्र कहता है।"
+   },
+   "role": {
+    "en": "He names Rama and his brothers and counsels Dasharatha. His rivalry with Vishvamitra and his curse on the Vasus, which brings Bhishma to earth, link the two epics.",
+    "hi": "वे राम और उनके भाइयों का नामकरण करते हैं और दशरथ को परामर्श देते हैं। विश्वामित्र से उनकी प्रतिद्वन्द्विता और वसुओं को दिया शाप, जिससे भीष्म पृथ्वी पर आए, दोनों महाकाव्यों को जोड़ते हैं।"
+   },
+   "story": {
+    "en": "King Vishvamitra visited Vasishtha's hermitage, and Vasishtha fed his whole army from his wish-giving cow. Vishvamitra wanted the cow and tried to take her by force. She brought forth armies that defeated his, and Vasishtha burnt his hundred sons. Vishvamitra won weapons from Shiva, but Vasishtha's Brahmana staff swallowed every one, even Brahma's weapon. Vishvamitra then resolved to become a Brahmana himself.",
+    "hi": "राजा विश्वामित्र वसिष्ठ के आश्रम आए, और वसिष्ठ ने अपनी कामधेनु गाय से उनकी पूरी सेना को भोजन कराया। विश्वामित्र ने गाय चाही और उसे बलपूर्वक ले जाना चाहा। गाय ने सेनाएँ उत्पन्न कीं जिन्होंने उनकी सेना को हरा दिया, और वसिष्ठ ने उनके सौ पुत्रों को भस्म कर दिया। विश्वामित्र ने शिव से अस्त्र पाए, पर वसिष्ठ के ब्रह्मदण्ड ने ब्रह्मास्त्र सहित सब अस्त्र निगल लिए। तब विश्वामित्र ने स्वयं ब्राह्मण बनने का संकल्प किया।"
+   },
+   "note": {
+    "en": "His grandson Parashara, son of Shakti, is the father of Vyasa (Adi Parva 63, 180). His wife is Arundhati (Vana Parva 224).",
+    "hi": "उनके पौत्र पराशर, जो शक्ति के पुत्र थे, व्यास के पिता हैं (आदि पर्व ६३, १८०)। उनकी पत्नी अरुन्धती हैं (वन पर्व २२४)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry021.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 74 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry074.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 52 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५२ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry052.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 54 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry054.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 55 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry055.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 56 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry056.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01100.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 180 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01181.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 224 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २२४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03224.htm"
+    }
+   ]
+  },
+  {
+   "id": "vishvamitra",
+   "en": "Vishvamitra",
+   "hi": "विश्वामित्र",
+   "aka": {
+    "en": "Kaushika, son of Gadhi",
+    "hi": "कौशिक, गाधिपुत्र"
+   },
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Born a Kshatriya king, son of Gadhi of Kusha's line, he became a Brahmarshi through centuries of austerity.",
+    "hi": "जन्म से क्षत्रिय राजा, कुश वंश के गाधि के पुत्र, जो सदियों की तपस्या से ब्रह्मर्षि बने।"
+   },
+   "role": {
+    "en": "He takes young Rama and Lakshmana to guard his sacrifice, gives Rama celestial weapons and leads him to Mithila. In the Mahabharata he is Shakuntala's father and Vasishtha's old rival.",
+    "hi": "वे बालक राम और लक्ष्मण को अपने यज्ञ की रक्षा के लिए ले जाते हैं, राम को दिव्य अस्त्र देते हैं और उन्हें मिथिला ले जाते हैं। महाभारत में वे शकुन्तला के पिता और वसिष्ठ के पुराने प्रतिद्वन्द्वी हैं।"
+   },
+   "story": {
+    "en": "After his defeat by Vasishtha, Vishvamitra gave up his kingdom for penance. Brahma raised him step by step, but not yet to Brahmarshi. The apsara Menaka held him for ten years; later he cursed Rambha, sent by Indra, to become stone, and grieved at his own anger. He then kept silence and held his breath for a thousand years. At last Brahma named him a Brahmarshi, and Vasishtha accepted him as one.",
+    "hi": "वसिष्ठ से हार के बाद विश्वामित्र ने राज्य छोड़कर तपस्या की। ब्रह्मा ने उन्हें क्रम से ऊँची उपाधियाँ दीं, पर अभी ब्रह्मर्षि नहीं कहा। अप्सरा मेनका ने उन्हें दस वर्ष तक बाँधे रखा; बाद में इन्द्र की भेजी रम्भा को उन्होंने पत्थर होने का शाप दिया और अपने क्रोध पर पछताए। फिर उन्होंने हज़ार वर्ष मौन रहकर श्वास रोके रखा। अन्त में ब्रह्मा ने उन्हें ब्रह्मर्षि कहा और वसिष्ठ ने भी उन्हें ब्रह्मर्षि माना।"
+   },
+   "note": {
+    "en": "His daughter by Menaka is Shakuntala (Adi Parva 72). His elder sister Satyavati married the rishi Richika, which makes him the uncle of Jamadagni (Griffith Bala Kanda 35; Vana Parva 115).",
+    "hi": "मेनका से उनकी पुत्री शकुन्तला हैं (आदि पर्व ७२)। उनकी बड़ी बहन सत्यवती का विवाह ऋषि ऋचीक से हुआ, इस नाते वे जमदग्नि के मामा हैं (ग्रिफ़िथ बालकाण्ड ३५; वन पर्व ११५)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 29 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २९ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry031.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 35 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry037.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 52 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५२ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry052.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 55 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry055.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 63 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६३ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry063.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 64 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry064.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 65 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry065.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 66 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ६६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 72 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01073.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+    }
+   ]
+  },
+  {
+   "id": "durvasa",
+   "en": "Durvasa",
+   "hi": "दुर्वासा",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A Brahmana rishi of strict vows, called terrible in the Mahabharata, who travels with thousands of disciples.",
+    "hi": "कठोर व्रतों वाले ब्राह्मण ऋषि, जिन्हें महाभारत में उग्र कहा गया है, और जो हज़ारों शिष्यों के साथ विचरते हैं।"
+   },
+   "role": {
+    "en": "Pleased by young Kunti's service, he gives her the mantra by which she calls the gods and bears Karna and the Pandavas.",
+    "hi": "किशोरी कुन्ती की सेवा से प्रसन्न होकर वे उन्हें वह मन्त्र देते हैं जिससे वे देवताओं को बुलाकर कर्ण और पाण्डवों को जन्म देती हैं।"
+   },
+   "story": {
+    "en": "Durvasa and ten thousand disciples came to the Pandavas in the forest after Draupadi had already eaten, when her vessel no longer gave food. Draupadi prayed to Krishna, who came and asked her for food. He found one bit of rice and vegetable on the rim and ate it. At the river the rishis suddenly felt full, and fearing the Pandavas' anger at a wasted meal, they fled.",
+    "hi": "दुर्वासा दस हज़ार शिष्यों के साथ वन में पाण्डवों के पास तब आए जब द्रौपदी भोजन कर चुकी थीं और उनका पात्र अब अन्न नहीं देता था। द्रौपदी ने कृष्ण से प्रार्थना की, और कृष्ण ने आकर उनसे ही भोजन माँगा। उन्हें पात्र के किनारे अन्न और साग का एक कण मिला, जिसे उन्होंने खा लिया। नदी पर ऋषियों का पेट अचानक भर गया, और व्यर्थ गए भोजन पर पाण्डवों के क्रोध के डर से वे भाग गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 111 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01112.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 261 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २६१ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03261.htm"
+    }
+   ]
+  },
+  {
+   "id": "markandeya",
+   "en": "Markandeya",
+   "hi": "मार्कण्डेय",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A rishi of immense age who has outlived many ages of the world. By a boon of Narayana, death and old age have no power over him.",
+    "hi": "अत्यन्त दीर्घायु ऋषि, जिन्होंने संसार के अनेक युग देखे हैं। नारायण के वर से मृत्यु और वृद्धावस्था का उन पर वश नहीं है।"
+   },
+   "role": {
+    "en": "He visits the Pandavas in the forest and tells them many old stories, among them the story of Rama and the story of Savitri and Satyavan.",
+    "hi": "वे वन में पाण्डवों के पास आते हैं और उन्हें अनेक पुरानी कथाएँ सुनाते हैं, जिनमें राम की कथा और सावित्री सत्यवान की कथा हैं।"
+   },
+   "story": {
+    "en": "At the end of an age, when the whole world was one sea, Markandeya wandered alone in the water. He saw a banyan tree and on its branch a boy with lotus eyes. The boy opened his mouth, and Markandeya entered and saw the whole universe inside. Thrown out again, he asked who the boy was, and he said he was Narayana. Markandeya told the Pandavas that Krishna was that boy.",
+    "hi": "युग के अन्त में जब सारा संसार एक समुद्र था, मार्कण्डेय अकेले जल में भटक रहे थे। उन्होंने एक वटवृक्ष देखा और उसकी डाल पर कमलनयन बालक। बालक ने मुख खोला, मार्कण्डेय भीतर गए और वहाँ पूरा ब्रह्माण्ड देखा। बाहर आकर उन्होंने पूछा कि वे कौन हैं, तो बालक ने कहा कि वह नारायण है। मार्कण्डेय ने पाण्डवों को बताया कि वह बालक कृष्ण ही हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 187 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १८७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03187.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03188.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 272 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २७२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03272.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 295 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २९५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03295.htm"
+    }
+   ]
+  },
+  {
+   "id": "garuda",
+   "en": "Garuda",
+   "hi": "गरुड़",
+   "aka": {
+    "en": "Suparna, Vainateya",
+    "hi": "सुपर्ण, वैनतेय"
+   },
+   "epic": "both",
+   "kind": "other",
+   "group": "deva",
+   "bg": {
+    "en": "King of birds, son of Kashyapa and Vinata, hatched from an egg after five hundred years. His elder brother Aruna drives the chariot of the sun.",
+    "hi": "पक्षियों के राजा, कश्यप और विनता के पुत्र, जो पाँच सौ वर्ष बाद अण्डे से निकले। उनके बड़े भाई अरुण सूर्य का रथ चलाते हैं।"
+   },
+   "role": {
+    "en": "Vishnu's mount and the enemy of serpents. In the Ramayana he frees Rama and Lakshmana from the serpent arrows of Ravana's son.",
+    "hi": "विष्णु के वाहन और नागों के शत्रु। रामायण में वे राम और लक्ष्मण को रावण के पुत्र के नागपाश से मुक्त करते हैं।"
+   },
+   "story": {
+    "en": "His brother Aruna had cursed their mother Vinata to be a slave until her second son freed her. That son, Garuda, flew to heaven to take the amrita. He scattered the guards, put out the fire around it, slipped through a wheel of blades and killed the two serpents on guard. He flew off without tasting it. Pleased, Vishnu made him immortal and asked him to be his carrier and sit on his banner.",
+    "hi": "उनके भाई अरुण ने माता विनता को शाप दिया था कि वे दासी रहेंगी जब तक उनका दूसरा पुत्र उन्हें मुक्त न करे। वही पुत्र गरुड़ अमृत लेने स्वर्ग गए। उन्होंने रक्षकों को भगाया, चारों ओर की अग्नि बुझाई, घूमते चक्र के बीच से निकले और पहरा देते दो सर्पों को मार डाला। वे अमृत चखे बिना उड़ चले। प्रसन्न होकर विष्णु ने उन्हें अमर किया और उनसे अपना वाहन बनने और अपने ध्वज पर बैठने को कहा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 32 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ३२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01033.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 33 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ३३ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01034.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 50 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ५० (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry449.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    }
+   ]
+  },
+  {
+   "id": "shesha",
+   "en": "Shesha",
+   "hi": "शेषनाग",
+   "aka": {
+    "en": "Sesha, Ananta",
+    "hi": "शेष, अनन्त"
+   },
+   "epic": "mahabharata",
+   "kind": "naga",
+   "group": "naga",
+   "bg": {
+    "en": "The first-born of the thousand serpent sons of Kadru and Kashyapa. He left his quarrelling brothers to live in austerity.",
+    "hi": "कद्रू और कश्यप के हज़ार नाग पुत्रों में सबसे पहले जन्मे। वे झगड़ालू भाइयों को छोड़कर तपस्या करने चले गए।"
+   },
+   "role": {
+    "en": "At Brahma's command he holds up the earth from below. He uprooted Mount Mandara for the churning, Vishnu sleeps on his hood, and Balarama is born from a portion of him.",
+    "hi": "ब्रह्मा की आज्ञा से वे नीचे से पृथ्वी को थामे हुए हैं। उन्होंने मन्थन के लिए मन्दर पर्वत उखाड़ा, विष्णु उनके फण पर सोते हैं, और बलराम उनके अंश से जन्मे।"
+   },
+   "story": {
+    "en": "Shesha turned away from his brothers, who were unkind to Vinata and her son, and did hard penance at holy places. Brahma, pleased, offered a boon, and Shesha asked only that his mind stay set on virtue. Brahma then asked him to hold the unsteady earth. Shesha went below through a crack and held her up on his head, and Brahma gave him Garuda as a helper.",
+    "hi": "शेष ने अपने भाइयों से, जो विनता और उनके पुत्र के प्रति कठोर थे, मुँह मोड़ लिया और तीर्थों में कठिन तप किया। प्रसन्न होकर ब्रह्मा ने वर माँगने को कहा, और शेष ने केवल यह माँगा कि उनका मन धर्म में लगा रहे। तब ब्रह्मा ने उनसे डगमगाती पृथ्वी को थामने को कहा। शेष एक दरार से नीचे गए और पृथ्वी को अपने सिर पर उठा लिया, और ब्रह्मा ने गरुड़ को उनका सहायक बनाया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 35 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ३५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01036.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 36 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ३६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01037.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 18 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01019.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 67 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 202 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २०२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03202.htm"
+    }
+   ]
+  },
+  {
+   "id": "nandi",
+   "en": "Nandi",
+   "hi": "नन्दी",
+   "aka": {
+    "en": "Nandishvara",
+    "hi": "नन्दीश्वर"
+   },
+   "epic": "ramayana",
+   "kind": "other",
+   "group": "deva",
+   "bg": {
+    "en": "Shiva's attendant Nandishvara, described as monkey-faced, holding a shining spear, and as another form of Shankara.",
+    "hi": "शिव के अनुचर नन्दीश्वर, जिन्हें वानरमुख, चमकता शूल लिए हुए और शंकर का ही दूसरा रूप बताया गया है।"
+   },
+   "role": {
+    "en": "In Valmiki's account his curse is why monkeys are born who bring down Ravana and his clan.",
+    "hi": "वाल्मीकि के वर्णन में उनके शाप के कारण ही ऐसे वानर जन्मे जिन्होंने रावण और उसके कुल का नाश किया।"
+   },
+   "story": {
+    "en": "After defeating Kubera, Ravana flew in the Pushpaka toward the reed forest where Kartikeya was born, but the chariot stopped. Nandi told him Shiva was at play on the mountain and none might pass. Ravana laughed at his monkey face. Nandi cursed him that monkeys of his own form and strength would be born to destroy Ravana's clan. Ravana then tried to lift the mountain, and Shiva pressed it down with his toe.",
+    "hi": "कुबेर को हराकर रावण पुष्पक में उस शरवन की ओर जा रहा था जहाँ कार्तिकेय जन्मे थे, पर विमान रुक गया। नन्दी ने कहा कि शिव पर्वत पर क्रीड़ा कर रहे हैं और कोई आगे नहीं जा सकता। रावण उनके वानर मुख पर हँसा। नन्दी ने शाप दिया कि उन्हीं जैसे रूप और बल वाले वानर रावण के कुल का नाश करने को जन्म लेंगे। तब रावण ने पर्वत उठाना चाहा, और शिव ने अँगूठे से उसे दबा दिया।"
+   },
+   "note": {
+    "en": "This entry follows the Sanskrit Uttara Kanda; the sacred-texts edition of Griffith ends with the Yuddha Kanda.",
+    "hi": "यह विवरण संस्कृत उत्तरकाण्ड पर आधारित है; सेक्रेड टेक्स्ट्स पर ग्रिफ़िथ का संस्करण युद्धकाण्ड पर समाप्त होता है।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Uttara Kanda, Sarga 16 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १६ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/उत्तरकाण्डम्/सर्गः_१६"
+    }
+   ]
+  },
+  {
+   "id": "ganga",
+   "en": "Ganga",
+   "hi": "गंगा",
+   "aka": {
+    "en": "Jahnavi, Bhagirathi",
+    "hi": "जाह्नवी, भागीरथी"
+   },
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "The holy river as a goddess, elder daughter of the mountain king Himavat and Mena, and sister of Uma. Himavat gave her to the gods.",
+    "hi": "देवी रूप में पवित्र नदी, पर्वतराज हिमवान और मेना की बड़ी पुत्री और उमा की बहन। हिमवान ने उन्हें देवताओं को सौंपा।"
+   },
+   "role": {
+    "en": "Brought down to earth by Bhagiratha to purify his ancestors' ashes. In the Mahabharata she marries King Shantanu and is the mother of Bhishma.",
+    "hi": "भगीरथ उन्हें अपने पूर्वजों की राख पवित्र करने के लिए पृथ्वी पर लाए। महाभारत में वे राजा शान्तनु से विवाह करती हैं और भीष्म की माता हैं।"
+   },
+   "story": {
+    "en": "King Bhagiratha did long penance so that Ganga would come down and wash the ashes of Sagara's sons. Brahma agreed but said only Shiva could bear her fall. Ganga rushed down in pride, meaning to sweep Shiva away, but he held her in his matted hair until she was humbled, then let her go. On the way to the sea the rishi Jahnu drank her up and released her, so she is called Jahnavi.",
+    "hi": "राजा भगीरथ ने लम्बी तपस्या की ताकि गंगा उतरकर सगर के पुत्रों की राख धो दें। ब्रह्मा मान गए पर बोले कि उनका वेग केवल शिव सह सकते हैं। गंगा गर्व से नीचे उतरीं, शिव को बहा ले जाने के विचार से, पर शिव ने उन्हें अपनी जटाओं में तब तक रोके रखा जब तक उनका गर्व न टूटा, फिर उन्हें छोड़ा। समुद्र की ओर जाते हुए ऋषि जह्नु ने उन्हें पी लिया और फिर छोड़ा, इसलिए वे जाह्नवी कहलाती हैं।"
+   },
+   "note": {
+    "en": "She also received Shiva's energy, which became Kartikeya (Bala Kanda 37; Shalya Parva 44). In the Mahabharata she agreed to bear the eight Vasus, cursed by Vasishtha, as Shantanu's sons; the eighth was Bhishma (Adi Parva 96-99).",
+    "hi": "उन्होंने शिव का तेज भी धारण किया, जो कार्तिकेय बना (बालकाण्ड ३७; शल्य पर्व ४४)। महाभारत में उन्होंने वसिष्ठ से शापित आठ वसुओं को शान्तनु के पुत्रों के रूप में जन्म देना स्वीकार किया; आठवें भीष्म थे (आदि पर्व ९६ से ९९)।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry043.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry044.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 96 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01097.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01099.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01100.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 37 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३७ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३७"
+    }
+   ]
+  },
+  {
+   "id": "yama",
+   "en": "Yama",
+   "hi": "यम",
+   "epic": "both",
+   "kind": "devta",
+   "group": "deva",
+   "bg": {
+    "en": "Lord of death and of the dead, who carries a noose. The Mahabharata calls him the son of Vivasvat, the sun, and the dispenser of justice.",
+    "hi": "मृत्यु और मृतकों के स्वामी, जो पाश धारण करते हैं। महाभारत उन्हें सूर्य विवस्वान का पुत्र और न्याय करने वाला कहता है।"
+   },
+   "role": {
+    "en": "As a guardian of the world he gives Arjuna his own weapon. In the Savitri story he comes himself to take Satyavan's life.",
+    "hi": "लोकपाल के रूप में वे अर्जुन को अपना अस्त्र देते हैं। सावित्री की कथा में वे स्वयं सत्यवान के प्राण लेने आते हैं।"
+   },
+   "story": {
+    "en": "Narada had foretold the day Satyavan would die, and Savitri counted the days and fasted. When Yama came and drew out his life with a noose, she followed him south. Pleased by her words, Yama granted boons, each except Satyavan's life: sight and kingdom for her father-in-law, sons for her father, and a hundred sons for herself. As the last boon needed Satyavan alive, Yama set him free.",
+    "hi": "नारद ने सत्यवान की मृत्यु का दिन बता दिया था, और सावित्री ने दिन गिनकर उपवास किया। जब यम ने आकर पाश से उनके प्राण खींचे, तो वे दक्षिण की ओर यम के पीछे चल पड़ीं। उनकी बातों से प्रसन्न होकर यम ने सत्यवान के प्राणों को छोड़कर वर दिए: ससुर को नेत्र और राज्य, पिता को पुत्र, और स्वयं के लिए सौ पुत्र। अन्तिम वर के लिए सत्यवान का जीवित होना आवश्यक था, इसलिए यम ने उन्हें मुक्त कर दिया।"
+   },
+   "note": {
+    "en": "In the Ani-Mandavya story (Adi Parva 107-108) the judge of the dead is called Dharma, the god of justice, and the Savitri story calls Yama the dispenser of justice. This graph keeps Yama and Dharma, father of Yudhishthira, as separate entries.",
+    "hi": "अणीमाण्डव्य की कथा (आदि पर्व १०७ और १०८) में मृतकों के न्यायकर्ता को धर्म कहा गया है, और सावित्री की कथा यम को न्याय करने वाला कहती है। यहाँ यम और युधिष्ठिर के पिता धर्म को अलग अलग रखा गया है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 41 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ४१ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03041.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 294 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २९४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03294.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 295 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २९५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03295.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 107 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01108.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 108 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01109.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry490.htm"
+    }
+   ]
+  },
+  {
+   "id": "agastya",
+   "en": "Agastya",
+   "hi": "अगस्त्य",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A great rishi of the south. The Mahabharata calls him Varuna's son, and his wife is Lopamudra, a princess of Vidarbha.",
+    "hi": "दक्षिण के महान ऋषि। महाभारत उन्हें वरुण का पुत्र कहता है, और उनकी पत्नी विदर्भ की राजकुमारी लोपामुद्रा हैं।"
+   },
+   "role": {
+    "en": "He made the south safe for rishis and made the Vindhya mountain bow. In the Ramayana he gives Rama the bow made for Vishnu and teaches him the hymn to the sun before the last battle.",
+    "hi": "उन्होंने दक्षिण को ऋषियों के लिए सुरक्षित किया और विन्ध्य पर्वत को झुकाया। रामायण में वे राम को विष्णु के लिए बना धनुष देते हैं और अन्तिम युद्ध से पहले सूर्य की स्तुति सिखाते हैं।"
+   },
+   "story": {
+    "en": "The asura Ilvala would cook his brother Vatapi as a ram, serve him to Brahmanas, then call him out, killing the guest. Agastya ate the whole dish. When Ilvala called, only air came out, and Agastya said he had already digested Vatapi. Ilvala then gave Agastya and the kings with him the wealth they had come for.",
+    "hi": "असुर इल्वल अपने भाई वातापि को मेढ़ा बनाकर पकाता, ब्राह्मणों को खिलाता और फिर उसे पुकारता, जिससे अतिथि मर जाता। अगस्त्य ने पूरा भोजन खा लिया। इल्वल के पुकारने पर केवल वायु निकली, और अगस्त्य ने कहा कि वातापि तो पच चुका। तब इल्वल ने अगस्त्य और उनके साथ आए राजाओं को वह धन दिया जिसके लिए वे आए थे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 96 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ९६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03096.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 97 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ९७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03097.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 99 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ९९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03099.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 104 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १०४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03104.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 11 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग ११ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry209.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 12 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १२ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry210.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 106 (Griffith)",
+     "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग १०६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry478.htm"
+    }
+   ]
+  },
+  {
+   "id": "marichi",
+   "en": "Marichi",
+   "hi": "मरीचि",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "One of the six mind-born sons of Brahma, counted among the first lords of creatures.",
+    "hi": "ब्रह्मा के छह मानस पुत्रों में से एक, जिन्हें आदि प्रजापतियों में गिना जाता है।"
+   },
+   "role": {
+    "en": "Father of Kashyapa, from whom the gods, asuras and most living beings descend.",
+    "hi": "कश्यप के पिता, जिनसे देव, असुर और अधिकांश प्राणी उत्पन्न हुए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 46 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry046.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    }
+   ]
+  },
+  {
+   "id": "angiras",
+   "en": "Angiras",
+   "hi": "अंगिरा",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "One of the six mind-born sons of Brahma. His sons are Brihaspati, Utathya and Samvarta.",
+    "hi": "ब्रह्मा के छह मानस पुत्रों में से एक। उनके पुत्र बृहस्पति, उतथ्य और संवर्त हैं।"
+   },
+   "role": {
+    "en": "Head of the Angirasa line of rishis. Brihaspati, priest of the gods, is his son, and Drona tells Parashurama he is born in the line of Angiras.",
+    "hi": "आंगिरस ऋषि वंश के प्रमुख। देवगुरु बृहस्पति उनके पुत्र हैं, और द्रोण परशुराम से कहते हैं कि वे अंगिरा के वंश में जन्मे हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 131 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01132.htm"
+    }
+   ]
+  },
+  {
+   "id": "richika",
+   "en": "Richika",
+   "hi": "ऋचीक",
+   "epic": "both",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "A rishi of Bhrigu's line who married Satyavati, daughter of King Gadhi and elder sister of Vishvamitra.",
+    "hi": "भृगुवंशी ऋषि, जिन्होंने राजा गाधि की पुत्री और विश्वामित्र की बड़ी बहन सत्यवती से विवाह किया।"
+   },
+   "role": {
+    "en": "Father of Jamadagni and grandfather of Parashurama. Vishnu gave him his great bow, which passed to Jamadagni and then to Parashurama.",
+    "hi": "जमदग्नि के पिता और परशुराम के पितामह। विष्णु ने उन्हें अपना महान धनुष दिया, जो जमदग्नि से होता हुआ परशुराम तक पहुँचा।"
+   },
+   "story": {
+    "en": "Gadhi asked a bride-price of a thousand swift brown horses, each with one black ear, and Richika got them from Varuna. After the wedding Bhrigu gave Satyavati and her mother food to bring each a son, but the two exchanged it. Bhrigu said Satyavati's son would be a Brahmana with a warrior's nature. She begged that this fall on her grandson instead, and he agreed. Her son was Jamadagni.",
+    "hi": "गाधि ने कन्या के लिए एक हज़ार तेज़ भूरे घोड़े माँगे, जिनका एक कान काला हो, और ऋचीक ने वे वरुण से पाए। विवाह के बाद भृगु ने सत्यवती और उनकी माता को पुत्र प्राप्ति के लिए चरु दिया, पर दोनों ने उसे बदल लिया। भृगु ने कहा कि सत्यवती का पुत्र ब्राह्मण होकर क्षत्रिय स्वभाव का होगा। सत्यवती ने विनती की कि यह उनके पौत्र में हो, और भृगु मान गए। उनके पुत्र जमदग्नि हुए।"
+   },
+   "note": {
+    "en": "Adi Parva 66 makes Richika the son of Aurva and a descendant of Bhrigu through Chyavana; Vana Parva 115 calls him Bhrigu's son. Valmiki says Satyavati later became the river Kaushiki.",
+    "hi": "आदि पर्व ६६ ऋचीक को और्व का पुत्र और च्यवन के द्वारा भृगु का वंशज बताता है; वन पर्व ११५ उन्हें भृगु का पुत्र कहता है। वाल्मीकि कहते हैं कि सत्यवती बाद में कौशिकी नदी बनीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 35 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३५ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry037.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 75 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_७५"
+    }
+   ]
+  },
+  {
+   "id": "kacha",
+   "en": "Kacha",
+   "hi": "कच",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Eldest son of Brihaspati and grandson of Angiras.",
+    "hi": "बृहस्पति के ज्येष्ठ पुत्र और अंगिरा के पौत्र।"
+   },
+   "role": {
+    "en": "Sent by the gods to learn the Sanjivani art from Shukra, he brings that knowledge to the gods' side.",
+    "hi": "देवताओं ने उन्हें शुक्र से संजीवनी विद्या सीखने भेजा, और वे वह विद्या देवताओं के पक्ष में लाए।"
+   },
+   "story": {
+    "en": "Kacha served Shukra and his daughter Devayani as a student. When he had learned Sanjivani and was leaving, Devayani asked him to marry her. He refused, as she was his teacher's daughter. She cursed him that his learning would not bear fruit; he answered that it would in those he taught, and that no rishi's son would marry her.",
+    "hi": "कच ने शिष्य बनकर शुक्र और उनकी पुत्री देवयानी की सेवा की। संजीवनी सीखकर जब वे जाने लगे, तो देवयानी ने उनसे विवाह करने को कहा। उन्होंने मना किया, क्योंकि वह गुरु की पुत्री थी। देवयानी ने शाप दिया कि उनकी विद्या फल नहीं देगी; कच ने उत्तर दिया कि जिन्हें वे सिखाएँगे उनमें फल देगी, और कोई ऋषिपुत्र उससे विवाह नहीं करेगा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 77 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01078.htm"
+    }
+   ]
+  },
+  {
+   "id": "devayani",
+   "en": "Devayani",
+   "hi": "देवयानी",
+   "epic": "mahabharata",
+   "kind": "queen",
+   "group": "rishi",
+   "bg": {
+    "en": "The favourite daughter of Shukra, priest of the asuras.",
+    "hi": "असुरों के पुरोहित शुक्र की प्रिय पुत्री।"
+   },
+   "role": {
+    "en": "Wife of King Yayati and mother of Yadu and Turvasu.",
+    "hi": "राजा ययाति की पत्नी और यदु तथा तुर्वसु की माता।"
+   },
+   "story": {
+    "en": "Yayati, at Devayani's wish, housed Sharmishtha, daughter of the asura king Vrishaparvan, near the Ashoka grove. Sharmishtha secretly bore Yayati three sons. When the children pointed to the king as their father, Devayani went in tears to Shukra. Shukra cursed Yayati with old age.",
+    "hi": "देवयानी की इच्छा से ययाति ने असुरराज वृषपर्वा की पुत्री शर्मिष्ठा को अशोक वाटिका के पास बसाया। शर्मिष्ठा ने चुपके से ययाति के तीन पुत्रों को जन्म दिया। जब बच्चों ने राजा को अपना पिता बताया, तो देवयानी रोती हुई शुक्र के पास गईं। शुक्र ने ययाति को वृद्धावस्था का शाप दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 77 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ७७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01078.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 82 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ८२ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01083.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 83 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ८३ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01084.htm"
+    }
+   ]
+  },
+  {
+   "id": "parashara",
+   "en": "Parashara",
+   "hi": "पराशर",
+   "epic": "mahabharata",
+   "kind": "rishi",
+   "group": "rishi",
+   "bg": {
+    "en": "Son of Vasishtha's eldest son Shakti and his wife Adrishyanti, born after a rakshasa had killed Shakti.",
+    "hi": "वसिष्ठ के ज्येष्ठ पुत्र शक्ति और उनकी पत्नी अदृश्यन्ती के पुत्र, जिनका जन्म शक्ति के एक राक्षस द्वारा मारे जाने के बाद हुआ।"
+   },
+   "role": {
+    "en": "Grandson of Vasishtha and, by Satyavati, father of Vyasa.",
+    "hi": "वसिष्ठ के पौत्र और सत्यवती से व्यास के पिता।"
+   },
+   "story": {
+    "en": "Vasishtha, grieving for his sons killed by the rakshasa-possessed king Kalmashapada, wished to die. He stopped when he heard Vedic recitation from the child in Adrishyanti's womb. The boy was named Parashara and grew up calling Vasishtha father. When his mother told him his father had been devoured, he resolved to destroy the world, and Vasishtha talked him out of it.",
+    "hi": "राक्षस के वश में आए राजा कल्माषपाद द्वारा पुत्रों के मारे जाने से दुखी वसिष्ठ मरना चाहते थे। अदृश्यन्ती के गर्भ में शिशु का वेदपाठ सुनकर वे रुक गए। बालक का नाम पराशर रखा गया और वह वसिष्ठ को पिता कहकर बड़ा हुआ। माता से यह सुनकर कि उसके पिता को खा लिया गया था, उसने संसार के नाश का संकल्प किया, और वसिष्ठ ने उसे समझाकर रोका।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 178 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १७८ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01179.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 179 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १७९ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01180.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 180 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८० (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01181.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01064.htm"
+    }
+   ]
+  },
+  {
+   "id": "himavat",
+   "en": "Himavat",
+   "hi": "हिमवान्",
+   "aka": {
+    "en": "Himalaya",
+    "hi": "हिमालय"
+   },
+   "epic": "both",
+   "kind": "other",
+   "group": "deva",
+   "bg": {
+    "en": "The lord of mountains, Himalaya, husband of Mena, who was born of the will of Mount Meru.",
+    "hi": "पर्वतों के राजा हिमालय, मेना के पति, जो मेरु पर्वत की इच्छा से उत्पन्न हुई थीं।"
+   },
+   "role": {
+    "en": "Father of Ganga and Uma. He gave Ganga to the gods and Uma in marriage to Rudra, and he gave a seat at Kartikeya's consecration.",
+    "hi": "गंगा और उमा के पिता। उन्होंने गंगा को देवताओं को सौंपा और उमा का विवाह रुद्र से किया, और कार्तिकेय के अभिषेक में आसन दिया।"
+   },
+   "src": [
+    {
+     "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 44 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ४४ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m09/m09044.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 45 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड ४५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m09/m09045.htm"
+    }
+   ]
+  },
+  {
+   "id": "vinata",
+   "en": "Vinata",
+   "hi": "विनता",
+   "epic": "both",
+   "kind": "other",
+   "group": "deva",
+   "bg": {
+    "en": "A daughter of Daksha and a wife of Kashyapa.",
+    "hi": "दक्ष की पुत्री और कश्यप की पत्नी।"
+   },
+   "role": {
+    "en": "Mother of Aruna, charioteer of the sun, and of Garuda, king of birds.",
+    "hi": "सूर्य के सारथी अरुण और पक्षीराज गरुड़ की माता।"
+   },
+   "story": {
+    "en": "Asked by Kashyapa to choose a boon, Vinata wished for two sons stronger than all of Kadru's thousand serpent sons. Her eggs were slow to hatch, and in her impatience she broke one. The half-formed child, Aruna, cursed her to be a slave until her other son set her free. Five hundred years later Garuda came out of the second egg.",
+    "hi": "कश्यप के वर देने पर विनता ने कद्रू के हज़ार नाग पुत्रों से अधिक बलवान दो पुत्र माँगे। उनके अण्डे देर से फूटे, और अधीरता में उन्होंने एक अण्डा फोड़ दिया। अधूरे बने शिशु अरुण ने उन्हें शाप दिया कि वे दासी रहेंगी जब तक दूसरा पुत्र उन्हें मुक्त न करे। पाँच सौ वर्ष बाद दूसरे अण्डे से गरुड़ निकले।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    }
+   ]
+  },
+  {
+   "id": "kadru",
+   "en": "Kadru",
+   "hi": "कद्रू",
+   "epic": "both",
+   "kind": "other",
+   "group": "naga",
+   "bg": {
+    "en": "A daughter of Daksha and a wife of Kashyapa, mother of the nagas.",
+    "hi": "दक्ष की पुत्री और कश्यप की पत्नी, नागों की माता।"
+   },
+   "role": {
+    "en": "At her wish Kashyapa gave her a thousand serpent sons, among them Shesha, Vasuki and Takshaka.",
+    "hi": "उनकी इच्छा पर कश्यप ने उन्हें हज़ार नाग पुत्र दिए, जिनमें शेष, वासुकि और तक्षक हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 35 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ३५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01036.htm"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 14 (Griffith)",
+     "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+     "url": "https://sacred-texts.com/hin/rama/ry212.htm"
+    }
+   ]
+  },
+  {
+   "id": "kartavirya-arjuna",
+   "en": "Kartavirya Arjuna",
+   "hi": "कार्तवीर्य अर्जुन",
+   "epic": "both",
+   "kind": "king",
+   "group": "haihaya",
+   "bg": {
+    "en": "King of the Haihayas, with a thousand arms and a golden chariot that went anywhere, gained by the favour of Dattatreya.",
+    "hi": "हैहय वंश के राजा, जिनकी हज़ार भुजाएँ थीं और दत्तात्रेय की कृपा से मिला सोने का रथ था जो कहीं भी जा सकता था।"
+   },
+   "role": {
+    "en": "His pride troubles gods and rishis, and his clash with Jamadagni's family brings on Parashurama's war against the Kshatriyas.",
+    "hi": "उनका अहंकार देवताओं और ऋषियों को सताता है, और जमदग्नि के परिवार से उनका टकराव परशुराम के क्षत्रिय युद्ध का कारण बनता है।"
+   },
+   "story": {
+    "en": "Coming to Jamadagni's hermitage while the sons were away, he was received as a guest by Renuka, but in his pride he carried off the hermitage cow and broke down trees. Parashurama went after him and cut off his thousand arms with arrows. His kinsmen then killed Jamadagni at his penance, and Parashurama vowed to destroy the Kshatriyas.",
+    "hi": "पुत्रों की अनुपस्थिति में वे जमदग्नि के आश्रम आए और रेणुका ने उनका अतिथि सत्कार किया, पर अहंकार में वे आश्रम की गाय ले गए और पेड़ तोड़ डाले। परशुराम ने पीछा कर बाणों से उनकी हज़ार भुजाएँ काट दीं। तब उनके सम्बन्धियों ने तप में लीन जमदग्नि को मार डाला, और परशुराम ने क्षत्रियों के नाश का प्रण लिया।"
+   },
+   "note": {
+    "en": "In Valmiki, Parashurama says Arjuna himself killed Jamadagni (Bala Kanda 75).",
+    "hi": "वाल्मीकि में परशुराम कहते हैं कि स्वयं अर्जुन ने जमदग्नि को मारा (बालकाण्ड ७५)।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 117 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड ११७ (गांगुली)",
+     "url": "https://sacred-texts.com/hin/m03/m03117.htm"
+    },
+    {
+     "en": "Valmiki Ramayana, Bala Kanda, Sarga 75 (Sanskrit, Wikisource)",
+     "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ७५ (संस्कृत, विकिस्रोत)",
+     "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_७५"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "brahma",
+   "b": "marichi",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "angiras",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "daksha",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli): from Brahma's right toe",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली): ब्रह्मा के दाहिने अँगूठे से",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "bhrigu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli): from Brahma's breast",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली): ब्रह्मा के वक्ष से",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "dharma",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli): from Brahma's right breast",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली): ब्रह्मा के दाहिने स्तन से",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "vasishtha",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 52 (Griffith): Vasishtha called son of Brahma",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५२ (ग्रिफ़िथ): वसिष्ठ को ब्रह्मा का पुत्र कहा गया",
+    "url": "https://sacred-texts.com/hin/rama/ry052.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "ravana",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 14 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १४ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry016.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "bhagiratha",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 43 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४३ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry043.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "shesha",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 36 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ३६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01037.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "valmiki",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 2 (Griffith): asks Valmiki to tell Rama's story",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २ (ग्रिफ़िथ): वाल्मीकि से राम की कथा कहने को कहा",
+    "url": "https://sacred-texts.com/hin/rama/ry004.htm"
+   }
+  },
+  {
+   "a": "brahma",
+   "b": "shantanu",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 96 (Ganguli): cursed King Mahabhisha, who was reborn as Shantanu (Section 97)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९६ (गांगुली): राजा महाभिष को शाप, जो शान्तनु बनकर जन्मे (खण्ड ९७)",
+    "url": "https://sacred-texts.com/hin/m01/m01097.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "vishnu",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli): as Vamana, the twelfth Aditya",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली): वामन, बारहवें आदित्य के रूप में",
+    "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+   }
+  },
+  {
+   "a": "aditi",
+   "b": "vishnu",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Bala Kanda, Sarga 29 (Sanskrit, Wikisource): as Vamana",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २९ (संस्कृत, विकिस्रोत): वामन के रूप में",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_२९"
+   }
+  },
+  {
+   "a": "vishnu",
+   "b": "lakshmi",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith)",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry490.htm"
+   }
+  },
+  {
+   "a": "vishnu",
+   "b": "garuda",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 33 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ३३ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01034.htm"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 19 (Griffith): born of half of Vishnu's vigour",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १९ (ग्रिफ़िथ): विष्णु के आधे तेज से जन्म",
+    "url": "https://sacred-texts.com/hin/rama/ry021.htm"
+   }
+  },
+  {
+   "a": "rama",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli): Narayana: I shall be born as Rama, son of Dasharatha",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली): नारायण: मैं दशरथपुत्र राम के रूप में जन्म लूँगा",
+    "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 67 (Ganguli): Vasudeva a portion of Narayana",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली): वासुदेव नारायण का अंश",
+    "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli): Narayana: born at Mathura to slay Kansa",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली): नारायण: कंस वध के लिए मथुरा में जन्म",
+    "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "vishnu",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 340 (Ganguli): Narayana: born as Rama in Bhrigu's race",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३४० (गांगुली): नारायण: भृगुवंश में राम के रूप में जन्म",
+    "url": "https://sacred-texts.com/hin/m12/m12c039.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "parvati",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+   }
+  },
+  {
+   "a": "himavat",
+   "b": "parvati",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+   }
+  },
+  {
+   "a": "himavat",
+   "b": "ganga",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "parvati",
+   "t": "sibling",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 36 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry038.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "arjuna",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 40 (Ganguli): Pashupata weapon",
+    "hi": "महाभारत, वन पर्व, खण्ड ४० (गांगुली): पाशुपत अस्त्र",
+    "url": "https://sacred-texts.com/hin/m03/m03040.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "vishvamitra",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 55 (Griffith): all celestial weapons",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५५ (ग्रिफ़िथ): सब दिव्य अस्त्र",
+    "url": "https://sacred-texts.com/hin/rama/ry055.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "bhagiratha",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith): held Ganga in his hair",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ): गंगा को जटाओं में थामा",
+    "url": "https://sacred-texts.com/hin/rama/ry044.htm"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "ravana",
+   "t": "boon",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 16 (Sanskrit, Wikisource): gave the name Ravana and the sword Chandrahasa",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १६ (संस्कृत, विकिस्रोत): रावण नाम और चन्द्रहास खड्ग दिया",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/उत्तरकाण्डम्/सर्गः_१६"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "kartikeya",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Bala Kanda, Sarga 37 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३७ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३७"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "kartikeya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 228 (Ganguli): called Rudra's son",
+    "hi": "महाभारत, वन पर्व, खण्ड २२८ (गांगुली): रुद्र का पुत्र कहा गया",
+    "url": "https://sacred-texts.com/hin/m03/m03228.htm"
+   }
+  },
+  {
+   "a": "agni",
+   "b": "kartikeya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "kartikeya",
+   "t": "parent",
+   "src": {
+    "en": "Valmiki Ramayana, Bala Kanda, Sarga 37 (Sanskrit, Wikisource): Ganga bore the embryo and was to honour him as her son",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ३७ (संस्कृत, विकिस्रोत): गंगा ने गर्भ धारण किया और उन्हें पुत्र मानेंगी",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/बालकाण्डम्/सर्गः_३७"
+   }
+  },
+  {
+   "a": "parvati",
+   "b": "ganesha",
+   "t": "parent",
+   "src": {
+    "en": "Shiva Purana, Rudra Samhita, Kumara Khanda, Chapter 13 (Sanskrit, Wikisource; the epics do not tell his birth in the passages read)",
+    "hi": "शिव पुराण, रुद्र संहिता, कुमार खण्ड, अध्याय १३ (संस्कृत, विकिस्रोत; पढ़े गए महाकाव्य अंशों में उनके जन्म की कथा नहीं है)",
+    "url": "https://sa.wikisource.org/wiki/शिवपुराणम्/संहिता_२_(रुद्रसंहिता)/खण्डः_४_(कुमारखण्डः)/अध्यायः_१३"
+   }
+  },
+  {
+   "a": "nandi",
+   "b": "shiva",
+   "t": "devotee",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 16 (Sanskrit, Wikisource): Shiva's attendant",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १६ (संस्कृत, विकिस्रोत): शिव के अनुचर",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/उत्तरकाण्डम्/सर्गः_१६"
+   }
+  },
+  {
+   "a": "nandi",
+   "b": "ravana",
+   "t": "cursed",
+   "src": {
+    "en": "Valmiki Ramayana, Uttara Kanda, Sarga 16 (Sanskrit, Wikisource)",
+    "hi": "वाल्मीकि रामायण, उत्तरकाण्ड, सर्ग १६ (संस्कृत, विकिस्रोत)",
+    "url": "https://sa.wikisource.org/wiki/रामायणम्/उत्तरकाण्डम्/सर्गः_१६"
+   }
+  },
+  {
+   "a": "sita",
+   "b": "lakshmi",
+   "t": "avatar",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 119 (Griffith): Brahma: Sita is Lakshmi",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ११९ (ग्रिफ़िथ): ब्रह्मा: सीता ही लक्ष्मी हैं",
+    "url": "https://sacred-texts.com/hin/rama/ry490.htm"
+   }
+  },
+  {
+   "a": "rukmini",
+   "b": "lakshmi",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 67 (Ganguli): a portion of Sri",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली): श्री का अंश",
+    "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+   }
+  },
+  {
+   "a": "bhrigu",
+   "b": "lakshmi",
+   "t": "parent",
+   "src": {
+    "en": "Vishnu Purana, Book I, Chapter 8 (Wilson 1840; the epics do not name her parents)",
+    "hi": "विष्णु पुराण, प्रथम अंश, अध्याय ८ (विल्सन, १८४०; महाकाव्य उनके माता पिता का नाम नहीं देते)",
+    "url": "https://sacred-texts.com/hin/vp/vp042.htm"
+   }
+  },
+  {
+   "a": "marichi",
+   "b": "kashyapa",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "daksha",
+   "b": "aditi",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "daksha",
+   "b": "diti",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "daksha",
+   "b": "vinata",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "daksha",
+   "b": "kadru",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "aditi",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "diti",
+   "t": "spouse",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 46 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry046.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "vinata",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "kadru",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "aditi",
+   "b": "diti",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "vinata",
+   "b": "kadru",
+   "t": "sibling",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "indra",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli): one of the twelve Adityas",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली): बारह आदित्यों में से एक",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "aditi",
+   "b": "indra",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "varuna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli): one of the twelve Adityas",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली): बारह आदित्यों में से एक",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "aditi",
+   "b": "varuna",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "surya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli): Vivasvat, one of the twelve Adityas",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली): विवस्वान, बारह आदित्यों में से एक",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "aditi",
+   "b": "surya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "garuda",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "vinata",
+   "b": "garuda",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "kashyapa",
+   "b": "shesha",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 16 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड १६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01017.htm"
+   }
+  },
+  {
+   "a": "kadru",
+   "b": "shesha",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 65 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01066.htm"
+   }
+  },
+  {
+   "a": "garuda",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 50 (Griffith): freed from the serpent arrows",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ५० (ग्रिफ़िथ): नागपाश से मुक्त किया",
+    "url": "https://sacred-texts.com/hin/rama/ry449.htm"
+   }
+  },
+  {
+   "a": "garuda",
+   "b": "lakshmana",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 50 (Griffith): freed from the serpent arrows",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग ५० (ग्रिफ़िथ): नागपाश से मुक्त किया",
+    "url": "https://sacred-texts.com/hin/rama/ry449.htm"
+   }
+  },
+  {
+   "a": "balarama",
+   "b": "shesha",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 67 (Ganguli): a portion of Sesha",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली): शेष का अंश",
+    "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "arjuna",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 227 (Ganguli): Gandiva, quivers and chariot for Khandava",
+    "hi": "महाभारत, आदि पर्व, खण्ड २२७ (गांगुली): खाण्डव दाह के लिए गाण्डीव, तूणीर और रथ",
+    "url": "https://sacred-texts.com/hin/m01/m01228.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "vasishtha",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 99 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01100.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "agastya",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 104 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड १०४ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03104.htm"
+   }
+  },
+  {
+   "a": "yama",
+   "b": "arjuna",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 41 (Ganguli): Yama's weapon",
+    "hi": "महाभारत, वन पर्व, खण्ड ४१ (गांगुली): यम का अस्त्र",
+    "url": "https://sacred-texts.com/hin/m03/m03041.htm"
+   }
+  },
+  {
+   "a": "angiras",
+   "b": "brihaspati",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "brihaspati",
+   "b": "kacha",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "brihaspati",
+   "t": "avatar",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 67 (Ganguli): born of a portion of Brihaspati",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६७ (गांगुली): बृहस्पति के अंश से जन्म",
+    "url": "https://sacred-texts.com/hin/m01/m01068.htm"
+   }
+  },
+  {
+   "a": "bhrigu",
+   "b": "shukra",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 66 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01067.htm"
+   }
+  },
+  {
+   "a": "shukra",
+   "b": "devayani",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+   }
+  },
+  {
+   "a": "shukra",
+   "b": "kacha",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 76 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01077.htm"
+   }
+  },
+  {
+   "a": "devayani",
+   "b": "kacha",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 77 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७७ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01078.htm"
+   }
+  },
+  {
+   "a": "kacha",
+   "b": "devayani",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 77 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७७ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01078.htm"
+   }
+  },
+  {
+   "a": "devayani",
+   "b": "yayati",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 83 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ८३ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01084.htm"
+   }
+  },
+  {
+   "a": "shukra",
+   "b": "yayati",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 83 (Ganguli): old age",
+    "hi": "महाभारत, आदि पर्व, खण्ड ८३ (गांगुली): वृद्धावस्था",
+    "url": "https://sacred-texts.com/hin/m01/m01084.htm"
+   }
+  },
+  {
+   "a": "bhrigu",
+   "b": "agni",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 6 (Ganguli): to eat all things",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६ (गांगुली): सर्वभक्षी होने का",
+    "url": "https://sacred-texts.com/hin/m01/m01007.htm"
+   }
+  },
+  {
+   "a": "bhrigu",
+   "b": "richika",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+   }
+  },
+  {
+   "a": "richika",
+   "b": "jamadagni",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 115 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03115.htm"
+   }
+  },
+  {
+   "a": "jamadagni",
+   "b": "renuka",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+   }
+  },
+  {
+   "a": "jamadagni",
+   "b": "parashurama",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+   }
+  },
+  {
+   "a": "renuka",
+   "b": "parashurama",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "kartavirya-arjuna",
+   "t": "killed",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 116 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड ११६ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03116.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "drona",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 131 (Ganguli): gave all his weapons and their lore",
+    "hi": "महाभारत, आदि पर्व, खण्ड १३१ (गांगुली): अपने सब अस्त्र और उनकी विद्या दी",
+    "url": "https://sacred-texts.com/hin/m01/m01132.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "karna",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 3 (Ganguli): taught the Brahma weapon",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३ (गांगुली): ब्रह्मास्त्र सिखाया",
+    "url": "https://sacred-texts.com/hin/m12/m12a003.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "karna",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Shanti Parva, Section 3 (Ganguli): to forget the Brahma weapon at his time of need",
+    "hi": "महाभारत, शान्ति पर्व, खण्ड ३ (गांगुली): संकट के समय ब्रह्मास्त्र भूल जाने का",
+    "url": "https://sacred-texts.com/hin/m12/m12a003.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "bhishma",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli): Narada calls Rama Bhishma's preceptor",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली): नारद राम को भीष्म का गुरु कहते हैं",
+    "url": "https://sacred-texts.com/hin/m05/m05188.htm"
+   }
+  },
+  {
+   "a": "parashurama",
+   "b": "bhishma",
+   "t": "enemy",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 178 (Ganguli): fought over Amba",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १७८ (गांगुली): अम्बा के कारण युद्ध",
+    "url": "https://sacred-texts.com/hin/m05/m05178.htm"
+   }
+  },
+  {
+   "a": "narada",
+   "b": "bhishma",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Udyoga Parva, Section 188 (Ganguli): stopped him using the Praswapa weapon",
+    "hi": "महाभारत, उद्योग पर्व, खण्ड १८८ (गांगुली): प्रस्वाप अस्त्र चलाने से रोका",
+    "url": "https://sacred-texts.com/hin/m05/m05188.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "vishvamitra",
+   "t": "enemy",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 56 (Griffith)",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ५६ (ग्रिफ़िथ)",
+    "url": "https://sacred-texts.com/hin/rama/ry056.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "bhishma",
+   "t": "cursed",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 99 (Ganguli): cursed the Vasus; the Vasu Dyu was born as Bhishma",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली): वसुओं को शाप; वसु द्यु भीष्म बनकर जन्मे",
+    "url": "https://sacred-texts.com/hin/m01/m01100.htm"
+   }
+  },
+  {
+   "a": "vasishtha",
+   "b": "parashara",
+   "t": "adopted",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 180 (Ganguli): raised his grandson, who called him father",
+    "hi": "महाभारत, आदि पर्व, खण्ड १८० (गांगुली): पौत्र को पाला, जो उन्हें पिता कहता था",
+    "url": "https://sacred-texts.com/hin/m01/m01181.htm"
+   }
+  },
+  {
+   "a": "parashara",
+   "b": "vyasa",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 63 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ६३ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01064.htm"
+   }
+  },
+  {
+   "a": "vishvamitra",
+   "b": "shakuntala",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 72 (Ganguli): with the apsara Menaka",
+    "hi": "महाभारत, आदि पर्व, खण्ड ७२ (गांगुली): अप्सरा मेनका से",
+    "url": "https://sacred-texts.com/hin/m01/m01073.htm"
+   }
+  },
+  {
+   "a": "vishvamitra",
+   "b": "rama",
+   "t": "guru",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 29 (Griffith): gave Rama the celestial weapons",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग २९ (ग्रिफ़िथ): राम को दिव्य अस्त्र दिए",
+    "url": "https://sacred-texts.com/hin/rama/ry031.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "shantanu",
+   "t": "spouse",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 98 (Ganguli)",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९८ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m01/m01099.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "bhishma",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 99 (Ganguli): named Gangeya and Devavrata",
+    "hi": "महाभारत, आदि पर्व, खण्ड ९९ (गांगुली): गांगेय और देवव्रत नाम",
+    "url": "https://sacred-texts.com/hin/m01/m01100.htm"
+   }
+  },
+  {
+   "a": "ganga",
+   "b": "bhagiratha",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 44 (Griffith): followed him to the sea",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग ४४ (ग्रिफ़िथ): उनके पीछे समुद्र तक गईं",
+    "url": "https://sacred-texts.com/hin/rama/ry044.htm"
+   }
+  },
+  {
+   "a": "durvasa",
+   "b": "kunti",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 111 (Ganguli): the mantra to call the gods",
+    "hi": "महाभारत, आदि पर्व, खण्ड १११ (गांगुली): देवताओं को बुलाने का मन्त्र",
+    "url": "https://sacred-texts.com/hin/m01/m01112.htm"
+   }
+  },
+  {
+   "a": "narada",
+   "b": "valmiki",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book I (Bala Kanda), Canto 1 (Griffith): told him the story of Rama",
+    "hi": "वाल्मीकि रामायण, बालकाण्ड, सर्ग १ (ग्रिफ़िथ): उन्हें राम की कथा सुनाई",
+    "url": "https://sacred-texts.com/hin/rama/ry003.htm"
+   }
+  },
+  {
+   "a": "narada",
+   "b": "yudhishthira",
+   "t": "helped",
+   "src": {
+    "en": "Mahabharata, Adi Parva, Section 210 (Ganguli): advised a rule about Draupadi",
+    "hi": "महाभारत, आदि पर्व, खण्ड २१० (गांगुली): द्रौपदी के विषय में नियम बनाने की सलाह",
+    "url": "https://sacred-texts.com/hin/m01/m01211.htm"
+   }
+  },
+  {
+   "a": "markandeya",
+   "b": "yudhishthira",
+   "t": "guru",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 187 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड १८७ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03187.htm"
+   }
+  },
+  {
+   "a": "markandeya",
+   "b": "krishna",
+   "t": "devotee",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 188 (Ganguli): names Krishna as Narayana and urges the Pandavas to seek his refuge",
+    "hi": "महाभारत, वन पर्व, खण्ड १८८ (गांगुली): कृष्ण को नारायण बताते हैं और पाण्डवों से उनकी शरण लेने को कहते हैं",
+    "url": "https://sacred-texts.com/hin/m03/m03188.htm"
+   }
+  },
+  {
+   "a": "surya",
+   "b": "yama",
+   "t": "parent",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 41 (Ganguli): Yama calls Surya his father",
+    "hi": "महाभारत, वन पर्व, खण्ड ४१ (गांगुली): यम सूर्य को अपना पिता कहते हैं",
+    "url": "https://sacred-texts.com/hin/m03/m03041.htm"
+   }
+  },
+  {
+   "a": "yama",
+   "b": "savitri",
+   "t": "boon",
+   "src": {
+    "en": "Mahabharata, Vana Parva, Section 295 (Ganguli)",
+    "hi": "महाभारत, वन पर्व, खण्ड २९५ (गांगुली)",
+    "url": "https://sacred-texts.com/hin/m03/m03295.htm"
+   }
+  },
+  {
+   "a": "agastya",
+   "b": "rama",
+   "t": "helped",
+   "src": {
+    "en": "Valmiki Ramayana, Book III (Aranya Kanda), Canto 12 (Griffith): gave the bow made for Vishnu, Indra's arrow and quivers",
+    "hi": "वाल्मीकि रामायण, अरण्यकाण्ड, सर्ग १२ (ग्रिफ़िथ): विष्णु के लिए बना धनुष, इन्द्र का बाण और तूणीर दिए",
+    "url": "https://sacred-texts.com/hin/rama/ry210.htm"
+   }
+  },
+  {
+   "a": "agastya",
+   "b": "rama",
+   "t": "guru",
+   "src": {
+    "en": "Valmiki Ramayana, Book VI (Yuddha Kanda), Canto 106 (Griffith): taught the hymn to the sun",
+    "hi": "वाल्मीकि रामायण, युद्धकाण्ड, सर्ग १०६ (ग्रिफ़िथ): सूर्य की स्तुति सिखाई",
+    "url": "https://sacred-texts.com/hin/rama/ry478.htm"
+   }
+  }
+ ],
+ "unsourced": [
+  "Narada's parentage: Griffith's footnote calls him a son of Brahma, but the epic chapters read do not say so; left out.",
+  "Markandeya's parents (Mrikandu in the Puranas): not found in the Vana Parva chapters read.",
+  "Shiva and Ganesha as father and son: the Shiva Purana chapter read names only Parvati as his maker and mother; no shiva->ganesha parent edge.",
+  "Sati as Daksha's daughter and wife of Shiva: the Shanti Parva account of Daksha's sacrifice does not name her, and no Purana chapter on it was opened.",
+  "Lakshmana as an avatar of Shesha: a later tradition; no text opened, so left out.",
+  "Durvasa sent by Duryodhana (Vana Parva 260 in Ganguli): that section was not opened, so the story starts at Section 261.",
+  "Varuna's gift of Vishnu's bow back from Rama (said in some retellings of Bala Kanda 76): not in Griffith's canto 76, left out.",
+  "Shanti Parva 49 (Krishna's account of Parashurama) was opened as file m12a048, but that page held only a short opening; Vana Parva 115-117 is used instead.",
+  "Brahma's sons Atri, Pulastya, Pulaha, Kratu and Shakti (Vasishtha's son) are named in notes but have no entries or edges."
+ ]
+}

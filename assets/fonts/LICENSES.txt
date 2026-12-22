@@ -1,4 +1,8 @@
 Fonts in this folder, all under the SIL Open Font License 1.1 (text below):
+- eczar-deva-400/600/800.woff2, eczar-latin-600/800.woff2: Eczar 2.000 by Vaibhav Singh / Rosetta, Copyright 2014 The Eczar
+  Project Authors (https://github.com/rosettatype/eczar), the Devanagari and Latin subsets as published in the
+  @fontsource/eczar 5.3.1 npm package (22 Dec 2026). Headings, the hanging titles and Hindi prose (since the 22 Dec 2026
+  redesign). Reserved Font Name: none declared.
 - eb-garamond.woff2: EB Garamond, Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 - noto-serif-deva.woff2: Noto Serif Devanagari, Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 - tiro-deva.woff2: Tiro Devanagari Hindi 1.65, Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo),

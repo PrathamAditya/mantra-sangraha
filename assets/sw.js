@@ -1,25 +1,48 @@
-// Offline support: network-first for everything, falling back to whatever was cached on earlier visits.
+// Offline support: network-first for pages and data, cache-first for fonts, deity pictures and icons (they never change
+// under the same name), falling back to whatever was cached on earlier visits.
 const CACHE = "mantra-__VERSION__";
+// Pages the reader chose to keep offline live in their own cache, which a new version of the site does not delete.
+const KEEP = "mantra-keep";
+const STATIC = /^\/(?:assets\/fonts|assets\/gods|icons)\//;
 // Stored on install: the home page (also the offline fallback) and the two files every page loads.
 // Everything else is cached by the fetch handler below as it is visited, so /japa/, /sadhana/ and any
 // reader work offline after one visit. /japa/ is left out on purpose: keeping a first-visit offline
 // mala would also need mala.js, about 180 KB raw for everyone, and a mala visit caches both anyway.
-const CORE = ["/", "/assets/style.css", "/assets/app.js"];
+const CORE = ["/", "/assets/style.css", "/assets/app.js", "/assets/home-data.json", "/assets/menu.json"];
 // each file on its own: one that is missing (or a network error) must not stop the service worker from installing
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== "rm-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== KEEP && k !== "rm-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const u = new URL(req.url);
   // API answers and calendar feeds are never cached here
-  if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/") || u.pathname.startsWith("/cal/")) return;
+  // audio is served in byte ranges (206), which a cache cannot store; it streams from the network
+  if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/") || u.pathname.startsWith("/cal/") || u.pathname.startsWith("/audio/")) return;
+  const put = (r) => { if (r.status === 200) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; };
+  // fonts, pictures, icons, and CSS/JS whose address carries the build version (?v4-...): the cached copy is the same file
+  if (STATIC.test(u.pathname) || /^v\d+-/.test(u.search.slice(1))) { e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put))); return; }
+  // pages: wait at most 3 seconds for a slow connection, then show the saved copy if there is one (the network answer
+  // still updates the cache when it arrives)
+  if (req.mode === "navigate") {
+    const net = fetch(req).then(put);
+    e.respondWith(new Promise((resolve) => {
+      let done = false; const ok = (r) => { if (!done && r) { done = true; resolve(r); } };
+      const timer = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(ok), 3000);
+      net.then((r) => { clearTimeout(timer); ok(r); }).catch(async () => {
+        clearTimeout(timer);
+        ok((await caches.match(req, { ignoreSearch: true })) || (await caches.match("/")) || Response.error());
+      });
+    }));
+    return;
+  }
   e.respondWith(
-    fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match("/")))
+    fetch(req).then(put)
+      // only a page falls back to the home page; a missing script, image or data file must not receive HTML
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || (req.mode === "navigate" ? caches.match("/") : Response.error())))
   );
 });
 
@@ -34,9 +57,10 @@ self.addEventListener("message", (e) => {
   const urls = [...new Set((Array.isArray(d.urls) ? d.urls : []).filter((u) => typeof u === "string" && u.startsWith("/") && !u.startsWith("//")))];
   if (!urls.length) { reply({ ok: false, kept: [] }); return; }
   e.waitUntil((async () => {
-    const c = await caches.open(CACHE);
+    const c = await caches.open(KEEP);
     if (d.type === "drop") {
-      await Promise.all(urls.map((u) => c.delete(u)));
+      const v = await caches.open(CACHE);
+      await Promise.all(urls.map((u) => Promise.all([c.delete(u), v.delete(u)])));
       reply({ ok: true, kept: [] });
       return;
     }

@@ -17,7 +17,7 @@
 .ut-next small { color: var(--muted); font-size: var(--fs-md); }
 .ut-badge { flex: none; display: grid; justify-items: center; width: 54px; padding: var(--sp-1) 0; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); line-height: var(--lh-tight); }
 .ut-badge b { font: var(--fw-semi) var(--fs-2xl)/var(--lh-tight) var(--serif); display: inline; }
-.ut-badge > span { font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .04em; }
+.ut-badge > span { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; }
 .ut-badge > small { font-size: var(--fs-2xs); color: var(--muted); }
 .ut-mu { margin: 0; }
 .ut-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--sp-1) var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }

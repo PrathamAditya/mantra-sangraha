@@ -179,10 +179,54 @@
       el.style.left = (x * 100).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin((hor.altitude * Math.PI) / 180)) / 3).toFixed(2) + "%";
     } catch (e) { /* no moon then */ }
   }
+  // the Moon at its phase as a small glyph beside the lunar date: the lit part in moonlight cream, the dark part shaded, on any field
+  function moonGlyph(e, south) {
+    const r = 11, c = 13, rx = Math.abs(r * Math.cos((e * Math.PI) / 180)).toFixed(2), wax = e < 180, gib = e > 90 && e < 270;
+    const d = `M${c} ${c - r}A${r} ${r} 0 0 ${wax ? 1 : 0} ${c} ${c + r}A${rx} ${r} 0 0 ${wax ? (gib ? 1 : 0) : (gib ? 0 : 1)} ${c} ${c - r}Z`;
+    return `<svg viewBox="0 0 26 26"${south ? ' style="transform:scaleX(-1)"' : ""}><circle cx="13" cy="13" r="11" fill="#14100c" fill-opacity=".42" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/><path d="${d}" fill="#fff6df"/></svg>`;
+  }
+  /* The line of the day on the home page: local midnight to midnight at the visitor's place. Daylight is the heavy part;
+     the auspicious muhurtas (Brahma, Abhijit, Pradosh) are marked above the line, Rahu kaal hatched below it, and a ring
+     marks now. Every time comes from Panchang.day() (muhurtas() in panchang.js gives the rule and source of each). */
+  function dayline(d, l) {
+    const el = $("[data-dayline]"); if (!el) return;
+    let m0 = null; try { m0 = P._.localMidnight(place(), l.y, l.m, l.d); } catch (e) { m0 = null; }
+    if (!m0 || !d.sunrise || !d.sunset) { el.innerHTML = ""; return; }
+    const m1 = m0 + DAY, now = Date.now(), mu = d.muhurta || {};
+    const pct = (t) => Math.max(0, Math.min(100, ((t - m0) / (m1 - m0)) * 100)).toFixed(2);
+    const seg = (a, b, cls) => (a && b && b > m0 && a < m1 ? `<span class="${cls}" style="left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(2)}%"></span>` : "");
+    const items = [
+      ["good", "Brahma muhurta", "ब्राह्म मुहूर्त", mu.brahma],
+      ["", "Sunrise", "सूर्योदय", [d.sunrise]],
+      ["good", "Abhijit muhurta", "अभिजित् मुहूर्त", mu.abhijit],
+      ["bad", "Rahu kaal", "राहुकाल", mu.rahu],
+      ["", "Sunset", "सूर्यास्त", [d.sunset]],
+      ["good", "Pradosh kaal", "प्रदोष काल", mu.pradosh]
+    ].filter((x) => x[3] && x[3][0]);
+    const inDay = now >= m0 && now < m1;
+    const track = `<div class="dl-track" aria-hidden="true">${seg(d.sunrise, d.sunset, "dl-day")}${items.filter((x) => x[0]).map((x) => seg(x[3][0], x[3][1], "dl-seg" + (x[0] === "bad" ? " bad" : ""))).join("")}${inDay ? `<span class="dl-now" style="left:${pct(now)}%"></span>` : ""}</div>`;
+    const hl = (h) => Lh(h % 24 === 0 ? "12 am" : h === 12 ? "noon" : h < 12 ? `${h} am` : `${h - 12} pm`, `${N(String(h % 24).padStart(2, "0"))}:${N("00")}`);
+    const hours = `<div class="dl-hours" aria-hidden="true">${[0, 6, 12, 18, 24].map((h) => `<span style="left:${(h / 24) * 100}%">${hl(h)}</span>`).join("")}</div>`;
+    const on = (x) => x[3][1] && now >= x[3][0] && now < x[3][1];
+    const legend = `<dl class="dl-legend">${inDay ? `<div class="k-now"><dt>${Lh("Now", "अभी")}</dt><dd>${timeL(now)}</dd></div>` : ""}${items.map((x) => `<div class="k-${x[0] || "sun"}${on(x) ? " on" : ""}"><dt>${Lh(x[1], x[2])}</dt><dd>${x[3][1] ? rangeL(x[3][0], x[3][1]) : timeL(x[3][0])}</dd></div>`).join("")}</dl>`;
+    el.innerHTML = `<h2 class="vh">${Lh("The day at a glance", "एक दृष्टि में आज का दिन")}</h2>${track}${hours}${legend}`;
+  }
+  // the hanging word must fit its row: shrink the shared size (the bar is drawn from the same size, so it stays aligned);
+  // the date column sits beside the word when there is room and wraps under it when there is not (class "stacked")
+  function fitHang() {
+    const w = $("[data-hang-w]"), row = w && w.closest(".hang-row"); if (!w || !row) return;
+    row.style.removeProperty("--hang-fs"); row.classList.remove("stacked");
+    const word = w.querySelector(lang() === "hi" ? ".l-hi" : ".l-en") || w, ww = word.getBoundingClientRect().width, room = row.clientWidth;
+    if (ww > room && room > 0) row.style.setProperty("--hang-fs", `${Math.floor((parseFloat(getComputedStyle(w).fontSize) * room * 0.98) / ww)}px`);
+    const sub = row.querySelector(".hero-sub"); if (sub && sub.offsetTop > w.offsetTop + 8) row.classList.add("stacked");
+  }
+  let homeD = null, homeL = null;
   let homeDay = "", homeSr = null, homeSs = null, homeTimer = false;
   function home() {
     const leaf = $(".leaf[data-panchang]"); if (!leaf) return;
-    const pd = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return {}; } })();
+    const inlineEl = $("#page-data");
+    const pd = inlineEl ? (() => { try { return JSON.parse(inlineEl.textContent); } catch (e) { return {}; } })() : (MS.homeData || null);
+    if (!pd) { if (MS.homeDataP && !home._waited) { home._waited = true; MS.homeDataP.then(() => home()); } return; }
     const names = { fest: {}, vrata: pd.vrata || {} }; (pd.fest || []).forEach((f) => { names.fest[f.id] = f; });
     const pl = place(), l = P.local(pl, Date.now());
     let d = null;
@@ -197,8 +241,9 @@
     const set = (k, h) => { const el = $(`[data-l="${k}"]`, leaf); if (el) el.innerHTML = h; };
     set("tithi", `<b>${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}</b><small>${t0.end && nextSr && t0.end < nextSr ? until(t0.end) + (t1 ? `, ${Lh("then ", "फिर ")}${Lh(esc(t1.en), esc(t1.hi))}` : "") : Lh("all day", "पूरे दिन")}</small>`);
     set("nak", n0 ? `<b>${Lh(esc(n0.en), esc(n0.hi))}</b><small>${n0.end ? until(n0.end) : "&nbsp;"}</small>` : "");
-    set("sun", sr ? `<b>${timeL(sr)}</b><small>${Lh("Sunset ", "सूर्यास्त ")}${ss ? timeL(ss) : ""}</small>` : `<b>${Lh("None today", "आज नहीं")}</b>`);
-    set("rahu", mu.rahu ? `<b>${rangeL(mu.rahu[0], mu.rahu[1])}</b><small>${tzL()}</small>` : "");
+    const limb = (x) => (x ? `<b>${Lh(esc(x.en), esc(x.hi))}</b><small>${x.end && nextSr && x.end < nextSr ? until(x.end) : Lh("all day", "पूरे दिन")}</small>` : "");
+    set("yoga", limb(d.yoga && d.yoga[0]));
+    set("kar", limb(d.karana && d.karana[0]));
     // today's observances, or the next one
     const today = keyOf(l);
     const ahead = eventsBetween(Date.now() - DAY / 2, Date.now() + 75 * DAY, names).filter((e) => keyOf(e) >= today);
@@ -212,6 +257,27 @@
     if (q("[data-gdate]")) q("[data-gdate]").innerHTML = Lh(`${l.d} ${MONL[l.m - 1]} ${l.y}`, `${N(l.d)} ${MON[l.m - 1][1]} ${N(l.y)}`);
     if (q("[data-lunar]")) q("[data-lunar]").innerHTML = d.masa ? `${adh}${Lh(esc(d.masa.en), esc(d.masa.hi))} ${pk(d.paksha || t0.p)}${Lh(esc(t0.en), esc(t0.hi))}` : `${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}`;
     if (q("[data-samvat]") && d.samvat) q("[data-samvat]").innerHTML = Lh(`Vikram Samvat ${d.samvat.vikram}`, `विक्रम संवत् ${N(d.samvat.vikram)}`);
+    try { const A = window.Astronomy; if (q("[data-moon]") && A) q("[data-moon]").innerHTML = moonGlyph(A.MoonPhase(new Date()), place().lat < 0); } catch (e) { /* no glyph */ }
+    const fest = todays.find((e) => e.kind === "festival"), hw = q("[data-hang-w]"), sk = q(".sky-home");
+    if (hw && fest) { const f = names.fest[fest.id] || {}; const hi = fest.hi || f.hi, en = fest.en || f.en; if (hi) { hw.innerHTML = Lh(esc(en || hi), esc(hi)); if (sk) sk.classList.add("is-fest"); } }
+    homeD = d; homeL = l; dayline(d, l); fitHang();
+    // "Share today's panchang": plain text in the reader's language, WhatsApp's *bold* for the heading, the link added by share()
+    const sb = q("[data-share-today]");
+    if (sb && !sb._on) { sb._on = true; sb.hidden = false; sb.addEventListener("click", () => {
+      const hi = lang() === "hi", pl2 = place(), dd = homeD, ll = homeL;
+      const tp = (ms) => { const x = P.local(pl2, ms); return hi ? `${N(String(x.h).padStart(2, "0"))}:${N(String(x.mi).padStart(2, "0"))}` : `${x.h % 12 || 12}:${String(x.mi).padStart(2, "0")} ${x.h < 12 ? "am" : "pm"}`; };
+      const t = dd.tithi[0], n = dd.nakshatra && dd.nakshatra[0], mr = (dd.muhurta || {}).rahu, nx = dd.nextSunrise;
+      const tEnd = t.end && nx && t.end < nx ? (hi ? `, ${tp(t.end)} तक` : `, until ${tp(t.end)}`) : "";
+      const nEnd = n && n.end && nx && n.end < nx ? (hi ? `, ${tp(n.end)} तक` : `, until ${tp(n.end)}`) : "";
+      const pk = t.p === "S" ? (hi ? "शुक्ल " : "Shukla ") : (hi ? "कृष्ण " : "Krishna ");
+      const ev = todays.length ? todays.map((e) => { const f = (e.kind === "festival" ? names.fest[e.id] : names.vrata[e.id]) || {}; return hi ? (e.hi || f.hi || "") : (e.en || f.en || e.id); }).filter(Boolean).join(", ") : "";
+      const lines = hi ? [`*आज का पंचांग, ${pl2.hi || pl2.en}*`, `${WDL[ll.wd][1]}, ${N(ll.d)} ${MON[ll.m - 1][1]} ${N(ll.y)}`, `तिथि: ${pk}${t.hi}${tEnd}`, n ? `नक्षत्र: ${n.hi}${nEnd}` : "",
+          dd.sunrise && dd.sunset ? `सूर्योदय ${tp(dd.sunrise)}, सूर्यास्त ${tp(dd.sunset)}` : "", mr ? `राहुकाल: ${tp(mr[0])}–${tp(mr[1])}` : "", ev ? `आज: ${ev}` : ""]
+        : [`*Today's panchang, ${pl2.en}*`, `${WDL[ll.wd][0]}, ${ll.d} ${MONL[ll.m - 1]} ${ll.y}`, `Tithi: ${pk}${t.en}${tEnd}`, n ? `Nakshatra: ${n.en}${nEnd}` : "",
+          dd.sunrise && dd.sunset ? `Sunrise ${tp(dd.sunrise)}, sunset ${tp(dd.sunset)}` : "", mr ? `Rahu kaal: ${tp(mr[0])}–${tp(mr[1])}` : "", ev ? `Today: ${ev}` : ""];
+      MS.share(hi ? "आज का पंचांग" : "Today's panchang", lines.filter(Boolean).join("\n"), location.origin + "/");
+    }); }
+    if (!fitHang._on) { fitHang._on = true; addEventListener("resize", fitHang); document.addEventListener("langchange", fitHang); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHang); }
     $$("[data-place-name]").forEach((x) => { x.innerHTML = Lh(esc(pl.en), esc(pl.hi)); });
     // the days ahead
     const list = $("[data-coming]");
@@ -226,7 +292,7 @@
     // otherwise just keep the Moon placed. Registered once, however often home() runs.
     if (!homeTimer) {
       homeTimer = true;
-      const refresh = () => { const nl = P.local(place(), Date.now()); if (`${nl.y}-${nl.m}-${nl.d}` !== homeDay) home(); else placeMoon(homeSr, homeSs); };
+      const refresh = () => { const nl = P.local(place(), Date.now()); if (`${nl.y}-${nl.m}-${nl.d}` !== homeDay) home(); else { placeMoon(homeSr, homeSs); if (homeD) dayline(homeD, homeL); } };
       setInterval(refresh, 60000);
       document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
     }

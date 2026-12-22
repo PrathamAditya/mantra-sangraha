@@ -17,7 +17,7 @@
 .vr-rel { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
 .vr-badge { flex: none; display: grid; justify-items: center; width: 46px; padding: var(--sp-05) 0; border-radius: var(--r-sm); background: var(--accent-soft); color: var(--accent); line-height: var(--lh-tight); }
 .vr-badge b { font: var(--fw-semi) var(--fs-lg)/var(--lh-tight) var(--serif); }
-.vr-badge > span { font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .04em; }
+.vr-badge > span { font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; }
 .vr-badge > small { font-size: var(--fs-3xs); color: var(--muted); }
 @media (max-width: 720px) { .vr-next { grid-template-columns: 1fr; } }
 
@@ -88,7 +88,7 @@
 .vr-sa .sa { font-size: var(--fs-lg); line-height: var(--lh-verse); margin: var(--sp-1) 0; color: var(--sa); }
 .vr-sa .rom { margin: 0 0 var(--sp-15); color: var(--muted); font-size: var(--fs-md); font-style: italic; }
 .vr-sa p { margin: var(--sp-1) 0; }
-.vr-lbl { margin: 0; font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+.vr-lbl { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-semi); letter-spacing: 0; text-transform: none; color: var(--gold); }
 [data-lang="hi"] .vr-lbl { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
 .vr-katha p { margin: 0 0 var(--sp-3); }
 .vr-katha .cite { margin: var(--sp-15) 0 0; }
@@ -143,7 +143,7 @@
 .vr-mini { margin: var(--sp-2) 0 var(--sp-05); font-size: var(--fs-md); line-height: var(--lh-body); }
 .vr-mini a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); }
 .vr-mini a:hover { color: var(--accent); }
-.vr-mini-l { margin-right: var(--sp-15); color: var(--muted); font-size: var(--fs-xs); font-weight: var(--fw-semi); letter-spacing: .04em; text-transform: uppercase; }
+.vr-mini-l { margin-right: var(--sp-15); color: var(--muted); font-size: var(--fs-sm); font-weight: var(--fw-semi); letter-spacing: 0; text-transform: none; }
 [data-lang="hi"] .vr-mini-l { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
 .vr-dot { color: var(--muted); }
 .vr-card .vr-rule { font-size: var(--fs-sm); }
