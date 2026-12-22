@@ -344,3 +344,5 @@ Status: wave 4 DONE (C10, C14).
   clean; contrast-check exit 0; home 13.75 KB gz.
 - Deployed: Worker version 37919d7e-86fd-4c4b-a8d9-c13443b57b2b (owner asked to see the separate maps live). One picture search
   (Lanka and Kishkindha) was still running at deploy time.
+- Later: the Lanka and Kishkindha pictures (17) added, 107 portraits in all; /who/ 496 pages HI light 390 --roman and the map pages EN
+  dark 1280: 0 bad; html-audit clean. Redeployed: Worker version fb6b1325-c20a-4e41-84ab-3ea4d1dfe161.
