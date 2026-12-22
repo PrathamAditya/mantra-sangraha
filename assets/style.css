@@ -1368,8 +1368,15 @@ a, button, input, select, summary, .chip, .card, .btn, .tbtn, .vmark, .givebtn, 
   background: linear-gradient(180deg, var(--sky-hang) 0 24%, var(--gild-b) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 /* the kaal-chakra on home (chakraSVG() in build.mjs): rings faint, the Sun and the Moon solid */
 .sky-home .sky-bg::after { display: none; }
-.chakra { position: absolute; top: 50%; right: max(-200px, calc(50% - 780px)); width: min(860px, 130vw); height: auto; transform: translateY(-50%); color: var(--sky-hang, var(--sky-orn)); pointer-events: none; overflow: visible; }
+.chakra { position: absolute; top: 50%; right: max(-200px, calc(50% - 780px)); width: min(860px, 130vw); height: auto; translate: 0 -50%; color: var(--sky-hang, var(--sky-orn)); pointer-events: none; overflow: visible; }
 .chakra .ck-rings, .chakra .ck-yantra { opacity: .2; }
+/* the owner asked for a slow turn (22 Dec 2026): the nakshatra ring once in five minutes, the mantra ring the other way once in
+   eight; the yantra keeps still. Turned with the rotate property so each ring stays one composited layer. */
+@media (prefers-reduced-motion: no-preference) {
+  .chakra.ck-l-naks { animation: ck-turn 300s linear infinite; will-change: rotate; }
+  .chakra.ck-l-mantra { animation: ck-turn 480s linear infinite reverse; will-change: rotate; }
+  @keyframes ck-turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+}
 .chakra .ck-names { opacity: .34; font: var(--fw-semi) 17px var(--dev); }
 .chakra .ck-mantra { opacity: .3; font: 19px var(--display); }
 [data-sky="night"] .chakra .ck-rings, [data-sky="night"] .chakra .ck-yantra { opacity: .26; }
@@ -1383,3 +1390,171 @@ dialog.paath { background: var(--sky-stars) 50% 0 / 1200px 320px repeat, var(--g
 .pm-stage::before { content: ""; position: absolute; inset: 0; margin: auto; width: min(78vmin, 640px); height: min(78vmin, 640px); background: var(--sky-hang, var(--sky-orn)); opacity: .08; pointer-events: none;
   -webkit-mask: url(/assets/yantra.svg) center / contain no-repeat; mask: url(/assets/yantra.svg) center / contain no-repeat; }
 .pm-v { position: relative; }
+
+/* ---------- who is who: epic tiles, portraits in the list, the interactive maps, the timeline ---------- */
+.who-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-6) 0 var(--sp-5); }
+@media (max-width: 680px) { .who-tiles { grid-template-columns: 1fr; } }
+.who-tile { position: relative; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: var(--sp-5); align-items: center; padding: var(--sp-4); border-radius: var(--r-lg); background: var(--card); color: var(--ink); text-decoration: none; box-shadow: var(--tile-shadow); overflow: hidden; }
+.who-tile img { width: 132px; height: 165px; object-fit: cover; border-radius: var(--r-arch-in); }
+.who-tile .door-sa { margin: 0 0 var(--sp-2); padding: 0; }
+.who-tile .door-sa::before { left: 0; right: calc(-1 * var(--sp-4)); }
+.who-tile b { display: block; font: var(--fw-semi) var(--fs-2xl)/var(--lh-snug) var(--head); }
+.who-tile small { display: block; margin-top: var(--sp-1); color: var(--muted); font-size: var(--fs-md); }
+.who-tile.t-mahabharata .door-sa { color: var(--sa); }
+.who-tile:hover b { color: var(--accent); }
+.who-next { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-4); margin: var(--sp-12) 0 var(--sp-6); }
+.wl a { display: flex; gap: var(--sp-3); align-items: center; }
+.wl-face { flex: none; width: 48px; height: 60px; object-fit: cover; border-radius: 24px 24px 6px 6px; background: var(--bg2); }
+.wl-face.none { display: grid; place-items: center; font: var(--fw-black) 1.4rem/1 var(--hang); color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.wp-pic { margin: 0; }
+.wp-pic .gimg { max-width: 220px; }
+.wp-pic figcaption { margin-top: var(--sp-2); font-size: var(--fs-xs); line-height: var(--lh-body); color: var(--muted); max-width: 240px; }
+.wp-pic figcaption a { color: inherit; }
+.wp-top:has(.wp-pic) { grid-template-columns: 240px minmax(0, 1fr); }
+@media (max-width: 560px) { .wp-top:has(.wp-pic) { grid-template-columns: 1fr; } .wp-pic .gimg { max-width: 200px; } }
+.wp-back { margin-top: var(--sp-4); }
+/* the maps */
+.wm-wrap { position: relative; }
+.wm-tools { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
+.wm-find { flex: 1 1 260px; max-width: 420px; }
+.wm-find input { padding: var(--sp-2) 0; }
+.wm-zoom { display: inline-flex; gap: var(--sp-1); }
+.wm-zoom .btn { min-width: 44px; min-height: 40px; padding: 0 var(--sp-3); font-size: var(--fs-lg); }
+.wm { touch-action: pan-y; cursor: default; }
+.wm.zoomed { cursor: grab; }
+.wm-n { cursor: pointer; }
+.wm-n.face .ring { fill: var(--card); stroke: currentColor; stroke-width: 2; }
+.wm-n.face.e-ramayana { color: var(--accent); } .wm-n.face.e-mahabharata { color: var(--sa); } .wm-n.face.e-both { color: var(--glow); }
+.wm.hot .wm-n:not(.on):not(.nb) { opacity: .14; }
+.wm.hot .wm-e line { opacity: .05; }
+.wm.hot .wm-e line.on { opacity: 1; stroke: var(--ink); stroke-width: 1.6; }
+.wm.hot .wm-n.on circle:not(.ring) { stroke: var(--ink); stroke-width: 3; }
+.wm.hot .wm-n.nb text, .wm.hot .wm-n.on text { display: inline; }
+.wm-n, .wm-e line { transition: opacity var(--dur) var(--ease); }
+.wm-card { position: absolute; z-index: 3; left: var(--sp-3); right: var(--sp-3); bottom: var(--sp-3); max-width: 420px; display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-4); border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--float-shadow); }
+.wm-card img { flex: none; width: 60px; height: 75px; object-fit: cover; border-radius: 30px 30px 8px 8px; }
+.wm-card b { display: block; font: var(--fw-semi) var(--fs-xl)/var(--lh-snug) var(--head); }
+.wm-card small { color: var(--muted); }
+.wm-card p { margin: var(--sp-1) 0 var(--sp-2); font-size: var(--fs-md); }
+.wm-card .wm-card-n { color: var(--muted); font-size: var(--fs-sm); }
+.wm-card .x { position: absolute; top: 2px; right: 2px; }
+/* the timeline */
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl::before { content: ""; position: absolute; left: 9.5rem; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl-e { position: relative; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--sp-8); padding: var(--sp-4) 0; }
+.tl-e::before { content: ""; position: absolute; left: calc(9.5rem - 5px); top: calc(var(--sp-4) + 9px); width: 12px; height: 12px; border-radius: var(--r-full); background: var(--bg); border: 3px solid var(--accent); }
+.tl-e.e-mahabharata::before { border-color: var(--sa); } .tl-e.e-both::before { border-color: var(--glow); }
+.tl-when { font: var(--fw-semi) var(--fs-md)/var(--lh-snug) var(--head); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.tl-body h3 { margin: 0 0 var(--sp-1); font-size: var(--fs-xl); }
+.tl-body p { margin: 0 0 var(--sp-2); }
+.tl-tags { display: flex; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--muted); }
+.tl-tags .tl-epic { color: var(--accent); font-weight: var(--fw-semi); }
+.tl-e.e-mahabharata .tl-epic { color: var(--sa); }
+.tl-src { font-size: var(--fs-sm); color: var(--muted); }
+.tl-src a { color: inherit; }
+@media (max-width: 640px) { .tl::before { left: 5px; } .tl-e { grid-template-columns: 1fr; gap: var(--sp-1); padding-left: var(--sp-6); } .tl-e::before { left: 0; top: calc(var(--sp-4) + 4px); } .tl-when { text-align: left; } }
+
+/* ---------- the finish (22 Dec 2026): frosted glass, soft tiles, pill controls, a quiet reveal on scroll ----------
+   The owner asked for the care of an Apple product page on top of the Shirorekha design: translucent bars that let the page
+   show through, borderless tiles lifted by layered soft shadows, larger radii, pill buttons, tighter headline tracking, more
+   air between sections, and one gentle rise-and-fade as each tile scrolls into view (CSS scroll timelines; nothing loops,
+   no script, and none of it with reduced motion or in print). */
+:root {
+  --r: 14px; --r-sm: 10px; --r-lg: 22px; --sec-gap: clamp(56px, 7vw, 96px);
+  --tile-shadow: 0 0 0 .5px rgba(28, 23, 19, .06), 0 2px 6px rgba(28, 23, 19, .04), 0 18px 40px -20px rgba(28, 23, 19, .16);
+  --tile-shadow-hi: 0 0 0 .5px rgba(28, 23, 19, .08), 0 6px 16px rgba(28, 23, 19, .06), 0 30px 60px -24px rgba(28, 23, 19, .24);
+  --float-shadow: 0 0 0 .5px rgba(28, 23, 19, .08), 0 22px 50px -12px rgba(14, 16, 34, .34);
+  --glass: color-mix(in srgb, var(--bg) 74%, transparent); --hair: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+:root[data-theme="dark"] { --tile-shadow: 0 0 0 .5px rgba(255, 255, 255, .07), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 .5px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile-shadow: 0 0 0 .5px rgba(255, 255, 255, .07), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 .5px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); } }
+/* glass */
+.top { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--hair); }
+@media (max-width: 760px) { .tabbar { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: .5px solid var(--hair); } }
+dialog.menu { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px); border-left: .5px solid var(--hair); border-radius: var(--r-lg) 0 0 var(--r-lg); }
+.rtools, .rtools-wrap { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+/* type: tighter display tracking in English, more air */
+[data-lang="en"] h1, [data-lang="en"] h2, [data-lang="en"] .door b, [data-lang="en"] .who-tile b { letter-spacing: -.014em; }
+.sky h1, .sky .page-head h1, .sky .read-head h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.08; }
+.sec-title { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.page-head p, .sky .page-head p { font-size: clamp(var(--fs-base), 1.4vw, var(--fs-lg)); line-height: 1.55; }
+/* tiles */
+.card, .door, .dday, .votd, .who-tile, .story, .fest, .result, .kform, .r-credit, .filters, .tipbox, .khow, .acc-form, .listen-god, .vidhi-block, .book, .fmethod, .ftools, .today-play, .mupaya, .mdosha, .ksum-key, .ksum-card, .cr-row {
+  border: 0; border-radius: var(--r-lg); box-shadow: var(--tile-shadow); background-color: var(--card); }
+.card { box-shadow: inset 0 4px 0 var(--god), var(--tile-shadow); padding: var(--sp-5) var(--sp-5) var(--sp-4); }
+.door, .who-tile, a.card, .result, .fest-row, .prevnext a, .coming-list a { transition: box-shadow .35s var(--ease), transform .35s cubic-bezier(.2, .8, .2, 1), color var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+@media (hover: hover) {
+  .door:hover, .who-tile:hover, a.card:hover, .result:hover, .prevnext a:hover { box-shadow: var(--tile-shadow-hi); transform: translateY(-2px); }
+  a.card:hover { box-shadow: inset 0 4px 0 var(--god), var(--tile-shadow-hi); }
+}
+.door { box-shadow: var(--tile-shadow); }
+.door:hover { box-shadow: var(--tile-shadow-hi); }
+.reader .verses { border: 0; border-radius: 28px; box-shadow: var(--tile-shadow); }
+.prevnext a { border: 0; border-radius: var(--r-lg); box-shadow: var(--tile-shadow); }
+.r-about, .yt-frame, .reader .yt-frame:has(.yt-play), .glisten-btn { border-radius: var(--r-lg); }
+.wm { border-radius: 28px; box-shadow: var(--tile-shadow); }
+.gimg { box-shadow: 0 18px 40px -22px rgba(28, 23, 19, .45); }
+/* controls: pills */
+.btn, .act, .chip, .seg, .seg button, .acct, .menubtn, .givebtn, .tbtn.pm-open, .done-btn, .btn.amount, .linkbtn.pill, .pill { border-radius: 999px; }
+.search { border-radius: 14px; }
+.search.big { border-radius: 18px; }
+.btn.primary, .givebtn, .done-btn, .act.act-japa { box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent); }
+:focus-visible { outline-offset: 3px; }
+/* section spacing on the home page */
+.now, .home-two { margin-top: var(--sec-gap); }
+/* a quiet reveal as tiles scroll into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card, .door, .who-tile, .dday, .votd, .leaf-c, .coming-list li, .wl li, .wp-sec, .tl-e, .kindblock, .gtile, .chapters li, .fest, .story, .result, .now, .sec-title {
+      animation: ms-reveal linear both; animation-timeline: view(); animation-range: entry 4% cover 20%; }
+    @keyframes ms-reveal { from { opacity: 0; transform: translateY(22px) scale(.985); } to { opacity: 1; transform: none; } }
+    html { scroll-behavior: smooth; }
+  }
+}
+@media print { .card, .door, .who-tile, .dday, .votd, .leaf-c, .coming-list li, .wl li, .wp-sec, .tl-e, .kindblock, .gtile, .chapters li, .fest, .story, .result, .now, .sec-title { animation: none !important; opacity: 1 !important; transform: none !important; } }
+/* the request for credit at the foot of every page */
+.foot-cite { margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: color-mix(in srgb, var(--night-ink) 6%, transparent); box-shadow: inset 0 0 0 .5px var(--night-line); }
+.foot-cite p { margin: 0; color: var(--night-muted); }
+.foot-cite b { color: var(--night-ink); font-weight: var(--fw-semi); }
+.foot-cite-a { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-3) !important; }
+.foot-cite .btn { background: transparent; color: var(--night-ink); border: 1px solid var(--night-line); box-shadow: none; }
+.foot-cite .btn:hover { border-color: var(--night-gold); color: var(--night-gold); }
+.foot-cite a { color: var(--night-gold); }
+.cite-ex { padding: var(--sp-3) var(--sp-4); border-radius: var(--r); background: var(--bg2); font-size: var(--fs-md); overflow-wrap: anywhere; }
+/* the war at Kurukshetra, day by day (/who/mahabharata/) */
+.war { margin-top: var(--sec-gap); }
+.war-armies { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); margin: var(--sp-5) 0; }
+.wa { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--tile-shadow); }
+.wa h3 { margin: 0 0 var(--sp-2); font-size: var(--fs-xl); }
+.wa-kaurava h3 { color: var(--accent); } .wa-pandava h3 { color: var(--sa); }
+.wa p { margin: 0; font-size: var(--fs-md); }
+.war-h3 { margin: var(--sp-8) 0 var(--sp-3); font-size: var(--fs-xl); }
+.war-cmd { list-style: none; margin: 0 0 var(--sp-8); padding: 0; display: grid; gap: var(--sp-2); }
+.war-cmd li { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 6.5rem; gap: var(--sp-3); align-items: center; }
+.wc-bar { position: relative; height: 12px; border-radius: 999px; background: var(--bg2); }
+.wc-bar::after { content: ""; position: absolute; top: 0; bottom: 0; border-radius: 999px; left: calc((var(--d0) - 1) / 18 * 100%); width: calc((var(--d1) - var(--d0) + 1) / 18 * 100%); background: var(--accent); }
+.wc-pandava .wc-bar::after { background: var(--sa); }
+.wc-d { font-size: var(--fs-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .war-cmd li { grid-template-columns: 1fr; gap: var(--sp-1); } }
+.war-days { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.wd { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--sp-4); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--tile-shadow); }
+.wd-n { text-align: center; }
+.wd-n b { display: block; font: var(--fw-black) var(--fs-5xl)/1 var(--head); color: var(--accent); font-variant-numeric: tabular-nums; }
+.wd-n small { display: block; margin-bottom: 2px; color: var(--muted); font-size: var(--fs-sm); }
+.wd-night { background: color-mix(in srgb, var(--sa) 7%, var(--card)); }
+.wd-night .wd-n b { color: var(--sa); }
+.wd-b p { margin: 0 0 var(--sp-2); }
+.wd-fell { font-size: var(--fs-md); line-height: 1.7; }
+.wd-fell { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); }
+.wd-fell-h { flex: 0 0 100%; font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--muted); }
+.wd-fell a { color: var(--ink); text-decoration-color: var(--line); }
+.wd-fell small a { color: var(--muted); }
+.wd-fell small { color: var(--muted); font-size: var(--fs-sm); }
+.slot-src { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.slot-src a { color: inherit; }
+.god-epic { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-5); }
+.wp-pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; }
+.wp-pills .pill { display: inline-flex; align-items: center; min-height: 40px; padding: var(--sp-1) var(--sp-4); border-radius: 999px; background: var(--card); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; }
+.wp-pills .pill:hover { color: var(--accent); }
+.speaker a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }

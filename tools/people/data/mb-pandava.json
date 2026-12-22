@@ -2527,7 +2527,8 @@
     "en": "Shalya Parva 58 (Ganguli)",
     "hi": "शल्य पर्व ५८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m09/m09058.htm"
-   }
+   },
+   "day": 18
   },
   {
    "a": "krishna",
@@ -2557,7 +2558,8 @@
     "en": "Karna Parva 91 (Ganguli)",
     "hi": "कर्ण पर्व ९१ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m08/m08091.htm"
-   }
+   },
+   "day": 17
   },
   {
    "a": "arjuna",
@@ -2567,7 +2569,8 @@
     "en": "Drona Parva 149 (Ganguli)",
     "hi": "द्रोण पर्व १४९ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07146.htm"
-   }
+   },
+   "day": 14
   },
   {
    "a": "karna",
@@ -2577,7 +2580,9 @@
     "en": "Drona Parva 182 (Ganguli)",
     "hi": "द्रोण पर्व १८२ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07179.htm"
-   }
+   },
+   "day": 14,
+   "night": true
   },
   {
    "a": "yudhishthira",
@@ -2587,7 +2592,8 @@
     "en": "Shalya Parva 17 (Ganguli)",
     "hi": "शल्य पर्व १७ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m09/m09017.htm"
-   }
+   },
+   "day": 18
   },
   {
    "a": "sahadeva",
@@ -2597,7 +2603,8 @@
     "en": "Shalya Parva 28 (Ganguli)",
     "hi": "शल्य पर्व २८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
-   }
+   },
+   "day": 18
   },
   {
    "a": "dhrishtadyumna",
@@ -2607,7 +2614,8 @@
     "en": "Drona Parva 196 (Ganguli)",
     "hi": "द्रोण पर्व १९६ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07192.htm"
-   }
+   },
+   "day": 15
   },
   {
    "a": "drona",
@@ -2617,7 +2625,8 @@
     "en": "Drona Parva 186 (Ganguli)",
     "hi": "द्रोण पर्व १८६ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07183.htm"
-   }
+   },
+   "day": 15
   },
   {
    "a": "drona",
@@ -2627,7 +2636,8 @@
     "en": "Drona Parva 186 (Ganguli)",
     "hi": "द्रोण पर्व १८६ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07183.htm"
-   }
+   },
+   "day": 15
   },
   {
    "a": "ashvatthama",
@@ -2637,7 +2647,9 @@
     "en": "Sauptika Parva 8 (Ganguli)",
     "hi": "सौप्तिक पर्व ८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
-   }
+   },
+   "day": 18,
+   "night": true
   },
   {
    "a": "ashvatthama",
@@ -2647,7 +2659,9 @@
     "en": "Sauptika Parva 8 (Ganguli)",
     "hi": "सौप्तिक पर्व ८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
-   }
+   },
+   "day": 18,
+   "night": true
   },
   {
    "a": "ashvatthama",
@@ -2657,7 +2671,9 @@
     "en": "Sauptika Parva 8 (Ganguli)",
     "hi": "सौप्तिक पर्व ८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
-   }
+   },
+   "day": 18,
+   "night": true
   },
   {
    "a": "takshaka",

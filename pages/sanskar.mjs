@@ -92,6 +92,7 @@ ${priest}
 ${secs}
 ${x.today ? `<section class="sk-sec" id="today"><h2 class="sec-title">${L("Today", "आज")}</h2>${P(x.today)}</section>` : ""}
 ${tl ? `<p class="sk-toolline"><a class="sk-toolcard" href="/sanskar/${tl.id}/"><b>${Lo(tl.t)}</b><span>${Lo(tl.d)}</span></a></p>` : ""}
+${x.id === "vivaha" ? `<p class="sk-toolline"><a class="sk-toolcard" href="/muhurta/"><b>${L("Find marriage days", "विवाह के दिन खोजें")}</b><span>${L("The days of the coming months that meet the Muhurta Chintamani’s rules for marriage, for your place, with each rule shown.", "आने वाले महीनों के वे दिन जो विवाह के लिए मुहूर्तचिन्तामणि के नियमों पर खरे उतरते हैं, आपके स्थान के लिए, हर नियम के साथ।")}</span></a></p>` : ""}
 <section class="sk-sec" id="sources"><h2 class="sec-title">${L("Sources", "स्रोत")}</h2>${srcList(x.src)}</section>
 ${priest}
 <nav class="sk-pn" aria-label="${esc("More samskaras")}">${prev ? `<a href="${href(prev)}">← ${Lo(prev.t)}</a>` : "<span></span>"}<a href="/sanskar/">${L("All samskaras", "सभी संस्कार")}</a>${next ? `<a href="${href(next)}">${Lo(next.t)} →</a>` : "<span></span>"}</nav>

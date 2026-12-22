@@ -322,3 +322,25 @@ Status: wave 4 DONE (C10, C14).
   before /who/) 0, axe /who/ 230 pages 0; html-audit clean; contrast-check exit 0. The UPI QR decodes to the right ID (zxing-cpp).
 - Not committed, not deployed (rule 8: the owner decides). The 19 Dec work that is live but was never committed is kept in
   `git stash list` ("pre-redesign snapshot 2026-12-22") and as a patch in ~/local-backups/2026-12-22/.
+
+## Two epic maps, 492 people, pictures, the timeline, the finish, credits, research round 2 - 22 Dec 2026 (evening)
+
+- Owner: pictures for each god, devta, rishi and asura; separate graphs for the Ramayana and the Mahabharata; a denser graph; a
+  timeline of how the epics came down; "a touch like it's been coded by an Apple website designer"; then "add more agents to
+  research how this website can be more useful", "add credits at the bottom for people who use it in their work", "Shiva Ji",
+  and "add slow rotation animation in the chakra in the bg".
+- Fifteen agents: five picture searches (Wikimedia Commons, public domain and CC0 only, each looked at), four people clusters
+  (mb-kings with the war day by day, mb-stories, ra-lineage, ra-war), one timeline (70 events, 136 source references), five
+  research reports (roadmap.md, "Research round 2").
+- Data: 229 people and 563 relations became 492 and 1,230. 90 portraits (tools/people/images.py; Madri left out: the print was made
+  from a genre painting; crops under 260px left out).
+- Built: /who/ramayana/, /who/mahabharata/ (map, find, zoom, the war at Kurukshetra day by day), /who/timeline/; the finish
+  (frosted bars, soft tiles, pills, a one-time rise on scroll); the chakra's rings turning slowly on home; "Cite this page" and the
+  credit request in every footer, /about/#cite; sources for the eight daily shlokas; IAST on /learn/; links from deity pages, the
+  Gita's speakers and people pages; search words for common questions.
+- "Shiva Ji": deity labels already say so everywhere; titles of works ("Shiv Chalisa") keep their own names.
+- Checks, 846 pages: page-check EN light 390, HI light 390 --roman, EN dark 1280: 0 bad (16 pages that failed while a rebuild was
+  running were checked again: 0 bad); /who/ 496 pages HI dark 390 --roman 0 bad after the pictures; axe 0 on the samples; html-audit
+  clean; contrast-check exit 0; home 13.75 KB gz.
+- Deployed: Worker version 37919d7e-86fd-4c4b-a8d9-c13443b57b2b (owner asked to see the separate maps live). One picture search
+  (Lanka and Kishkindha) was still running at deploy time.

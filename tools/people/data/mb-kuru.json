@@ -2857,7 +2857,8 @@
     "en": "Mahabharata, Shalya Parva, Section 58 (Ganguli)",
     "hi": "महाभारत, शल्य पर्व, खण्ड ५८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m09/m09058.htm"
-   }
+   },
+   "day": 18
   },
   {
    "a": "bhima",
@@ -2887,7 +2888,8 @@
     "en": "Mahabharata, Shalya Parva, Section 28 (Ganguli)",
     "hi": "महाभारत, शल्य पर्व, खण्ड २८ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
-   }
+   },
+   "day": 18
   },
   {
    "a": "arjuna",
@@ -2897,7 +2899,8 @@
     "en": "Mahabharata, Drona Parva, Section 145 (Ganguli)",
     "hi": "महाभारत, द्रोण पर्व, खण्ड १४५ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
-   }
+   },
+   "day": 14
   },
   {
    "a": "shiva",
@@ -2917,7 +2920,8 @@
     "en": "Mahabharata, Drona Parva, Section 197 (Ganguli)",
     "hi": "महाभारत, द्रोण पर्व, खण्ड १९७ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m07/m07193.htm"
-   }
+   },
+   "day": 15
   },
   {
    "a": "ashvatthama",
@@ -2927,7 +2931,9 @@
     "en": "Mahabharata, Sauptika Parva, Section 9 (Ganguli)",
     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ९ (गांगुली)",
     "url": "https://www.sacred-texts.com/hin/m10/m10009.htm"
-   }
+   },
+   "day": 18,
+   "night": true
   },
   {
    "a": "krishna",

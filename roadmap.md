@@ -1259,3 +1259,90 @@ decision or an action by the owner).
   income tax on gifts from non-relatives above Rs 50,000 a year. Then perhaps GitHub Sponsors (India supported) or a Razorpay
   payment page; PayPal has no personal payments in India, Stripe India is invite-only.
 - [OWNER] Optional: show the year's costs and what readers gave, once a year, on /support/.
+
+## Research round 2, 22 Dec 2026: how the site can be more useful (owner: "add more agents to research how this website can be more useful")
+
+Five research briefs: real questions people ask, life events, daily panchang tools, learning to recite, and a content and linking audit. Findings are added below as each one reports. Nothing here is built yet unless marked [DONE].
+
+### Life events (what a family needs at each event)
+
+Sources the researcher read: Muhurta Chintamani (MC) on Sanskrit Wikisource (ch. 2 general acts, 5 samskaras, 11 yatra, 12 vastu, 13 griha pravesh), Paraskara and Ashvalayana Grihya Sutras (Oldenberg), Manusmriti, Garuda Purana (Wood and Subrahmanyam 1911, public domain; Rocher: the text is Naunidhirama's Saroddhara, say so), Dharmasindhu and Nirnaya Sindhu 3. Web evidence: Drik Panchang lists about 35 muhurat kinds; 2027 griha pravesh lists disagree across sites (a finder that shows each rule it used would stand out); UK cremation 3 to 5 days after death; NRI tarpan guides disagree on whether a river is needed.
+
+1. [NOW, small] Daily verses on the day page: only the meal verse cites a source (Gita 4.24). Give each of the other seven a source or the "popular practice" label (rule 5). Add Gita 15.14 for meals.
+2. [NEXT, medium] /muhurta/ additions from MC 5 (annaprashana, karnavedha, mundan, vidyarambha 5.37, upanayana 5.38-58), MC 2.16-17 (shop opening, buying and selling), MC 11.9-10 (a "before a journey" card: good nakshatras, barred directions by weekday). Same engine and the same "not checked" list.
+3. [NEXT, medium] New baby planner: birth date, time and place stay in the browser; shows the nakshatra and name syllables, then the days for naming, first outing, first food and mundan, each with its text (Manu 2.29-35, 5.58-62; Paraskara 1.16-19; MC 5).
+4. [NEXT, large] Death and the thirteen days: a calendar kept on the device of what each day holds in the texts and in custom; bone gathering on an odd tithi after the tenth (Ashvalayana 4.5); both views on sapindikarana (12th day or after a year) and on the length of impurity (Manu 5.83); panchaka quoted calmly (MC 2.48, 2.51); notes for crematoria abroad; a printable sheet. Then monthly shraddha dates for the first year and an order of tarpan at home, with views where they differ.
+5. [NEXT, small] "When someone is ill": Mahamrityunjaya, Vishnu Sahasranama, Aditya Hridayam, Narayana Kavacham in one place, what each phalashruti says with no promises, MC 2.15 (starting medicine), MC 2.40 (the bath after recovery), Rigveda 10.161; a plain line to see a doctor. Leave out MC 2.47 (predicts death).
+6. [NEXT, medium] "Last days": Gita 8.5-6, Vishnu Sahasranama, the Garuda Purana chapters on gifts and rites for the dying (Wood), Manu 6.1-2.
+7. [LATER, medium] Printable order of the wedding: Ashvalayana 1.7-8 and Paraskara 1.4-8 side by side; haldi, var-mala and roka marked as custom; Rigveda 10.85.
+8. [LATER, small] Griha pravesh rite page: MC 13.4 and 13.7, Paraskara 3.4 with the Vastoshpati verses (Rigveda 7.54), samagri checklist marked as custom, link to Satyanarayan on /vrat/purnima/.
+9. [LATER, small] Pregnancy note: what the texts give (Paraskara 1.14-15, Ashvalayana 1.13-14); do not copy the uncited month-by-month "garbh sanskar" lists.
+10. [LATER] A "Life events" hub (/jeevan/, जीवन के अवसर) in the Worship menu group: two urgent links at the top (a death in the family; someone who is ill), a "Family dates" list kept only in the browser (next Hindu birthday, shraddha and monthly shraddha, an .ics made in the browser), then sections in life order, each with four rows: what the texts say (/sanskar/), find a day (/muhurta/?act=), what is recited (/read/, /mantra/), checklist or printable order. Each ends "Customs differ; follow your family priest."
+Docs fix: AGENTS.md still lists Vishnu Sahasranama as missing; /read/vishnu-sahasranama/ exists.
+
+### Learning to recite (how chanting is taught, what would help, what audio may be used)
+
+Evidence: Vyoma Labs separates teacher-student repetition (anuccharanam) from straight-through chanting (parayanam); Naradiya Shiksha has teaching at the slow speed; Paniniya Shiksha 32-33 lists clear syllables and word division among a reciter's qualities and reading off the page without the meaning among the faults; the Chinmaya Gita chanting manual 2026 judges aspirated vs unaspirated, short vs long, the four nasals, anusvara vs visarga, स/श/ष, and metre; Samskrita Bharati teaches ages 6-7 one shloka every two weeks with a parent practising at home. Common Hindi-speaker errors: dropping the final a (Rām for Rāma), ष as श, ज्ञ as "gya", dropped visarga. Disputed among teachers (show both, pick neither): नमः as namah or namaha; ऋ as ri (north) or ru (south).
+
+1. [NEXT, small] Echo practice in the Gita player: play a line, pause for its own length so the learner repeats; repeat 1/3/5; 0.75x and 0.5x with pitch kept. Do not use the current computer voice (Parler-TTS) as a pronunciation model: use human recordings (item 9).
+2. [NEXT, small-medium] Pada view with heavy syllables marked by the standard prosody rule (long vowel, anusvara, visarga, before a conjunct), labelled "marked by rule"; । and ऽ so Hindi mode stays Devanagari.
+3. [NEXT, small] "Sounds to watch" under each verse: detect ष, ज्ञ, क्ष, ऋ, ण, visarga, anusvara before a consonant and a final short a; link each to a cited note (anusvara table: Rama Ramanuja Achari, Introduction to Vedic chanting, sanskrit.uohyd.ac.in).
+4. [DONE 22 Dec] /learn/ in English labelled ङ ञ ण न all "Na", श and ष both "Sha": now shows IAST so the differences are visible.
+5. [LATER, medium, mostly sourcing] Children and family: ten short shlokas, one per daily moment, a parent-leads card and a printable sheet. Meanings from sources only: Max Müller SBE 15 (1884) for Upanishad verses, the site's Tilak/Sapre Hindi for the Gita, Monier-Williams 1899 word meanings (CC BY-SA 4.0, Cologne) labelled as dictionary meanings for popular verses; Hindi meaning left blank until a Hindi source is found.
+6. [LATER, small-medium] Calm learning plan: one pada a day with spaced review (Cepeda et al. 2006), one shloka a week for children; on the device only; a missed day shifts the plan; no streaks.
+7. [LATER, small] Recall check: hide the text, show the first syllable of each pada, tap to reveal; record-yourself-and-compare kept in the browser. No speech-recognition scoring.
+8. [LATER, small] Hear each sound on /learn/: Lingua Libre recordings on Commons (CC BY-SA 4.0; Sanskrit 105 files, Hindi 3,431); check each speaker.
+9. Audio sourcing. Usable now: Commons Gita chapter 2 (72 files) and chapter 3 (44 files), one file per verse, CC BY-SA 4.0, own work by NehalDaveND 2016 (have a Sanskrit reader listen first). Best long term: commission a qualified reciter under CC BY-SA or a written release, host on R2. Not usable: archive.org "Rigveda Chanting" (a Public Domain Mark on 2020 recordings is not credible), Vedic Heritage Portal (written permission), Prasar Bharati Archives (paid licences), Gita Supersite audio (used there by permission only). LibriVox has only Arnold's English Gita.
+10. [DEFER, large] Word split (padaccheda) only where a source gives it (a public-domain padapatha). The Heritage segmenter gives several splits and is not authoritative.
+Avoid: pronunciation scoring by speech recognition, the computer voice as a model, streaks and badges, unsourced splits or meanings shown as fact.
+
+### Real questions people ask (Hinduism Stack Exchange by votes and views, Google autocomplete India en/hi, 22 Dec)
+
+Of the 25 most common practice questions the site answers 6 well (holding the mala, aloud or mental japa, Ekadashi, the samskaras, the Gita, festival dates abroad), 11 in part and 8 not at all. Reddit and Quora refused automated reads, so that evidence is thin. Links are https://hinduism.stackexchange.com/q/<id>.
+Not answered: puja, japa or vrat during periods (q/8 23k views, q/15517, q/3539); may women chant the Gayatri (q/9200); can non-Hindus chant (q/407 50k); at night, without a bath, lying down (q/6552, q/44413); a death in the family and puja, temple, festivals, a wedding (q/5248 141k, q/304 73k); eclipses and sutak (q/20078); days for haircuts and nails (q/10025 183k, the most viewed practice question); the home shrine (q/48560, q/44907).
+
+1. [NEXT, medium-high, sensitive] Impurity page (/ashaucha/): periods, birth, death. Manusmriti 5, Yajnavalkya Smriti, Parashara Smriti, Dharmasindhu, Nirnaya Sindhu; reform views shown separately; "families differ".
+2. [NEXT, medium] Who may chant what: Kularnava and Tantrasara (already on /beej/), Kalisantarana Upanishad for name-japa, the grihya sutras on /sanskar/upanayana/, Manusmriti 2.66, and modern movements' stated positions in their own documents.
+3. [NOW, small] An "I want to..." finder on Today and /prayers/ (links only, no new claims) and question words in search: "menstruation", "beginner", "how to start", "mental japa", "what to eat fast" return nothing today.
+4. [NEXT, small] Short question blocks on the most searched pages (Gayatri, Hanuman Chalisa, Mahamrityunjaya, Om Namah Shivaya, /japa/, /gita/), from each text's own closing verses (the Chalisa's "जो सत बार पाठ कर कोई"), Tantrasara counts, and the Gita verse search for "is this quote in the Gita?".
+5. [NEXT, small-medium] "Food on a vrat" on /vrat/: Dharmasindhu, Hari Bhakti Vilasa, Manusmriti 5.5, Gita 17.8-10; rock salt and tea labelled popular practice if no text is found.
+6. [NEXT, medium] Eclipses with local sutak (already item 3 of the first research round), with what the Dharmasindhu and Nirnaya Sindhu ask on that day.
+7. [NOW, small] Sources for the 12 /puja-vidhi/ steps (none cite a source today, which breaks rule 5), plus "why Ganesha first" (q/213).
+8. [LATER, small-medium] "Choosing a deity" (Gita 7.21, 9.23) and the home shrine, the rest labelled popular practice or "no text found".
+9. [LATER, medium] Shraddha at home and tarpan by women (Dharmasindhu, Nirnaya Sindhu, grihya sutras).
+10. [OWNER] Haircut and nail days as a muhurta activity (Muhurta Chintamani, Dharmasindhu): timing only, no predictions. Only if the owner wants it.
+
+### Content and linking audit (frozen build of 582 pages; scripts in the session scratchpad content-audit/: graph.mjs, rendered.mjs, crosslinks.mjs, mentions.mjs, names.mjs, content.mjs, home.mjs)
+
+0 broken internal links; every page within 3 clicks of home through the header and footer. Counting links inside <main> only: 4 orphans (/listen/, /muhurta/, /saved/, /sources/); 34 pages with one inbound link (all 18 Gita chapters, /tirtha/, /learn/, /support/); 11 dead ends (/gita/7/, /gita/14/, /gita/15/, /japa/, /learn/, /search/, /sources/, /support/, /reminders/, /tirtha/checklist/, /account/). /who/ was an island: 141 pages outside it name an epic person without a link (Vyasa 33 pages, Markandeya 27, Valmiki 20, Sita 19, Arjuna 17); of 226 expected cross-links 54 existed.
+Links (no new claims, so no new sources needed):
+1. [DONE 22 Dec] /gods/<id>/ to /who/<id>/ for the shared figures, and guru to Brihaspati.
+2. [DONE 22 Dec] Gita speaker lines (धृतराष्ट्र उवाच, सञ्जय उवाच, अर्जुन उवाच, श्रीभगवानुवाच) link to the people pages; people pages of the Gita's speakers link to /gita/.
+3. [DONE 22 Dec] A "Texts" block on people pages (Hanuman: Chalisa, Sundarkand, Sankatmochan; Agastya: Aditya Hridayam; Kunti and Bhishma: their stutis; Ravana: Shiv Tandav; Vibhishana), and the epic maps link to the Gita and the Sundarkand.
+4. [NEXT] Point deity and festival links at /gita/12/ and /gita/15/ (Hindi meaning and audio) instead of the /read/gita-chapter-12|15/ duplicates; /gods/krishna/ to /gita/.
+5. [NEXT] One helper for vrat and festival links so they go to the dedicated page when there is one (today /vrat/#purnima and /festivals/#id): panchang-ui.js 158-159, 251, 287; panchang.js 685-686; sadhana.js 488, 492, 686; sadhana-page.js 188; reminders-cal.js 85; build.mjs 848, 916; vrat.mjs 29; utsav.mjs 39.
+6. [NEXT] Deity pages to their vrats and festival guides (Shiva: Pradosh, Maha Shivratri; Vishnu: Ekadashi; Ganesha: Sankashti, Ganesh Chaturthi; Durga: Navratri; Lakshmi: Diwali; Surya: Chhath, Pongal). Reader pages to where the text is recited (reverse VRATS.recite and FESTIVALS.read).
+7. [NEXT] Tirtha to deity pages (Jyotirlinga and Panch Kedar: Shiva; Ashtavinayak: Ganesha; Shakti Peetha: Durga; Char Dham: Ganga, Bhagiratha); /read/dwadasha-jyotirlinga-stotram/ to /tirtha/jyotirlinga/.
+8. [DONE 22 Dec] /sanskar/vivaha/ to /muhurta/.
+9. [NEXT] Festival guides: Holi to Narasimha and Prahlada Stuti, Diwali to Rama; deity stories to the text they cite (Kali: Devi Mahatmya 1 and 7).
+10. [NEXT] Small tool pages: /learn/ from the reader toolbar and /mantra/; /listen/ from /prayers/; /japa/ to /beej/ and /sadhana/; popular items on the empty /search/ page.
+11. [NEXT] Home on phones is 7.8 screens long: one row of plain links under today's panchang.
+Thin content: 193 of 194 texts have no verse-by-verse meaning (public-domain candidates: Ganguli's Vishnu Sahasranama, Pargiter 1904 Devi Mahatmya, Griffith, Hume or Müller); Sundarkand Hindi meaning 0 of 344, English 127 of 344; thin deity pages Kali, Brahma, Gayatri, Kartikeya, Saraswati, Navagraha; Shani Jayanti, Gayatri Jayanti, Skanda Shashti, Kali Puja missing from the dated calendar; 12 of 53 festivals have a guide (missing Hanuman Jayanti, Makar Sankranti, Vasant Panchami, Guru Purnima, Dussehra, the Diwali days, Hartalika Teej).
+Naming: final halant on people pages (हनुमान्, इन्द्रजित्) against हनुमान elsewhere (61 pages against 20); कौशल्या vs कौसल्या; two pages titled "Jara" (/who/jara/, /who/jara-rakshasi/); "Radha" is the wife of Adhiratha (Krishna's Radha is not in the two epics); Bharadwaja vs Bharadvaja; [OWNER] "Shiva Ji" on deity pages vs "Shiv" in about 250 titles.
+
+### Daily panchang tools (compared with Drik Panchang, Prokerala and AstroSage; MC = Muhurta Chintamani, verse numbers as on Sanskrit Wikisource)
+
+Already on the site: the five limbs with end times and padas, sun and moon rise and set, both month systems, samvat, ritu, ayana, signs, Brahma, Abhijit, Vijaya, Pradosh, Nishita, Rahu, Yamaganda, Gulika, dur muhurta, monthly vrat lists, festivals, reminders, the vivaha and griha pravesh finder. None of the competitors cites a text for choghadiya, hora, varjyam, Panchak, Bhadra or the auspicious yogas; Prokerala says its yogas are "not based on any published almanac".
+1. [NEXT, small] Choghadiya: 368,000 searches a month (Semrush India, Nov 2026), "gujarati choghadiya" 27,100. Popular practice (Drik cites no text); only the order of the lords follows the hora order. The existing eighth() helper.
+2. [NEXT, small] Bhadra (Vishti) with mukha and puchha and its residence by the Moon's sign: MC 1.43, 1.44, 1.45. Sets the Rakhi and Holika times.
+3. [NEXT, small] Panchak: MC 2.48 (Moon in Kumbha or Meena: avoid cremation, going south, making a bed, roofing); the weekday names Raj, Chor, Agni, Mrityu, Rog are popular practice.
+4. [NEXT, small] Hora: "hora today" 74,000 a month. Surya Siddhanta 12.79 (lords in downward order from Saturn); MC 1.55 counts kala-horas of 2.5 ghatis from the start of the weekday; MC 1.56 (what is prescribed for a weekday may be done in its lord's hora). Drik splits daylight into 12 parts: show the MC reading and note the difference. No "good for" or gemstone lists.
+5. [NEXT, medium] Eclipses with sutak (already item 3 of round 1): 4 prahars before a solar eclipse, 3 before a lunar one, only where visible; read Kurma Purana Uttara 19.15 and Bhrigu Samhita 21.109 against the Dharmasindhu first. Astronomy Engine has SearchLunarEclipse, SearchLocalSolarEclipse, Horizon.
+6. [NEXT, small-medium] The day's yogas: Sarvartha Siddhi MC 1.28-29, Ravi yoga MC 1.27, the 28 Anandadi yogas MC 1.23-24 and 1.30, Tripushkar MC 2.50; Guru-Pushya is Sarvartha Siddhi in MC 1.29 but barred in 1.21-22 (show both). Amrit Siddhi and Dvipushkar not found in MC: label popular or leave out. Unlocks MC 1.42 in the finder.
+7. [LATER, small] Amrit kaal and Varjyam: core of Telugu and Tamil panchangs ("today panchangam telugu" 165,000 a month); popular practice (Kalaprakashika often named, not read).
+8. [LATER, small-medium] Tarabalam and Chandrabalam with Chandrashtama: MC 4.12, MC 2.44; needs the birth nakshatra; the tara name and the verse only, no forecast.
+9. [LATER, medium] Udaya lagna table: Surya Siddhanta 3.43-48; kundli.js already gives the ascendant; unlocks the finder's lagna rules V12 and G8.
+10. [LATER, small] The 15 named muhurtas of day and night, plus Kulika, Kantaka, Kalavela, Yamaghanta, Ardhayama: MC 6.52-53, 1.37, 1.39; muh15() exists.
+11. [LATER, small] Month and year lists (sunrise and moonrise tables, nakshatra entry times, Panchak and Bhadra dates): month() and nakSpans() exist; good search pages.
+12. [LATER, medium] More finder activities: buying and selling (MC 2.16-17), starting construction (MC 12.13, 12.18); Holashtak (MC 1.40 bars marriage in the eight days before Holika on the Beas, Ravi and Sutlej and at Pushkar; matters for Punjab).
+Not to add: Gowri panchangam (popular practice only, 18,100 searches against 368,000 for choghadiya, a third good/bad bar on the same day); vehicle and property date lists (no MC verse; a bare list cannot meet rule 5); Drik's long tail (Mantri Mandala, Aadal/Vidaal/Baana, the vasas, gemstone lists: predictions or unsourced).

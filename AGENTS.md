@@ -32,8 +32,13 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    verse of the day, vrats and festivals ahead, and the library. Paper is shankh white, dark mode lapis night (designed,
    not inverted); sindoor accent, verse in indigo (neel) with sindoor rubrics. Type: Tiro Devanagari Hindi for Sanskrit
    and verse (`--display`), Eczar for headings and Hindi prose (`--head`, `--dev`), the system sans for English body text.
-   Flat surfaces, modest radius, no shadows or gradients; no emoji; no capitals on labels. Motion: hovers change colour
-   only; the field of the hour cross-fades on a phase change; the footer diya's flame moves slowly (readers asked for it);
+   Since the owner's second request of 22 Dec ("a touch like it's been coded by an Apple website designer") surfaces are
+   soft tiles: no borders, 22px radius, layered soft shadows, pill controls, a frosted translucent header, phone bar, menu
+   and reader toolbar (`backdrop-filter`); no emoji; no capitals on labels. Motion: tiles lift 2px on hover; each tile
+   rises and fades in once as it scrolls into view (CSS scroll timelines only, nothing loops, off with reduced motion and
+   in print); the field of the hour cross-fades on a phase change; the footer diya's flame moves slowly (readers asked for
+   it); on home the chakra's two rings turn slowly in opposite directions, once in five and once in eight minutes, the yantra
+   still (the owner asked, 22 Dec 2026; three stacked SVG layers turned with the `rotate` property; off with reduced motion);
    nothing else moves. Full-width bands use `calc(50% - 50vw)`; html/body have `overflow-x: clip`. Text on every field
    passes WCAG AA, light and dark (`node tools/check/contrast-check.mjs`; keep it so when changing colours).
 4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
@@ -253,7 +258,7 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
   texts, Bhagavata hymns, Dattatreya Vajra Kavacham (under god `guru`, form Dattatreya), Marathi aartis (`lang: "mr"`, from Tukaram's Gatha and the 1888
   Aarti-Sangraha scan on Commons). Single-source texts are marked `wikisource-raw` or say "single source" in `credit.how`.
 - **Known gaps**: very few Hindi aartis (no free source exists: Hindi/Sanskrit Wikisource have none; popular ones sit on bhakti sites and in Gita Press books);
-  Vishnu Sahasranama (Mahabharata page unusable), Lalita Trishati, Hanuman Bahuk, Bajrang Baan, Vinaya Patrika, Mukunda Mala, Govindashtakam. The 1888
+  Lalita Trishati, Hanuman Bahuk, Bajrang Baan, Vinaya Patrika, Mukunda Mala, Govindashtakam. The 1888
   Aarti-Sangraha (Commons "आरती-संग्रह.pdf", 191 pp) holds about 55 more aartis in the Ganesha/Shiva/Surya range and more for Vishnu and Devi: typed by eye
   (no OCR), only where the poet's name is printed. The 1894 Namdev Gatha (archive.org `sant-namdev-gatha`) has Namdev's aartis, OCR noisy.
   Nothing here was checked against a printed edition by a person: have the whole set proof-read by a pandit.
@@ -281,3 +286,24 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
   "Raised" (adopted) is kept apart from children; brothers and sisters are inferred from a shared parent only within one epic.
 - New reading material: six principal Upanishads (src/veda-upanishads.js, made by tools/upanishads/build_upanishads.py from
   Sanskrit Wikisource; Kena, Katha, Prashna, Mundaka, Aitareya, Shvetashvatara; marked wikisource-raw). Taittiriya skipped: no clean copy.
+
+## 22 Dec 2026, second pass (owner: separate maps for the two epics, a denser graph, pictures, a timeline, the Apple-grade finish, credits, more research)
+- /who/ now has a map per epic: /who/ramayana/ and /who/mahabharata/ (pages/who.mjs lays each out at build time; assets/who-map.js
+  makes it interactive: hover or tap shows a person's card and lights their relations, find, zoom and pan, pinch on phones).
+  People of both epics appear on each map where they touch that story. /who/timeline/ (src/epic-timeline.js, source of truth
+  tools/people/timeline.json): 70 dated moments, tradition kept apart from scholarship, contested dates as ranges, a source on each.
+- Data grew from 229 people and 563 relations to 492 and 1,230: four more clusters in tools/people/data/ (mb-kings: the war's
+  commanders, kings and allies; mb-stories: the Adi and Vana Parva tales; ra-lineage: the Ikshvaku and Janaka lines from Bala 70-71,
+  Vishvamitra's line; ra-war: the Yuddha Kanda duels and the Uttara Kanda). merge.mjs keeps top-level "groups" (PEOPLE_GROUPS),
+  mb-kings' "war" block (PEOPLE_WAR, shown as "The war at Kurukshetra, day by day" on /who/mahabharata/), "day" and "night" on
+  killed relations, "later": true on Uttara-only items, and marks a person "both" when two files place them in different epics.
+- Pictures: tools/people/images.py turns researched public-domain or CC0 pictures (images.json plus <id>.jpg per folder) into
+  assets/people/<id>(-m|-s).webp and src/people-images.js (PEOPLE_IMG, with artist, collection, licence and URL for the credit).
+- Links between sections (from the content audit): deity pages open the same figure in /who/; the Gita's speaker lines link to
+  Dhritarashtra, Sanjaya, Arjuna and Krishna; people pages list the texts on the site tied to them; /sanskar/vivaha/ opens /muhurta/.
+- Every page's footer asks people who use the site in their work to credit it; "Cite this page" copies a citation with today's
+  date in the reader's language; /about/#cite explains, including crediting each text's own source (Wikisource is CC BY-SA).
+- The eight daily shlokas (/puja-vidhi/#day) each carry a source or the label "Popular custom" (rule 5).
+- /learn/ shows IAST under each letter, so ṅ ñ ṇ n and ś ṣ s are told apart.
+- Five more research agents reported (real questions people ask, life events, daily panchang tools, learning to recite, a content
+  and linking audit): roadmap.md, "Research round 2, 22 Dec 2026".

@@ -1,0 +1,768 @@
+[
+ {
+  "id": "bhima",
+  "file": "File:Bhimasena.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bhimasena.jpg",
+  "t": {
+   "en": "Bhimasena, from a dream-interpretation (Svapna-darshana) series",
+   "hi": "भीमसेन, स्वप्न-दर्शन चित्रमाला से"
+  },
+  "by": {
+   "en": "unknown Pahari artist, probably Nurpur",
+   "hi": "अज्ञात पहाड़ी चित्रकार, सम्भवतः नूरपुर"
+  },
+  "date": {
+   "en": "c. 1700",
+   "hi": "लगभग १७००"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Museum of Fine Arts, Boston, 17.2770",
+   "hi": "म्यूज़ियम ऑफ़ फ़ाइन आर्ट्स, बॉस्टन"
+  },
+  "alt": "Bhima, crowned with lotus buds and carrying a long spear on his shoulder, strides to the right across a plain orange ground.",
+  "crop": [
+   0,
+   0.07,
+   1
+  ]
+ },
+ {
+  "id": "karna",
+  "file": "File:Arjuna and His Charioteer Krishna Confront Karna.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
+  "t": {
+   "en": "Arjuna and his charioteer Krishna confront Karna",
+   "hi": "अर्जुन और उनके सारथी कृष्ण का कर्ण से सामना"
+  },
+  "by": {
+   "en": "unknown artist, Punjab Hills (Himachal Pradesh or Jammu and Kashmir)",
+   "hi": "अज्ञात चित्रकार, पंजाब की पहाड़ियाँ (हिमाचल प्रदेश या जम्मू-कश्मीर)"
+  },
+  "date": {
+   "en": "c. 1820",
+   "hi": "लगभग १८२०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Philadelphia Museum of Art",
+   "hi": "फ़िलाडेल्फ़िया म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "Karna, bearded and crowned, sits in his chariot under a white parasol on the right side of a large battle painting, holding his bow; his name is written on his shield.",
+  "figure": "the bearded archer in the right-hand chariot, labelled करन on his shield",
+  "crop": [
+   0.68,
+   0.13,
+   0.95
+  ]
+ },
+ {
+  "id": "shalya",
+  "file": "File:Arjuna and His Charioteer Krishna Confront Karna.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Arjuna_and_His_Charioteer_Krishna_Confront_Karna.jpg",
+  "t": {
+   "en": "Arjuna and his charioteer Krishna confront Karna",
+   "hi": "अर्जुन और उनके सारथी कृष्ण का कर्ण से सामना"
+  },
+  "by": {
+   "en": "unknown artist, Punjab Hills (Himachal Pradesh or Jammu and Kashmir)",
+   "hi": "अज्ञात चित्रकार, पंजाब की पहाड़ियाँ (हिमाचल प्रदेश या जम्मू-कश्मीर)"
+  },
+  "date": {
+   "en": "c. 1820",
+   "hi": "लगभग १८२०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Philadelphia Museum of Art",
+   "hi": "फ़िलाडेल्फ़िया म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "Shalya, bearded and crowned, drives the white horses of Karna's chariot on the right side of a large battle painting.",
+  "figure": "the bearded charioteer seated in front of Karna in the right-hand chariot (Shalya drove Karna's chariot in the final battle; Commons crops this figure as 'Shalya in Kurukshetra')",
+  "crop": [
+   0.565,
+   0.26,
+   0.765
+  ]
+ },
+ {
+  "id": "kichaka",
+  "file": "File:Raja Ravi Varma, Keechaka and Sairandhri, Oleograph.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Raja_Ravi_Varma,_Keechaka_and_Sairandhri,_Oleograph.jpg",
+  "t": {
+   "en": "Keechaka and Sairandhri",
+   "hi": "कीचक और सैरन्ध्री"
+  },
+  "by": {
+   "en": "Raja Ravi Varma (oleograph after his painting)",
+   "hi": "राजा रवि वर्मा (उनके चित्र का ओलियोग्राफ़)"
+  },
+  "date": {
+   "en": "before 1906",
+   "hi": "१९०६ से पहले"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Ravi Varma oleograph, image via Google Arts & Culture",
+   "hi": "रवि वर्मा ओलियोग्राफ़, गूगल आर्ट्स एंड कल्चर से"
+  },
+  "alt": "Kichaka, in a green coat, pearl necklaces and a plumed turban, reaches out towards Draupadi (as the maid Sairandhri), who shrinks behind a curtain; a dropped tray of fruit lies on the floor.",
+  "figure": "the man in the green coat on the left",
+  "crop": [
+   0.0,
+   0.12,
+   0.7
+  ]
+ },
+ {
+  "id": "babhruvahana",
+  "file": "File:Sur Das Gujarati - Vabhruvahana Approaches Arjuna, page from the Khan Khanan's Razm-nama - 1960.44 - Cleveland Museum of Art.tif",
+  "url": "https://commons.wikimedia.org/wiki/File:Sur_Das_Gujarati_-_Vabhruvahana_Approaches_Arjuna,_page_from_the_Khan_Khanan's_Razm-nama_-_1960.44_-_Cleveland_Museum_of_Art.tif",
+  "t": {
+   "en": "Babhruvahana approaches Arjuna, from the Razmnama of Abd al-Rahim Khan-i Khanan",
+   "hi": "बभ्रुवाहन अर्जुन के पास आते हैं, अब्दुर्रहीम ख़ानख़ाना की रज़्मनामा से"
+  },
+  "by": {
+   "en": "Sur Das Gujarati",
+   "hi": "सूरदास गुजराती"
+  },
+  "date": {
+   "en": "c. 1605",
+   "hi": "लगभग १६०५"
+  },
+  "lic": {
+   "en": "CC0",
+   "hi": "CC0 (मुक्त)"
+  },
+  "where": {
+   "en": "Cleveland Museum of Art, 1960.44",
+   "hi": "क्लीवलैंड म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "Young Babhruvahana, crowned and in a white robe, bows with joined hands before his father Arjuna, who sits on a red-bordered carpet holding his bow.",
+  "figure": "the young crowned man in white standing at the centre, facing the seated Arjuna",
+  "crop": [
+   0.2,
+   0.545,
+   0.6
+  ]
+ },
+ {
+  "id": "dhrishtadyumna",
+  "file": "File:Bilal Habshi - Yaja and Upayaja perform a sacrifice for the emergence of Dhrishtadyumna fr - 2013.305 - Cleveland Museum of Art (cropped).tif",
+  "url": "https://commons.wikimedia.org/wiki/File:Bilal_Habshi_-_Yaja_and_Upayaja_perform_a_sacrifice_for_the_emergence_of_Dhrishtadyumna_fr_-_2013.305_-_Cleveland_Museum_of_Art_(cropped).tif",
+  "t": {
+   "en": "Dhrishtadyumna emerges from the fire of Yaja and Upayaja's sacrifice (detail), from the Razmnama",
+   "hi": "याज और उपयाज के यज्ञ की अग्नि से धृष्टद्युम्न का प्रकट होना (अंश), रज़्मनामा से"
+  },
+  "by": {
+   "en": "Bilal Habshi",
+   "hi": "बिलाल हब्शी"
+  },
+  "date": {
+   "en": "1598",
+   "hi": "१५९८"
+  },
+  "lic": {
+   "en": "CC0",
+   "hi": "CC0 (मुक्त)"
+  },
+  "where": {
+   "en": "Cleveland Museum of Art, 2013.305",
+   "hi": "क्लीवलैंड म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "Dhrishtadyumna, in a gold helmet, armour and a red tunic, stands in the middle of the sacrificial flames holding a bow and an arrow.",
+  "crop": [
+   0,
+   0.18,
+   1
+  ]
+ },
+ {
+  "id": "sudeshna",
+  "file": "File:Draupadi’s Meeting with Queen Sudeshna.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Draupadi%E2%80%99s_Meeting_with_Queen_Sudeshna.jpg",
+  "t": {
+   "en": "Draupadi's meeting with Queen Sudeshna, folio from a Mahabharata",
+   "hi": "रानी सुदेष्णा से द्रौपदी की भेंट, महाभारत की पोथी का पन्ना"
+  },
+  "by": {
+   "en": "unknown artist, Seringapatam (Mysore)",
+   "hi": "अज्ञात चित्रकार, श्रीरंगपट्टन (मैसूर)"
+  },
+  "date": {
+   "en": "c. 1670",
+   "hi": "लगभग १६७०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Los Angeles County Museum of Art",
+   "hi": "लॉस एंजेलिस काउंटी म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "A manuscript page with Sanskrit text on both sides; in the middle Queen Sudeshna sits in a pavilion while Draupadi, disguised as the maid Sairandhri, stands before her with a raised hand, followed by two other women. Labels under the figures name them.",
+  "figure": "the seated woman in the pavilion on the left, labelled सुदेस्णा below",
+  "crop": [
+   0.28,
+   0.12,
+   0.53
+  ]
+ },
+ {
+  "id": "hidimbi",
+  "file": "File:Bhima and Hedemba.jpeg",
+  "url": "https://commons.wikimedia.org/wiki/File:Bhima_and_Hedemba.jpeg",
+  "t": {
+   "en": "Bhima and Hidimbi (printed caption: भीम आणि हेडंबा)",
+   "hi": "भीम आणि हेडंबा (भीम और हिडिम्बा)"
+  },
+  "by": {
+   "en": "Ravi Varma Press, Malavli",
+   "hi": "रवि वर्मा प्रेस, मळवली"
+  },
+  "date": {
+   "en": "early 20th century",
+   "hi": "बीसवीं सदी का आरम्भ"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Ravi Varma Press lithograph",
+   "hi": "रवि वर्मा प्रेस का लिथोग्राफ़"
+  },
+  "alt": "Hidimbi, in a green sari with her scarf blowing, turns towards Bhima, who sits at ease on a rock with his mace; the printed caption below reads भीम आणि हेडंबा.",
+  "figure": "the woman in the green sari on the left",
+  "crop": [
+   0.0,
+   0.19,
+   0.52
+  ]
+ },
+ {
+  "id": "janamejaya",
+  "file": "File:Snake sacrifice of jamanjeya.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Snake_sacrifice_of_jamanjeya.jpg",
+  "t": {
+   "en": "The snake sacrifice of King Janamejaya, from the Razmnama",
+   "hi": "राजा जनमेजय का सर्प-यज्ञ, रज़्मनामा से"
+  },
+  "by": {
+   "en": "unknown Mughal artist",
+   "hi": "अज्ञात मुग़ल चित्रकार"
+  },
+  "date": {
+   "en": "1605",
+   "hi": "१६०५"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Razmnama of 1605 (the 'Birla' copy)",
+   "hi": "१६०५ की रज़्मनामा (बिड़ला प्रति)"
+  },
+  "alt": "King Janamejaya, crowned, sits on a throne under a parasol at the top of the page while snakes fall through the sky into the sacrificial fire tended by priests below.",
+  "figure": "the crowned king on the throne under the parasol at the top",
+  "crop": [
+   0.36,
+   0.0,
+   0.88
+  ]
+ },
+ {
+  "id": "ghatotkacha",
+  "file": "File:Ghatotkacha - Abhimanyu.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ghatotkacha_-_Abhimanyu.jpg",
+  "t": {
+   "en": "Ghatotkacha and Abhimanyu in battle",
+   "hi": "युद्ध में घटोत्कच और अभिमन्यु"
+  },
+  "by": {
+   "en": "unknown artist, Paithan (Maharashtra)",
+   "hi": "अज्ञात चित्रकार, पैठण (महाराष्ट्र)"
+  },
+  "date": {
+   "en": "19th century",
+   "hi": "उन्नीसवीं सदी"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "collection not recorded",
+   "hi": "संग्रह दर्ज नहीं"
+  },
+  "alt": "Ghatotkacha, a huge grey-skinned warrior with tusks and a tall crest, fills the left of a battle scene as arrows fly round him.",
+  "figure": "the large grey figure with tusks on the left; Abhimanyu is the archer on the right",
+  "crop": [
+   0.0,
+   0.04,
+   0.48
+  ]
+ },
+ {
+  "id": "abhimanyu",
+  "file": "File:Abhimanyu bids farewell to his wife Uttara..jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Abhimanyu_bids_farewell_to_his_wife_Uttara..jpg",
+  "t": {
+   "en": "Abhimanyu bids farewell to his wife Uttara",
+   "hi": "अभिमन्यु की अपनी पत्नी उत्तरा से विदाई"
+  },
+  "by": {
+   "en": "Chore Bagan Art Studio, Calcutta",
+   "hi": "चोर बागान आर्ट स्टूडियो, कलकत्ता"
+  },
+  "date": {
+   "en": "c. 1895",
+   "hi": "लगभग १८९५"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "British Museum, 2003,1022.23",
+   "hi": "ब्रिटिश म्यूज़ियम"
+  },
+  "alt": "Abhimanyu, in a long yellow coat and jewelled turban with a quiver on his back, holds the hand of his wife Uttara as she embraces him at the doorway before he leaves for battle.",
+  "figure": "the tall young man in the yellow coat on the left",
+  "crop": [
+   0.04,
+   0.2,
+   0.74
+  ]
+ },
+ {
+  "id": "uttara",
+  "file": "File:Avimanyu's farewell to Uttara.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Avimanyu's_farewell_to_Uttara.jpg",
+  "t": {
+   "en": "Abhimanyu's farewell to Uttara",
+   "hi": "अभिमन्यु की उत्तरा से विदाई"
+  },
+  "by": {
+   "en": "B. P. Banerjee",
+   "hi": "बी. पी. बनर्जी"
+  },
+  "date": {
+   "en": "1900",
+   "hi": "१९००"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Museum of Art & Photography, Bengaluru, POP.01690",
+   "hi": "म्यूज़ियम ऑफ़ आर्ट एंड फ़ोटोग्राफ़ी, बेंगलुरु"
+  },
+  "alt": "Uttara, in a golden sari with her head covered, holds her husband Abhimanyu by the shoulders and looks up at him as he prepares to leave for the war.",
+  "figure": "the woman in the golden sari on the right",
+  "crop": [
+   0.38,
+   0.17,
+   0.86
+  ]
+ },
+ {
+  "id": "ulupi",
+  "file": "File:The hero Arjuna pays respect to the handmaiden before prostrating at the feet of Ulupi..jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:The_hero_Arjuna_pays_respect_to_the_handmaiden_before_prostrating_at_the_feet_of_Ulupi..jpg",
+  "t": {
+   "en": "Arjuna greets the handmaiden and bows at the feet of Ulupi",
+   "hi": "अर्जुन दासी को प्रणाम कर उलूपी के चरणों में झुकते हैं"
+  },
+  "by": {
+   "en": "unknown artist, Paithan (Maharashtra)",
+   "hi": "अज्ञात चित्रकार, पैठण (महाराष्ट्र)"
+  },
+  "date": {
+   "en": "19th century",
+   "hi": "उन्नीसवीं सदी"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "sold at auction; collection not recorded",
+   "hi": "नीलामी में बिका; संग्रह दर्ज नहीं"
+  },
+  "alt": "The Naga princess Ulupi reclines on a couch under an arched canopy on the left while Arjuna bows low at her feet; further right the same folio shows him greeting her handmaiden.",
+  "figure": "the woman reclining on the couch at the left",
+  "crop": [
+   0.0,
+   0.2,
+   0.46
+  ]
+ },
+ {
+  "id": "yudhishthira",
+  "file": "File:Draupadi and Pandavas.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Draupadi_and_Pandavas.jpg",
+  "t": {
+   "en": "Draupadi and the Pandavas",
+   "hi": "द्रौपदी और पाण्डव"
+  },
+  "by": {
+   "en": "Ravi Varma Press, after Raja Ravi Varma",
+   "hi": "रवि वर्मा प्रेस, राजा रवि वर्मा के चित्र पर"
+  },
+  "date": {
+   "en": "c. 1910",
+   "hi": "लगभग १९१०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Ravi Varma Press lithograph",
+   "hi": "रवि वर्मा प्रेस का लिथोग्राफ़"
+  },
+  "alt": "Yudhishthira, crowned and moustached in a red and gold coat, sits on a throne under a canopy with Draupadi beside him; his brothers stand and sit around them.",
+  "figure": "the crowned king seated on the throne at the centre, with Draupadi at his left",
+  "crop": [
+   0.21,
+   0.21,
+   0.66
+  ]
+ },
+ {
+  "id": "drupada",
+  "file": "File:The Pandavas in King Drupad's Court, Folio from a Mahabharata ((War of the) Great Bharatas) LACMA AC1999.127.37.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Pandavas_in_King_Drupad's_Court,_Folio_from_a_Mahabharata_((War_of_the)_Great_Bharatas)_LACMA_AC1999.127.37.jpg",
+  "t": {
+   "en": "The Pandavas in King Drupada's court, folio from a Mahabharata",
+   "hi": "राजा द्रुपद के दरबार में पाण्डव, महाभारत की पोथी का पन्ना"
+  },
+  "by": {
+   "en": "unknown artist, Kangra (Himachal Pradesh)",
+   "hi": "अज्ञात चित्रकार, कांगड़ा (हिमाचल प्रदेश)"
+  },
+  "date": {
+   "en": "c. 1775–1800",
+   "hi": "लगभग १७७५–१८००"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Los Angeles County Museum of Art, AC1999.127.37",
+   "hi": "लॉस एंजेलिस काउंटी म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "King Drupada, white-bearded and crowned, in a pink robe, talks with the Pandava brothers at a window of his palace; small labels above the figures give their names.",
+  "figure": "the crowned, white-bearded king in pink on the right of the window at top left, labelled द्रुपद",
+  "crop": [
+   0.02,
+   0.07,
+   0.24
+  ]
+ },
+ {
+  "id": "nakula",
+  "file": "File:The Pandavas in King Drupad's Court, Folio from a Mahabharata ((War of the) Great Bharatas) LACMA AC1999.127.37.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Pandavas_in_King_Drupad's_Court,_Folio_from_a_Mahabharata_((War_of_the)_Great_Bharatas)_LACMA_AC1999.127.37.jpg",
+  "t": {
+   "en": "The Pandavas in King Drupada's court, folio from a Mahabharata",
+   "hi": "राजा द्रुपद के दरबार में पाण्डव, महाभारत की पोथी का पन्ना"
+  },
+  "by": {
+   "en": "unknown artist, Kangra (Himachal Pradesh)",
+   "hi": "अज्ञात चित्रकार, कांगड़ा (हिमाचल प्रदेश)"
+  },
+  "date": {
+   "en": "c. 1775–1800",
+   "hi": "लगभग १७७५–१८००"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Los Angeles County Museum of Art, AC1999.127.37",
+   "hi": "लॉस एंजेलिस काउंटी म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "The Pandava brothers sit at a meal in Drupada's palace; Nakula, bearded with his hair in a topknot, sits behind the blue-skinned Arjuna, and labels on the wall name them.",
+  "figure": "the bearded man in the white dotted robe, second from the left in the group at lower centre, under the label नकुल (a small detail of a large page)",
+  "crop": [
+   0.36,
+   0.585,
+   0.52
+  ]
+ },
+ {
+  "id": "sahadeva",
+  "file": "File:The Pandavas in King Drupad's Court, Folio from a Mahabharata ((War of the) Great Bharatas) LACMA AC1999.127.37.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Pandavas_in_King_Drupad's_Court,_Folio_from_a_Mahabharata_((War_of_the)_Great_Bharatas)_LACMA_AC1999.127.37.jpg",
+  "t": {
+   "en": "The Pandavas in King Drupada's court, folio from a Mahabharata",
+   "hi": "राजा द्रुपद के दरबार में पाण्डव, महाभारत की पोथी का पन्ना"
+  },
+  "by": {
+   "en": "unknown artist, Kangra (Himachal Pradesh)",
+   "hi": "अज्ञात चित्रकार, कांगड़ा (हिमाचल प्रदेश)"
+  },
+  "date": {
+   "en": "c. 1775–1800",
+   "hi": "लगभग १७७५–१८००"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Los Angeles County Museum of Art, AC1999.127.37",
+   "hi": "लॉस एंजेलिस काउंटी म्यूज़ियम ऑफ़ आर्ट"
+  },
+  "alt": "The Pandava brothers sit at a meal in Drupada's palace; Sahadeva, a younger man with a moustache and a topknot, sits just below Nakula, and labels on the wall name them.",
+  "figure": "the younger moustached man third from the left in the group at lower centre, under the label सहदेव (a small detail of a large page)",
+  "crop": [
+   0.36,
+   0.585,
+   0.52
+  ]
+ },
+ {
+  "id": "arjuna",
+  "file": "File:Arjuna wins Draupadi.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Arjuna_wins_Draupadi.jpg",
+  "t": {
+   "en": "Draupadi's svayamvara: Arjuna shoots the eye of the fish",
+   "hi": "द्रौपदी स्वयंवर: अर्जुन मछली की आँख भेदते हैं"
+  },
+  "by": {
+   "en": "unknown Kalighat painter, Calcutta",
+   "hi": "अज्ञात कालीघाट चित्रकार, कलकत्ता"
+  },
+  "date": {
+   "en": "c. 1885",
+   "hi": "लगभग १८८५"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Victoria and Albert Museum, London",
+   "hi": "विक्टोरिया एंड अल्बर्ट म्यूज़ियम, लंदन"
+  },
+  "alt": "Arjuna, dark-skinned in a yellow dhoti, raises his bow over his head to shoot at the fish fixed above a turning wheel, while Draupadi stands beside him holding the wedding garland.",
+  "figure": "the archer on the left raising his bow; Draupadi stands on the right",
+  "crop": [
+   0.06,
+   0.08,
+   0.62
+  ]
+ },
+ {
+  "id": "shikhandi",
+  "file": "File:Battle Scene Between Kripa and Shikhandi from a Mahabharata.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Battle_Scene_Between_Kripa_and_Shikhandi_from_a_Mahabharata.jpg",
+  "t": {
+   "en": "Battle between Kripa and Shikhandi, folio from a Mahabharata",
+   "hi": "कृप और शिखण्डी का युद्ध, महाभारत की पोथी का पन्ना"
+  },
+  "by": {
+   "en": "unknown artist, probably Seringapatam (Mysore)",
+   "hi": "अज्ञात चित्रकार, सम्भवतः श्रीरंगपट्टन (मैसूर)"
+  },
+  "date": {
+   "en": "c. 1670",
+   "hi": "लगभग १६७०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "Freer Gallery of Art, Smithsonian, F1975.5",
+   "hi": "फ़्रीयर गैलरी ऑफ़ आर्ट, स्मिथसोनियन"
+  },
+  "alt": "A manuscript page with Sanskrit text on both sides; in the painted panel Shikhandi, crowned, shoots from his chariot on the right while Kripa answers from the left, arrows filling the air.",
+  "figure": "the crowned archers in the chariots on the right, below the label शिखंडी at the top of the page",
+  "crop": [
+   0.43,
+   0.0,
+   0.715
+  ]
+ },
+ {
+  "id": "virata",
+  "file": "File:Draupadi humiliated RRV.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Draupadi_humiliated_RRV.jpg",
+  "t": {
+   "en": "Draupadi at the court of Virata",
+   "hi": "विराट के दरबार में द्रौपदी"
+  },
+  "by": {
+   "en": "Raja Ravi Varma",
+   "hi": "राजा रवि वर्मा"
+  },
+  "date": {
+   "en": "late 19th century",
+   "hi": "उन्नीसवीं सदी का अन्त"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "image via Google Arts & Culture",
+   "hi": "गूगल आर्ट्स एंड कल्चर से"
+  },
+  "alt": "King Virata, crowned and in a dark robe, sits on his throne resting his cheek on his hand while his court watches Draupadi lying on the floor after Kichaka's insult; women of the palace stand behind the throne.",
+  "figure": "the crowned king seated on the throne at the right, head resting on his hand",
+  "crop": [
+   0.71,
+   0.25,
+   0.93
+  ]
+ },
+ {
+  "id": "draupadi",
+  "file": "File:Drupadi and Her attendants.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Drupadi_and_Her_attendants.jpg",
+  "t": {
+   "en": "Draupadi and her attendants, from the Razmnama of Abd al-Rahim Khan-i Khanan",
+   "hi": "द्रौपदी और उनकी सखियाँ, अब्दुर्रहीम ख़ानख़ाना की रज़्मनामा से"
+  },
+  "by": {
+   "en": "Yusuf Ali",
+   "hi": "यूसुफ़ अली"
+  },
+  "date": {
+   "en": "1616–1617",
+   "hi": "१६१६–१६१७"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "sold at Christie's; collection not recorded",
+   "hi": "क्रिस्टीज़ में नीलाम; संग्रह दर्ज नहीं"
+  },
+  "alt": "Draupadi, in an orange skirt and veil, sits on a daybed in a white pavilion while her attendants bring her refreshments; servants carry dishes in the courtyard below.",
+  "figure": "the woman seated on the daybed in the centre of the pavilion",
+  "crop": [
+   0.36,
+   0.3,
+   0.84
+  ]
+ },
+ {
+  "id": "subhadra",
+  "file": "File:Ravi Varma-Arjuna and Subhadra.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Ravi_Varma-Arjuna_and_Subhadra.jpg",
+  "t": {
+   "en": "Arjuna and Subhadra",
+   "hi": "अर्जुन और सुभद्रा"
+  },
+  "by": {
+   "en": "Raja Ravi Varma",
+   "hi": "राजा रवि वर्मा"
+  },
+  "date": {
+   "en": "1890",
+   "hi": "१८९०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "collection not recorded (scan via Columbia University)",
+   "hi": "संग्रह दर्ज नहीं"
+  },
+  "alt": "Subhadra, in a purple sari with flowers in her hair, lowers her eyes shyly as Arjuna, in the guise of a bearded ascetic, puts his arm round her in a forest garden.",
+  "figure": "the young woman in the purple sari on the right",
+  "crop": [
+   0.42,
+   0.28,
+   0.98
+  ]
+ },
+ {
+  "id": "jarasandha",
+  "file": "File:A painting from the Mahabharata Balabhadra fighting Jarasandha.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:A_painting_from_the_Mahabharata_Balabhadra_fighting_Jarasandha.jpg",
+  "t": {
+   "en": "Balabhadra fighting Jarasandha",
+   "hi": "बलभद्र और जरासन्ध का युद्ध"
+  },
+  "by": {
+   "en": "unknown artist, Kangra or Garhwal (Pahari)",
+   "hi": "अज्ञात पहाड़ी चित्रकार, कांगड़ा या गढ़वाल"
+  },
+  "date": {
+   "en": "c. 1810–1820",
+   "hi": "लगभग १८१०–१८२०"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "sold at Christie's; collection not recorded",
+   "hi": "क्रिस्टीज़ में नीलाम; संग्रह दर्ज नहीं"
+  },
+  "alt": "King Jarasandha, bearded and crowned in golden armour with a black shield, raises his mace against Balarama; the painting shows the duel several times, with small labels naming each figure and Jarasandha's army massed on the right.",
+  "figure": "the bearded king in golden armour with a black shield and raised mace at the top centre, labelled जरासंध",
+  "crop": [
+   0.38,
+   0.17,
+   0.6
+  ]
+ },
+ {
+  "id": "parikshit",
+  "file": "File:Vishnu and Parikshit.jpg",
+  "url": "https://commons.wikimedia.org/wiki/File:Vishnu_and_Parikshit.jpg",
+  "t": {
+   "en": "Raja Parikshit standing before Vishnu (detail)",
+   "hi": "विष्णु के सामने खड़े राजा परीक्षित (अंश)"
+  },
+  "by": {
+   "en": "unknown artist, Kashmir school",
+   "hi": "अज्ञात चित्रकार, कश्मीर शैली"
+  },
+  "date": {
+   "en": "19th century",
+   "hi": "उन्नीसवीं सदी"
+  },
+  "lic": {
+   "en": "Public domain",
+   "hi": "सार्वजनिक (पब्लिक डोमेन)"
+  },
+  "where": {
+   "en": "image via Google Arts & Culture",
+   "hi": "गूगल आर्ट्स एंड कल्चर से"
+  },
+  "alt": "King Parikshit, in a long orange robe and a turban with a black plume, stands with joined hands before the four-armed Vishnu seated on a lotus.",
+  "figure": "the man in the orange robe standing on the right",
+  "crop": [
+   0.36,
+   0.2,
+   1.0
+  ]
+ }
+]

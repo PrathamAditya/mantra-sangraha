@@ -44,6 +44,20 @@
     if (await copyText((text ? text + "\n" : "") + url)) toast(T("Link copied", "लिंक कॉपी हुआ"));
   }
 
+  /* ---------- "Cite this page" (footer): site, page title, the canonical address and today's date, in the reader's language ---------- */
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest && e.target.closest("[data-cite]"); if (!b) return;
+    const hi = lang() === "hi", h1 = $("main h1"), canon = $('link[rel="canonical"]');
+    const titleEl = h1 && (h1.querySelector(hi ? ".l-hi" : ".l-en") || h1);
+    const title = (titleEl ? titleEl.textContent : document.title.split("|")[0]).replace(/\s+/g, " ").trim();
+    const url = canon ? canon.href : location.origin + location.pathname, d = new Date();
+    const MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const MON_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर", "दिसम्बर"];
+    const txt = hi ? `मन्त्र संग्रह, “${title}”, ${url} (देखा गया: ${devNum(d.getDate())} ${MON_HI[d.getMonth()]} ${devNum(d.getFullYear())})।`
+      : `Mantra Sangraha, “${title}”, ${url} (accessed ${d.getDate()} ${MON_EN[d.getMonth()]} ${d.getFullYear()}).`;
+    toast((await copyText(txt)) ? T("Citation copied", "संदर्भ कॉपी हुआ") : txt);
+  });
+
   /* ---------- a correction mail draft: the fields fill the mailto link, nothing is sent from here ---------- */
   $$("[data-fix]").forEach((f) => {
     const a = f.querySelector("[data-fix-send]");

@@ -61,10 +61,22 @@ Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefe
 - Focus is always visible: `:focus-visible` gets a 2px accent outline.
 
 ## Motion
-Hovers change colour only. Nothing moves by itself except: the field of the hour cross-fades when the phase changes, and
-the small diya above the Shanti mantra in the footer has a slow flame (readers asked for it, roadmap 7-8 Dec 2026).
-The line of the day moves its "now" ring once a minute, as time passes. No page transitions, no entrance animations, no
-hover lifts. `prefers-reduced-motion: reduce` stops all of it.
+Nothing moves by itself except: the field of the hour cross-fades when the phase changes, and the small diya above the
+Shanti mantra in the footer has a slow flame (readers asked for it, roadmap 7-8 Dec 2026). On home the chakra behind the
+weekday turns (the owner asked, 22 Dec 2026): the ring of the 27 nakshatras once in five minutes, the Asato ma ring the other
+way once in eight, while the yantra keeps its gates to the four directions. chakra.svg holds three stacked <svg> layers so
+each ring turns as one composited layer (`rotate`, with `translate: 0 -50%` for the placement so the pivot is the centre). The line of the day moves its
+"now" ring once a minute, as time passes. Since the finish of 22 Dec (the owner: "a touch like it's been coded by an Apple
+website designer"): tiles lift 2px on hover with a deeper shadow, and each tile rises 22px and fades in once as it scrolls
+into view (`animation-timeline: view()`, entry 4% to cover 20%; only where the browser supports scroll timelines). No page
+transitions, nothing that loops. `prefers-reduced-motion: reduce` and print stop all of it.
+
+## The finish (22 Dec 2026)
+Soft tiles in place of bordered boxes: `--tile-shadow` (a hairline ring, a near shadow and a long soft one), `--r-lg` 22px,
+the reader's verse panel 28px. Controls are pills. The header, the phone bar, the menu and the reader toolbar are frosted
+glass (`--glass`, `backdrop-filter: saturate(180%) blur(20px)`) with a half-pixel hairline. English display headings are
+tracked in by -0.014em; sections on home are `--sec-gap` apart. The Shirorekha bands, the colour of the hour, the mystic
+layer and the type are unchanged.
 
 ## Rhythm and scale
 The spacing (`--sp-*`), type (`--fs-*`), line-height, weight, radius and button tokens of 19 Dec are kept (see git history

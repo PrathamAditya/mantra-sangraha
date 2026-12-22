@@ -103,5 +103,5 @@ ${csec("How japa is done", "जप की विधि", "जपविधिः"
 </div>`
   });
   INDEX.push({ u: "/japa/", k: "tool", g: "", en: "Japa mala (108-bead counter)", hi: "जप माला (१०८ मनकों की गिनती)",
-    x: "japa jap mala 108 counter beads naam jap rudraksha tulsi sphatik sumeru meru sankalp anushthan jaap counter जप जाप माला मनका गिनती नाम जप रुद्राक्ष तुलसी स्फटिक सुमेरु संकल्प अनुष्ठान" });
+    x: "japa jap mala 108 counter beads naam jap rudraksha tulsi sphatik sumeru meru sankalp anushthan jaap counter mental japa manasik silent aloud whisper upamshu vachika how to chant how many times beginner जप मानसिक जप उपांशु वाचिक कितनी बार जाप माला मनका गिनती नाम जप रुद्राक्ष तुलसी स्फटिक सुमेरु संकल्प अनुष्ठान" });
 }

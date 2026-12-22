@@ -1,0 +1,4129 @@
+{
+ "cluster": "mb-kings",
+ "groups": {
+  "pragjyotisha": {
+   "en": "Pragjyotisha",
+   "hi": "प्राग्ज्योतिष"
+  },
+  "trigarta": {
+   "en": "Trigartas",
+   "hi": "त्रिगर्त"
+  },
+  "kamboja": {
+   "en": "Kambojas",
+   "hi": "काम्बोज"
+  },
+  "avanti": {
+   "en": "Avanti",
+   "hi": "अवन्ती"
+  },
+  "kekaya": {
+   "en": "Kekayas",
+   "hi": "केकय"
+  },
+  "kosala": {
+   "en": "Kosala",
+   "hi": "कोसल"
+  },
+  "shalva": {
+   "en": "Shalvas",
+   "hi": "शाल्व"
+  },
+  "mleccha": {
+   "en": "Mleccha kings",
+   "hi": "म्लेच्छ राजा"
+  },
+  "pandya": {
+   "en": "Pandya",
+   "hi": "पाण्ड्य"
+  },
+  "kaurava-ally": {
+   "en": "Allies of the Kauravas",
+   "hi": "कौरवों के सहयोगी"
+  },
+  "kuntibhoja": {
+   "en": "Kunti line",
+   "hi": "कुन्ति वंश"
+  }
+ },
+ "people": [
+  {
+   "id": "bahlika",
+   "en": "Bahlika",
+   "hi": "बाह्लीक",
+   "aka": {
+    "en": "Valhika, Vahlika",
+    "hi": "वाह्लीक"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of King Pratipa and Queen Sunanda, and a younger brother of Shantanu. Ganguli spells the name Valhika, and Sanjaya calls him Dhritarashtra's grandsire.",
+    "hi": "राजा प्रतीप और रानी सुनन्दा के पुत्र, और शान्तनु के छोटे भाई। गांगुली इनका नाम वाह्लीक लिखते हैं, और संजय इन्हें धृतराष्ट्र का पितामह कहते हैं।"
+   },
+   "role": {
+    "en": "An elder of the Kuru court and one of the eleven commanders of Duryodhana's army, each placed over one akshauhini. He fought until the night battle of the fourteenth day.",
+    "hi": "कुरु सभा के एक वृद्ध और दुर्योधन की सेना के ग्यारह सेनापतियों में से एक, जिनमें से हर एक को एक अक्षौहिणी सौंपी गई थी। वे चौदहवें दिन के रात्रि युद्ध तक लड़े।"
+   },
+   "story": {
+    "en": "At Yudhishthira's Rajasuya, Bahlika brought a chariot decked with gold for the king's final bath. In the night battle of the fourteenth day his son Somadatta fell senseless under the blows of Satyaki and Bhima. Bahlika rushed at Satyaki and struck Bhima with a dart. Bhima recovered and killed him with a mace.",
+    "hi": "युधिष्ठिर के राजसूय में बाह्लीक राजा के अन्तिम स्नान के लिए सोने से सजा रथ लाए थे। चौदहवें दिन के रात्रि युद्ध में उनके पुत्र सोमदत्त सात्यकि और भीम के प्रहारों से अचेत होकर गिर पड़े। बाह्लीक सात्यकि पर टूट पड़े और भीम पर शक्ति चलाई। भीम ने सँभलकर गदा से उनका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 136 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १३६ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_136"
+    },
+    {
+     "en": "Mahabharata, Sabha Parva, Section 52 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ५२ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_LII"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 156 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05156.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 156 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १५६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "somadatta",
+   "en": "Somadatta",
+   "hi": "सोमदत्त",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Bahlika, of the Kuru line. He came to Draupadi's svayamvara with his three sons, Bhuri, Bhurishravas and Shala.",
+    "hi": "बाह्लीक के पुत्र, कुरु वंश के। वे अपने तीन पुत्रों भूरि, भूरिश्रवा और शल के साथ द्रौपदी के स्वयंवर में आए थे।"
+   },
+   "role": {
+    "en": "An old warrior on Duryodhana's side and the father of Bhurishravas. His old quarrel with Shini's family ran through the war, and Satyaki killed him in the night battle of the fourteenth day.",
+    "hi": "दुर्योधन के पक्ष के एक वृद्ध योद्धा और भूरिश्रवा के पिता। शिनि के परिवार से उनका पुराना बैर पूरे युद्ध में चला, और चौदहवें दिन के रात्रि युद्ध में सात्यकि ने उनका वध किया।"
+   },
+   "story": {
+    "en": "At the svayamvara of Devaki, Shini defeated the kings and took Devaki on his chariot for Vasudeva. Somadatta could not bear it and fought him. Shini threw him down and struck him with his foot before the kings, then let him live. Somadatta worshipped Shiva and asked for a son who would do the same to Shini's descendant, and Bhurishravas was born.",
+    "hi": "देवकी के स्वयंवर में शिनि ने राजाओं को हराकर देवकी को वसुदेव के लिए अपने रथ पर बिठा लिया। सोमदत्त यह सह न सके और उनसे लड़े। शिनि ने उन्हें गिराकर राजाओं के सामने पैर से मारा, फिर जीवित छोड़ दिया। सोमदत्त ने शिव की आराधना की और ऐसा पुत्र माँगा जो शिनि के वंशज के साथ यही करे, और भूरिश्रवा का जन्म हुआ।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_188"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 143 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 156 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १५६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 161 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07158.htm"
+    }
+   ]
+  },
+  {
+   "id": "bhurishravas",
+   "en": "Bhurishravas",
+   "hi": "भूरिश्रवा",
+   "aka": {
+    "en": "Bhurisravas, son of Somadatta",
+    "hi": "भूरिश्रवस्, सौमदत्ति"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Somadatta and grandson of Bahlika, born through Shiva's boon to his father. His standard bore a sacrificial stake.",
+    "hi": "सोमदत्त के पुत्र और बाह्लीक के पौत्र, जिनका जन्म पिता को मिले शिव के वरदान से हुआ। उनकी ध्वजा पर यज्ञ-स्तम्भ का चिह्न था।"
+   },
+   "role": {
+    "en": "Leader of one of Duryodhana's eleven akshauhinis and a lifelong rival of Satyaki. He was killed on the fourteenth day.",
+    "hi": "दुर्योधन की ग्यारह अक्षौहिणियों में से एक के नायक और सात्यकि के जीवन भर के प्रतिद्वन्द्वी। चौदहवें दिन उनका वध हुआ।"
+   },
+   "story": {
+    "en": "In the Bhishma Parva he fought Satyaki's ten sons together and killed them all. On the fourteenth day he threw Satyaki down and raised his sword. Arjuna, unseen by him, cut off his arm, and Bhurishravas rebuked him for striking a man engaged with another. He then sat down to fast unto death, and Satyaki cut off his head.",
+    "hi": "भीष्म पर्व में वे सात्यकि के दस पुत्रों से एक साथ लड़े और सबका वध किया। चौदहवें दिन उन्होंने सात्यकि को गिराकर तलवार उठाई। अर्जुन ने, उनकी दृष्टि से ओझल रहकर, उनकी भुजा काट दी, और भूरिश्रवा ने दूसरे से लड़ रहे व्यक्ति पर वार करने के लिए उन्हें धिक्कारा। फिर वे प्रायोपवेश के लिए बैठ गए, और सात्यकि ने उनका सिर काट दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_188"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 156 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05156.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 74 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06074.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 142 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07139.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 143 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+    }
+   ]
+  },
+  {
+   "id": "bhagadatta",
+   "en": "Bhagadatta",
+   "hi": "भगदत्त",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "pragjyotisha",
+   "bg": {
+    "en": "The old king of Pragjyotisha, who led Kiratas, Chinas and other warriors of the sea-coast. The text calls him a friend of Indra and an old friend of Pandu.",
+    "hi": "प्राग्ज्योतिष के वृद्ध राजा, जो किरातों, चीनों और समुद्र-तट के अन्य योद्धाओं के नायक थे। ग्रन्थ उन्हें इन्द्र का मित्र और पाण्डु का पुराना मित्र कहता है।"
+   },
+   "role": {
+    "en": "He brought one akshauhini to Duryodhana and fought from his great elephant Supratika. Arjuna killed him on the twelfth day.",
+    "hi": "वे दुर्योधन के लिए एक अक्षौहिणी लाए और अपने विशाल हाथी सुप्रतीक पर से लड़े। बारहवें दिन अर्जुन ने उनका वध किया।"
+   },
+   "story": {
+    "en": "Before the Rajasuya, Bhagadatta fought Arjuna for eight days and then agreed to pay tribute. In the war he hurled the Vaishnava weapon at Arjuna, and Krishna took it on his own chest, where it became a garland. Krishna said he had once given that weapon to the Earth for her son Naraka, from whom Bhagadatta got it. Arjuna then killed the elephant and its rider.",
+    "hi": "राजसूय से पहले भगदत्त आठ दिन तक अर्जुन से लड़े और फिर कर देना स्वीकार किया। युद्ध में उन्होंने अर्जुन पर वैष्णवास्त्र चलाया, और कृष्ण ने उसे अपनी छाती पर ले लिया, जहाँ वह माला बन गया। कृष्ण ने बताया कि यह अस्त्र उन्होंने कभी पृथ्वी को उसके पुत्र नरक के लिए दिया था, और नरक से वह भगदत्त को मिला। तब अर्जुन ने हाथी और उसके सवार का वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Sabha Parva, Section 26 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड २६ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XXVI"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 24 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड २४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07024.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 27 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड २७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07027.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "vrishaka",
+   "en": "Vrishaka",
+   "hi": "वृषक",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "gandhara",
+   "bg": {
+    "en": "A prince of Gandhara, son of King Subala and brother of Achala. The text calls him a maternal uncle of Dhritarashtra's sons.",
+    "hi": "गान्धार के राजकुमार, राजा सुबल के पुत्र और अचल के भाई। ग्रन्थ उन्हें धृतराष्ट्र के पुत्रों का मामा कहता है।"
+   },
+   "role": {
+    "en": "He and Achala attacked Arjuna together on the twelfth day, just after Bhagadatta's death, and Arjuna killed both with one arrow.",
+    "hi": "बारहवें दिन, भगदत्त की मृत्यु के ठीक बाद, उन्होंने और अचल ने मिलकर अर्जुन पर आक्रमण किया, और अर्जुन ने एक ही बाण से दोनों का वध किया।"
+   },
+   "story": {
+    "en": "Vrishaka and Achala pressed Arjuna from front and behind. Arjuna destroyed Vrishaka's chariot, and Vrishaka climbed onto his brother's chariot. The two brothers, standing side by side, went on shooting until Arjuna killed them both with a single arrow.",
+    "hi": "वृषक और अचल ने आगे और पीछे से अर्जुन पर बाण बरसाए। अर्जुन ने वृषक का रथ नष्ट कर दिया, और वृषक अपने भाई के रथ पर चढ़ गए। दोनों भाई साथ खड़े होकर बाण चलाते रहे, जब तक अर्जुन ने एक ही बाण से दोनों का वध नहीं कर दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 28 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड २८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "achala",
+   "en": "Achala",
+   "hi": "अचल",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "gandhara",
+   "bg": {
+    "en": "A prince of Gandhara, son of King Subala and brother of Vrishaka. The text calls him a maternal uncle of Dhritarashtra's sons.",
+    "hi": "गान्धार के राजकुमार, राजा सुबल के पुत्र और वृषक के भाई। ग्रन्थ उन्हें धृतराष्ट्र के पुत्रों का मामा कहता है।"
+   },
+   "role": {
+    "en": "He fought Arjuna beside his brother on the twelfth day, and Arjuna killed both brothers with one arrow.",
+    "hi": "बारहवें दिन वे अपने भाई के साथ अर्जुन से लड़े, और अर्जुन ने दोनों भाइयों का एक ही बाण से वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 28 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड २८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "susharma",
+   "en": "Susharma",
+   "hi": "सुशर्मा",
+   "aka": {
+    "en": "Susharman, king of the Trigartas",
+    "hi": "सुशर्मन्, त्रिगर्तराज"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "trigarta",
+   "bg": {
+    "en": "King of the Trigartas, who had often been defeated by Kichaka, the commander of the Matsya army.",
+    "hi": "त्रिगर्तों के राजा, जिन्हें मत्स्य सेना के सेनापति कीचक ने कई बार हराया था।"
+   },
+   "role": {
+    "en": "He led the raid on Virata's cattle during the Pandavas' year in disguise. In the war he and his brothers swore the samsaptaka oath to draw Arjuna away, and Arjuna killed him on the eighteenth day.",
+    "hi": "पाण्डवों के अज्ञातवास के वर्ष में उन्होंने विराट की गायों पर धावा बोला। युद्ध में उन्होंने और उनके भाइयों ने अर्जुन को दूर खींचने के लिए संशप्तक शपथ ली, और अठारहवें दिन अर्जुन ने उनका वध किया।"
+   },
+   "story": {
+    "en": "After Kichaka's death, Susharma urged Duryodhana to raid the Matsya kingdom. The Trigartas struck first, captured King Virata and carried him off on Susharma's chariot. Bhima chased them, freed Virata and brought Susharma bound to Yudhishthira. Yudhishthira had him released, telling him never to act so again.",
+    "hi": "कीचक की मृत्यु के बाद सुशर्मा ने दुर्योधन को मत्स्य राज्य पर धावा बोलने को उकसाया। त्रिगर्तों ने पहले आक्रमण किया, राजा विराट को बन्दी बनाया और सुशर्मा के रथ पर ले चले। भीम ने उनका पीछा किया, विराट को छुड़ाया और सुशर्मा को बाँधकर युधिष्ठिर के पास ले आए। युधिष्ठिर ने उन्हें यह कहकर छुड़वा दिया कि फिर ऐसा न करना।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Virata Parva, Section 30 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04030.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 33 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04033.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 17 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07017.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 27 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड २७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09027.htm"
+    }
+   ]
+  },
+  {
+   "id": "shalva",
+   "en": "Shalva",
+   "hi": "शाल्व",
+   "aka": {
+    "en": "Salya (Adi Parva), lord of Saubha",
+    "hi": "सल्य (आदि पर्व), सौभपति"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "shalva",
+   "bg": {
+    "en": "King of the Shalvas, whom Amba, the eldest princess of Kashi, had chosen in her heart. Ganguli's Adi Parva spells the name Salya; the Udyoga Parva calls him lord of Saubha.",
+    "hi": "शाल्वों के राजा, जिन्हें काशी की सबसे बड़ी राजकुमारी अम्बा ने मन ही मन चुन लिया था। गांगुली के आदि पर्व में नाम सल्य लिखा है; उद्योग पर्व उन्हें सौभ का स्वामी कहता है।"
+   },
+   "role": {
+    "en": "His refusal of Amba set her on the path that led to Shikhandi's birth and Bhishma's fall.",
+    "hi": "उनके अम्बा को ठुकराने से ही वह मार्ग खुला जो शिखण्डी के जन्म और भीष्म के पतन तक गया।"
+   },
+   "story": {
+    "en": "When Bhishma carried off the three princesses of Kashi, Shalva chased him and fought him. Bhishma killed his horses and charioteer, defeated him and let him go alive. Later Bhishma allowed Amba to go to Shalva. Shalva laughed and refused her, saying she had been carried off by another man and had gone with him willingly.",
+    "hi": "जब भीष्म काशी की तीनों राजकुमारियों को हर ले गए, शाल्व ने उनका पीछा करके युद्ध किया। भीष्म ने उनके घोड़े और सारथि मार डाले, उन्हें हराया और जीवित छोड़ दिया। बाद में भीष्म ने अम्बा को शाल्व के पास जाने दिया। शाल्व ने हँसकर उसे ठुकरा दिया, यह कहकर कि उसे दूसरा पुरुष हर ले गया था और वह स्वेच्छा से उसके साथ गई थी।"
+   },
+   "note": {
+    "en": "The Vana Parva (Sections 12 and 15 onward) and Udyoga Parva 48 tell how Krishna fought and destroyed Shalva, lord of Saubha, after Shishupala's death. The text gives the same name and title but does not say in so many words that he is Amba's Shalva.",
+    "hi": "वन पर्व (खण्ड १२ और १५ से आगे) और उद्योग पर्व ४८ बताते हैं कि शिशुपाल की मृत्यु के बाद कृष्ण ने सौभ के स्वामी शाल्व से युद्ध करके उसका नाश किया। ग्रन्थ वही नाम और उपाधि देता है, पर स्पष्ट शब्दों में नहीं कहता कि वे अम्बा वाले शाल्व ही हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 102 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १०२ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_102"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 175 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05175.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 176 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05176.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 179 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १७९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05179.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 12 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03012.htm"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 15 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03015.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 48 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ४८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05048.htm"
+    }
+   ]
+  },
+  {
+   "id": "shalva-mleccha",
+   "en": "Shalva (king of the Mlecchas)",
+   "hi": "शाल्व (म्लेच्छराज)",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "mleccha",
+   "bg": {
+    "en": "A king of the Mlecchas who fought for Duryodhana on a huge elephant of noble breed that Duryodhana himself honoured.",
+    "hi": "म्लेच्छों के एक राजा, जो दुर्योधन की ओर से एक ऊँची नस्ल के विशाल हाथी पर लड़े, जिसका स्वयं दुर्योधन सम्मान करते थे।"
+   },
+   "role": {
+    "en": "On the eighteenth day he broke the Pandava ranks with his elephant until Dhrishtadyumna and Satyaki stopped him.",
+    "hi": "अठारहवें दिन उन्होंने अपने हाथी से पाण्डव सेना को तितर-बितर कर दिया, जब तक धृष्टद्युम्न और सात्यकि ने उन्हें रोका नहीं।"
+   },
+   "story": {
+    "en": "On the last day, after the Kaurava army had rallied, Shalva charged the Pandavas on his elephant and scattered them. The Kauravas blew their conchs in his honour. Dhrishtadyumna attacked the elephant on foot and brought it down with his mace. As it fell, Satyaki cut off Shalva's head with a broad-headed arrow.",
+    "hi": "अन्तिम दिन, कौरव सेना के फिर से जुटने के बाद, शाल्व ने हाथी पर चढ़कर पाण्डवों पर धावा किया और उन्हें बिखेर दिया। कौरवों ने उनके सम्मान में शंख बजाए। धृष्टद्युम्न ने पैदल हाथी पर आक्रमण किया और गदा से उसे गिरा दिया। हाथी के गिरते ही सात्यकि ने भल्ल बाण से शाल्व का सिर काट दिया।"
+   },
+   "note": {
+    "en": "Karna Parva 5 lists a King Shalva killed earlier by Bhima; the text does not say how he relates to this king or to Amba's Shalva.",
+    "hi": "कर्ण पर्व ५ में एक राजा शाल्व का नाम है जिसे पहले ही भीम ने मारा था; ग्रन्थ नहीं बताता कि उनका इस राजा या अम्बा वाले शाल्व से क्या सम्बन्ध है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Shalya Parva, Section 20 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड २० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09020.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "sudakshina",
+   "en": "Sudakshina",
+   "hi": "सुदक्षिण",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kamboja",
+   "bg": {
+    "en": "Ruler of the Kambojas, who led Yavanas and Shakas. The text also calls him the son of the ruler of the Kambojas.",
+    "hi": "काम्बोजों के शासक, जो यवनों और शकों के नायक थे। ग्रन्थ उन्हें काम्बोजराज का पुत्र भी कहता है।"
+   },
+   "role": {
+    "en": "He brought one akshauhini to Duryodhana and was one of the eleven commanders of the Kaurava army. Arjuna killed him on the fourteenth day.",
+    "hi": "वे दुर्योधन के लिए एक अक्षौहिणी लाए और कौरव सेना के ग्यारह सेनापतियों में से एक थे। चौदहवें दिन अर्जुन ने उनका वध किया।"
+   },
+   "story": {
+    "en": "At Yudhishthira's Rajasuya, Sudakshina yoked four white horses of Kamboja breed to the golden chariot for the king's final bath. Years later he stood against the same Pandavas. On the day Arjuna broke through to reach Jayadratha, Sudakshina attacked him and fell to Arjuna's arrows.",
+    "hi": "युधिष्ठिर के राजसूय में सुदक्षिण ने राजा के अन्तिम स्नान के लिए सोने के रथ में काम्बोज नस्ल के चार सफ़ेद घोड़े जोते थे। वर्षों बाद वे उन्हीं पाण्डवों के विरुद्ध खड़े हुए। जिस दिन अर्जुन जयद्रथ तक पहुँचने के लिए सेना भेद रहे थे, सुदक्षिण ने उन पर आक्रमण किया और अर्जुन के बाणों से मारे गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Sabha Parva, Section 52 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड ५२ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_LII"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 156 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05156.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 91 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ९१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+    }
+   ]
+  },
+  {
+   "id": "vinda",
+   "en": "Vinda",
+   "hi": "विन्द",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "avanti",
+   "bg": {
+    "en": "The elder of the two princes of Avanti, brother of Anuvinda.",
+    "hi": "अवन्ती के दो राजकुमारों में बड़े, अनुविन्द के भाई।"
+   },
+   "role": {
+    "en": "He and his brother each brought Duryodhana an akshauhini. Arjuna killed him on the fourteenth day.",
+    "hi": "उन्होंने और उनके भाई ने दुर्योधन को एक-एक अक्षौहिणी दी। चौदहवें दिन अर्जुन ने उनका वध किया।"
+   },
+   "story": {
+    "en": "When Arjuna's horses were tired on the fourteenth day, Vinda and Anuvinda attacked him together and pierced Arjuna and Krishna with many arrows. Arjuna cut down their bows and standards and killed their horses and drivers. He then cut off Vinda's head with a sharp arrow.",
+    "hi": "चौदहवें दिन जब अर्जुन के घोड़े थक गए थे, विन्द और अनुविन्द ने मिलकर उन पर आक्रमण किया और अर्जुन और कृष्ण को अनेक बाणों से बेधा। अर्जुन ने उनके धनुष और ध्वज काट दिए और उनके घोड़े और सारथि मार डाले। फिर एक तीखे बाण से विन्द का सिर काट दिया।"
+   },
+   "note": {
+    "en": "Karna Parva 13 tells of two Kekaya princes with the same names, Vinda and Anuvinda, whom Satyaki killed on the sixteenth day. Ganguli's text keeps them apart from these princes of Avanti.",
+    "hi": "कर्ण पर्व १३ में इन्हीं नामों, विन्द और अनुविन्द, वाले दो केकय राजकुमारों की कथा है, जिन्हें सोलहवें दिन सात्यकि ने मारा। गांगुली का पाठ उन्हें अवन्ती के इन राजकुमारों से अलग रखता है।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 98 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ९८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "anuvinda",
+   "en": "Anuvinda",
+   "hi": "अनुविन्द",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "avanti",
+   "bg": {
+    "en": "The younger of the two princes of Avanti, brother of Vinda.",
+    "hi": "अवन्ती के दो राजकुमारों में छोटे, विन्द के भाई।"
+   },
+   "role": {
+    "en": "He brought Duryodhana his own akshauhini and fell to Arjuna on the fourteenth day, right after his brother.",
+    "hi": "वे दुर्योधन के लिए अपनी अलग अक्षौहिणी लाए और चौदहवें दिन, अपने भाई के ठीक बाद, अर्जुन के हाथों मारे गए।"
+   },
+   "story": {
+    "en": "After Arjuna killed his elder brother Vinda, Anuvinda left his horseless chariot with a mace to avenge him. He struck Krishna on the forehead, but Krishna stood still like a mountain. Arjuna then killed Anuvinda with six arrows.",
+    "hi": "जब अर्जुन ने उनके बड़े भाई विन्द को मारा, तो अनुविन्द बदला लेने के लिए गदा लेकर अपने बिना घोड़ों के रथ से उतरे। उन्होंने कृष्ण के माथे पर प्रहार किया, पर कृष्ण पर्वत की तरह अडिग खड़े रहे। फिर अर्जुन ने छह बाणों से अनुविन्द का वध किया।"
+   },
+   "note": {
+    "en": "Karna Parva 13 also names a Kekaya prince Anuvinda, killed by Satyaki; he is a different man.",
+    "hi": "कर्ण पर्व १३ में एक केकय राजकुमार अनुविन्द का भी नाम है, जिसे सात्यकि ने मारा; वे अलग व्यक्ति हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 98 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ९८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+    }
+   ]
+  },
+  {
+   "id": "shrutayudha",
+   "en": "Shrutayudha",
+   "hi": "श्रुतायुध",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kaurava-ally",
+   "bg": {
+    "en": "A king who fought for the Kauravas, son of the god Varuna and the river Parnasa.",
+    "hi": "कौरवों की ओर से लड़ने वाले एक राजा, देवता वरुण और नदी पर्णाशा के पुत्र।"
+   },
+   "role": {
+    "en": "Varuna gave him a mace that made him unbeatable on one condition. He died on the fourteenth day when he broke it.",
+    "hi": "वरुण ने उन्हें एक शर्त के साथ ऐसी गदा दी जिससे वे अजेय हो गए। चौदहवें दिन उसी शर्त को तोड़ने से उनकी मृत्यु हुई।"
+   },
+   "story": {
+    "en": "Parnasa asked Varuna to make their son unslayable. Varuna gave him a mace and warned that it must never be hurled at one who was not fighting, or it would turn back and kill him. Facing Arjuna on the fourteenth day, Shrutayudha hurled it at Krishna, who was only driving the chariot. The mace struck Krishna's shoulder, turned back and killed Shrutayudha.",
+    "hi": "पर्णाशा ने वरुण से अपने पुत्र को अवध्य बनाने की प्रार्थना की। वरुण ने उसे एक गदा दी और चेताया कि इसे कभी किसी ऐसे पर न चलाना जो युद्ध न कर रहा हो, नहीं तो यह लौटकर तुम्हें ही मार देगी। चौदहवें दिन अर्जुन से लड़ते हुए श्रुतायुध ने वह गदा कृष्ण पर चला दी, जो केवल रथ हाँक रहे थे। गदा कृष्ण के कन्धे से टकराई, लौटी और श्रुतायुध को ही मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 91 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ९१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+    }
+   ]
+  },
+  {
+   "id": "alambusha",
+   "en": "Alambusha",
+   "hi": "अलम्बुष",
+   "epic": "mahabharata",
+   "kind": "rakshasa",
+   "group": "rakshasa",
+   "bg": {
+    "en": "A rakshasa skilled in illusion, called the son of Rishyashringa, who fought for Duryodhana. He hated Bhima for killing Baka.",
+    "hi": "माया में निपुण एक राक्षस, जिसे ऋष्यशृंग का पुत्र कहा गया है, और जो दुर्योधन की ओर से लड़ा। बक के वध के कारण वह भीम से बैर रखता था।"
+   },
+   "role": {
+    "en": "He killed Arjuna's son Iravan in the Bhishma Parva, and Ghatotkacha killed him on the fourteenth day.",
+    "hi": "उसने भीष्म पर्व में अर्जुन के पुत्र इरावान का वध किया, और चौदहवें दिन घटोत्कच ने उसे मारा।"
+   },
+   "story": {
+    "en": "Duryodhana sent Alambusha against Iravan, who had cut down many Kaurava warriors. They fought with illusions, and Iravan called up the Nagas of his mother's kin. Alambusha took the form of Garuda and devoured the serpents, then struck Iravan down with his sword. On the fourteenth day, after a fight with Bhima, he met Ghatotkacha, who killed him.",
+    "hi": "दुर्योधन ने अलम्बुष को इरावान के विरुद्ध भेजा, जिसने कौरवों के अनेक योद्धा मार गिराए थे। दोनों माया से लड़े, और इरावान ने अपनी माता के कुल के नागों को बुलाया। अलम्बुष ने गरुड का रूप धरकर नागों को निगल लिया, फिर तलवार से इरावान को मार गिराया। चौदहवें दिन भीम से लड़ने के बाद उसका सामना घटोत्कच से हुआ, जिसने उसका वध किया।"
+   },
+   "note": {
+    "en": "Drona Parva 174 tells of another Alambusha, son of Jatasura, whom Ghatotkacha killed in the night battle. The text does not say whether the Rishyashringa named here is the sage of the Ramayana.",
+    "hi": "द्रोण पर्व १७४ में एक और अलम्बुष की कथा है, जटासुर का पुत्र, जिसे घटोत्कच ने रात्रि युद्ध में मारा। ग्रन्थ यह नहीं बताता कि यहाँ जिस ऋष्यशृंग का नाम है वे रामायण वाले ऋषि ही हैं या नहीं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 91 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ९१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06091.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 107 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १०७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07104.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 108 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १०८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07105.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 174 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १७४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07171.htm"
+    }
+   ]
+  },
+  {
+   "id": "alayudha",
+   "en": "Alayudha",
+   "hi": "अलायुध",
+   "epic": "mahabharata",
+   "kind": "rakshasa",
+   "group": "rakshasa",
+   "bg": {
+    "en": "A rakshasa prince, kinsman of Baka and Kirmira and friend of Hidimba, all of whom Bhima had killed. Drona Parva 178 calls him Baka's brother.",
+    "hi": "एक राक्षस राजकुमार, बक और किर्मीर का सम्बन्धी और हिडिम्ब का मित्र, जिन सबको भीम ने मारा था। द्रोण पर्व १७८ उसे बक का भाई कहता है।"
+   },
+   "role": {
+    "en": "He joined Duryodhana in the night battle of the fourteenth day to kill Bhima, and Ghatotkacha killed him.",
+    "hi": "चौदहवें दिन के रात्रि युद्ध में वह भीम को मारने के लिए दुर्योधन से आ मिला, और घटोत्कच ने उसका वध किया।"
+   },
+   "story": {
+    "en": "Alayudha came with thousands of rakshasas and told Duryodhana he would kill Bhima, Ghatotkacha and Krishna. Duryodhana gladly placed him in the van. He fought Bhima and then Ghatotkacha. Ghatotkacha killed him and threw his head before Duryodhana, who then feared that Bhima's vow was as good as fulfilled.",
+    "hi": "अलायुध हज़ारों राक्षसों के साथ आया और दुर्योधन से बोला कि वह भीम, घटोत्कच और कृष्ण को मार डालेगा। दुर्योधन ने प्रसन्न होकर उसे सेना के आगे रखा। वह पहले भीम से, फिर घटोत्कच से लड़ा। घटोत्कच ने उसका वध करके उसका सिर दुर्योधन के सामने फेंक दिया, और दुर्योधन को लगा कि भीम की प्रतिज्ञा अब पूरी हुई ही समझो।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 176 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १७६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07173.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 178 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १७८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07175.htm"
+    }
+   ]
+  },
+  {
+   "id": "vrishasena",
+   "en": "Vrishasena",
+   "hi": "वृषसेन",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "anga",
+   "bg": {
+    "en": "Son of Karna, whom Sanjaya calls equal to his father in battle.",
+    "hi": "कर्ण के पुत्र, जिन्हें संजय युद्ध में अपने पिता के समान कहते हैं।"
+   },
+   "role": {
+    "en": "He fought beside his father through the Drona and Karna Parvas. Arjuna killed him on the seventeenth day in Karna's sight.",
+    "hi": "वे द्रोण और कर्ण पर्व में पिता के साथ लड़े। सत्रहवें दिन अर्जुन ने कर्ण की आँखों के सामने उनका वध किया।"
+   },
+   "story": {
+    "en": "On the last day of Karna's life, Vrishasena wounded Nakula's son Shatanika, Bhima, Nakula, Arjuna and Krishna. Arjuna, remembering how Abhimanyu had been killed while alone in his absence, said he would kill Karna's son before Karna's eyes. With four arrows he cut off Vrishasena's bow, arms and head.",
+    "hi": "कर्ण के जीवन के अन्तिम दिन वृषसेन ने नकुल के पुत्र शतानीक, भीम, नकुल, अर्जुन और कृष्ण को घायल किया। अर्जुन ने याद किया कि उनकी अनुपस्थिति में अभिमन्यु को अकेला पाकर मारा गया था, और कहा कि वे कर्ण के पुत्र को कर्ण की आँखों के सामने मारेंगे। चार बाणों से उन्होंने वृषसेन का धनुष, भुजाएँ और सिर काट दिए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 84 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ८४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08084.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 85 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ८५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+    }
+   ]
+  },
+  {
+   "id": "lakshmana-kuru",
+   "en": "Lakshmana (son of Duryodhana)",
+   "hi": "लक्ष्मण (दुर्योधन का पुत्र)",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "Son of Duryodhana, brought up in luxury and described as handsome and skilled with arrows.",
+    "hi": "दुर्योधन के पुत्र, जो ऐश्वर्य में पले थे और जिन्हें सुन्दर और बाण चलाने में कुशल बताया गया है।"
+   },
+   "role": {
+    "en": "He was killed by Abhimanyu on the thirteenth day inside Drona's array. Sanjaya also says he killed Shikhandi's son Kshatradeva.",
+    "hi": "तेरहवें दिन द्रोण के व्यूह के भीतर अभिमन्यु ने उनका वध किया। संजय यह भी बताते हैं कि उन्होंने शिखण्डी के पुत्र क्षत्रदेव को मारा था।"
+   },
+   "story": {
+    "en": "When Abhimanyu broke into Drona's array, Lakshmana went against him alone, and Duryodhana turned back to protect his son. Abhimanyu struck him on the arms and chest and then cut off his head with a broad-headed arrow. Grieving for his son, Duryodhana urged his warriors to kill Abhimanyu.",
+    "hi": "जब अभिमन्यु द्रोण के व्यूह में घुसे, लक्ष्मण अकेले उनसे भिड़ने गए, और दुर्योधन अपने पुत्र की रक्षा के लिए लौटे। अभिमन्यु ने उनकी भुजाओं और छाती पर प्रहार किया और फिर भल्ल बाण से उनका सिर काट दिया। पुत्र के शोक में दुर्योधन ने अपने योद्धाओं को अभिमन्यु को मारने के लिए ललकारा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 44 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ४४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07043.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+    }
+   ]
+  },
+  {
+   "id": "durmukha",
+   "en": "Durmukha",
+   "hi": "दुर्मुख",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "One of the sons of Dhritarashtra.",
+    "hi": "धृतराष्ट्र के पुत्रों में से एक।"
+   },
+   "role": {
+    "en": "He rode with the Kauravas in the cattle raid on Matsya and fought through the war. Bhima killed him on the fourteenth day.",
+    "hi": "वे मत्स्य देश की गायों पर हुए धावे में कौरवों के साथ थे और पूरे युद्ध में लड़े। चौदहवें दिन भीम ने उनका वध किया।"
+   },
+   "story": {
+    "en": "When Bhima had destroyed Karna's chariot on the fourteenth day, Duryodhana sent Durmukha to give Karna a chariot. Bhima turned on Durmukha and killed him with nine arrows. Karna mounted Durmukha's chariot, but first stood weeping for a moment and walked around the fallen prince.",
+    "hi": "चौदहवें दिन जब भीम ने कर्ण का रथ नष्ट कर दिया, दुर्योधन ने दुर्मुख को कर्ण के लिए रथ लेकर भेजा। भीम ने दुर्मुख पर पलटकर नौ बाणों से उनका वध किया। कर्ण दुर्मुख के रथ पर चढ़े, पर पहले क्षण भर आँसू बहाते खड़े रहे और गिरे हुए राजकुमार की परिक्रमा की।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Virata Parva, Section 35 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04035.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 133 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १३३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "jalasandha",
+   "en": "Jalasandha",
+   "hi": "जलसन्ध",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kaurava-ally",
+   "bg": {
+    "en": "A king who fought for Duryodhana from the back of an elephant.",
+    "hi": "एक राजा जो हाथी पर से दुर्योधन की ओर से लड़े।"
+   },
+   "role": {
+    "en": "He held a place near the front of Drona's array on the fourteenth day and was killed by Satyaki.",
+    "hi": "चौदहवें दिन द्रोण के व्यूह के आगे के भाग में उनका स्थान था, और सात्यकि ने उनका वध किया।"
+   },
+   "story": {
+    "en": "On the fourteenth day Satyaki was cutting his way through the Kaurava army to reach Arjuna. After Satyaki scattered an elephant division, Jalasandha led his own elephant against him. Satyaki cut off his arms and then his head, and the wounded elephant ran wild through its own ranks.",
+    "hi": "चौदहवें दिन सात्यकि अर्जुन तक पहुँचने के लिए कौरव सेना को चीरते हुए बढ़ रहे थे। जब सात्यकि ने एक गज सेना को तितर-बितर कर दिया, तो जलसन्ध अपना हाथी उनके सामने ले आए। सात्यकि ने उनकी भुजाएँ और फिर सिर काट दिया, और घायल हाथी अपनी ही सेना को रौंदता भागा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 87 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ८७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07084.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 114 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ११४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07111.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "uluka",
+   "en": "Uluka",
+   "hi": "उलूक",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "gandhara",
+   "bg": {
+    "en": "Son of Shakuni, called the gambler's son in the text.",
+    "hi": "शकुनि के पुत्र, जिन्हें ग्रन्थ में जुआरी का पुत्र कहा गया है।"
+   },
+   "role": {
+    "en": "Duryodhana's envoy, who carried taunts to the Pandavas on the eve of the war. Sahadeva killed him on the eighteenth day.",
+    "hi": "दुर्योधन के दूत, जो युद्ध की पूर्व संध्या पर पाण्डवों के पास व्यंग्य-वचन लेकर गए। अठारहवें दिन सहदेव ने उनका वध किया।"
+   },
+   "story": {
+    "en": "Before the battle Duryodhana sent Uluka to repeat insulting words to Yudhishthira in Krishna's hearing. The Pandavas, Krishna and Dhrishtadyumna sent back their own replies through him. On the last day Uluka fought beside his father against Bhima and Sahadeva, and Sahadeva cut off his head. Seeing his son fall, Shakuni remembered Vidura's warnings.",
+    "hi": "युद्ध से पहले दुर्योधन ने उलूक को कृष्ण के सामने युधिष्ठिर से अपमान भरे वचन कहने भेजा। पाण्डवों, कृष्ण और धृष्टद्युम्न ने उसी के हाथ अपने उत्तर भेजे। अन्तिम दिन उलूक अपने पिता के साथ भीम और सहदेव से लड़े, और सहदेव ने उनका सिर काट दिया। पुत्र को गिरते देख शकुनि को विदुर की चेतावनियाँ याद आईं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 161 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05161.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 164 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १६४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05164.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 28 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड २८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+    }
+   ]
+  },
+  {
+   "id": "duhshasana-son",
+   "en": "Son of Duhshasana",
+   "hi": "दुःशासन का पुत्र",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "kuru",
+   "bg": {
+    "en": "A son of Duhshasana, not named in Ganguli's translation, who fought with a mace.",
+    "hi": "दुःशासन का एक पुत्र, जिसका नाम गांगुली के अनुवाद में नहीं है, और जो गदा से लड़ता था।"
+   },
+   "role": {
+    "en": "He struck the final blow that killed Abhimanyu on the thirteenth day. Sanjaya later says a son of Draupadi killed him.",
+    "hi": "तेरहवें दिन उसी के प्रहार से अभिमन्यु की मृत्यु हुई। संजय बाद में बताते हैं कि द्रौपदी के एक पुत्र ने उसे मारा।"
+   },
+   "story": {
+    "en": "Abhimanyu, left without a chariot, crushed the chariot and horses of Duhshasana's son with his mace. The two cousins then fought with maces, and both fell. Duhshasana's son rose first and struck Abhimanyu on the head as he was getting up, and Abhimanyu died.",
+    "hi": "रथ खो चुके अभिमन्यु ने गदा से दुःशासन के पुत्र का रथ और घोड़े कुचल दिए। फिर दोनों चचेरे भाई गदाओं से लड़े और दोनों गिर पड़े। दुःशासन का पुत्र पहले उठा और उठते हुए अभिमन्यु के सिर पर प्रहार किया, और अभिमन्यु की मृत्यु हो गई।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 47 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ४७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07046.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 49 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ४९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07048.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "vriddhakshatra",
+   "en": "Vriddhakshatra",
+   "hi": "वृद्धक्षत्र",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "sindhu",
+   "bg": {
+    "en": "King of the Sindhus and father of Jayadratha. He placed his son on the throne and went to the forest to do penance.",
+    "hi": "सिन्धुओं के राजा और जयद्रथ के पिता। उन्होंने पुत्र को राजगद्दी पर बिठाया और तप करने वन चले गए।"
+   },
+   "role": {
+    "en": "The curse he laid to protect his son decided how Arjuna had to kill Jayadratha.",
+    "hi": "पुत्र की रक्षा के लिए दिए गए उनके शाप ने तय किया कि अर्जुन जयद्रथ को किस तरह मारें।"
+   },
+   "story": {
+    "en": "At Jayadratha's birth a voice said that a great warrior would cut off his head in battle. Vriddhakshatra declared that whoever made his son's head fall to the ground would have his own head burst into a hundred pieces. On the fourteenth day, on Krishna's advice, Arjuna's arrows carried Jayadratha's head into the lap of Vriddhakshatra, who sat at his evening prayers. When he stood up, the head fell to the ground, and his own head burst.",
+    "hi": "जयद्रथ के जन्म पर आकाशवाणी हुई कि कोई महान योद्धा युद्ध में उसका सिर काटेगा। वृद्धक्षत्र ने घोषणा की कि जो कोई उनके पुत्र का सिर धरती पर गिराएगा, उसका अपना सिर सौ टुकड़े हो जाएगा। चौदहवें दिन कृष्ण की सलाह पर अर्जुन के बाण जयद्रथ का सिर उड़ाकर संध्या-वन्दन कर रहे वृद्धक्षत्र की गोद में ले गए। जब वे उठे, सिर धरती पर गिरा, और उनका अपना सिर फट गया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Vana Parva, Section 262 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड २६२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03262.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 145 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
+    }
+   ]
+  },
+  {
+   "id": "rukmaratha",
+   "en": "Rukmaratha",
+   "hi": "रुक्मरथ",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "madra",
+   "bg": {
+    "en": "A son of Shalya, king of Madra. He came with his father to Draupadi's svayamvara.",
+    "hi": "मद्रराज शल्य के एक पुत्र। वे अपने पिता के साथ द्रौपदी के स्वयंवर में आए थे।"
+   },
+   "role": {
+    "en": "He fought for the Kauravas. Sanjaya says Sahadeva, his cousin through Madri, killed him.",
+    "hi": "वे कौरवों की ओर से लड़े। संजय बताते हैं कि माद्री के नाते उनके ममेरे भाई सहदेव ने उनका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 188 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १८८ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_188"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "brihadbala",
+   "en": "Brihadbala",
+   "hi": "बृहद्बल",
+   "aka": {
+    "en": "Vrihadvala (Ganguli)",
+    "hi": "वृहद्वल"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kosala",
+   "bg": {
+    "en": "King of the Kosalas, who fought for Duryodhana.",
+    "hi": "कोसल के राजा, जो दुर्योधन की ओर से लड़े।"
+   },
+   "role": {
+    "en": "Abhimanyu killed him on the thirteenth day, and ten thousand kings fled at his fall.",
+    "hi": "तेरहवें दिन अभिमन्यु ने उनका वध किया, और उनके गिरते ही दस हज़ार राजा भाग खड़े हुए।"
+   },
+   "story": {
+    "en": "While Abhimanyu was fighting alone inside Drona's array, Brihadbala wounded him in the chest with a barbed arrow. Abhimanyu brought down his horses, standard, bow and driver. Brihadbala took up a sword to strike at Abhimanyu's head, but Abhimanyu pierced his chest with a strong arrow and he fell.",
+    "hi": "जब अभिमन्यु द्रोण के व्यूह के भीतर अकेले लड़ रहे थे, बृहद्बल ने काँटेदार बाण से उनकी छाती घायल की। अभिमन्यु ने उनके घोड़े, ध्वज, धनुष और सारथि गिरा दिए। बृहद्बल ने अभिमन्यु के सिर पर वार करने के लिए तलवार उठाई, पर अभिमन्यु के एक दृढ़ बाण ने उनकी छाती बेध दी और वे गिर पड़े।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 161 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05161.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 45 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ४५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07044.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "dhrishtaketu",
+   "en": "Dhrishtaketu",
+   "hi": "धृष्टकेतु",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "chedi",
+   "bg": {
+    "en": "Son of Shishupala and ruler of the Chedis.",
+    "hi": "शिशुपाल के पुत्र और चेदि देश के शासक।"
+   },
+   "role": {
+    "en": "He brought one akshauhini to the Pandavas and Yudhishthira made him leader of one of his seven divisions. Drona killed him on the fourteenth day.",
+    "hi": "वे पाण्डवों के लिए एक अक्षौहिणी लाए और युधिष्ठिर ने उन्हें अपनी सात सेनाओं में से एक का नायक बनाया। चौदहवें दिन द्रोण ने उनका वध किया।"
+   },
+   "story": {
+    "en": "Dhrishtaketu fought Bhurishravas and many other Kaurava warriors. On the fourteenth day, after Drona killed the Kekaya prince Brihatkshatra, Dhrishtaketu drove at Drona. Drona cut down the lance and the dart he hurled and pierced him through the chest. His son, who tried to take his father's place, was also killed by Drona.",
+    "hi": "धृष्टकेतु भूरिश्रवा और अनेक कौरव योद्धाओं से लड़े। चौदहवें दिन, जब द्रोण ने केकय राजकुमार बृहत्क्षत्र को मार दिया, धृष्टकेतु ने द्रोण पर रथ बढ़ाया। द्रोण ने उनकी फेंकी हुई बर्छी और शक्ति काट दीं और उनकी छाती बेध दी। पिता का स्थान लेने आए उनके पुत्र को भी द्रोण ने मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05158.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 85 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ८५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06085.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+    }
+   ]
+  },
+  {
+   "id": "uttamaujas",
+   "en": "Uttamaujas",
+   "hi": "उत्तमौजा",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "panchala",
+   "bg": {
+    "en": "A prince of the Panchalas, armed with mace and bow.",
+    "hi": "पांचालों के एक राजकुमार, जो गदा और धनुष धारण करते थे।"
+   },
+   "role": {
+    "en": "With Yudhamanyu he guarded the wheels of Arjuna's chariot, Uttamaujas the right wheel. Ashvatthama killed him in the night raid on the Pandava camp.",
+    "hi": "युधामन्यु के साथ वे अर्जुन के रथ के पहियों के रक्षक थे, उत्तमौजा दाहिने पहिये के। पाण्डव शिविर पर रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "On the night after the last day of battle, Ashvatthama entered the sleeping Pandava camp. Having killed Dhrishtadyumna, he found Uttamaujas asleep on his bed and killed him by pressing his throat and chest with his foot. Yudhamanyu, thinking a rakshasa had done it, ran up and struck Ashvatthama with a mace.",
+    "hi": "युद्ध के अन्तिम दिन के बाद की रात अश्वत्थामा सोए हुए पाण्डव शिविर में घुसा। धृष्टद्युम्न को मारने के बाद उसने उत्तमौजा को पलंग पर सोते पाया और पैर से उनका गला और छाती दबाकर उन्हें मार डाला। युधामन्यु ने यह समझकर कि यह किसी राक्षस का काम है, दौड़कर अश्वत्थामा पर गदा से प्रहार किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 199 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05199.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 15 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड १५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06015.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 25 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06025.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "yudhamanyu",
+   "en": "Yudhamanyu",
+   "hi": "युधामन्यु",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "panchala",
+   "bg": {
+    "en": "A prince of the Panchalas, armed with mace and bow.",
+    "hi": "पांचालों के एक राजकुमार, जो गदा और धनुष धारण करते थे।"
+   },
+   "role": {
+    "en": "With Uttamaujas he guarded the wheels of Arjuna's chariot, Yudhamanyu the left wheel. Ashvatthama killed him in the night raid.",
+    "hi": "उत्तमौजा के साथ वे अर्जुन के रथ के पहियों के रक्षक थे, युधामन्यु बाएँ पहिये के। रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "On the fourteenth day, when Arjuna drove into the Kaurava army to reach Jayadratha, Yudhamanyu and Uttamaujas followed him as guards of his wheels. On the night after the war, Yudhamanyu found Uttamaujas dead and struck Ashvatthama with a mace. Ashvatthama seized him, threw him to the ground and killed him.",
+    "hi": "चौदहवें दिन जब अर्जुन जयद्रथ तक पहुँचने के लिए कौरव सेना में घुसे, युधामन्यु और उत्तमौजा पहियों के रक्षक बनकर उनके पीछे चले। युद्ध के बाद की रात युधामन्यु ने उत्तमौजा को मृत पाया और अश्वत्थामा पर गदा से प्रहार किया। अश्वत्थामा ने उन्हें पकड़कर धरती पर पटका और मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 199 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05199.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 15 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड १५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06015.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 90 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ९० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07087.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "satyajit",
+   "en": "Satyajit",
+   "hi": "सत्यजित्",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "panchala",
+   "bg": {
+    "en": "A son of Drupada, who in earlier years led Drupada's forces.",
+    "hi": "द्रुपद के एक पुत्र, जो पहले द्रुपद की सेना के सेनापति थे।"
+   },
+   "role": {
+    "en": "On the twelfth day Arjuna left him to guard Yudhishthira against Drona's plan to take the king captive. Drona killed him, and Yudhishthira had to withdraw.",
+    "hi": "बारहवें दिन अर्जुन ने उन्हें युधिष्ठिर की रक्षा के लिए छोड़ा, क्योंकि द्रोण राजा को बन्दी बनाना चाहते थे। द्रोण ने उनका वध किया, और युधिष्ठिर को पीछे हटना पड़ा।"
+   },
+   "story": {
+    "en": "Drona promised Duryodhana he would capture Yudhishthira alive if Arjuna were drawn away. When the samsaptakas called Arjuna off, Arjuna said Yudhishthira was safe as long as Satyajit lived. Satyajit held Drona back for a long time while his bows were cut again and again. Drona then cut off his head, and Yudhishthira left the field.",
+    "hi": "द्रोण ने दुर्योधन को वचन दिया कि अर्जुन को दूर हटा दिया जाए तो वे युधिष्ठिर को जीवित पकड़ लेंगे। जब संशप्तकों ने अर्जुन को ललकारकर दूर बुलाया, तो अर्जुन ने कहा कि जब तक सत्यजित् जीवित हैं, युधिष्ठिर सुरक्षित हैं। बार-बार धनुष कटने पर भी सत्यजित् देर तक द्रोण को रोके रहे। फिर द्रोण ने उनका सिर काट दिया, और युधिष्ठिर रणभूमि से हट गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 140 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड १४० (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_140"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 57 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ५७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05057.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 17 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07017.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 21 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड २१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07021.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+    }
+   ]
+  },
+  {
+   "id": "brihatkshatra",
+   "en": "Brihatkshatra",
+   "hi": "बृहत्क्षत्र",
+   "aka": {
+    "en": "Vrihatkshatra (Ganguli)",
+    "hi": "वृहत्क्षत्र"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "kekaya",
+   "bg": {
+    "en": "A prince of the Kekayas who fought for the Pandavas. The Kekaya princes were divided: five brothers took an akshauhini to Duryodhana, while other Kekaya brothers stood with the Pandavas.",
+    "hi": "केकय के एक राजकुमार जो पाण्डवों की ओर से लड़े। केकय राजकुमार बँटे हुए थे: पाँच भाई एक अक्षौहिणी लेकर दुर्योधन के पास गए, जबकि दूसरे केकय भाई पाण्डवों के साथ रहे।"
+   },
+   "role": {
+    "en": "Drona killed him on the fourteenth day.",
+    "hi": "चौदहवें दिन द्रोण ने उनका वध किया।"
+   },
+   "story": {
+    "en": "On the fourteenth day Brihatkshatra wounded Drona's charioteer. Drona killed his four horses, brought down his driver, standard and umbrella, and pierced him in the chest, and he fell from his chariot.",
+    "hi": "चौदहवें दिन बृहत्क्षत्र ने द्रोण के सारथि को घायल किया। द्रोण ने उनके चारों घोड़े मार दिए, सारथि, ध्वज और छत्र गिरा दिए, और उनकी छाती बेध दी, और वे रथ से गिर पड़े।"
+   },
+   "note": {
+    "en": "Karna Parva 6 says the chief of the Kaikeyas on the Pandava side was killed by a Kaikeya, brother by brother.",
+    "hi": "कर्ण पर्व ६ कहता है कि पाण्डव पक्ष के केकय प्रमुख को एक केकय ने ही मारा, भाई ने भाई को।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 141 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १४१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05141.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 48 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06048.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+    }
+   ]
+  },
+  {
+   "id": "chekitana",
+   "en": "Chekitana",
+   "hi": "चेकितान",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "A warrior of the Vrishni race who joined the Pandavas.",
+    "hi": "वृष्णि वंश के एक योद्धा, जो पाण्डवों से आ मिले।"
+   },
+   "role": {
+    "en": "Yudhishthira named him among the seven leaders of his army. Duryodhana struck him down with a lance on the eighteenth day.",
+    "hi": "युधिष्ठिर ने उन्हें अपनी सेना के सात नायकों में गिना। अठारहवें दिन दुर्योधन ने भाले से उन्हें मार गिराया।"
+   },
+   "story": {
+    "en": "In the Bhishma Parva Chekitana fought Kripa. When Kripa killed his charioteer, Chekitana jumped down with a mace and killed Kripa's horses and driver. The two then fought on foot with swords until both fell senseless. Karakarsha carried Chekitana away on his chariot, and Shakuni took Kripa.",
+    "hi": "भीष्म पर्व में चेकितान कृपाचार्य से लड़े। जब कृप ने उनके सारथि को मार दिया, चेकितान गदा लेकर उतरे और कृप के घोड़े और सारथि मार डाले। फिर दोनों पैदल तलवारों से लड़े, जब तक दोनों अचेत होकर गिर नहीं पड़े। करकर्ष चेकितान को अपने रथ पर ले गए, और शकुनि कृप को।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 151 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05151.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 25 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06025.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 85 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ८५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06085.htm"
+    },
+    {
+     "en": "Mahabharata, Shalya Parva, Section 12 (Ganguli)",
+     "hi": "महाभारत, शल्य पर्व, खण्ड १२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m09/m09012.htm"
+    }
+   ]
+  },
+  {
+   "id": "prativindhya",
+   "en": "Prativindhya",
+   "hi": "प्रतिविन्ध्य",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Yudhishthira and Draupadi, eldest of her five sons. Brahmins named him for his power to bear the enemy's weapons as the Vindhya hills would.",
+    "hi": "युधिष्ठिर और द्रौपदी के पुत्र, द्रौपदी के पाँच पुत्रों में सबसे बड़े। ब्राह्मणों ने उनका नाम इसलिए रखा कि वे विन्ध्य पर्वत की तरह शत्रु के शस्त्र सह सकेंगे।"
+   },
+   "role": {
+    "en": "He fought through the war with his brothers and was killed by Ashvatthama in the night raid on the camp.",
+    "hi": "वे अपने भाइयों के साथ पूरे युद्ध में लड़े और शिविर पर रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "Like his brothers he had his childhood rites from Dhaumya, studied the Vedas and learned all weapons from Arjuna. On the night after the war, the five brothers woke to Ashvatthama's attack and shot at him. Ashvatthama came at them with sword and shield and struck Prativindhya in the abdomen, killing him.",
+    "hi": "अपने भाइयों की तरह उनके बचपन के संस्कार धौम्य ने कराए, उन्होंने वेद पढ़े और अर्जुन से सब अस्त्र सीखे। युद्ध के बाद की रात पाँचों भाई अश्वत्थामा के आक्रमण से जागे और उस पर बाण चलाए। अश्वत्थामा तलवार और ढाल लेकर उन पर टूटा और प्रतिविन्ध्य के पेट में वार करके उन्हें मार डाला।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "sutasoma",
+   "en": "Sutasoma",
+   "hi": "सुतसोम",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Bhima and Draupadi, named so because he was born after Bhima had performed a thousand Soma sacrifices.",
+    "hi": "भीम और द्रौपदी के पुत्र, जिनका यह नाम इसलिए पड़ा कि उनका जन्म भीम के हज़ार सोमयज्ञ करने के बाद हुआ।"
+   },
+   "role": {
+    "en": "He fought through the war with his brothers and was killed by Ashvatthama in the night raid.",
+    "hi": "वे अपने भाइयों के साथ पूरे युद्ध में लड़े और रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "When Ashvatthama attacked the sons of Draupadi in the night, Sutasoma pierced him with a lance and rushed at him with raised sword. Ashvatthama cut off the arm holding the sword and struck him again in the side, and Sutasoma fell dead.",
+    "hi": "जब अश्वत्थामा ने रात में द्रौपदी के पुत्रों पर आक्रमण किया, सुतसोम ने भाले से उसे बेधा और तलवार उठाकर उस पर झपटे। अश्वत्थामा ने तलवार वाली भुजा काट दी और फिर उनकी बगल में वार किया, और सुतसोम मृत होकर गिर पड़े।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "shrutakarman",
+   "en": "Shrutakarman",
+   "hi": "श्रुतकर्मा",
+   "aka": {
+    "en": "Shrutakirti (Adi Parva 95), Shrutakarma",
+    "hi": "श्रुतकीर्ति (आदि पर्व ९५)"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Arjuna and Draupadi. Adi Parva 223 says he was named for the famous deeds Arjuna did in exile before his birth; Adi Parva 95 calls Arjuna's son Shrutakirti.",
+    "hi": "अर्जुन और द्रौपदी के पुत्र। आदि पर्व २२३ कहता है कि उनका नाम वनवास में अर्जुन के प्रसिद्ध कर्मों के कारण पड़ा; आदि पर्व ९५ अर्जुन के पुत्र को श्रुतकीर्ति कहता है।"
+   },
+   "role": {
+    "en": "He fought through the war with his brothers and was killed by Ashvatthama in the night raid.",
+    "hi": "वे अपने भाइयों के साथ पूरे युद्ध में लड़े और रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "In the night raid Shrutakarma took up a spiked club, rushed at Ashvatthama and struck him on the left side of the forehead. Ashvatthama struck him in the face with his sword, and he fell lifeless.",
+    "hi": "रात के आक्रमण में श्रुतकर्मा ने काँटेदार मुद्गर उठाकर अश्वत्थामा पर धावा किया और उसके माथे के बाएँ भाग पर प्रहार किया। अश्वत्थामा ने तलवार से उनके मुख पर वार किया, और वे प्राणहीन होकर गिर पड़े।"
+   },
+   "note": {
+    "en": "The two lists of Draupadi's sons swap names: Adi Parva 95 gives Arjuna's son as Shrutakirti and Sahadeva's as Shrutakarman, while Adi Parva 223 gives Shrutakarman and Shrutasena. Sauptika Parva 8 names a Shrutakarma and a Shrutakirti among those Ashvatthama killed, without naming their fathers.",
+    "hi": "द्रौपदी के पुत्रों की दोनों सूचियों में नाम अदल-बदल गए हैं: आदि पर्व ९५ अर्जुन के पुत्र को श्रुतकीर्ति और सहदेव के पुत्र को श्रुतकर्मा कहता है, जबकि आदि पर्व २२३ श्रुतकर्मा और श्रुतसेन कहता है। सौप्तिक पर्व ८ अश्वत्थामा द्वारा मारे गए लोगों में एक श्रुतकर्मा और एक श्रुतकीर्ति का नाम लेता है, पर उनके पिताओं का नाम नहीं देता।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "shatanika",
+   "en": "Shatanika",
+   "hi": "शतानीक",
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Nakula and Draupadi, named after a royal sage Shatanika of the Kuru line.",
+    "hi": "नकुल और द्रौपदी के पुत्र, जिनका नाम कुरु वंश के राजर्षि शतानीक के नाम पर रखा गया।"
+   },
+   "role": {
+    "en": "He fought Karna's son Vrishasena on the seventeenth day and was killed by Ashvatthama in the night raid.",
+    "hi": "सत्रहवें दिन वे कर्ण के पुत्र वृषसेन से लड़े और रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "In the night raid Shatanika lifted a chariot wheel with both hands and struck Ashvatthama on the chest with it. Ashvatthama struck back hard, and when Shatanika fell, Ashvatthama cut off his head.",
+    "hi": "रात के आक्रमण में शतानीक ने दोनों हाथों से रथ का पहिया उठाकर अश्वत्थामा की छाती पर दे मारा। अश्वत्थामा ने कड़ा प्रहार किया, और शतानीक के गिरते ही उनका सिर काट दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 85 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ८५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "shrutasena",
+   "en": "Shrutasena",
+   "hi": "श्रुतसेन",
+   "aka": {
+    "en": "Shrutakarman (Adi Parva 95), Shrutakirti (Sauptika Parva 8)",
+    "hi": "श्रुतकर्मा (आदि पर्व ९५), श्रुतकीर्ति (सौप्तिक पर्व ८)"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Sahadeva and Draupadi, born under the Krittika star and named after Kartikeya, commander of the gods.",
+    "hi": "सहदेव और द्रौपदी के पुत्र, जिनका जन्म कृत्तिका नक्षत्र में हुआ और जिनका नाम देवसेनापति कार्तिकेय के नाम पर रखा गया।"
+   },
+   "role": {
+    "en": "He fought through the war with his brothers and was killed by Ashvatthama in the night raid.",
+    "hi": "वे अपने भाइयों के साथ पूरे युद्ध में लड़े और रात के आक्रमण में अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "In the night raid, after his brothers had fallen, Shrutakirti came up and showered arrows on Ashvatthama. Ashvatthama caught them on his shield and cut off his head.",
+    "hi": "रात के आक्रमण में, भाइयों के गिरने के बाद, श्रुतकीर्ति आगे आए और अश्वत्थामा पर बाण बरसाए। अश्वत्थामा ने उन्हें ढाल पर रोका और उनका सिर काट दिया।"
+   },
+   "note": {
+    "en": "Adi Parva 95 names Sahadeva's son Shrutakarman. Sauptika Parva 8 lists five sons of Draupadi killed: Prativindhya, Sutasoma, Shatanika, Shrutakarma and Shrutakirti; this story is told of the last, who matches Sahadeva's son only by elimination.",
+    "hi": "आदि पर्व ९५ सहदेव के पुत्र का नाम श्रुतकर्मा देता है। सौप्तिक पर्व ८ द्रौपदी के पाँच मारे गए पुत्रों के नाम देता है: प्रतिविन्ध्य, सुतसोम, शतानीक, श्रुतकर्मा और श्रुतकीर्ति; यह कथा अन्तिम की है, जो केवल शेष बचने के आधार पर सहदेव के पुत्र ठहरते हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Adi Parva, Section 95 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड ९५ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+    },
+    {
+     "en": "Mahabharata, Adi Parva, Section 223 (Ganguli)",
+     "hi": "महाभारत, आदि पर्व, खण्ड २२३ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+    },
+    {
+     "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+     "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+    }
+   ]
+  },
+  {
+   "id": "uttara-kumara",
+   "en": "Uttara (son of Virata)",
+   "hi": "उत्तर (विराट का पुत्र)",
+   "aka": {
+    "en": "Bhuminjaya",
+    "hi": "भूमिंजय"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "matsya",
+   "bg": {
+    "en": "Son of King Virata of the Matsyas and elder brother of the princess Uttara. He was also called Bhuminjaya.",
+    "hi": "मत्स्यराज विराट के पुत्र और राजकुमारी उत्तरा के बड़े भाई। उन्हें भूमिंजय भी कहा जाता था।"
+   },
+   "role": {
+    "en": "In the cattle raid on Matsya he went out against the Kauravas with Arjuna, then in disguise, as his driver. Shalya killed him on the first day of the war.",
+    "hi": "मत्स्य देश की गायों के हरण के समय वे कौरवों के विरुद्ध निकले, और वेश बदले अर्जुन उनके सारथि बने। युद्ध के पहले दिन शल्य ने उनका वध किया।"
+   },
+   "story": {
+    "en": "With his father away fighting the Trigartas, Uttara set out to win back the cattle the Kauravas had seized, with Brihannala as his driver. Seeing the Kaurava army he lost heart and tried to run. Brihannala, who was Arjuna, brought him to a Shami tree, took down his own weapons and told him who he was. Uttara then drove Arjuna's chariot while Arjuna routed the Kauravas.",
+    "hi": "पिता के त्रिगर्तों से लड़ने चले जाने पर उत्तर कौरवों द्वारा हरी गई गायें छुड़ाने निकले, और बृहन्नला उनकी सारथि बनी। कौरव सेना देखकर उनका साहस टूट गया और वे भागने लगे। बृहन्नला, जो अर्जुन थे, उन्हें शमी वृक्ष तक ले गए, अपने अस्त्र उतरवाए और अपना परिचय दिया। फिर उत्तर ने अर्जुन का रथ हाँका और अर्जुन ने कौरवों को खदेड़ दिया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Virata Parva, Section 35 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04035.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 37 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04037.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 38 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ३८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04038.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 40 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ४० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04040.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 44 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ४४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04044.htm"
+    },
+    {
+     "en": "Mahabharata, Virata Parva, Section 45 (Ganguli)",
+     "hi": "महाभारत, विराट पर्व, खण्ड ४५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m04/m04045.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 47 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+    }
+   ]
+  },
+  {
+   "id": "shveta",
+   "en": "Shveta",
+   "hi": "श्वेत",
+   "aka": {
+    "en": "Sweta (Ganguli)",
+    "hi": "श्वेत"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "matsya",
+   "bg": {
+    "en": "Son of King Virata and brother of Uttara.",
+    "hi": "राजा विराट के पुत्र और उत्तर के भाई।"
+   },
+   "role": {
+    "en": "He fought fiercely on the first day of the war after Uttara's death and was killed by Bhishma.",
+    "hi": "युद्ध के पहले दिन उत्तर की मृत्यु के बाद वे भीषण रूप से लड़े और भीष्म ने उनका वध किया।"
+   },
+   "story": {
+    "en": "When Shalya killed his brother Uttara, Shveta rushed at Shalya in anger. He went on to fight Bhishma and many Kaurava warriors. Bhishma turned from the others and shot an arrow charged with the force of the Brahma weapon, which passed through Shveta and killed him. Duhshasana danced with joy at his fall.",
+    "hi": "जब शल्य ने उनके भाई उत्तर को मारा, श्वेत क्रोध से शल्य पर टूट पड़े। फिर वे भीष्म और अनेक कौरव योद्धाओं से लड़े। भीष्म ने दूसरों को छोड़कर ब्रह्मास्त्र के बल से युक्त एक बाण चलाया, जो श्वेत के शरीर को भेदकर निकल गया और उनके प्राण ले गया। उनके गिरने पर दुःशासन आनन्द से नाचा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 47 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 48 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06048.htm"
+    }
+   ]
+  },
+  {
+   "id": "shankha",
+   "en": "Shankha",
+   "hi": "शंख",
+   "aka": {
+    "en": "Sankha (Ganguli)",
+    "hi": "शंख"
+   },
+   "epic": "mahabharata",
+   "kind": "prince",
+   "group": "matsya",
+   "bg": {
+    "en": "Son of King Virata, brother of Uttara and Shveta.",
+    "hi": "राजा विराट के पुत्र, उत्तर और श्वेत के भाई।"
+   },
+   "role": {
+    "en": "He fought for the Pandavas and faced Bhurishravas on the first day. Sanjaya lists him among the Pandava warriors who fell.",
+    "hi": "वे पाण्डवों की ओर से लड़े और पहले दिन भूरिश्रवा से भिड़े। संजय उन्हें पाण्डव पक्ष के मारे गए योद्धाओं में गिनते हैं।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 45 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड ४५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06045.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+    }
+   ]
+  },
+  {
+   "id": "kshatradharman",
+   "en": "Kshatradharman",
+   "hi": "क्षत्रधर्मा",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "panchala",
+   "bg": {
+    "en": "Son of Dhrishtadyumna.",
+    "hi": "धृष्टद्युम्न के पुत्र।"
+   },
+   "role": {
+    "en": "On the fourteenth day he cut Drona's bow and was killed by Drona's next arrow.",
+    "hi": "चौदहवें दिन उन्होंने द्रोण का धनुष काटा और द्रोण के अगले बाण से मारे गए।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 85 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड ८५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07082.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 124 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १२४ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+    }
+   ]
+  },
+  {
+   "id": "kshatradeva",
+   "en": "Kshatradeva",
+   "hi": "क्षत्रदेव",
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "panchala",
+   "bg": {
+    "en": "Son of Shikhandi.",
+    "hi": "शिखण्डी के पुत्र।"
+   },
+   "role": {
+    "en": "He fought for the Pandavas and, by Sanjaya's account, was killed by Duryodhana's son Lakshmana.",
+    "hi": "वे पाण्डवों की ओर से लड़े और संजय के अनुसार दुर्योधन के पुत्र लक्ष्मण ने उनका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 57 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ५७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05057.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+    }
+   ]
+  },
+  {
+   "id": "sahadeva-magadha",
+   "en": "Sahadeva (son of Jarasandha)",
+   "hi": "सहदेव (जरासन्ध का पुत्र)",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "magadha",
+   "bg": {
+    "en": "Son of Jarasandha. After Jarasandha's death, Krishna placed him on the throne of Magadha.",
+    "hi": "जरासन्ध के पुत्र। जरासन्ध की मृत्यु के बाद कृष्ण ने उन्हें मगध के सिंहासन पर बिठाया।"
+   },
+   "role": {
+    "en": "He came to the Pandavas with an akshauhini, and Yudhishthira made him leader of one of the seven divisions.",
+    "hi": "वे एक अक्षौहिणी लेकर पाण्डवों के पास आए, और युधिष्ठिर ने उन्हें सात सेनाओं में से एक का नायक बनाया।"
+   },
+   "story": {
+    "en": "After Bhima killed Jarasandha, his son came out with his relatives, ministers and priest and laid jewels before Krishna. Krishna reassured the frightened prince and installed him as king of Magadha. The prince then returned to his father's city as Krishna's friend.",
+    "hi": "भीम द्वारा जरासन्ध के मारे जाने के बाद उनका पुत्र अपने सम्बन्धियों, मन्त्रियों और पुरोहित के साथ आया और कृष्ण के सामने रत्न रखे। कृष्ण ने डरे हुए राजकुमार को आश्वासन दिया और उन्हें मगध का राजा बनाया। तब राजकुमार कृष्ण के मित्र बनकर अपने पिता के नगर लौट गए।"
+   },
+   "note": {
+    "en": "Drona Parva 124 says Drona killed 'the son of Jarasandha' on the fourteenth day without naming him. Udyoga Parva 19 names Jayatsena as the king of Magadha who came to Yudhishthira, and Karna Parva 5 names a Jayatsena, son of Jarasandha, killed by Abhimanyu.",
+    "hi": "द्रोण पर्व १२४ कहता है कि चौदहवें दिन द्रोण ने 'जरासन्ध के पुत्र' को मारा, पर नाम नहीं देता। उद्योग पर्व १९ युधिष्ठिर के पास आए मगधराज का नाम जयत्सेन बताता है, और कर्ण पर्व ५ जरासन्ध के एक पुत्र जयत्सेन का नाम देता है जिसे अभिमन्यु ने मारा।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Sabha Parva, Section 24 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड २४ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XXIV"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 57 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड ५७ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05057.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05158.htm"
+    }
+   ]
+  },
+  {
+   "id": "anjanaparvan",
+   "en": "Anjanaparvan",
+   "hi": "अञ्जनपर्वा",
+   "epic": "mahabharata",
+   "kind": "rakshasa",
+   "group": "pandava",
+   "bg": {
+    "en": "Son of Ghatotkacha and grandson of Bhima.",
+    "hi": "घटोत्कच के पुत्र और भीम के पौत्र।"
+   },
+   "role": {
+    "en": "He fought in the night battle of the fourteenth day and was killed by Ashvatthama.",
+    "hi": "वे चौदहवें दिन के रात्रि युद्ध में लड़े और अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "When Ashvatthama broke the wheel that Ghatotkacha hurled at him, Anjanaparvan stood in his way. He rained arrows on him and then, rising into the sky, showered trees on him. Ashvatthama cut down his standard and drivers and then killed him. Seeing his son fall, Ghatotkacha came at Ashvatthama.",
+    "hi": "जब अश्वत्थामा ने घटोत्कच द्वारा फेंका गया चक्र तोड़ दिया, अञ्जनपर्वा उसके मार्ग में आ खड़े हुए। उन्होंने उस पर बाण बरसाए और फिर आकाश में उठकर पेड़ बरसाए। अश्वत्थामा ने उनका ध्वज और सारथि गिरा दिए और फिर उनका वध किया। पुत्र को गिरते देख घटोत्कच अश्वत्थामा पर टूट पड़े।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 155 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १५५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07152.htm"
+    }
+   ]
+  },
+  {
+   "id": "pandya",
+   "en": "Pandya",
+   "hi": "पाण्ड्य",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "pandya",
+   "bg": {
+    "en": "The Pandya king, who lived on the coast near the sea and came to Yudhishthira with his troops.",
+    "hi": "पाण्ड्य राजा, जो समुद्र के पास के तट पर रहते थे और अपनी सेना लेकर युधिष्ठिर के पास आए।"
+   },
+   "role": {
+    "en": "He fought for the Pandavas and thought himself the equal of the greatest warriors. Ashvatthama killed him on the sixteenth day.",
+    "hi": "वे पाण्डवों की ओर से लड़े और स्वयं को सबसे बड़े योद्धाओं के बराबर मानते थे। सोलहवें दिन अश्वत्थामा ने उनका वध किया।"
+   },
+   "story": {
+    "en": "Dhritarashtra asked Sanjaya about Pandya's deeds. Sanjaya told how Pandya held himself superior to Bhishma, Drona, Karna, and even Arjuna and Krishna, and how he cut down many Kaurava warriors. He then met Ashvatthama, who cut his elephant to pieces and then killed the king.",
+    "hi": "धृतराष्ट्र ने संजय से पाण्ड्य के पराक्रम के बारे में पूछा। संजय ने बताया कि पाण्ड्य स्वयं को भीष्म, द्रोण, कर्ण, यहाँ तक कि अर्जुन और कृष्ण से भी श्रेष्ठ मानते थे, और उन्होंने अनेक कौरव योद्धाओं को मार गिराया। फिर उनका सामना अश्वत्थामा से हुआ, जिसने उनके हाथी के टुकड़े कर दिए और फिर राजा का वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 20 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड २० (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08020.htm"
+    }
+   ]
+  },
+  {
+   "id": "shini",
+   "en": "Shini",
+   "hi": "शिनि",
+   "aka": {
+    "en": "Sini (Ganguli)",
+    "hi": "शिनि"
+   },
+   "epic": "mahabharata",
+   "kind": "warrior",
+   "group": "yadava",
+   "bg": {
+    "en": "A hero of the Yadu line, born in the family of Shura. Satyaki is called Shini's grandson throughout the war books.",
+    "hi": "यदु वंश के एक वीर, जो शूर के कुल में जन्मे। युद्ध के पर्वों में सात्यकि को बार-बार शिनि का पौत्र कहा गया है।"
+   },
+   "role": {
+    "en": "His old quarrel with Somadatta lies behind the enmity between Satyaki and Bhurishravas.",
+    "hi": "सोमदत्त से उनका पुराना झगड़ा ही सात्यकि और भूरिश्रवा के बैर की जड़ है।"
+   },
+   "story": {
+    "en": "At Devaki's svayamvara Shini defeated the kings and took Devaki on his chariot for Vasudeva. Somadatta challenged him, and they wrestled for half a day. Shini threw him down, seized his hair and struck him with his foot before the kings, then let him go. Somadatta's prayer to Shiva for revenge led to the birth of Bhurishravas.",
+    "hi": "देवकी के स्वयंवर में शिनि ने राजाओं को हराकर देवकी को वसुदेव के लिए अपने रथ पर बिठा लिया। सोमदत्त ने उन्हें ललकारा, और दोनों आधे दिन तक मल्लयुद्ध करते रहे। शिनि ने उन्हें गिराकर बाल पकड़े और राजाओं के सामने पैर से मारा, फिर छोड़ दिया। बदले के लिए सोमदत्त की शिव से प्रार्थना से ही भूरिश्रवा का जन्म हुआ।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Drona Parva, Section 143 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १४३ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+    },
+    {
+     "en": "Mahabharata, Drona Parva, Section 161 (Ganguli)",
+     "hi": "महाभारत, द्रोण पर्व, खण्ड १६१ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m07/m07158.htm"
+    }
+   ]
+  },
+  {
+   "id": "bhishmaka",
+   "en": "Bhishmaka",
+   "hi": "भीष्मक",
+   "aka": {
+    "en": "Hiranyaroman",
+    "hi": "हिरण्यरोमा"
+   },
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "vidarbha",
+   "bg": {
+    "en": "King of the Bhojas and ruler of the southern country, also called Hiranyaroman. The text calls him a friend of Indra.",
+    "hi": "भोजों के राजा और दक्षिण देश के शासक, जिन्हें हिरण्यरोमा भी कहा जाता था। ग्रन्थ उन्हें इन्द्र का मित्र कहता है।"
+   },
+   "role": {
+    "en": "Father of Rukmini, whom Krishna married, and of Rukmi. Before the Rajasuya, Krishna told Yudhishthira that Bhishmaka had become a servant of Jarasandha.",
+    "hi": "रुक्मिणी के पिता, जिनसे कृष्ण ने विवाह किया, और रुक्मी के भी। राजसूय से पहले कृष्ण ने युधिष्ठिर को बताया कि भीष्मक जरासन्ध के सेवक बन गए थे।"
+   },
+   "note": {
+    "en": "Before the war his son Rukmi offered his army to Arjuna and then to Duryodhana, was turned away by both, and stayed out of the battle.",
+    "hi": "युद्ध से पहले उनके पुत्र रुक्मी ने अपनी सेना पहले अर्जुन को और फिर दुर्योधन को देनी चाही, दोनों ने उन्हें लौटा दिया, और वे युद्ध से अलग रहे।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Sabha Parva, Section 14 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड १४ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XIV"
+    },
+    {
+     "en": "Mahabharata, Vana Parva, Section 12 (Ganguli)",
+     "hi": "महाभारत, वन पर्व, खण्ड १२ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m03/m03012.htm"
+    },
+    {
+     "en": "Mahabharata, Udyoga Parva, Section 159 (Ganguli)",
+     "hi": "महाभारत, उद्योग पर्व, खण्ड १५९ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m05/m05159.htm"
+    }
+   ]
+  },
+  {
+   "id": "purujit",
+   "en": "Purujit",
+   "hi": "पुरुजित्",
+   "epic": "mahabharata",
+   "kind": "king",
+   "group": "kuntibhoja",
+   "bg": {
+    "en": "A king of the Kunti line whom Krishna calls Yudhishthira's maternal uncle.",
+    "hi": "कुन्ति वंश के एक राजा, जिन्हें कृष्ण युधिष्ठिर का मामा कहते हैं।"
+   },
+   "role": {
+    "en": "He fought for the Pandavas and is named among their great warriors at the start of the Bhagavad Gita. Sanjaya says Drona killed him.",
+    "hi": "वे पाण्डवों की ओर से लड़े और भगवद्गीता के आरम्भ में उनके महारथियों में उनका नाम आता है। संजय बताते हैं कि द्रोण ने उनका वध किया।"
+   },
+   "src": [
+    {
+     "en": "Mahabharata, Sabha Parva, Section 14 (Ganguli)",
+     "hi": "महाभारत, सभा पर्व, खण्ड १४ (गांगुली)",
+     "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XIV"
+    },
+    {
+     "en": "Mahabharata, Bhishma Parva, Section 25 (Ganguli)",
+     "hi": "महाभारत, भीष्म पर्व, खण्ड २५ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m06/m06025.htm"
+    },
+    {
+     "en": "Mahabharata, Karna Parva, Section 6 (Ganguli)",
+     "hi": "महाभारत, कर्ण पर्व, खण्ड ६ (गांगुली)",
+     "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "a": "pratipa",
+   "b": "bahlika",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 95 (Ganguli)",
+    "hi": "आदि पर्व ९५ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+   }
+  },
+  {
+   "a": "shantanu",
+   "b": "bahlika",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 95 (Ganguli)",
+    "hi": "आदि पर्व ९५ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_95"
+   }
+  },
+  {
+   "a": "bahlika",
+   "b": "somadatta",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 156 (Ganguli)",
+    "hi": "द्रोण पर्व १५६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "bahlika",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 156 (Ganguli)",
+    "hi": "द्रोण पर्व १५६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+   },
+   "day": 14,
+   "night": true
+  },
+  {
+   "a": "somadatta",
+   "b": "bhurishravas",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 188 (Ganguli)",
+    "hi": "आदि पर्व १८८ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_188"
+   }
+  },
+  {
+   "a": "shiva",
+   "b": "somadatta",
+   "t": "boon",
+   "src": {
+    "en": "Drona Parva 143 (Ganguli)",
+    "hi": "द्रोण पर्व १४३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+   }
+  },
+  {
+   "a": "shini",
+   "b": "somadatta",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 143 (Ganguli)",
+    "hi": "द्रोण पर्व १४३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+   }
+  },
+  {
+   "a": "shini",
+   "b": "vasudeva",
+   "t": "helped",
+   "src": {
+    "en": "Drona Parva 143 (Ganguli)",
+    "hi": "द्रोण पर्व १४३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07140.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "somadatta",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 156 (Ganguli)",
+    "hi": "द्रोण पर्व १५६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "somadatta",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 161 (Ganguli)",
+    "hi": "द्रोण पर्व १६१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07158.htm"
+   },
+   "day": 14,
+   "night": true
+  },
+  {
+   "a": "bhurishravas",
+   "b": "satyaki",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 74 (Ganguli)",
+    "hi": "भीष्म पर्व ७४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06074.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "satyaki",
+   "t": "helped",
+   "src": {
+    "en": "Drona Parva 142 (Ganguli)",
+    "hi": "द्रोण पर्व १४२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07139.htm"
+   }
+  },
+  {
+   "a": "bhurishravas",
+   "b": "dhrishtaketu",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 85 (Ganguli)",
+    "hi": "भीष्म पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06085.htm"
+   }
+  },
+  {
+   "a": "bhurishravas",
+   "b": "shankha",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 45 (Ganguli)",
+    "hi": "भीष्म पर्व ४५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06045.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "bhagadatta",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 27 (Ganguli)",
+    "hi": "द्रोण पर्व २७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07027.htm"
+   },
+   "day": 12
+  },
+  {
+   "a": "bhagadatta",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "arjuna",
+   "t": "helped",
+   "src": {
+    "en": "Drona Parva 27 (Ganguli)",
+    "hi": "द्रोण पर्व २७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07027.htm"
+   }
+  },
+  {
+   "a": "bhagadatta",
+   "b": "bhima",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 24 (Ganguli)",
+    "hi": "द्रोण पर्व २४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07024.htm"
+   }
+  },
+  {
+   "a": "subala",
+   "b": "vrishaka",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 28 (Ganguli)",
+    "hi": "द्रोण पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+   }
+  },
+  {
+   "a": "subala",
+   "b": "achala",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 28 (Ganguli)",
+    "hi": "द्रोण पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+   }
+  },
+  {
+   "a": "vrishaka",
+   "b": "achala",
+   "t": "sibling",
+   "src": {
+    "en": "Drona Parva 28 (Ganguli)",
+    "hi": "द्रोण पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "vrishaka",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 28 (Ganguli)",
+    "hi": "द्रोण पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+   },
+   "day": 12
+  },
+  {
+   "a": "arjuna",
+   "b": "achala",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 28 (Ganguli)",
+    "hi": "द्रोण पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+   },
+   "day": 12
+  },
+  {
+   "a": "susharma",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Virata Parva 30 (Ganguli)",
+    "hi": "विराट पर्व ३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04030.htm"
+   }
+  },
+  {
+   "a": "kichaka",
+   "b": "susharma",
+   "t": "enemy",
+   "src": {
+    "en": "Virata Parva 30 (Ganguli)",
+    "hi": "विराट पर्व ३० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04030.htm"
+   }
+  },
+  {
+   "a": "susharma",
+   "b": "virata",
+   "t": "enemy",
+   "src": {
+    "en": "Virata Parva 33 (Ganguli)",
+    "hi": "विराट पर्व ३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04033.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "virata",
+   "t": "helped",
+   "src": {
+    "en": "Virata Parva 33 (Ganguli)",
+    "hi": "विराट पर्व ३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04033.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "susharma",
+   "t": "killed",
+   "src": {
+    "en": "Shalya Parva 27 (Ganguli)",
+    "hi": "शल्य पर्व २७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09027.htm"
+   },
+   "day": 18
+  },
+  {
+   "a": "bhishma",
+   "b": "shalva",
+   "t": "enemy",
+   "src": {
+    "en": "Adi Parva 102 (Ganguli)",
+    "hi": "आदि पर्व १०२ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_102"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "shalva-mleccha",
+   "t": "killed",
+   "src": {
+    "en": "Shalya Parva 20 (Ganguli)",
+    "hi": "शल्य पर्व २० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09020.htm"
+   },
+   "day": 18
+  },
+  {
+   "a": "dhrishtadyumna",
+   "b": "shalva-mleccha",
+   "t": "enemy",
+   "src": {
+    "en": "Shalya Parva 20 (Ganguli)",
+    "hi": "शल्य पर्व २० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09020.htm"
+   }
+  },
+  {
+   "a": "shalva-mleccha",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Shalya Parva 20 (Ganguli)",
+    "hi": "शल्य पर्व २० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09020.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "sudakshina",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "sudakshina",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "vinda",
+   "b": "anuvinda",
+   "t": "sibling",
+   "src": {
+    "en": "Drona Parva 98 (Ganguli)",
+    "hi": "द्रोण पर्व ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "vinda",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 98 (Ganguli)",
+    "hi": "द्रोण पर्व ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "arjuna",
+   "b": "anuvinda",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 98 (Ganguli)",
+    "hi": "द्रोण पर्व ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "vinda",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "anuvinda",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "anuvinda",
+   "b": "krishna",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 98 (Ganguli)",
+    "hi": "द्रोण पर्व ९८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "shrutayudha",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   }
+  },
+  {
+   "a": "varuna",
+   "b": "shrutayudha",
+   "t": "boon",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   }
+  },
+  {
+   "a": "shrutayudha",
+   "b": "krishna",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   }
+  },
+  {
+   "a": "shrutayudha",
+   "b": "arjuna",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   }
+  },
+  {
+   "a": "shrutayudha",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Drona Parva 91 (Ganguli)",
+    "hi": "द्रोण पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+   }
+  },
+  {
+   "a": "alambusha",
+   "b": "iravan",
+   "t": "killed",
+   "src": {
+    "en": "Bhishma Parva 91 (Ganguli)",
+    "hi": "भीष्म पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06091.htm"
+   }
+  },
+  {
+   "a": "alambusha",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Bhishma Parva 91 (Ganguli)",
+    "hi": "भीष्म पर्व ९१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06091.htm"
+   }
+  },
+  {
+   "a": "alambusha",
+   "b": "bhima",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 107 (Ganguli)",
+    "hi": "द्रोण पर्व १०७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07104.htm"
+   }
+  },
+  {
+   "a": "ghatotkacha",
+   "b": "alambusha",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 108 (Ganguli)",
+    "hi": "द्रोण पर्व १०८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07105.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "alayudha",
+   "b": "baka",
+   "t": "sibling",
+   "src": {
+    "en": "Drona Parva 178 (Ganguli)",
+    "hi": "द्रोण पर्व १७८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07175.htm"
+   }
+  },
+  {
+   "a": "alayudha",
+   "b": "bhima",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 176 (Ganguli)",
+    "hi": "द्रोण पर्व १७६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07173.htm"
+   }
+  },
+  {
+   "a": "alayudha",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Drona Parva 176 (Ganguli)",
+    "hi": "द्रोण पर्व १७६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07173.htm"
+   }
+  },
+  {
+   "a": "ghatotkacha",
+   "b": "alayudha",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 178 (Ganguli)",
+    "hi": "द्रोण पर्व १७८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07175.htm"
+   },
+   "day": 14,
+   "night": true
+  },
+  {
+   "a": "ghatotkacha",
+   "b": "anjanaparvan",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 155 (Ganguli)",
+    "hi": "द्रोण पर्व १५५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07152.htm"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "anjanaparvan",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 155 (Ganguli)",
+    "hi": "द्रोण पर्व १५५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07152.htm"
+   },
+   "day": 14,
+   "night": true
+  },
+  {
+   "a": "ghatotkacha",
+   "b": "ashvatthama",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 155 (Ganguli)",
+    "hi": "द्रोण पर्व १५५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07152.htm"
+   }
+  },
+  {
+   "a": "karna",
+   "b": "vrishasena",
+   "t": "parent",
+   "src": {
+    "en": "Karna Parva 85 (Ganguli)",
+    "hi": "कर्ण पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "vrishasena",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 85 (Ganguli)",
+    "hi": "कर्ण पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+   },
+   "day": 17
+  },
+  {
+   "a": "vrishasena",
+   "b": "shatanika",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 85 (Ganguli)",
+    "hi": "कर्ण पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+   }
+  },
+  {
+   "a": "vrishasena",
+   "b": "bhima",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 84 (Ganguli)",
+    "hi": "कर्ण पर्व ८४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08084.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "lakshmana-kuru",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 44 (Ganguli)",
+    "hi": "द्रोण पर्व ४४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07043.htm"
+   }
+  },
+  {
+   "a": "abhimanyu",
+   "b": "lakshmana-kuru",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 44 (Ganguli)",
+    "hi": "द्रोण पर्व ४४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07043.htm"
+   },
+   "day": 13
+  },
+  {
+   "a": "lakshmana-kuru",
+   "b": "kshatradeva",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 6 (Ganguli)",
+    "hi": "कर्ण पर्व ६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+   }
+  },
+  {
+   "a": "duhshasana",
+   "b": "duhshasana-son",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 47 (Ganguli)",
+    "hi": "द्रोण पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07046.htm"
+   }
+  },
+  {
+   "a": "duhshasana-son",
+   "b": "abhimanyu",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 47 (Ganguli)",
+    "hi": "द्रोण पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07046.htm"
+   },
+   "day": 13
+  },
+  {
+   "a": "upapandavas",
+   "b": "duhshasana-son",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 5 (Ganguli)",
+    "hi": "कर्ण पर्व ५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+   }
+  },
+  {
+   "a": "dhritarashtra",
+   "b": "durmukha",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 133 (Ganguli)",
+    "hi": "द्रोण पर्व १३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "durmukha",
+   "t": "sibling",
+   "src": {
+    "en": "Drona Parva 133 (Ganguli)",
+    "hi": "द्रोण पर्व १३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+   }
+  },
+  {
+   "a": "durmukha",
+   "b": "karna",
+   "t": "helped",
+   "src": {
+    "en": "Drona Parva 133 (Ganguli)",
+    "hi": "द्रोण पर्व १३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "durmukha",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 133 (Ganguli)",
+    "hi": "द्रोण पर्व १३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "bhima",
+   "b": "karna",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 133 (Ganguli)",
+    "hi": "द्रोण पर्व १३३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+   }
+  },
+  {
+   "a": "satyaki",
+   "b": "jalasandha",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 114 (Ganguli)",
+    "hi": "द्रोण पर्व ११४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07111.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "jalasandha",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Drona Parva 87 (Ganguli)",
+    "hi": "द्रोण पर्व ८७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07084.htm"
+   }
+  },
+  {
+   "a": "shakuni",
+   "b": "uluka",
+   "t": "parent",
+   "src": {
+    "en": "Shalya Parva 28 (Ganguli)",
+    "hi": "शल्य पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+   }
+  },
+  {
+   "a": "uluka",
+   "b": "duryodhana",
+   "t": "helped",
+   "src": {
+    "en": "Udyoga Parva 161 (Ganguli)",
+    "hi": "उद्योग पर्व १६१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05161.htm"
+   }
+  },
+  {
+   "a": "uluka",
+   "b": "bhima",
+   "t": "enemy",
+   "src": {
+    "en": "Shalya Parva 28 (Ganguli)",
+    "hi": "शल्य पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+   }
+  },
+  {
+   "a": "sahadeva",
+   "b": "uluka",
+   "t": "killed",
+   "src": {
+    "en": "Shalya Parva 28 (Ganguli)",
+    "hi": "शल्य पर्व २८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+   },
+   "day": 18
+  },
+  {
+   "a": "vriddhakshatra",
+   "b": "jayadratha",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 145 (Ganguli)",
+    "hi": "द्रोण पर्व १४५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
+   }
+  },
+  {
+   "a": "shalya",
+   "b": "rukmaratha",
+   "t": "parent",
+   "src": {
+    "en": "Karna Parva 5 (Ganguli)",
+    "hi": "कर्ण पर्व ५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+   }
+  },
+  {
+   "a": "sahadeva",
+   "b": "rukmaratha",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 5 (Ganguli)",
+    "hi": "कर्ण पर्व ५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+   }
+  },
+  {
+   "a": "abhimanyu",
+   "b": "brihadbala",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 45 (Ganguli)",
+    "hi": "द्रोण पर्व ४५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07044.htm"
+   },
+   "day": 13
+  },
+  {
+   "a": "brihadbala",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 161 (Ganguli)",
+    "hi": "उद्योग पर्व १६१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05161.htm"
+   }
+  },
+  {
+   "a": "shishupala",
+   "b": "dhrishtaketu",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "dhrishtaketu",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "dhrishtaketu",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "brihatkshatra",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "brihatkshatra",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   }
+  },
+  {
+   "a": "dhrishtadyumna",
+   "b": "kshatradharman",
+   "t": "parent",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "kshatradharman",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 124 (Ganguli)",
+    "hi": "द्रोण पर्व १२४ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+   },
+   "day": 14
+  },
+  {
+   "a": "shikhandi",
+   "b": "kshatradeva",
+   "t": "parent",
+   "src": {
+    "en": "Karna Parva 6 (Ganguli)",
+    "hi": "कर्ण पर्व ६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+   }
+  },
+  {
+   "a": "drupada",
+   "b": "satyajit",
+   "t": "parent",
+   "src": {
+    "en": "Udyoga Parva 57 (Ganguli)",
+    "hi": "उद्योग पर्व ५७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05057.htm"
+   }
+  },
+  {
+   "a": "satyajit",
+   "b": "arjuna",
+   "t": "enemy",
+   "src": {
+    "en": "Adi Parva 140 (Ganguli)",
+    "hi": "आदि पर्व १४० (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_140"
+   }
+  },
+  {
+   "a": "satyajit",
+   "b": "yudhishthira",
+   "t": "helped",
+   "src": {
+    "en": "Drona Parva 17 (Ganguli)",
+    "hi": "द्रोण पर्व १७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07017.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "satyajit",
+   "t": "killed",
+   "src": {
+    "en": "Drona Parva 21 (Ganguli)",
+    "hi": "द्रोण पर्व २१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07021.htm"
+   },
+   "day": 12
+  },
+  {
+   "a": "uttamaujas",
+   "b": "arjuna",
+   "t": "helped",
+   "src": {
+    "en": "Bhishma Parva 15 (Ganguli)",
+    "hi": "भीष्म पर्व १५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06015.htm"
+   }
+  },
+  {
+   "a": "yudhamanyu",
+   "b": "arjuna",
+   "t": "helped",
+   "src": {
+    "en": "Bhishma Parva 15 (Ganguli)",
+    "hi": "भीष्म पर्व १५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06015.htm"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "uttamaujas",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "ashvatthama",
+   "b": "yudhamanyu",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "jarasandha",
+   "b": "sahadeva-magadha",
+   "t": "parent",
+   "src": {
+    "en": "Sabha Parva 24 (Ganguli)",
+    "hi": "सभा पर्व २४ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XXIV"
+   }
+  },
+  {
+   "a": "krishna",
+   "b": "sahadeva-magadha",
+   "t": "helped",
+   "src": {
+    "en": "Sabha Parva 24 (Ganguli)",
+    "hi": "सभा पर्व २४ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XXIV"
+   }
+  },
+  {
+   "a": "sahadeva-magadha",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 158 (Ganguli)",
+    "hi": "उद्योग पर्व १५८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05158.htm"
+   }
+  },
+  {
+   "a": "chekitana",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 151 (Ganguli)",
+    "hi": "उद्योग पर्व १५१ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05151.htm"
+   }
+  },
+  {
+   "a": "chekitana",
+   "b": "kripa",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 85 (Ganguli)",
+    "hi": "भीष्म पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06085.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "chekitana",
+   "t": "killed",
+   "src": {
+    "en": "Shalya Parva 12 (Ganguli)",
+    "hi": "शल्य पर्व १२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09012.htm"
+   },
+   "day": 18
+  },
+  {
+   "a": "ashvatthama",
+   "b": "pandya",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 20 (Ganguli)",
+    "hi": "कर्ण पर्व २० (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08020.htm"
+   },
+   "day": 16
+  },
+  {
+   "a": "pandya",
+   "b": "yudhishthira",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 19 (Ganguli)",
+    "hi": "उद्योग पर्व १९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "purujit",
+   "t": "killed",
+   "src": {
+    "en": "Karna Parva 6 (Ganguli)",
+    "hi": "कर्ण पर्व ६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+   }
+  },
+  {
+   "a": "bhishmaka",
+   "b": "rukmini",
+   "t": "parent",
+   "src": {
+    "en": "Vana Parva 12 (Ganguli)",
+    "hi": "वन पर्व १२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m03/m03012.htm"
+   }
+  },
+  {
+   "a": "bhishmaka",
+   "b": "rukmi",
+   "t": "parent",
+   "src": {
+    "en": "Udyoga Parva 159 (Ganguli)",
+    "hi": "उद्योग पर्व १५९ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05159.htm"
+   }
+  },
+  {
+   "a": "bhishmaka",
+   "b": "jarasandha",
+   "t": "ally",
+   "src": {
+    "en": "Sabha Parva 14 (Ganguli)",
+    "hi": "सभा पर्व १४ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_2:_Sabha_Parva/Section_XIV"
+   }
+  },
+  {
+   "a": "virata",
+   "b": "uttara-kumara",
+   "t": "parent",
+   "src": {
+    "en": "Virata Parva 35 (Ganguli)",
+    "hi": "विराट पर्व ३५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04035.htm"
+   }
+  },
+  {
+   "a": "uttara-kumara",
+   "b": "uttara",
+   "t": "sibling",
+   "src": {
+    "en": "Virata Parva 37 (Ganguli)",
+    "hi": "विराट पर्व ३७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04037.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "uttara-kumara",
+   "t": "charioteer",
+   "src": {
+    "en": "Virata Parva 38 (Ganguli)",
+    "hi": "विराट पर्व ३८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04038.htm"
+   }
+  },
+  {
+   "a": "uttara-kumara",
+   "b": "arjuna",
+   "t": "charioteer",
+   "src": {
+    "en": "Virata Parva 45 (Ganguli)",
+    "hi": "विराट पर्व ४५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m04/m04045.htm"
+   }
+  },
+  {
+   "a": "shalya",
+   "b": "uttara-kumara",
+   "t": "killed",
+   "src": {
+    "en": "Bhishma Parva 47 (Ganguli)",
+    "hi": "भीष्म पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+   },
+   "day": 1
+  },
+  {
+   "a": "virata",
+   "b": "shveta",
+   "t": "parent",
+   "src": {
+    "en": "Bhishma Parva 47 (Ganguli)",
+    "hi": "भीष्म पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+   }
+  },
+  {
+   "a": "shveta",
+   "b": "uttara-kumara",
+   "t": "sibling",
+   "src": {
+    "en": "Bhishma Parva 47 (Ganguli)",
+    "hi": "भीष्म पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+   }
+  },
+  {
+   "a": "shveta",
+   "b": "shalya",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 47 (Ganguli)",
+    "hi": "भीष्म पर्व ४७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+   }
+  },
+  {
+   "a": "bhishma",
+   "b": "shveta",
+   "t": "killed",
+   "src": {
+    "en": "Bhishma Parva 48 (Ganguli)",
+    "hi": "भीष्म पर्व ४८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06048.htm"
+   },
+   "day": 1
+  },
+  {
+   "a": "virata",
+   "b": "shankha",
+   "t": "parent",
+   "src": {
+    "en": "Karna Parva 6 (Ganguli)",
+    "hi": "कर्ण पर्व ६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+   }
+  },
+  {
+   "a": "shankha",
+   "b": "uttara-kumara",
+   "t": "sibling",
+   "src": {
+    "en": "Karna Parva 6 (Ganguli)",
+    "hi": "कर्ण पर्व ६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08006.htm"
+   }
+  },
+  {
+   "a": "drona",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Drona Parva 7 (Ganguli)",
+    "hi": "द्रोण पर्व ७ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07007.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Udyoga Parva 156 (Ganguli)",
+    "hi": "उद्योग पर्व १५६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05156.htm"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "duryodhana",
+   "t": "ally",
+   "src": {
+    "en": "Shalya Parva 65 (Ganguli)",
+    "hi": "शल्य पर्व ६५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09065.htm"
+   }
+  },
+  {
+   "a": "kripa",
+   "b": "ashvatthama",
+   "t": "helped",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "bhurishravas",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 142 (Ganguli)",
+    "hi": "द्रोण पर्व १४२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07139.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "bhurishravas",
+   "t": "enemy",
+   "src": {
+    "en": "Bhishma Parva 112 (Ganguli)",
+    "hi": "भीष्म पर्व ११२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06112.htm"
+   }
+  },
+  {
+   "a": "bahlika",
+   "b": "satyaki",
+   "t": "enemy",
+   "src": {
+    "en": "Drona Parva 156 (Ganguli)",
+    "hi": "द्रोण पर्व १५६ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+   }
+  },
+  {
+   "a": "shakuni",
+   "b": "kripa",
+   "t": "helped",
+   "src": {
+    "en": "Bhishma Parva 85 (Ganguli)",
+    "hi": "भीष्म पर्व ८५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m06/m06085.htm"
+   }
+  },
+  {
+   "a": "abhimanyu",
+   "b": "vrishasena",
+   "t": "enemy",
+   "src": {
+    "en": "Udyoga Parva 165 (Ganguli)",
+    "hi": "उद्योग पर्व १६५ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m05/m05165.htm"
+   }
+  },
+  {
+   "a": "shikhandi",
+   "b": "kritavarma",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "sahadeva",
+   "b": "duhshasana",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "ashvatthama",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "nakula",
+   "b": "karna",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "dhrishtadyumna",
+   "b": "kripa",
+   "t": "enemy",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "yudhamanyu",
+   "b": "satyaki",
+   "t": "helped",
+   "src": {
+    "en": "Karna Parva 13 (Ganguli)",
+    "hi": "कर्ण पर्व १३ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+   }
+  },
+  {
+   "a": "duryodhana",
+   "b": "dhrishtadyumna",
+   "t": "enemy",
+   "src": {
+    "en": "Shalya Parva 12 (Ganguli)",
+    "hi": "शल्य पर्व १२ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m09/m09012.htm"
+   }
+  },
+  {
+   "a": "yudhishthira",
+   "b": "prativindhya",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "draupadi",
+   "b": "prativindhya",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "prativindhya",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "arjuna",
+   "b": "prativindhya",
+   "t": "guru",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "bhima",
+   "b": "sutasoma",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "draupadi",
+   "b": "sutasoma",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "sutasoma",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "arjuna",
+   "b": "sutasoma",
+   "t": "guru",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "arjuna",
+   "b": "shrutakarman",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "draupadi",
+   "b": "shrutakarman",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "shrutakarman",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "nakula",
+   "b": "shatanika",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "draupadi",
+   "b": "shatanika",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "shatanika",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "arjuna",
+   "b": "shatanika",
+   "t": "guru",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "sahadeva",
+   "b": "shrutasena",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "draupadi",
+   "b": "shrutasena",
+   "t": "parent",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "ashvatthama",
+   "b": "shrutasena",
+   "t": "killed",
+   "src": {
+    "en": "Sauptika Parva 8 (Ganguli)",
+    "hi": "सौप्तिक पर्व ८ (गांगुली)",
+    "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+   },
+   "day": 18,
+   "night": true
+  },
+  {
+   "a": "arjuna",
+   "b": "shrutasena",
+   "t": "guru",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "prativindhya",
+   "b": "sutasoma",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "prativindhya",
+   "b": "shrutakarman",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "prativindhya",
+   "b": "shatanika",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "prativindhya",
+   "b": "shrutasena",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "sutasoma",
+   "b": "shrutakarman",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "sutasoma",
+   "b": "shatanika",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "sutasoma",
+   "b": "shrutasena",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "shrutakarman",
+   "b": "shatanika",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "shrutakarman",
+   "b": "shrutasena",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "shatanika",
+   "b": "shrutasena",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  },
+  {
+   "a": "abhimanyu",
+   "b": "shrutakarman",
+   "t": "sibling",
+   "src": {
+    "en": "Adi Parva 223 (Ganguli)",
+    "hi": "आदि पर्व २२३ (गांगुली)",
+    "url": "https://en.wikisource.org/wiki/The_Mahabharata/Book_1:_Adi_Parva/Section_223"
+   }
+  }
+ ],
+ "war": {
+  "en": "Who led each side, and what happened on each day of the war, as the Bhishma, Drona, Karna, Shalya and Sauptika Parvas tell it. Day numbers follow the text's own day breaks.",
+  "hi": "हर पक्ष का नेतृत्व किसने किया, और युद्ध के हर दिन क्या हुआ, जैसा भीष्म, द्रोण, कर्ण, शल्य और सौप्तिक पर्व बताते हैं। दिनों की गिनती ग्रन्थ के अपने दिन-विभाजन के अनुसार है।",
+  "commanders": [
+   {
+    "side": "kaurava",
+    "id": "bhishma",
+    "days": [
+     1,
+     10
+    ],
+    "en": "Bhishma, made commander by Duryodhana; he fought ten days.",
+    "hi": "भीष्म, जिन्हें दुर्योधन ने सेनापति बनाया; वे दस दिन लड़े।",
+    "src": [
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 157 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05157.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 5 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड ५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08005.htm"
+     }
+    ]
+   },
+   {
+    "side": "kaurava",
+    "id": "drona",
+    "days": [
+     11,
+     15
+    ],
+    "en": "Drona, proposed by Karna; he fought five days.",
+    "hi": "द्रोण, जिनका नाम कर्ण ने सुझाया; वे पाँच दिन लड़े।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 5 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07005.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 7 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07007.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 201 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड २०१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07197.htm"
+     }
+    ]
+   },
+   {
+    "side": "kaurava",
+    "id": "karna",
+    "days": [
+     16,
+     17
+    ],
+    "en": "Karna; the battle under him lasted two days.",
+    "hi": "कर्ण; उनके नेतृत्व में युद्ध दो दिन चला।",
+    "src": [
+     {
+      "en": "Mahabharata, Karna Parva, Section 10 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड १० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08010.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 1 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड १ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08001.htm"
+     }
+    ]
+   },
+   {
+    "side": "kaurava",
+    "id": "shalya",
+    "days": [
+     18,
+     18
+    ],
+    "en": "Shalya, proposed by Ashvatthama, on the eighteenth day.",
+    "hi": "शल्य, जिनका नाम अश्वत्थामा ने सुझाया, अठारहवें दिन।",
+    "src": [
+     {
+      "en": "Mahabharata, Shalya Parva, Section 6 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड ६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09006.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 24 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २४ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09024.htm"
+     }
+    ]
+   },
+   {
+    "side": "kaurava",
+    "id": "ashvatthama",
+    "days": [
+     18,
+     18
+    ],
+    "night": true,
+    "en": "Ashvatthama, installed by the dying Duryodhana through Kripa, for the night raid.",
+    "hi": "अश्वत्थामा, जिन्हें मरणासन्न दुर्योधन ने कृप के हाथों रात के आक्रमण के लिए सेनापति बनाया।",
+    "src": [
+     {
+      "en": "Mahabharata, Shalya Parva, Section 65 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड ६५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09065.htm"
+     },
+     {
+      "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+      "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+     }
+    ]
+   },
+   {
+    "side": "pandava",
+    "id": "dhrishtadyumna",
+    "days": [
+     1,
+     18
+    ],
+    "en": "Dhrishtadyumna, commander over the seven division leaders, with Arjuna as leader of the leaders and Krishna as his charioteer.",
+    "hi": "धृष्टद्युम्न, सातों सेना-नायकों के ऊपर सेनापति; अर्जुन नायकों के नायक, और कृष्ण उनके सारथि।",
+    "src": [
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 151 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05151.htm"
+     },
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05158.htm"
+     }
+    ]
+   }
+  ],
+  "armies": {
+   "kaurava": {
+    "en": "Eleven akshauhinis. Udyoga Parva 19 lists those who brought troops: Bhagadatta, Bhurishravas, Shalya, Kritavarma, Jayadratha, Sudakshina, Nila of Mahishmati, the two kings of Avanti, the five Kekaya brothers, and three divisions from other kings. Udyoga Parva 156 names the eleven commanders: Kripa, Drona, Shalya, Jayadratha, Sudakshina, Kritavarma, Ashvatthama, Karna, Bhurishravas, Shakuni and Bahlika.",
+    "hi": "ग्यारह अक्षौहिणियाँ। उद्योग पर्व १९ सेना लाने वालों के नाम देता है: भगदत्त, भूरिश्रवा, शल्य, कृतवर्मा, जयद्रथ, सुदक्षिण, माहिष्मती के नील, अवन्ती के दोनों राजा, पाँचों केकय भाई, और दूसरे राजाओं की तीन सेनाएँ। उद्योग पर्व १५६ ग्यारह सेनापतियों के नाम देता है: कृप, द्रोण, शल्य, जयद्रथ, सुदक्षिण, कृतवर्मा, अश्वत्थामा, कर्ण, भूरिश्रवा, शकुनि और बाह्लीक।",
+    "ids": [
+     "kripa",
+     "drona",
+     "shalya",
+     "jayadratha",
+     "sudakshina",
+     "kritavarma",
+     "ashvatthama",
+     "karna",
+     "bhurishravas",
+     "shakuni",
+     "bahlika"
+    ],
+    "src": [
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+     },
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 156 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05156.htm"
+     }
+    ]
+   },
+   "pandava": {
+    "en": "Seven akshauhinis. Udyoga Parva 19 lists Satyaki, Dhrishtaketu, Jayatsena of Magadha, Pandya, Drupada and Virata. Udyoga Parva 158 names the seven division leaders: Drupada, Virata, Satyaki, Dhrishtadyumna, Dhrishtaketu, Shikhandi and Sahadeva of Magadha; Udyoga Parva 151 names Chekitana and Bhima in place of the last two.",
+    "hi": "सात अक्षौहिणियाँ। उद्योग पर्व १९ सात्यकि, धृष्टकेतु, मगध के जयत्सेन, पाण्ड्य, द्रुपद और विराट के नाम देता है। उद्योग पर्व १५८ सात सेना-नायकों के नाम देता है: द्रुपद, विराट, सात्यकि, धृष्टद्युम्न, धृष्टकेतु, शिखण्डी और मगध के सहदेव; उद्योग पर्व १५१ अन्तिम दो के स्थान पर चेकितान और भीम का नाम लेता है।",
+    "ids": [
+     "drupada",
+     "virata",
+     "satyaki",
+     "dhrishtadyumna",
+     "dhrishtaketu",
+     "shikhandi",
+     "sahadeva-magadha"
+    ],
+    "src": [
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 19 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १९ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05019.htm"
+     },
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 151 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05151.htm"
+     },
+     {
+      "en": "Mahabharata, Udyoga Parva, Section 158 (Ganguli)",
+      "hi": "महाभारत, उद्योग पर्व, खण्ड १५८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m05/m05158.htm"
+     }
+    ]
+   }
+  },
+  "days": [
+   {
+    "day": 1,
+    "en": "Shalya killed Virata's son Uttara, and Bhishma killed his brother Shveta.",
+    "hi": "शल्य ने विराट के पुत्र उत्तर को मारा, और भीष्म ने उनके भाई श्वेत को।",
+    "src": [
+     {
+      "en": "Mahabharata, Bhishma Parva, Section 47 (Ganguli)",
+      "hi": "महाभारत, भीष्म पर्व, खण्ड ४७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m06/m06047.htm"
+     },
+     {
+      "en": "Mahabharata, Bhishma Parva, Section 48 (Ganguli)",
+      "hi": "महाभारत, भीष्म पर्व, खण्ड ४८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m06/m06048.htm"
+     },
+     {
+      "en": "Mahabharata, Bhishma Parva, Section 50 (Ganguli)",
+      "hi": "महाभारत, भीष्म पर्व, खण्ड ५० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m06/m06050.htm"
+     }
+    ]
+   },
+   {
+    "day": 10,
+    "en": "With Shikhandi before him, Arjuna brought Bhishma down from his chariot a little before sunset.",
+    "hi": "शिखण्डी को आगे रखकर अर्जुन ने सूर्यास्त से कुछ पहले भीष्म को रथ से गिरा दिया।",
+    "src": [
+     {
+      "en": "Mahabharata, Bhishma Parva, Section 119 (Ganguli)",
+      "hi": "महाभारत, भीष्म पर्व, खण्ड ११९ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m06/m06119.htm"
+     },
+     {
+      "en": "Mahabharata, Bhishma Parva, Section 120 (Ganguli)",
+      "hi": "महाभारत, भीष्म पर्व, खण्ड १२० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m06/m06120.htm"
+     }
+    ]
+   },
+   {
+    "day": 11,
+    "en": "Drona took command.",
+    "hi": "द्रोण ने सेनापतित्व सँभाला।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 7 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07007.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 16 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07016.htm"
+     }
+    ]
+   },
+   {
+    "day": 12,
+    "en": "The samsaptakas drew Arjuna away. Drona killed Satyajit. Arjuna killed Bhagadatta and the Gandhara princes Vrishaka and Achala.",
+    "hi": "संशप्तक अर्जुन को दूर ले गए। द्रोण ने सत्यजित् को मारा। अर्जुन ने भगदत्त और गान्धार के राजकुमार वृषक और अचल का वध किया।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 17 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07017.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 21 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड २१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07021.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 27 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड २७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07027.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 28 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड २८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07028.htm"
+     }
+    ]
+   },
+   {
+    "day": 13,
+    "en": "Abhimanyu broke into Drona's array and killed Lakshmana and Brihadbala, and was killed by Duhshasana's son.",
+    "hi": "अभिमन्यु द्रोण के व्यूह में घुसे और लक्ष्मण और बृहद्बल को मारा, और दुःशासन के पुत्र के हाथों मारे गए।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 44 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ४४ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07043.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 45 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ४५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07044.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 47 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ४७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07046.htm"
+     }
+    ]
+   },
+   {
+    "day": 14,
+    "en": "Arjuna killed Sudakshina, Vinda, Anuvinda and Jayadratha; Shrutayudha died by his own mace; Satyaki killed Jalasandha and Bhurishravas; Bhima killed Durmukha; Ghatotkacha killed Alambusha; Drona killed Brihatkshatra, Dhrishtaketu and Kshatradharman.",
+    "hi": "अर्जुन ने सुदक्षिण, विन्द, अनुविन्द और जयद्रथ को मारा; श्रुतायुध अपनी ही गदा से मरे; सात्यकि ने जलसन्ध और भूरिश्रवा को मारा; भीम ने दुर्मुख को मारा; घटोत्कच ने अलम्बुष को मारा; द्रोण ने बृहत्क्षत्र, धृष्टकेतु और क्षत्रधर्मा को मारा।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 91 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ९१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07088.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 98 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ९८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07095.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 108 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १०८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07105.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 114 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड ११४ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07111.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 124 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १२४ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07121.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 133 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १३३ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07130.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 142 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १४२ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07139.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 145 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १४५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07142.htm"
+     }
+    ]
+   },
+   {
+    "day": 14,
+    "night": true,
+    "en": "The battle went on by torchlight. Ashvatthama killed Anjanaparvan, Bhima killed Bahlika, Satyaki killed Somadatta, Ghatotkacha killed Alayudha, and Karna killed Ghatotkacha.",
+    "hi": "युद्ध मशालों के प्रकाश में चलता रहा। अश्वत्थामा ने अञ्जनपर्वा को, भीम ने बाह्लीक को, सात्यकि ने सोमदत्त को, घटोत्कच ने अलायुध को मारा, और कर्ण ने घटोत्कच को मारा।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 153 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १५३ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07150.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 155 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १५५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07152.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 156 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १५६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07153.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 161 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १६१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07158.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 178 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १७८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07175.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 179 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १७९ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07176.htm"
+     }
+    ]
+   },
+   {
+    "day": 15,
+    "en": "At dawn Drona killed Drupada and Virata. Later that day Dhrishtadyumna killed Drona.",
+    "hi": "भोर में द्रोण ने द्रुपद और विराट को मारा। उसी दिन बाद में धृष्टद्युम्न ने द्रोण का वध किया।",
+    "src": [
+     {
+      "en": "Mahabharata, Drona Parva, Section 186 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १८६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07183.htm"
+     },
+     {
+      "en": "Mahabharata, Drona Parva, Section 193 (Ganguli)",
+      "hi": "महाभारत, द्रोण पर्व, खण्ड १९३ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m07/m07189.htm"
+     }
+    ]
+   },
+   {
+    "day": 16,
+    "en": "Karna took command. Satyaki killed two Kekaya princes named Vinda and Anuvinda, and Ashvatthama killed Pandya.",
+    "hi": "कर्ण ने सेनापतित्व सँभाला। सात्यकि ने विन्द और अनुविन्द नाम के दो केकय राजकुमारों को मारा, और अश्वत्थामा ने पाण्ड्य को।",
+    "src": [
+     {
+      "en": "Mahabharata, Karna Parva, Section 10 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड १० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08010.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 13 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड १३ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08013.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 20 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड २० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08020.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 30 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड ३० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08030.htm"
+     }
+    ]
+   },
+   {
+    "day": 17,
+    "en": "Shalya drove Karna's chariot. Arjuna killed Karna's son Vrishasena in Karna's sight, and then Karna.",
+    "hi": "शल्य ने कर्ण का रथ हाँका। अर्जुन ने कर्ण के सामने उनके पुत्र वृषसेन को मारा, और फिर कर्ण को।",
+    "src": [
+     {
+      "en": "Mahabharata, Karna Parva, Section 36 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड ३६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08036.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 85 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड ८५ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08085.htm"
+     },
+     {
+      "en": "Mahabharata, Karna Parva, Section 91 (Ganguli)",
+      "hi": "महाभारत, कर्ण पर्व, खण्ड ९१ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m08/m08091.htm"
+     }
+    ]
+   },
+   {
+    "day": 18,
+    "en": "Shalya took command and was killed by Yudhishthira. Satyaki killed the Mleccha king Shalva, Duryodhana killed Chekitana, Arjuna killed Susharma, and Sahadeva killed Uluka and Shakuni. Duryodhana hid in a lake and was struck down by Bhima.",
+    "hi": "शल्य ने सेनापतित्व सँभाला और युधिष्ठिर के हाथों मारे गए। सात्यकि ने म्लेच्छराज शाल्व को मारा, दुर्योधन ने चेकितान को, अर्जुन ने सुशर्मा को, और सहदेव ने उलूक और शकुनि को मारा। दुर्योधन एक सरोवर में छिपे और भीम ने उन्हें गिराया।",
+    "src": [
+     {
+      "en": "Mahabharata, Shalya Parva, Section 6 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड ६ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09006.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 12 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड १२ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09012.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 17 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड १७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09017.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 20 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २० (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09020.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 24 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २४ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09024.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 27 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २७ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09027.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 28 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09028.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 29 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड २९ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09029.htm"
+     },
+     {
+      "en": "Mahabharata, Shalya Parva, Section 58 (Ganguli)",
+      "hi": "महाभारत, शल्य पर्व, खण्ड ५८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m09/m09058.htm"
+     }
+    ]
+   },
+   {
+    "day": 18,
+    "night": true,
+    "en": "Ashvatthama entered the sleeping camp with Kripa and Kritavarma at the gate, and killed Dhrishtadyumna, Uttamaujas, Yudhamanyu, Shikhandi and the five sons of Draupadi.",
+    "hi": "कृप और कृतवर्मा को द्वार पर रखकर अश्वत्थामा सोए हुए शिविर में घुसा, और धृष्टद्युम्न, उत्तमौजा, युधामन्यु, शिखण्डी और द्रौपदी के पाँचों पुत्रों को मार डाला।",
+    "src": [
+     {
+      "en": "Mahabharata, Sauptika Parva, Section 8 (Ganguli)",
+      "hi": "महाभारत, सौप्तिक पर्व, खण्ड ८ (गांगुली)",
+      "url": "https://www.sacred-texts.com/hin/m10/m10008.htm"
+     }
+    ]
+   }
+  ]
+ },
+ "unsourced": [
+  "Rishyashringa as Alambusha's father: the Bhishma and Drona Parvas name him, but do not say if he is the Ramayana sage, so no parent edge.",
+  "Kuntibhoja killed by Drona: Karna Parva 6 names a Kuntibhoja as Arjuna's maternal uncle killed by Drona; left out because it may not be Kunti's adoptive father (existing id kuntibhoja).",
+  "Purujit as Kunti's brother: Sabha Parva 14 calls him Yudhishthira's maternal uncle, but no text read says whose son he is, so no sibling edge.",
+  "Jayatsena of Magadha: Udyoga 19 has him join the Pandavas, Karna 5 lists a Jayatsena son of Jarasandha killed by Abhimanyu; too unclear for a separate entry.",
+  "The five Kekaya brothers on each side are not named individually in the sections read, so only Brihatkshatra has an entry.",
+  "Nila of Mahishmati (Udyoga 19, Kaurava side) and the Kekaya Vinda and Anuvinda of Karna Parva 13: not given separate entries.",
+  "Day numbers for Bhishma Parva events after day 1 (for example Iravan's death) were not fixed from the text and are left off.",
+  "Who killed Shankha, Vivimshati and Kshatradeva's other kin: Karna Parva 6 lists the deaths without killers for some; edges added only where a killer is named.",
+  "Krishna's killing of Shalva of Saubha: told in the Vana Parva, but not linked to Amba's Shalva as one person, so no killed edge."
+ ]
+}

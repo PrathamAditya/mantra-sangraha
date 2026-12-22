@@ -4936,6 +4936,7 @@ window.VIDHI = {
 {
 "id": "wake",
 "from": 3,
+"src": {"en": "Popular custom", "hi": "प्रचलित परम्परा"},
 "t": {
 "en": "On waking",
 "hi": "जागते ही"
@@ -4949,6 +4950,7 @@ window.VIDHI = {
 {
 "id": "earth",
 "from": 3,
+"src": {"en": "Popular custom", "hi": "प्रचलित परम्परा"},
 "t": {
 "en": "Before stepping on the floor",
 "hi": "धरती पर पाँव रखने से पहले"
@@ -4962,6 +4964,7 @@ window.VIDHI = {
 {
 "id": "bath",
 "from": 6,
+"src": {"en": "Popular custom", "hi": "प्रचलित परम्परा"},
 "t": {
 "en": "While bathing",
 "hi": "स्नान करते समय"
@@ -4975,6 +4978,7 @@ window.VIDHI = {
 {
 "id": "sun",
 "from": 7,
+"src": {"en": "The Gayatri Mantra is Rigveda 3.62.10.", "hi": "गायत्री मन्त्र ऋग्वेद ३.६२.१० है।", "url": "/mantra/#gayatri-mantra"},
 "t": {
 "en": "Offering water to the Sun",
 "hi": "सूर्य को अर्घ्य"
@@ -4991,6 +4995,7 @@ window.VIDHI = {
 {
 "id": "study",
 "from": 9,
+"src": {"en": "Popular custom", "hi": "प्रचलित परम्परा"},
 "t": {
 "en": "Before study or work",
 "hi": "पढ़ाई या काम से पहले"
@@ -5007,6 +5012,7 @@ window.VIDHI = {
 {
 "id": "meal",
 "from": 12,
+"src": {"en": "Bhagavad Gita 4.24. Many homes also say Gita 15.14 (aham vaishvanaro bhutva) with it; that pairing is custom.", "hi": "भगवद्गीता ४.२४। बहुत से घरों में इसके साथ गीता १५.१४ (अहं वैश्वानरो भूत्वा) भी बोला जाता है; यह जोड़ परम्परा है।", "url": "/gita/4/#v24"},
 "t": {
 "en": "Before a meal",
 "hi": "भोजन से पहले"
@@ -5020,6 +5026,7 @@ window.VIDHI = {
 {
 "id": "lamp",
 "from": 17,
+"src": {"en": "Popular custom", "hi": "प्रचलित परम्परा"},
 "t": {
 "en": "Evening lamp (Sandhya)",
 "hi": "सन्ध्या दीप"
@@ -5033,6 +5040,7 @@ window.VIDHI = {
 {
 "id": "sleep",
 "from": 21,
+"src": {"en": "The last verse of the Shiva Manasa Puja, traditionally ascribed to Adi Shankaracharya.", "hi": "शिव मानस पूजा का अन्तिम श्लोक, जो परम्परा से आदि शंकराचार्य का माना जाता है।", "url": "/read/shiva-manasa-puja/"},
 "t": {
 "en": "Before sleep",
 "hi": "सोने से पहले"

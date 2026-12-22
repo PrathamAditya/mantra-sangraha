@@ -69,6 +69,14 @@ const Lo = (o, tag) => L(esc(o.en), esc(o.hi), tag);
 const devNum = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
 const Ln = (n) => L(String(n), devNum(n));
 const Lp = (n) => L(String(n), `(${devNum(n)})`); // list numbers: 1 in English, (१) in Hindi
+// a deity page's door to the same figure in the epics (/who/), and Krishna's to the Gita
+const godEpic = (id) => { const pid = id === "guru" ? "brihaspati" : id, p = W.PEOPLE && W.PEOPLE.find((x) => x.id === pid);
+  const ep = p && ({ ramayana: ["the Ramayana", "रामायण"], mahabharata: ["the Mahabharata", "महाभारत"] }[p.epic] || ["the Ramayana and Mahabharata", "रामायण और महाभारत"]);
+  const links = [p ? `<a class="btn" href="/who/${pid}/">${L(`${p.en} in ${ep[0]}`, `${ep[1]} में ${p.hi}`)}</a>` : "", id === "krishna" ? `<a class="btn" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""].filter(Boolean);
+  return links.length ? `<p class="god-epic">${links.join(" ")}</p>` : ""; };
+// the Gita's four speakers, linked to their pages in /who/ when those exist
+const SPEAKER_WHO = (sp) => { const m = /^(धृतराष्ट्र|सञ्जय|संजय|अर्जुन|श्रीभगवान)/.exec(sp || ""); const id = m && { "धृतराष्ट्र": "dhritarashtra", "सञ्जय": "sanjaya", "संजय": "sanjaya", "अर्जुन": "arjuna", "श्रीभगवान": "krishna" }[m[1]];
+  return id && W.PEOPLE && W.PEOPLE.some((p) => p.id === id) ? id : null; };
 const url = { text: (id) => `/read/${id}/`, god: (id) => `/gods/${id}/`, gita: (n) => `/gita/${n}/`, kind: (k) => `/${k}/`, mantra: (id) => `/mantra/#${id}` };
 const itemUrl = (id) => (TEXT[id] ? url.text(id) : MANTRA[id] ? url.mantra(id) : "#");
 const itemTitle = (id) => (TEXT[id] || MANTRA[id]).t;
@@ -400,6 +408,8 @@ ${skyWrap(body, title)}
     <div class="foot-base"><p class="foot-brand" lang="hi">मन्त्र संग्रह</p>
       <p><a href="/about/#feedback">${L("Feedback", "सुझाव")}</a> <a href="/support/">${L("Support this site", "इस साइट को सहयोग दें")}</a></p>
       <p>${L("Free to use. No ads. No cookies unless you sign in. Visits are counted anonymously; see <a href=\"/about/\">About</a>.", "निःशुल्क। कोई विज्ञापन नहीं। साइन इन न करें तो कोई कुकी नहीं। विज़िट गुमनाम रूप से गिनी जाती हैं; <a href=\"/about/\">परिचय</a> देखें।")}</p></div>
+    <div class="foot-cite"><p>${L("Using this site in your work, a book, a class or a video? Please credit it: <b>Mantra Sangraha, mantra.amoebax.in</b>, and the source each text names in its credits.", "क्या आप इस साइट को अपने काम, पुस्तक, कक्षा या वीडियो में संदर्भ के रूप में ले रहे हैं? कृपया श्रेय दें: <b>मन्त्र संग्रह, <span translate=\"no\">mantra.amoebax.in</span></b>, और हर पाठ के श्रेय में दिया उसका स्रोत भी।")}</p>
+      <p class="foot-cite-a"><button type="button" class="btn" data-cite>${L("Cite this page", "इस पृष्ठ का संदर्भ कॉपी करें")}</button> <a href="/about/#cite">${L("How to cite", "संदर्भ कैसे दें")}</a></p></div>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -527,7 +537,7 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
     const ref = refrain && (k === "stanza") ? `<p class="vref" lang="hi">॥ ${esc(refrain)} ॥</p>` : "";
     return `${v.h ? `<li class="gr-sec" id="s${i + 1}"><h2>${Lo(v.h)}</h2></li>` : ""}<li class="verse k-${k}${famous ? " famous" : ""}" id="v${i + 1}">
   ${labEn ? `<span class="vk">${L(esc(labEn), esc(labHi))}${famous ? ` <span class="star">${L("well-known verse", "प्रसिद्ध श्लोक")}</span>` : ""}</span>` : ""}
-  ${v.sp ? `<p class="speaker" lang="sa">${esc(v.sp)}</p>` : ""}
+  ${v.sp ? `<p class="speaker" lang="sa">${gita && SPEAKER_WHO(v.sp) ? `<a href="/who/${SPEAKER_WHO(v.sp)}/">${esc(v.sp)}</a>` : esc(v.sp)}</p>` : ""}
   <p class="vx" lang="${v.lang || lang}">${nl(text)}</p>
   <p class="rom vr">${nl(translit(text, v.lang || lang))}</p>
   ${gita && GITA_HI && GITA_HI[gita - 1] && GITA_HI[gita - 1][i] ? `${famous ? `<p class="vmeaning l-en">${esc(famous[2].en)}</p>` : ""}<p class="vhi" lang="hi">${esc(GITA_HI[gita - 1][i])}</p>` : famous ? `<p class="vmeaning">${Lo(famous[2])}</p>` : ""}${v.m ? `${v.m.en ? `<p class="vmeaning l-en">${esc(v.m.en)}</p>` : ""}${v.m.hi ? `<p class="vhi" lang="hi">${esc(v.m.hi)}</p>` : ""}` : ""}${ref}
@@ -617,7 +627,8 @@ for (const f of FESTIVALS) INDEX.push({ u: `/festivals/#${f.id}`, k: "festival",
 // pages that are otherwise only reachable from the menu, and the Gita's verse lists by mood
 for (const [u, en, hi, x] of [
   ["/", "Today: panchang, prayers, the Gita verse of the day", "आज: पंचांग, पाठ, आज का गीता श्लोक", "home today panchang prayer gita verse deity weekday sun moon आज पंचांग पाठ गीता देवता वार सूर्य चन्द्र"],
-  ["/about/", "About: sources, privacy and how to reach me", "परिचय: स्रोत, निजता और मुझ तक कैसे पहुँचें", "about source licence privacy contact email feedback write to me परिचय स्रोत लाइसेंस निजता सम्पर्क ईमेल सुझाव"],
+  ["/about/", "About: sources, privacy and how to reach me", "परिचय: स्रोत, निजता और मुझ तक कैसे पहुँचें", "about source licence privacy contact email feedback write to me cite citation reference credit how to cite परिचय स्रोत लाइसेंस निजता सम्पर्क ईमेल सुझाव संदर्भ श्रेय"],
+  ["/puja-vidhi/", "Puja vidhi: a simple daily puja at home, and shlokas through the day", "पूजा विधि: घर पर सरल दैनिक पूजा, और दिन भर के श्लोक", "puja at home daily puja how to do puja how to start beginner first time steps morning prayer shloka before meal before sleep before study पूजा कैसे करें घर पर पूजा दैनिक पूजा शुरुआत भोजन से पहले सोने से पहले"],
   ["/learn/", "Reading Devanagari aloud", "देवनागरी पढ़ना", "devanagari alphabet letters vowels consonants learn pronunciation read hindi sanskrit देवनागरी अक्षर स्वर व्यंजन उच्चारण सीखें"],
   ["/credits/", "Credits for every text: author, source, licence", "हर पाठ का श्रेय: रचयिता, स्रोत, लाइसेंस", "credits author composer source licence wikisource श्रेय रचयिता स्रोत लाइसेंस"]
 ]) INDEX.push({ u, k: "page", g: "", en, hi, x: en + " " + hi + " " + x });
@@ -643,12 +654,16 @@ function chakraSVG() {
   const circ = (r) => `M0 ${-r}A${r} ${r} 0 1 1 -0.01 ${-r}Z`;
   const ticks = NAKS.map((_, i) => { const a = (i * 2 * Math.PI) / NAKS.length, s = Math.sin(a), c = -Math.cos(a); return `<line x1="${(s * 336).toFixed(1)}" y1="${(c * 336).toFixed(1)}" x2="${(s * 392).toFixed(1)}" y2="${(c * 392).toFixed(1)}"/>`; }).join("");
   const names = NAKS.map(([, hi], i) => `<text><textPath href="#ck-n" startOffset="${(((i + 0.5) / NAKS.length) * 100).toFixed(3)}%" text-anchor="middle">${esc(hi)}</textPath></text>`).join("");
-  return `<svg class="chakra" viewBox="-440 -440 880 880" focusable="false"><defs><path id="ck-n" d="${circ(356)}"/><path id="ck-m" d="${circ(312)}"/></defs>
-<g class="ck-rings" fill="none" stroke="currentColor"><circle r="392" stroke-width="1.6"/><circle r="386" stroke-width=".8"/><circle r="336" stroke-width="1.2"/><circle r="330" stroke-width=".7"/><circle r="296" stroke-width="1"/><g stroke-width="1">${ticks}</g></g>
-<g class="ck-names" fill="currentColor">${names}</g>
-${ring ? `<g class="ck-mantra" fill="currentColor"><text textLength="${(2 * Math.PI * 312 - 8).toFixed(0)}" lengthAdjust="spacing"><textPath href="#ck-m">${esc(ring)} ${esc(ring)}</textPath></text></g>` : ""}
-<g class="ck-yantra" transform="scale(1.38) translate(-200 -200)" style="color:inherit">${yInner.replace(/stroke="#000"/g, 'stroke="currentColor"').replace(/fill="#000"/g, 'fill="currentColor"')}</g>
-</svg>`;
+  // three stacked layers (see .chakra in style.css): the nakshatra ring turns slowly one way, the mantra ring the other, and
+  // the yantra stays upright with its gates to the four directions. Each ring is its own <svg>, so the browser turns it as one
+  // layer and does not redraw the lettering on every frame.
+  const layer = (cls, defs, inner) => `<svg class="chakra ${cls}" viewBox="-440 -440 880 880" focusable="false" aria-hidden="true"><defs>${defs}</defs>${inner}</svg>`;
+  return [
+    layer("ck-l-naks", `<path id="ck-n" d="${circ(356)}"/>`, `<g class="ck-rings" fill="none" stroke="currentColor"><circle r="392" stroke-width="1.6"/><circle r="386" stroke-width=".8"/><circle r="336" stroke-width="1.2"/><circle r="330" stroke-width=".7"/><circle r="296" stroke-width="1"/><g stroke-width="1">${ticks}</g></g>
+<g class="ck-names" fill="currentColor">${names}</g>`),
+    ring ? layer("ck-l-mantra", `<path id="ck-m" d="${circ(312)}"/>`, `<g class="ck-mantra" fill="currentColor"><text textLength="${(2 * Math.PI * 312 - 8).toFixed(0)}" lengthAdjust="spacing"><textPath href="#ck-m">${esc(ring)} ${esc(ring)}</textPath></text></g>`) : "",
+    layer("ck-l-yantra", "", `<g class="ck-yantra" transform="scale(1.38) translate(-200 -200)" style="color:inherit">${yInner.replace(/stroke="#000"/g, 'stroke="currentColor"').replace(/fill="#000"/g, 'fill="currentColor"')}</g>`)
+  ].join("\n");
 }
 {
   const week = WEEK.map((w) => ({ en: w.en, hi: w.hi, god: w.god, gEn: GODS[w.god].en, gHi: GODS[w.god].hi, color: GOD_PROFILES[w.god].color, img: !!GOD_IMG[w.god], glyph: GOD_PROFILES[w.god].glyph,
@@ -840,7 +855,8 @@ for (const t of ALL) {
   ${p.avatars ? `<section><h2 class="sec-title">${L("The ten avatars (Dashavatara)", "दशावतार")}</h2><p class="muted">${L("Bhagavata Purana 1.3 lists the Lord's avatars and says they are innumerable (1.3.26). The ten names here are the familiar Dashavatara list; below is a short story for each, with its source.", "भागवत पुराण १.३ भगवान के अवतारों की सूची देता है और कहता है कि वे अगणित हैं (१.३.२६)। यहाँ दिए दस नाम परिचित दशावतार सूची के हैं; नीचे हर एक की छोटी कथा उसके स्रोत के साथ है।")}</p>${list(p.avatars)}<div class="stories">${(p.avatarStories || []).map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p>${s.href ? `<p><a class="linkbtn" href="${s.href}">${L("Read more", "और पढ़ें")} →</a></p>` : ""}</article>`).join("")}</div></section>` : ""}
   ${p.forms ? `<section><h2 class="sec-title">${id === "durga" ? L("Nine forms (Navadurga)", "नवदुर्गा") : L("Eight forms (Ashta-Lakshmi)", "अष्टलक्ष्मी")}</h2>${list(p.forms)}</section>` : ""}
   <section id="stories"><h2 class="sec-title">${L("Stories from the scriptures", "शास्त्रों की कथाएँ")}</h2>
-  <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p></article>`).join("")}</div></section>
+  <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p></article>`).join("")}</div>
+  ${godEpic(id)}</section>
   ${byKind}
   ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3>${gm.some((m) => m.type === "beej") ? `<p class="small"><a href="/beej/${id === "navagraha" ? "#navagraha" : ""}">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}<div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}
   ${fests.length ? `<section><h2 class="sec-title">${L("Festivals", "पर्व")}</h2><div class="fest-list">${fests.map((f) => `<a class="fest-row" href="/festivals/#${f.id}"><b>${Lo(f.t)}</b><span>${Lo(f.when)}</span></a>`).join("")}</div></section>` : ""}
@@ -935,8 +951,8 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
   ${s.items ? `<p class="lbl2">${L("Keep ready", "तैयार रखें")}</p><div class="pills static">${s.items.en.map((x, j) => `<span class="pill">${L(esc(x), esc(s.items.hi[j]))}</span>`).join("")}</div>` : ""}
   ${s.list ? `<ul class="offer">${s.list.en.map((x, j) => `<li>${L(esc(x), esc(s.list.hi[j]))}</li>`).join("")}</ul>` : ""}${saBlock(s.sa)}${link(s.link)}</div></li>`).join("")}</ol>
 <button type="button" class="btn" data-vidhi-reset>${L("Start again", "फिर से शुरू करें")}</button></section>
-<section class="vidhi-block" id="day"><h2>${L("Shlokas through the day", "दिन भर के श्लोक")}</h2><p class="muted">${L("Short shlokas traditionally said at different times of day. The current one is highlighted.", "दिन के अलग-अलग समय बोले जानेवाले छोटे श्लोक। अभी के समय वाला चिह्नित है।")}</p>
-<ol class="timeline">${VIDHI.day.map((s) => `<li class="slot" data-slot="${s.id}" data-from="${s.from}"><div class="slot-dot"></div><div class="slot-body"><h3>${Lo(s.t)} <span class="nowtag" hidden>${L("Now", "अभी")}</span></h3><p>${Lo(s.d)}</p>${saBlock(s.sa)}${link(s.link)}</div></li>`).join("")}</ol></section></div>` });
+<section class="vidhi-block" id="day"><h2>${L("Shlokas through the day", "दिन भर के श्लोक")}</h2><p class="muted">${L("Short shlokas traditionally said at different times of day. The current one is highlighted. Where a verse comes from a known text, the text is named under it; the ones marked “Popular custom” are said in many homes and printed in collections of daily prayers, with no single source text.", "दिन के अलग-अलग समय बोले जानेवाले छोटे श्लोक। अभी के समय वाला चिह्नित है। जो श्लोक किसी ज्ञात ग्रन्थ से है, उसके नीचे ग्रन्थ का नाम दिया है; “प्रचलित परम्परा” वाले श्लोक बहुत से घरों में बोले जाते हैं और दैनिक प्रार्थनाओं के संग्रहों में छपते हैं, पर उनका कोई एक मूल ग्रन्थ नहीं है।")}</p>
+<ol class="timeline">${VIDHI.day.map((s) => `<li class="slot" data-slot="${s.id}" data-from="${s.from}"><div class="slot-dot"></div><div class="slot-body"><h3>${Lo(s.t)} <span class="nowtag" hidden>${L("Now", "अभी")}</span></h3><p>${Lo(s.d)}</p>${saBlock(s.sa)}${s.src ? `<p class="slot-src">${s.src.url ? `<a href="${s.src.url}">${Lo(s.src)}</a>` : Lo(s.src)}</p>` : ""}${link(s.link)}</div></li>`).join("")}</ol></section></div>` });
 }
 
 /* ---- worship hub (/puja/): worship at home and beyond, one short page ---- */
@@ -972,7 +988,11 @@ ${godsBanner}
 {
   const vowels = "अ आ इ ई उ ऊ ऋ ए ऐ ओ औ".split(" ");
   const vargas = [["क ख ग घ ङ", { en: "Throat (velar)", hi: "कण्ठ्य" }], ["च छ ज झ ञ", { en: "Palate (palatal)", hi: "तालव्य" }], ["ट ठ ड ढ ण", { en: "Roof of mouth (retroflex)", hi: "मूर्धन्य" }], ["त थ द ध न", { en: "Teeth (dental)", hi: "दन्त्य" }], ["प फ ब भ म", { en: "Lips (labial)", hi: "ओष्ठ्य" }], ["य र ल व", { en: "Semi-vowels", hi: "अन्तःस्थ" }], ["श ष स ह", { en: "Sibilants & h", hi: "ऊष्म" }]];
-  const cell = (c) => `<span class="lc"><b lang="sa">${c}</b><small class="l-en">${esc(translit(c, "sa"))}</small></span>`;
+  // IAST, so that the four nasals (ṅ ñ ṇ n), the three sibilants (ś ṣ s), the retroflex row and ṛ stay distinct; the simple roman used in verses merges them
+  const IAST = { "अ": "a", "आ": "ā", "इ": "i", "ई": "ī", "उ": "u", "ऊ": "ū", "ऋ": "ṛ", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au",
+    "क": "ka", "ख": "kha", "ग": "ga", "घ": "gha", "ङ": "ṅa", "च": "ca", "छ": "cha", "ज": "ja", "झ": "jha", "ञ": "ña", "ट": "ṭa", "ठ": "ṭha", "ड": "ḍa", "ढ": "ḍha", "ण": "ṇa",
+    "त": "ta", "थ": "tha", "द": "da", "ध": "dha", "न": "na", "प": "pa", "फ": "pha", "ब": "ba", "भ": "bha", "म": "ma", "य": "ya", "र": "ra", "ल": "la", "व": "va", "श": "śa", "ष": "ṣa", "स": "sa", "ह": "ha" };
+  const cell = (c) => `<span class="lc"><b lang="sa">${c}</b><small class="l-en">${esc(IAST[c] || translit(c, "sa"))}</small></span>`;
   page({ path: "/learn/", title: { en: "Reading Devanagari Aloud", hi: "देवनागरी पढ़ना" }, desc: "How to read Devanagari aloud: the letters, vowels, conjuncts and the sounds of Sanskrit, Hindi and Marathi.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Read Devanagari", hi: "देवनागरी पढ़ना" }]])}
 <header class="page-head"><h1>${L("Reading Devanagari aloud", "देवनागरी उच्चारण")}</h1><p>${L("Sanskrit is written exactly as it is spoken. Learn these few dozen sounds and you can read any shloka on this site.", "संस्कृत जैसे बोली जाती है वैसे ही लिखी जाती है। ये कुछ दर्जन ध्वनियाँ सीख लें, तो इस साइट का कोई भी श्लोक पढ़ सकेंगे।")}</p></header>
@@ -980,7 +1000,7 @@ ${godsBanner}
 <p class="muted">${L("Long vowels (आ ई ऊ) are held for twice as long as short ones (अ इ उ). After a consonant, vowels are written as signs: का कि की कु कू के कै को कौ.", "दीर्घ स्वर (आ ई ऊ) ह्रस्व (अ इ उ) से दुगुने समय तक बोले जाते हैं। व्यंजन के बाद स्वर मात्रा के रूप में लिखे जाते हैं: का कि की कु कू के कै को कौ।")}</p>
 <h2>${L("Consonants (vyanjana), grouped by where they are spoken", "व्यंजन, उच्चारण-स्थान के अनुसार")}</h2>
 ${vargas.map(([row, lab]) => `<div class="lrow"><span class="lbl">${Lo(lab)}</span><div class="lgrid">${row.split(" ").map(cell).join("")}</div></div>`).join("")}
-<p class="muted">${L("In each row the 2nd and 4th letters are aspirated, said with a puff of breath (kh, gh). Retroflex sounds (ट ठ ड ढ ण) are made with the tongue curled back; dental ones (त थ द ध न) with the tongue on the teeth. The roman letters on this site do not mark this difference, so listen to a teacher where you can.", "हर पंक्ति के दूसरे और चौथे अक्षर महाप्राण हैं, साँस के झोंके के साथ (ख, घ)। मूर्धन्य (ट ठ ड ढ ण) जीभ पीछे मोड़कर, दन्त्य (त थ द ध न) जीभ दाँतों पर रखकर बोले जाते हैं। इस साइट की रोमन लिपि यह भेद नहीं दिखाती, इसलिए हो सके तो गुरु से सुनें।")}</p>
+<p class="muted">${L("In each row the 2nd and 4th letters are aspirated, said with a puff of breath (kh, gh). Retroflex sounds (ट ठ ड ढ ण) are made with the tongue curled back; dental ones (त थ द ध न) with the tongue on the teeth. The letters under each sign here are in IAST, which marks the difference (ṭ for ट, t for त; ṅ ñ ṇ n for the four nasals; ś ṣ s for the three sibilants). The simpler roman line under verses does not, so choose “Roman (IAST)” in the script menu beside any verse to read it this way, and listen to a teacher where you can.", "हर पंक्ति के दूसरे और चौथे अक्षर महाप्राण हैं, साँस के झोंके के साथ (ख, घ)। मूर्धन्य (ट ठ ड ढ ण) जीभ पीछे मोड़कर, दन्त्य (त थ द ध न) जीभ दाँतों पर रखकर बोले जाते हैं। इस साइट की रोमन लिपि यह भेद नहीं दिखाती, इसलिए हो सके तो गुरु से सुनें।")}</p>
 <h2>${L("Special signs", "विशेष चिह्न")}</h2>
 <div class="signs">
   <div><b lang="sa">ं</b> ${L("Anusvara: a nasal hum, as in शं (sham)", "अनुस्वार: नासिक्य ध्वनि, जैसे शं")}</div>
@@ -1082,6 +1102,10 @@ ${Object.keys(GOD_IMG).length ? `<li>${L("<b>Paintings of the deities</b>: from 
 <p class="small muted">${L("What people asked for has shaped this site: the Hindi meaning of every Gita verse, “जी” after deity names, the Who is who page, and the slow flicker of the diya. A note about something that troubled you is just as welcome.", "लोगों के सुझावों से यह साइट बनी है: गीता के हर श्लोक का हिन्दी अर्थ, देवताओं के नाम के साथ ‘जी’, ‘कौन कौन है’ पृष्ठ, और दीये की धीमी लौ। किसी ऐसी बात पर भी लिखें जो आपको ठीक न लगी हो।")}</p>
 <h2 id="contribute">${L("Support", "सहयोग")}</h2>
 <p>${L("The site is free and has no ads, and it will stay that way. Ways to help, by UPI or with your time, are on <a href=\"/support/\">Support this work</a>.", "यह साइट निःशुल्क है, इसमें विज्ञापन नहीं हैं और आगे भी नहीं होंगे। यूपीआई से या समय देकर सहयोग के तरीके <a href=\"/support/\">इस कार्य में सहयोग</a> पृष्ठ पर हैं।")}</p>
+<h2 id="cite">${L("How to cite this site", "इस साइट का संदर्भ कैसे दें")}</h2>
+<p>${L("If you use Mantra Sangraha in your work, a book, a class, a presentation or a video, please credit it. A plain form that works anywhere:", "यदि आप मन्त्र संग्रह का उपयोग अपने काम, पुस्तक, कक्षा, प्रस्तुति या वीडियो में करते हैं, तो कृपया श्रेय दें। एक सरल रूप जो हर जगह चलता है:")}</p>
+<p class="cite-ex">${L("Mantra Sangraha, “Shri Hanuman Chalisa”, https://mantra.amoebax.in/read/hanuman-chalisa/ (accessed 22 December 2026).", "मन्त्र संग्रह, “श्री हनुमान चालीसा”, <span translate=\"no\">https://mantra.amoebax.in/read/hanuman-chalisa/</span> (देखा गया: २२ दिसम्बर २०२६)।")}</p>
+<p>${L("The “Cite this page” button at the foot of every page copies this for the page you are on, with today’s date. Each text also names where its words were taken from (its Credits block): please credit that source too. Texts taken from Wikisource are under the CC BY-SA licence, which asks for that credit; the deity paintings and the pictures of the people of the epics are public domain or CC0, with their artist and collection given under each picture.", "हर पृष्ठ के नीचे “इस पृष्ठ का संदर्भ कॉपी करें” बटन उसी पृष्ठ का संदर्भ आज की तिथि के साथ कॉपी कर देता है। हर पाठ यह भी बताता है कि उसके शब्द कहाँ से लिए गए (उसका श्रेय भाग): कृपया उस स्रोत को भी श्रेय दें। विकिस्रोत से लिए गए पाठ सीसी बाय-एसए लाइसेंस के अधीन हैं, जो वह श्रेय माँगता है; देवताओं के चित्र और महाकाव्यों के पात्रों के चित्र सार्वजनिक या सीसी-शून्य हैं, और हर चित्र के नीचे उसके चित्रकार और संग्रह का नाम दिया है।")}</p>
 <h2>${L("A request", "एक निवेदन")}</h2>
 <p>${L("Please confirm with your family tradition or guru before formal use, especially for beej mantras and diksha mantras. If you find a mistake, it is our mistake, not the tradition’s.", "विधिवत उपयोग से पहले, विशेषकर बीज मन्त्रों और दीक्षा मन्त्रों के लिए, कृपया अपनी कुल-परम्परा या गुरु से पुष्टि कर लें। कोई त्रुटि मिले तो वह हमारी है, परम्परा की नहीं।")}</p>
 <p>${L("Roman letters are a reading aid only; they do not mark long vowels or retroflex sounds. See <a href=\"/learn/\">Reading Devanagari aloud</a>.", "रोमन लिपि केवल पढ़ने में सहायता के लिए है; उसमें दीर्घ स्वर या मूर्धन्य ध्वनियाँ नहीं दिखतीं। देखें <a href=\"/learn/\">देवनागरी उच्चारण</a>।")}</p>
@@ -1163,10 +1187,12 @@ if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"
 fs.writeFileSync(path.join(OUT, "assets", "chakra.svg"), chakraSVG());
 // the line yantra behind the title bands and the Shanti mantra (tools/ornaments/yantra.mjs)
 if (fs.existsSync(path.join(ASSETS, "yantra.svg"))) fs.copyFileSync(path.join(ASSETS, "yantra.svg"), path.join(OUT, "assets", "yantra.svg"));
+// pictures of the people of the two epics (tools/people/images.py)
+if (fs.existsSync(path.join(ASSETS, "people"))) fs.cpSync(path.join(ASSETS, "people"), path.join(OUT, "assets", "people"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "support"))) fs.cpSync(path.join(ASSETS, "support"), path.join(OUT, "assets", "support"), { recursive: true });
 // Cloudflare static-asset headers: fonts, deity pictures and icons are cached by the browser for 30 days, so a repeat visit
 // on a slow connection does not ask for them again (CSS and JS carry ?VERSION and stay revalidated)
-fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
+fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/assets/people/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
