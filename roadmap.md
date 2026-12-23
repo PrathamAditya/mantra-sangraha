@@ -1310,7 +1310,7 @@ Not answered: puja, japa or vrat during periods (q/8 23k views, q/15517, q/3539)
 7. [NOW, small] Sources for the 12 /puja-vidhi/ steps (none cite a source today, which breaks rule 5), plus "why Ganesha first" (q/213).
 8. [LATER, small-medium] "Choosing a deity" (Gita 7.21, 9.23) and the home shrine, the rest labelled popular practice or "no text found".
 9. [LATER, medium] Shraddha at home and tarpan by women (Dharmasindhu, Nirnaya Sindhu, grihya sutras).
-10. [OWNER] Haircut and nail days as a muhurta activity (Muhurta Chintamani, Dharmasindhu): timing only, no predictions. Only if the owner wants it.
+10. [NO, owner 23 Dec 2026] Haircut and nail days as a muhurta activity (Muhurta Chintamani, Dharmasindhu). The owner said no; do not add it or ask again.
 
 ### Content and linking audit (frozen build of 582 pages; scripts in the session scratchpad content-audit/: graph.mjs, rendered.mjs, crosslinks.mjs, mentions.mjs, names.mjs, content.mjs, home.mjs)
 

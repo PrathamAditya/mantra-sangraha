@@ -238,6 +238,7 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
   `data-native` opts out. On /panchang/ the date button opens these fields instead of the browser picker in Hindi mode.
 - Owner decisions, 7 Dec 2026 (all defaults): Odia months by Sewell's rule until Drik can be checked; regional festivals shown in
   every city; IAST shows under the Devanagari, not instead of it; shraddha uses the aparahna rule with the midday day shown.
+- Owner decisions, 23 Dec 2026: no haircut or nail days in the muhurta finder; keep the one-time rise on scroll (style.css finish layer). Do not ask again.
 - Keep every Devanagari digit check by eye when fonts change (round 1: a Tiro subset drew ९ like ६).
 
 ## Round 3, 7 Dec 2026 ("a wider range of aartis and stotras, each with proper credits")
