@@ -1,0 +1,19 @@
+/* /sankalp/ (pages/sankalp.mjs, assets/sankalp.js) */
+.skl-form { display: grid; gap: var(--sp-3); text-align: left; }
+.skl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--sp-3); }
+.skl-in { display: grid; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--muted); }
+.skl-in input { min-height: 44px; width: 100%; padding: 0 var(--sp-3); font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.skl-set { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15); margin: 0; padding: 0; border: 0; }
+.skl-set legend { float: left; margin-right: var(--sp-3); padding: 0; font-size: var(--fs-sm); color: var(--muted); }
+.skl-opt { position: relative; display: inline-flex; }
+.skl-opt input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.skl-opt > span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-3); border: 1px solid var(--line); border-radius: 999px; font-size: var(--fs-sm); }
+.skl-opt input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: var(--fw-semi); }
+.skl-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.skl-out, .skl-sec { margin-top: var(--sp-8); }
+.skl-text { margin: var(--sp-3) 0; padding: var(--sp-6) var(--sp-3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); font-size: 1.2rem; line-height: 2.1; text-align: center; }
+.skl-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-15); }
+.skl-tab { width: 100%; border-collapse: collapse; }
+.skl-tab th, .skl-tab td { padding: var(--sp-15) var(--sp-3); border-bottom: 1px solid var(--line2); text-align: left; vertical-align: top; }
+.skl-tab th { width: 45%; font-weight: var(--fw-semi); color: var(--muted); }
+@media print { .skl-form, .skl-btns, .skl-sec { display: none; } }

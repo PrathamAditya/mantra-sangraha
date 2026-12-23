@@ -1,7 +1,7 @@
 // Search evaluation (the first task of the search MVP, see ARCHITECTURE_SEARCH.md section 8).
 // Runs the queries against the built indexes in Node, exactly as /search/ ranks them.
-// Default: the SearchKey ranking (assets/search-key.js: title exact 8, title fold 5, text exact 2, text fold 1,
-// +2 for a deity page, all tokens must match; synonyms from assets/search-synonyms.js are tried on fold keys only),
+// Default: the SearchKey ranking (assets/search-key.js for the keys, SearchSynonyms.score in assets/search-synonyms.js
+// for the weights, other names and filler words; +2 for a deity page),
 // with the Gita verses ranked together with the entries (same weights, a verse scores like a title).
 // --baseline: the old norm()/noA() ranking (title 6, text 1, no-a fallback 3), so the two can be compared.
 // Verse records also carry their verse key and, for famous verses, an English meaning: the default mode
@@ -56,7 +56,20 @@ const QUERIES = [
   ["who is krishna", "/gods/krishna/"],
   ["वासांसि जीर्णानि यथा विहाय", "/gita/2/#v22"],     // a Sanskrit line
   ["right is to the work alone", "/gita/2/#v47"],       // an English meaning (GITA_FAMOUS)
-  ["2.47", "/gita/2/#v47"]                              // a chapter.verse reference
+  ["2.47", "/gita/2/#v47"],                             // a chapter.verse reference
+  // how people actually type it: added words, another name, a chapter number
+  ["hanuman chalisa lyrics", "/read/hanuman-chalisa/"],
+  ["hanuman chalisa in hindi", "/read/hanuman-chalisa/"],
+  ["हनुमान जी की आरती", "/read/aarti-hanuman-lala/"],
+  ["shiv aarti", "/read/om-jai-shiv-omkara/"],
+  ["laxmi aarti", "/read/om-jai-lakshmi-mata/"],
+  ["ganpati aarti", "/read/jai-ganesh-deva/"],
+  ["gita chapter 2", "/gita/2/"],
+  ["vishnu sahasranamam", "/read/vishnu-sahasranama/"],
+  ["ekadashi kab hai", "/vrat/ekadashi/"],
+  ["पूजा कैसे करें", "/puja-vidhi/"],
+  ["how to start japa", "/japa/"],
+  ["shadi muhurat", "/muhurta/"]
 ];
 const ORIGINAL = 20;
 
@@ -106,28 +119,14 @@ function searchBaseline(q) {
 
 /* ---- the SearchKey ranking now in assets/app.js ---- */
 function searchKey(q) {
-  const toks = SK.tokens(q), hits = [];
-  // synonyms are compared against fold keys only, after the token itself found nothing exact
-  const foldHit = (key, t) => SYN.variants(t.fold).some((f) => key.includes(f));
+  const query = SYN.query(SK.tokens(q)), hits = [];
   for (const r of rows) {
-    let sc = 0, ok = true;
-    for (const t of toks) {
-      if (r._k.exact.includes(t.exact)) sc += 8;
-      else if (foldHit(r._k.fold, t)) sc += 5;
-      else if (r._xk.exact.includes(t.exact)) sc += 2;
-      else if (foldHit(r._xk.fold, t)) sc += 1;
-      else { ok = false; break; }
-    }
-    if (ok) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
+    const sc = SYN.score(query, r._k, r._xk, r.k);
+    if (sc >= 0) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
   }
-  if (wantsVerses(q, toks)) for (const v of verses) {
-    let sc = 0, ok = true;
-    for (const t of toks) {
-      if (v._k.exact.includes(t.exact)) sc += 8;
-      else if (foldHit(v._k.fold, t)) sc += 5;
-      else { ok = false; break; }
-    }
-    if (ok) hits.push({ s: sc, v });
+  if (wantsVerses(q, query.must)) for (const v of verses) {
+    const sc = SYN.score(query, v._k);
+    if (sc >= 0) hits.push({ s: sc, v });
   }
   // one ranked list, entries and verses by score; on a tie an entry comes first
   hits.sort((a, b) => b.s - a.s || (a.v ? 1 : 0) - (b.v ? 1 : 0));

@@ -63,14 +63,14 @@
 .pc-pada { display: block; color: var(--muted); font-size: var(--fs-sm); }
 .pc-src { margin-left: var(--sp-15); font-size: var(--fs-xs); color: var(--muted); }
 .pc-foot { margin: var(--sp-3) 0 0; }
-.pc-muh-cols { display: grid; grid-template-columns: 1fr; gap: var(--sp-15); }
+.pc-muh-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-15); }
 .pc-muh h4 { margin: var(--sp-1) 0 var(--sp-1); font-size: var(--fs-md); padding-left: var(--sp-2); border-left: 3px solid var(--gold); }
 .pc-muh h4.pc-bad { border-left-color: var(--muted); }
 .pc-mlist { margin: 0 0 var(--sp-15); padding: 0; list-style: none; }
 .pc-mlist li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-05) var(--sp-3); padding: var(--sp-15) 0; border-bottom: 1px solid var(--line2); }
 .pc-mlist li:last-child { border-bottom: 0; }
 .pc-mn small { display: block; font-size: var(--fs-xs); color: var(--muted); }
-.pc-mt { font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; }
+.pc-mt { font-variant-numeric: tabular-nums; margin-left: auto; text-align: right; }
 .pc-strip { margin-top: var(--sp-3); }
 .pc-bar-in { position: relative; height: 14px; border-radius: var(--r-pill); background: var(--bg2); border: 1px solid var(--line); overflow: hidden; }
 .pc-seg { position: absolute; top: 0; bottom: 0; }
@@ -216,3 +216,63 @@
 /* the day-step arrows, drawn so they are not read out as text */
 .pc-step[data-pc-step="-1"]::before { content: "‹"; margin-right: .35em; }
 .pc-step[data-pc-step="1"]::after { content: "›"; margin-left: .35em; }
+
+/* ---------- day tools (assets/panchang-tools.js): now and next, keep in mind, choghadiya, hora, bala, eclipses ---------- */
+.pn-top, .pn-bottom { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.pn-now h3 { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); }
+.pn-clock { font: var(--fw-medium) var(--fs-md)/var(--lh-snug) var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pn-head { margin: 0 0 var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line); border-left-width: 5px; border-radius: var(--r-sm); font-size: var(--fs-lg); line-height: var(--lh-snug); }
+.pn-h-g { border-left-color: var(--gold); }
+.pn-h-n { border-left-color: var(--line); }
+.pn-h-b { border-left-color: var(--accent); }
+.pn-lines, .pn-items, .pn-list, .pn-balalist { margin: 0; padding: 0; list-style: none; }
+.pn-lines li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: var(--sp-05) var(--sp-3); padding: var(--sp-15) 0; border-bottom: 1px solid var(--line2); }
+.pn-lines li:last-child { border-bottom: 0; }
+.pn-k { font-size: var(--fs-sm); color: var(--muted); }
+.pn-v { font-variant-numeric: tabular-nums; }
+.pn-row { display: block; }
+.pn-q { display: inline-block; font-size: var(--fs-xs); line-height: var(--lh-snug); border: 1px solid var(--line); border-radius: var(--r-pill); padding: 0 var(--sp-15); color: var(--muted); }
+.pn-q.pn-q-g { border-color: var(--gold); color: var(--gold); }
+.pn-q.pn-q-b { border-color: var(--accent); color: var(--accent); }
+.pn-bar { margin-top: var(--sp-3); }
+.pn-bar-in { position: relative; height: 26px; border-radius: var(--r-sm); border: 1px solid var(--line); overflow: hidden; background: var(--bg2); }
+.pn-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-right: 1px solid var(--card); }
+/* the names sit on a card-coloured chip so they keep their contrast over the gold and the hatching */
+.pn-seg i { font-style: normal; font-size: var(--fs-2xs); line-height: var(--lh-none); white-space: nowrap; padding: var(--sp-05); border-radius: var(--r-xs); background: var(--card); color: var(--ink); }
+.pn-head small { display: block; font-size: var(--fs-sm); color: var(--muted); }
+.pn-seg.pn-q-g, .pn-key i.pn-q-g { background: color-mix(in srgb, var(--gold) 55%, var(--card)); }
+.pn-seg.pn-q-n, .pn-key i.pn-q-n { background: var(--card); }
+/* hatched, so the bar reads without colour */
+.pn-seg.pn-q-b, .pn-key i.pn-q-b { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 34%, var(--card)) 0 2px, var(--card) 2px 6px); }
+.pn-mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--accent); }
+.pn-bar-l { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); font-size: var(--fs-xs); color: var(--muted); }
+.pn-key { text-align: center; }
+.pn-key i { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--line); border-radius: var(--r-xs); margin: 0 var(--sp-05) 0 var(--sp-2); }
+.pn-more-link { margin: var(--sp-3) 0 0; font-size: var(--fs-md); }
+.pn-items li { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); }
+.pn-items li:last-child { border-bottom: 0; }
+.pn-t, .pn-b { margin: 0; }
+.pn-b { font-size: var(--fs-md); margin-top: var(--sp-05); }
+.pn-src { display: block; margin-top: var(--sp-05); font-size: var(--fs-xs); color: var(--muted); }
+.pn-tables details { border-top: 1px solid var(--line2); scroll-margin-top: 80px; }
+.pn-tables summary, .pn-do summary { cursor: pointer; padding: var(--sp-3) 0; font-weight: var(--fw-semi); }
+.pn-tables h4 { margin: var(--sp-3) 0 var(--sp-1); font-size: var(--fs-md); }
+.pn-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-05) var(--sp-3); padding: var(--sp-15) var(--sp-15); border-bottom: 1px solid var(--line2); font-variant-numeric: tabular-nums; }
+.pn-list li.pn-cur { background: var(--accent-soft); }
+.pn-how > summary { cursor: pointer; font-weight: var(--fw-semi); padding: var(--sp-3) 0; min-height: 44px; }
+.pn-list li.pn-date { font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--muted); padding-top: var(--sp-3); }
+.pn-bala { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.pn-bala label { display: flex; flex-direction: column; flex: 1 1 180px; gap: var(--sp-05); font-size: var(--fs-sm); color: var(--muted); }
+.pn-bala select { min-height: 44px; font: inherit; font-size: var(--fs-base); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-15) var(--sp-2); }
+.pn-balalist li { padding: var(--sp-15) 0; border-bottom: 1px solid var(--line2); }
+.pn-do > ul:not(.pn-items) { margin: 0; padding-left: var(--sp-5); font-size: var(--fs-md); }
+.pn-mind .pn-do summary { padding: var(--sp-15) 0; font-weight: var(--fw-medium); font-size: var(--fs-md); }
+.pn-ecl, .pn-mind, .pn-now { scroll-margin-top: 80px; }
+@media (max-width: 640px) {
+  .pn-lines li { grid-template-columns: 7em minmax(0, 1fr); }
+  .pn-seg i { display: none; }
+}
+@media print { .pn-top, .pn-bottom { display: none !important; } }
+/* a long note in a muhurta row (Abhijit on Wednesday) must wrap, not push the times off a phone screen */
+.pc-muh-cols { grid-template-columns: minmax(0, 1fr); }
+.pc-mt { white-space: normal; text-align: right; }

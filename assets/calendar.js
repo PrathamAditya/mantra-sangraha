@@ -112,7 +112,7 @@
     const tail = (7 - ((first + D.days.length) % 7)) % 7;
     for (let i = 0; i < tail; i++) cells += `<td class="cl-x" aria-hidden="true"></td>`;
     return `<table class="cl-grid"><caption class="cl-cap">${Lh("Each day shows the tithi at sunrise, the observances, and sunrise and sunset. Krishna paksha days are shaded. The date opens that day's full panchang.",
-      "हर दिन में सूर्योदय के समय की तिथि, व्रत-पर्व, और सूर्योदय व सूर्यास्त। कृष्ण पक्ष के दिन गहरे हैं। दिनांक पर उस दिन का पूरा पंचांग खुलता है।")}</caption>`
+      "हर दिन में सूर्योदय के समय की तिथि, व्रत-पर्व, और सूर्योदय व सूर्यास्त। कृष्ण पक्ष के दिन गहरे हैं। तारीख़ पर उस दिन का पूरा पंचांग खुलता है।")}</caption>`
       + `<thead><tr>${WDS.map((w) => `<th scope="col">${Lh(w[0], w[1])}</th>`).join("")}</tr></thead><tbody><tr>${cells}</tr></tbody></table>`;
   }
 

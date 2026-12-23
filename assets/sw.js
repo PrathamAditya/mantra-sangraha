@@ -1,14 +1,17 @@
 // Offline support: network-first for pages and data, cache-first for fonts, deity pictures and icons (they never change
 // under the same name), falling back to whatever was cached on earlier visits.
-const CACHE = "mantra-__VERSION__";
+const V = "__VERSION__";   // build.mjs stamps the first __VERSION__ in this file
+const CACHE = "mantra-" + V;
 // Pages the reader chose to keep offline live in their own cache, which a new version of the site does not delete.
 const KEEP = "mantra-keep";
 const STATIC = /^\/(?:assets\/fonts|assets\/gods|icons)\//;
-// Stored on install: the home page (also the offline fallback) and the two files every page loads.
+// Stored on install: the home page, the offline page and the files both load, under the same addresses the pages ask for
+// (with the version), so the site is usable offline right after the first visit.
 // Everything else is cached by the fetch handler below as it is visited, so /japa/, /sadhana/ and any
 // reader work offline after one visit. /japa/ is left out on purpose: keeping a first-visit offline
 // mala would also need mala.js, about 180 KB raw for everyone, and a mala visit caches both anyway.
-const CORE = ["/", "/assets/style.css", "/assets/app.js", "/assets/home-data.json", "/assets/menu.json"];
+const CORE = ["/", "/offline/", ...["style.css", "css/app.css", "css/script.css", "app.js", "pwa.js", "script.js", "app-page.js", "home-data.json"].map((f) => `/assets/${f}?${V}`), "/assets/menu.json",
+  ...["eczar-deva-800", "eczar-deva-400", "eczar-latin-600"].map((f) => `/assets/fonts/${f}.woff2`)];
 // each file on its own: one that is missing (or a network error) must not stop the service worker from installing
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(CORE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
@@ -16,6 +19,8 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== KEEP && k !== "rm-meta").map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// a saved copy of a page: the one from the latest visit first, then one the reader kept (which may be older)
+const saved = async (req) => (await caches.match(req, { ignoreSearch: true, cacheName: CACHE })) || caches.match(req, { ignoreSearch: true });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const u = new URL(req.url);
@@ -24,17 +29,19 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/") || u.pathname.startsWith("/cal/") || u.pathname.startsWith("/audio/")) return;
   const put = (r) => { if (r.status === 200) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; };
   // fonts, pictures, icons, and CSS/JS whose address carries the build version (?v4-...): the cached copy is the same file
-  if (STATIC.test(u.pathname) || /^v\d+-/.test(u.search.slice(1))) { e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put))); return; }
+  // If the network fails, any copy of the same file will do: a kept page asks for the version it was saved with.
+  if (STATIC.test(u.pathname) || /^v\d+-/.test(u.search.slice(1))) { e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(put).catch(async () => (await caches.match(req, { ignoreSearch: true })) || Response.error()))); return; }
   // pages: wait at most 3 seconds for a slow connection, then show the saved copy if there is one (the network answer
   // still updates the cache when it arrives)
   if (req.mode === "navigate") {
     const net = fetch(req).then(put);
     e.respondWith(new Promise((resolve) => {
       let done = false; const ok = (r) => { if (!done && r) { done = true; resolve(r); } };
-      const timer = setTimeout(() => caches.match(req, { ignoreSearch: true }).then(ok), 3000);
+      const timer = setTimeout(() => saved(req).then(ok), 3000);
       net.then((r) => { clearTimeout(timer); ok(r); }).catch(async () => {
         clearTimeout(timer);
-        ok((await caches.match(req, { ignoreSearch: true })) || (await caches.match("/")) || Response.error());
+        // a page that was never saved gets the offline page, which lists what can be opened; not some other page
+        ok((await saved(req)) || (await caches.match("/offline/")) || Response.error());
       });
     }));
     return;
@@ -67,7 +74,8 @@ self.addEventListener("message", (e) => {
     // one file failing (a missing font, a dropped connection) must not lose the others
     const kept = [];
     await Promise.all(urls.map(async (u) => {
-      try { const r = await fetch(u, { cache: "reload" }); if (r.ok) { await c.put(u, r); kept.push(u); } } catch (err) { /* skipped */ }
+      // one kept copy per file: an older version of the same script or stylesheet is dropped once the new one is here
+      try { const r = await fetch(u, { cache: "reload" }); if (r.ok) { await c.delete(u.split("?")[0], { ignoreSearch: true }); await c.put(u, r); kept.push(u); } } catch (err) { /* skipped */ }
     }));
     reply({ ok: kept.length > 0, kept });
   })().catch(() => reply({ ok: false, kept: [] })));

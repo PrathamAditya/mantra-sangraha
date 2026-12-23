@@ -65,7 +65,8 @@
     }
     const due = items.filter((it) => _.due(s, it, td, c)), rest = items.filter((it) => !due.includes(it) && it.kind !== "vrat" && it.kind !== "gita");
     const done = due.filter((it) => _.done(s, it, td, c)).length;
-    let h = `<p class="sd-sum">${!due.length ? Lh("Nothing in your niyam is due today.", "आज के लिए नियम में कुछ नहीं है।") : done === due.length ? Lh("All of today’s niyam is done.", "आज का पूरा नियम हो गया।") : Lh(`${done} of ${due.length} done`, `${due.length} में से ${done} पूरे`)}</p>`;
+    const all = due.length > 0 && done === due.length;
+    let h = S.doneLine(box, "sd-sum", all, !due.length ? Lh("Nothing in your niyam is due today.", "आज के लिए नियम में कुछ नहीं है।") : all ? Lh("All of today’s niyam is done.", "आज का पूरा नियम हो गया।") : Lh(`${done} of ${due.length} done`, `${due.length} में से ${done} पूरे`));
     for (const w of WHEN_ORDER) {
       const g = due.filter((it) => it.when === w); if (!g.length) continue;
       h += `<div class="sd-group"><h3 class="sd-when">${Lh(_.WHEN[w][0], _.WHEN[w][1])}</h3><ul class="sd-list">${g.map((it) => row(s, it, td, c, "t")).join("")}</ul></div>`;
@@ -246,7 +247,7 @@
     let start = st === "1" ? _.addDays(td, 1) : td;
     if (st === "x") {
       start = $("[data-sd-vdate]", vform).value;
-      if (!/^\d{4}-\d\d-\d\d$/.test(start)) return vowErr(Lh("Choose the date it begins.", "आरम्भ का दिनांक चुनें।"));
+      if (!/^\d{4}-\d\d-\d\d$/.test(start)) return vowErr(Lh("Choose the date it begins.", "आरम्भ की तारीख़ चुनें।"));
       if (start < _.addDays(td, -30)) return vowErr(Lh("A sankalp can begin at most 30 days back.", "संकल्प अधिक से अधिक ३० दिन पहले से आरम्भ हो सकता है।"));
     }
     const spec = { item: it.id, kind: k, start, note: $("[data-sd-vnote]", vform).value.trim() };
@@ -369,7 +370,7 @@
     const blob = new Blob([JSON.stringify({ kind: "mantra-sangraha-sadhana", v: 1, exported: new Date().toISOString(), sadhana: read() }, null, 1)], { type: "application/json" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `my-sadhana-${_.today()}.json`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    msg(Lh("The backup file (JSON) was saved to your downloads. It is for restoring on another device, not for reading.", "बैकअप फ़ाइल आपके डाउनलोड में सहेजी गई। यह दूसरे उपकरण पर वापस लाने के लिए है, पढ़ने के लिए नहीं।"));
+    msg(Lh("The backup file (JSON) was saved to your downloads. It is for restoring on another device, not for reading.", "बैकअप फ़ाइल आपके डाउनलोड में सहेजी गई। यह दूसरे डिवाइस पर वापस लाने के लिए है, पढ़ने के लिए नहीं।"));
   });
   $("[data-sd-import]").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;

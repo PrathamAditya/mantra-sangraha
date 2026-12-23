@@ -54,7 +54,7 @@ export default function (H) {
     desc: "The sixteen samskaras from the Vyasa Smriti, with the times from Manu, the rites from the Grihya Sutras and the verses said, and tools for the shraddha date, the Hindu birthday and the name syllables of the birth star.",
     body: `
 <div class="wrap sk-wrap">${crumbs([[null, SANSKAR]])}
-<header class="page-head"><h1>${L("Sanskar: the sixteen samskaras", "संस्कार: सोलह संस्कार")}</h1><p>${L("The rites that mark a Hindu life from before birth to the last rite: when each is done, what is done and said, from the texts themselves, and how most families keep it today. Three tools work out the dates a family needs: the shraddha day, the Hindu birthday and the name syllables.", "वे संस्कार जो जन्म से पहले से अन्तिम संस्कार तक हिन्दू जीवन के पड़ाव हैं: हर संस्कार कब होता है, उसमें क्या किया और कहा जाता है, ग्रन्थों से, और आज अधिकतर परिवार उसे कैसे करते हैं। तीन उपकरण परिवार के लिए आवश्यक तिथियाँ निकालते हैं: श्राद्ध का दिन, जन्म-तिथि और नाम के अक्षर।")}</p></header>
+<header class="page-head"><h1>${L("Sanskar: the sixteen samskaras", "संस्कार: सोलह संस्कार")}</h1><p>${L("The rites that mark a Hindu life from before birth to the last rite: when each is done, what is done and said, from the texts themselves, and how most families keep it today. Three tools work out the dates a family needs: the shraddha day, the Hindu birthday and the name syllables.", "वे संस्कार जो जन्म से पहले से अन्तिम संस्कार तक हिन्दू जीवन के पड़ाव हैं: हर संस्कार कब होता है, उसमें क्या किया और कहा जाता है, ग्रन्थों से, और आज अधिकतर परिवार उसे कैसे करते हैं। तीन पृष्ठ परिवार के लिए आवश्यक तिथियाँ निकालते हैं: श्राद्ध का दिन, जन्म-तिथि और नाम के अक्षर।")}</p></header>
 ${toolCards()}
 <nav class="sk-toc" aria-label="${esc("On this page")}"><a href="#list">${L("The sixteen", "सोलह संस्कार")}</a><a href="#each">${L("Each samskara", "हर संस्कार")}</a><a href="#antyeshti">${L("Antyeshti", "अन्त्येष्टि")}</a><a href="#sources">${L("Sources", "स्रोत")}</a></nav>
 <section id="list">${csec("The list of sixteen", "सोलह संस्कारों की सूची", "षोडश संस्काराः")}
@@ -133,7 +133,7 @@ ${priest}
     if (ref && ref.summary) CHECK = `<details class="fmethod"><summary>${L("Checked against Drik Panchang", "दृक् पंचांग से मिलान")}</summary><p class="small">${Lo(ref.summary)}</p></details>`;
   } catch (e) { /* no reference file */ }
 
-  page({ path: "/sanskar/shraddha/", title: { en: "Shraddha date finder: tithi of death and annual shraddha", hi: "श्राद्ध-तिथि: मृत्यु-तिथि और वार्षिक श्राद्ध" }, active: "/puja/", scripts: TOOL_SCRIPTS,
+  page({ path: "/sanskar/shraddha/", title: { en: "Shraddha date finder: tithi of death and annual shraddha", hi: "श्राद्ध-तिथि: मृत्यु-तिथि और वार्षिक श्राद्ध" }, active: "/puja/", scripts: TOOL_SCRIPTS.concat("/assets/family.js"),
     desc: "Find the tithi of death and the day of the annual shraddha for the next ten years, and the Pitru Paksha (Mahalaya) day, for your place, by the rules of the Nirnaya Sindhu and Dharmasindhu. Worked out in your browser.",
     body: `
 <div class="wrap sk-wrap" data-sk-tool="shraddha">${crumbs([["/sanskar/", SANSKAR], [null, { en: "Shraddha date", hi: "श्राद्ध-तिथि" }]])}
@@ -174,11 +174,11 @@ ${CHECK}
 <p class="note">${L("Please confirm the day with your family priest.", "कृपया दिन की पुष्टि अपने कुल-पुरोहित से कर लें।")} <a href="/sanskar/antyeshti/">${L("Antyeshti", "अन्त्येष्टि")}</a> · <a href="/vrat/#amavasya">${L("Amavasya", "अमावस्या")}</a> · <a href="/sanskar/">${L("All samskaras", "सभी संस्कार")}</a></p>
 </div>` });
 
-  page({ path: "/sanskar/janma-tithi/", title: { en: "Hindu birthday: janma tithi calculator", hi: "जन्म-तिथि: हिन्दू जन्मदिन" }, active: "/puja/", scripts: TOOL_SCRIPTS,
+  page({ path: "/sanskar/janma-tithi/", title: { en: "Hindu birthday: janma tithi calculator", hi: "जन्म-तिथि: हिन्दू जन्मदिन" }, active: "/puja/", scripts: TOOL_SCRIPTS.concat("/assets/family.js"),
     desc: "Find your janma tithi (the lunar date of birth: month, paksha and tithi) and its Gregorian date in each of the next ten years, with the birth star, by the Dharmasindhu's rule. Worked out in your browser.",
     body: `
 <div class="wrap sk-wrap" data-sk-tool="janma">${crumbs([["/sanskar/", SANSKAR], [null, { en: "Hindu birthday", hi: "जन्म-तिथि" }]])}
-<header class="page-head noprint"><h1>${L("Hindu birthday (janma tithi)", "जन्म-तिथि (हिन्दू जन्मदिन)")}</h1><p>${L("The Hindu birthday falls on the tithi of birth in the month of birth, so its Gregorian date moves each year. Enter the date, time and place of birth.", "हिन्दू जन्मदिन जन्म के मास में जन्म-तिथि को होता है, इसलिए उसकी ग्रेगोरियन तारीख हर वर्ष बदलती है। जन्म की तिथि, समय और स्थान भरें।")}</p></header>
+<header class="page-head noprint"><h1>${L("Hindu birthday (janma tithi)", "जन्म-तिथि (हिन्दू जन्मदिन)")}</h1><p>${L("The Hindu birthday falls on the tithi of birth in the month of birth, so its Gregorian date moves each year. Enter the date, time and place of birth.", "हिन्दू जन्मदिन जन्म के मास में जन्म-तिथि को होता है, इसलिए उसकी ग्रेगोरियन तारीख़ हर वर्ष बदलती है। जन्म की तिथि, समय और स्थान भरें।")}</p></header>
 <div class="kgrid noprint">${birthForm("janma")}
 <aside class="khow"><h2>${L("How the day is found", "दिन कैसे निकलता है")}</h2><ol>
 <li>${L("The tithi and lunar month at the moment of birth.", "जन्म के क्षण की तिथि और चान्द्र मास।")}</li>

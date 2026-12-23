@@ -2,7 +2,10 @@
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
+  // vrat and festival links go to the guide page where there is one (build.mjs puts window.GUIDES at the top of this file)
+  window.guideHref = (h) => (window.GUIDES || {})[h] || h;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  $$("a[data-vrata]").forEach((a) => a.setAttribute("href", window.guideHref(a.getAttribute("href"))));   // "Every month" on /festivals/
   const root = document.documentElement;
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
@@ -10,7 +13,7 @@
     json(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     put(k, v) { store.set(k, JSON.stringify(v)); if (SYNC_KEYS.includes(k)) syncSoon(); }
   };
-  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "japadays", "bookmarks", "notes", "sadhana"];   // never "sadhana:local"
+  const SYNC_KEYS = ["favs", "paath", "goals", "japalog", "japacount", "japadays", "bookmarks", "notes", "sadhana", "family"];   // never "sadhana:local"
   let syncSoon = () => {};
   const lang = () => (root.getAttribute("data-lang") === "hi" ? "hi" : "en");
   const T = (en, hi) => (lang() === "hi" ? hi : en);
@@ -91,7 +94,7 @@
     $$("option[data-hi]").forEach((o) => { o.textContent = lang() === "hi" ? o.dataset.hi : o.dataset.en; });
   }
   // aria-labels are invisible but read aloud: translate the repeated ones (the English stays in data-al-en)
-  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेन्यू", "Menu / मेन्यू": "मेन्यू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "प्रसंग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर", "Filter results by kind": "प्रकार से परिणाम छाँटें", "Table": "तालिका", "Quick links": "मुख्य स्थान", "UPI QR code": "यूपीआई क्यूआर कोड", "Support this site": "इस साइट को सहयोग" };
+  const LABELS = { "Main sections": "मुख्य अनुभाग", "All sections": "सभी अनुभाग", "Breadcrumb": "मार्ग", "Light or dark": "उजला या गहरा", "Language": "भाषा", "Close": "बन्द करें", "Search": "खोजें", "Menu": "मेनू", "Menu / मेनू": "मेनू", "Saved": "सहेजे गए", "Now": "अभी", "Verse of the day": "आज का श्लोक", "Today’s deity": "आज के देवता", "The library": "ग्रन्थालय", "Sections": "अनुभाग", "Place": "स्थान", "View": "दृश्य", "Listen": "सुनें", "Chart style": "चार्ट शैली", "Months": "महीने", "Previous and next": "पिछला और अगला", "Other tirthas": "अन्य तीर्थ", "On this page": "इस पृष्ठ पर", "More samskaras": "और संस्कार", "Other festival guides": "अन्य पर्व-मार्गदर्शिकाएँ", "Play video": "वीडियो चलाएँ", "Reckoning": "गणना पद्धति", "Places plotted by latitude and longitude": "अक्षांश-देशान्तर पर अंकित स्थान", "Show a circuit": "कोई मार्ग दिखाएँ", "Worship": "पूजा", "Malas a day": "रोज़ की मालाएँ", "Times a day": "रोज़ कितनी बार", "Number of days": "दिनों की संख्या", "Total count": "कुल गिनती", "Within how many days": "कितने दिनों में", "The syllables on this page": "इस पृष्ठ के अक्षर", "Filter results by kind": "प्रकार से परिणाम छाँटें", "Table": "तालिका", "Quick links": "मुख्य स्थान", "UPI QR code": "यूपीआई क्यूआर कोड", "Support this site": "इस साइट को सहयोग", "Text size": "अक्षरों का आकार" };
   const MONHI = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई", August: "अगस्त", September: "सितम्बर", October: "अक्टूबर", November: "नवम्बर", December: "दिसम्बर" };
   const labelHi = (en) => {
     if (LABELS[en]) return LABELS[en];
@@ -122,6 +125,15 @@
     const next = cur === "dark" ? "light" : "dark", sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     if (next === sys) { root.removeAttribute("data-theme"); try { localStorage.removeItem("theme"); } catch (e) { /* no storage */ } }
     else { root.setAttribute("data-theme", next); store.set("theme", next); }
+  }));
+  // text size for the whole site (header and menu): normal, large, largest, then normal again; kept in this browser
+  const SIZES = ["", "l", "xl"];
+  $$("[data-textsize]").forEach((b) => b.addEventListener("click", () => {
+    const k = SIZES[(SIZES.indexOf(root.getAttribute("data-text") || "") + 1) % SIZES.length];
+    if (k) root.setAttribute("data-text", k); else root.removeAttribute("data-text");
+    store.set("textsize", k);
+    toast(k === "xl" ? T("Largest text", "सबसे बड़े अक्षर") : k === "l" ? T("Larger text", "बड़े अक्षर") : T("Normal text", "सामान्य अक्षर"));
+    dispatchEvent(new Event("resize"));
   }));
   // the menu panel with every section (links are loaded from /assets/menu.json on hover, idle, or first click)
   const menu = $("#menu");
@@ -201,10 +213,15 @@
     const t = $("[data-upi-thanks]"); if (t) t.hidden = false;
   });
   $$("[data-fav]").forEach(paintFav);
+  // another tab or an account sync may have changed what is saved: read it again before changing it, and repaint
+  const reload = () => { favs.clear(); store.json("favs", []).forEach((f) => favs.add(f)); Object.keys(paath).forEach((k) => delete paath[k]); Object.assign(paath, store.json("paath", {})); };
+  document.addEventListener("synced", () => { reload(); $$("[data-fav]").forEach(paintFav); paintCounts(); });
+  addEventListener("storage", (e) => { if (!e.key || SYNC_KEYS.includes(e.key)) document.dispatchEvent(new Event("synced")); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-fav]"); if (!b) return;
     e.preventDefault();
-    const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id);
+    reload();
+    const id = b.dataset.fav; b.getAttribute("aria-pressed") === "true" ? favs.delete(id) : favs.add(id);
     store.put("favs", [...favs]); $$(`[data-fav="${id}"]`).forEach(paintFav);
     toast(favs.has(id) ? T("Saved", "सहेजा गया") : T("Removed", "हटाया गया"));
   });
@@ -264,10 +281,10 @@
     const card = b.closest(".mcard"); if (!card) return;
     const id = card.dataset.id;
     if (b.dataset.act === "copy") {
-      const txt = [card.querySelector("h3 .l-" + lang()).textContent, "", card.querySelector(".sa").innerText, "", card.querySelector(".meaning > .l-" + lang()).textContent, "", location.origin + location.pathname + "#" + card.id].join("\n");
+      const txt = [card.querySelector("h3 .l-" + lang()).textContent, "", card.querySelector(".sa").innerText, "", card.querySelector(".meaning > .l-" + lang()).textContent, "", location.origin + "/mantra/" + id + "/"].join("\n");
       toast((await copyText(txt + "\n\nMantra Sangraha")) ? T("Copied", "कॉपी हुआ") : "…");
     } else if (b.dataset.act === "share") {
-      share(card.querySelector("h3 .l-" + lang()).textContent, card.querySelector(".sa").innerText, location.origin + "/mantra/#" + id);
+      share(card.querySelector("h3 .l-" + lang()).textContent, card.querySelector(".sa").innerText, location.origin + "/mantra/" + id + "/");
     }   // "japa" buttons are handled by assets/mala.js (window.Mala)
   });
 
@@ -318,7 +335,9 @@
     const SPEEDS = [0, 18, 32, 50]; let auto = 0, raf = 0, last = 0, carry = 0;
     const autoBtn = $('[data-r="auto"]');
     function setAuto(l) {
-      auto = l; autoBtn.innerHTML = l ? Lh(`Auto-scroll ${l}×`, `स्वतः स्क्रॉल ${devNum(l)}×`) : Lh("Auto-scroll", "स्वतः स्क्रॉल"); autoBtn.classList.toggle("on", !!l);
+      // two labels: the short one is shown on a phone (style.css)
+      const two = (full, short) => `<span class="rd-lg">${full}</span><span class="rd-sm">${short}</span>`, x = l ? ` ${l}×` : "";
+      auto = l; autoBtn.innerHTML = Lh(two(`Auto-scroll${x}`, `Scroll${x}`), two(`स्वतः स्क्रॉल${devNum(x)}`, `स्क्रॉल${devNum(x)}`)); autoBtn.classList.toggle("on", !!l);
       cancelAnimationFrame(raf);
       if (!l) return;
       last = performance.now(); carry = 0;
@@ -428,7 +447,7 @@
         b.innerHTML = Lh(`Go to your bookmark, verse ${m.n + 1}`, `पुस्तक-चिह्न पर जाएँ, पद ${devNum(m.n + 1)}`);
         b.onclick = () => { verses[m.n].classList.add("cur"); verses[m.n].scrollIntoView({ block: "center", behavior: "smooth" }); };
         $("#rtools").after(b);
-      } else if (saved > 2 && verses[saved] && !location.hash) {
+      } else if (saved > 2 && verses[saved] && !location.hash && verses.length < 20) {   // long texts: assets/reader.js
         const b = document.createElement("button"); b.type = "button"; b.className = "resume";
         b.innerHTML = Lh(`Continue from verse ${saved + 1}`, `पद ${devNum(saved + 1)} से आगे पढ़ें`);
         b.onclick = () => { verses[saved].classList.add("cur"); verses[saved].scrollIntoView({ block: "center", behavior: "smooth" }); b.remove(); };
@@ -463,7 +482,7 @@
       }
       else if (act === "print") window.print();
       else if (act === "done") {
-        paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
+        reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
         const goal = +(store.json("goals", {})[id] || 0);
         toast(goal && paath[id] === goal ? T("Goal reached", "संकल्प पूरा हुआ") : T("Marked as read", "पाठ दर्ज हुआ"));
         supportNote();
@@ -518,7 +537,7 @@
               toast(T("Kept for reading offline", "ऑफ़लाइन पढ़ने के लिए रखा"));
             }
           } catch (e) {
-            toast(T("Could not keep it offline. Check the connection and try again.", "ऑफ़लाइन नहीं रखा जा सका। कनेक्शन देखकर फिर आज़माएँ।"));
+            toast(T("Could not keep it offline. Check the connection and try again.", "ऑफ़लाइन नहीं रखा जा सका। इंटरनेट जाँचकर फिर आज़माएँ।"));
           }
           keepBtn.disabled = false; paintKeep();
         });
@@ -540,6 +559,7 @@
       pm = { dlg, i: Math.max(0, Math.min(n - 1, start)) };
       const show = () => {
         const i = pm.i;
+        queueMicrotask(() => document.dispatchEvent(new CustomEvent("paathstep", { detail: { i, n } })));
         $(".pm-bar i", dlg).style.width = (i >= n ? 100 : ((i + 1) / n) * 100) + "%";
         $("[data-pm-prev]", dlg).disabled = i === 0;
         $("[data-pm-next]", dlg).hidden = i >= n;
@@ -563,7 +583,7 @@
         if (e.target.closest("[data-pm-next]")) return go(1);
         const cnt = e.target.closest("[data-pm-count]");
         if (cnt) {
-          paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts(); supportNote();
+          reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts(); supportNote();
           cnt.disabled = true; cnt.innerHTML = Lh("Added", "जोड़ दिया"); $("[data-pm-c]", dlg).innerHTML = Lh(`Read ${paath[id]} time${paath[id] > 1 ? "s" : ""}`, `${devNum(paath[id])} बार पढ़ा`);
           if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
           return;
@@ -611,6 +631,7 @@
     }
     goalSel.addEventListener("change", () => { const g = store.json("goals", {}); g[id] = +goalSel.value; store.put("goals", g); paintEnd(); });
     paintEnd();
+    document.addEventListener("synced", () => { paintEnd(); paintMarks(); paintNotes(); });
   }
 
   /* ---------- the sky of the moment (same thresholds as INIT in build.mjs) ---------- */
@@ -658,7 +679,7 @@
     // the part of the day, from sunrise and sunset: Brahma muhurta, the two sandhyas, the three parts of daytime, night
     function dayPart(n, s) {
       const D = s.ss - s.sr, br = s.br || [s.sr - 96 * MIN, s.sr - 48 * MIN];
-      if (n >= br[0] && n < br[1]) return ["brahma", "Brahma muhurta", "ब्राह्म मुहूर्त"];
+      if (n >= br[0] && n < br[1]) return ["brahma", "Brahma muhurta", "ब्रह्म मुहूर्त"];
       if (n >= br[1] && n < s.sr + 24 * MIN) return ["dawn", "Dawn (pratah sandhya)", "प्रातः सन्ध्या"];
       if (n >= s.sr + 24 * MIN && n < s.sr + D / 3) return ["morning", "Morning", "पूर्वाह्न"];
       if (n >= s.sr + D / 3 && n < s.sr + (2 * D) / 3) return ["midday", "Midday", "मध्याह्न"];
@@ -704,8 +725,9 @@
       const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pd.votd[doy % pd.votd.length];
       $("#votd").innerHTML = `<p class="eyebrow">${Lh("Gita, verse of the day", "गीता, आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`${v.c}.${v.n}`, `${devNum(v.c)}.${devNum(v.n)}`)}</a></p>
         <p class="sa" lang="sa">${nl(v.sa)}</p><p class="rom">${nl(v.rom)}</p><p class="vmeaning">${Lh(esc(v.en), esc(v.hi))}</p>`;
-      const rec = store.json("recent", []).slice(0, 4);
-      if (rec.length) { const r = $("#recent"); r.hidden = false; r.innerHTML = `<span>${Lh("Continue reading", "पढ़ना जारी रखें")}</span>` + rec.map((x) => `<a href="${x.u}">${Lh(esc(x.en), esc(x.hi))}</a>`).join(""); }
+      const left = store.json("resume", [])[0];   // shown above the panchang (below); not repeated here
+      const rec = store.json("recent", []).filter((x) => !left || x.u !== left.u).slice(0, 4);
+      if (rec.length) { const r = $("#recent"); r.hidden = false; r.innerHTML = `<span>${left ? Lh("Read recently", "हाल में पढ़े") : Lh("Continue reading", "पढ़ना जारी रखें")}</span>` + rec.map((x) => `<a href="${x.u}">${Lh(esc(x.en), esc(x.hi))}</a>`).join(""); }
       renderNow(); placeSun();
     }
     renderHome();
@@ -723,6 +745,13 @@
       initHome(d);
       return d;
     }).catch(() => null);
+  }
+
+  /* ---------- Today: the long reading left unfinished, at the top (the record is written by assets/reader.js) ---------- */
+  const resumeLine = $("#resume-line"), left = resumeLine && store.json("resume", [])[0];
+  if (left) {
+    resumeLine.hidden = false;
+    resumeLine.innerHTML = `<a class="rd-cont" href="${esc(left.u)}"><span>${Lh("Continue reading", "पढ़ना जारी रखें")}</span><b>${Lh(esc(left.en), esc(left.hi))}</b><small>${Lh(`${left.n} of ${left.of}`, `${devNum(left.of)} में से ${devNum(left.n)}`)}</small></a>`;
   }
 
   /* ---------- search page ---------- */
@@ -755,9 +784,8 @@
     let timer, seq = 0, kindSel = "all", lastQ = null;
     const gitaMeta = (() => { try { return JSON.parse(out.dataset.gitaMeta || "[]"); } catch (e) { return []; } })();
     if (chipsBox) chipsBox.addEventListener("click", (e) => { const c = e.target.closest("[data-skind]"); if (!c) return; kindSel = c.dataset.skind; run(); });
-    // A token that found nothing exact may also match another name of the same deity or text
-    // (assets/search-synonyms.js). The group is compared against fold keys only, never exact ones.
-    const foldHit = (key, t) => SearchSynonyms.variants(t.fold).some((f) => key.includes(f));
+    // The ranking (word weights, other names of a deity or text, filler words) is SearchSynonyms.score
+    // (assets/search-synonyms.js), which tools/search-eval.mjs runs too.
     // a chapter.verse reference ("2.47") searches the verses even though both tokens are short
     const qIsRef = (q) => /^\d{1,2}\.\d{1,3}$/.test(q.trim());
     const run = async () => {
@@ -770,34 +798,22 @@
       const rows = await loadIndex();
       if (my !== seq) return;
       mergeText(rows);
-      // one key per query token; a row scores title exact 8 > title fold 5 > text exact 2 > text fold 1, and every
-      // token must match. A Gita verse is scored on its own text (the verse is the record's title) with the same
-      // weights and ranked together with the rows, so an exact verse can come first; on a tie a row comes first.
-      const toks = SearchKey.tokens(q), hits = [];
+      // one key per query token; a row's score and whether it matches at all come from SearchSynonyms.score. A Gita verse
+      // is scored on its own text (the verse is the record's title) and ranked together with the rows, so an exact verse
+      // can come first; on a tie a row comes first.
+      const query = SearchSynonyms.query(SearchKey.tokens(q)), hits = [];
       for (const r of rows) {
         if (r._tk == null) r._tk = SearchKey.keys(r.en + " " + r.hi);
         const xk = r.x == null ? null : (r._xk || (r._xk = SearchKey.keys(r.x)));
-        let sc = 0, ok = true;
-        for (const t of toks) {
-          if (r._tk.exact.includes(t.exact)) sc += 8;
-          else if (foldHit(r._tk.fold, t)) sc += 5;
-          else if (xk && xk.exact.includes(t.exact)) sc += 2;
-          else if (xk && foldHit(xk.fold, t)) sc += 1;
-          else { ok = false; break; }
-        }
-        if (ok) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
+        const sc = SearchSynonyms.score(query, r._tk, xk, r.k);
+        if (sc >= 0) hits.push({ s: sc + (r.k === "god" ? 2 : 0), r });
       }
       // single verses of the Gita (loaded once, when a search is first typed)
-      if (qIsRef(q) || toks.some((t) => t.raw.length >= 3)) {
+      if (qIsRef(q) || query.must.some((t) => t.raw.length >= 3)) {
         try {
           for (const v of await loadVerses()) {
-            let sc = 0, ok = true;
-            for (const t of toks) {
-              if (v._k.exact.includes(t.exact)) sc += 8;
-              else if (foldHit(v._k.fold, t)) sc += 5;
-              else { ok = false; break; }
-            }
-            if (ok) hits.push({ s: sc, v });
+            const sc = SearchSynonyms.score(query, v._k);
+            if (sc >= 0) hits.push({ s: sc, v });
           }
         } catch (e) {}
       }
@@ -856,39 +872,44 @@
       const byU = Object.fromEntries(rows.map((r) => [r.u, r]));
       const find = (id) => byU["/read/" + id + "/"] || byU["/mantra/#" + id] || (id.startsWith("gita-") ? byU["/gita/" + id.slice(5) + "/"] : null);
       const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
-      savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
-      const ml = Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-      const me = $("[data-marklist]");
-      if (me) {
-        me.innerHTML = ml.map(([id, m]) => { const r = find(id); if (!r) return ""; const u = r.u.split("#")[0] + "#v" + (m.n + 1);
-          return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
-          || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
-      }
-      // private verse notes: {textId: {verseIndex: {t, x}}}; the section stays out of the page when there are none
-      const notesSec = $("[data-notes-sec]"), notesEl = $("[data-notelist]");
-      if (notesSec && notesEl) {
-        const rows = [];
-        for (const [tid, vs] of Object.entries(store.json("notes", {}))) for (const [n, note] of Object.entries(vs || {})) {
-          if (!note || !note.x) continue; const r = find(tid); if (!r) continue;
-          rows.push({ r, n: +n, note });
+      // drawn again when a sync brings in another device's items (the page may draw before the answer arrives)
+      const paint = () => {
+        savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
+        const ml = Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+        const me = $("[data-marklist]");
+        if (me) {
+          me.innerHTML = ml.map(([id, m]) => { const r = find(id); if (!r) return ""; const u = r.u.split("#")[0] + "#v" + (m.n + 1);
+            return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
+            || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
         }
-        rows.sort((a, b) => (b.note.t || 0) - (a.note.t || 0));
-        if (rows.length) {
-          notesSec.hidden = false;
-          notesEl.innerHTML = rows.map(({ r, n, note }) => {
-            const u = r.u.split("#")[0] + "#v" + (n + 1), first = (note.x.split("\n")[0] || "").trim();
-            return `<a class="result note-result" href="${u}"><span class="rk">${kindL(r.k)}</span><span class="note-body"><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="note-first">${esc(first.length > 90 ? first.slice(0, 89) + "…" : first)}</span></span><span class="rn">${Lh(`verse ${n + 1}`, `पद ${devNum(n + 1)}`)}</span></a>`;
-          }).join("");
+        // private verse notes: {textId: {verseIndex: {t, x}}}; the section stays out of the page when there are none
+        const notesSec = $("[data-notes-sec]"), notesEl = $("[data-notelist]");
+        if (notesSec && notesEl) {
+          const rows = [];
+          for (const [tid, vs] of Object.entries(store.json("notes", {}))) for (const [n, note] of Object.entries(vs || {})) {
+            if (!note || !note.x) continue; const r = find(tid); if (!r) continue;
+            rows.push({ r, n: +n, note });
+          }
+          rows.sort((a, b) => (b.note.t || 0) - (a.note.t || 0));
+          notesSec.hidden = !rows.length;
+          if (rows.length) {
+            notesEl.innerHTML = rows.map(({ r, n, note }) => {
+              const u = r.u.split("#")[0] + "#v" + (n + 1), first = (note.x.split("\n")[0] || "").trim();
+              return `<a class="result note-result" href="${u}"><span class="rk">${kindL(r.k)}</span><span class="note-body"><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="note-first">${esc(first.length > 90 ? first.slice(0, 89) + "…" : first)}</span></span><span class="rn">${Lh(`verse ${n + 1}`, `पद ${devNum(n + 1)}`)}</span></a>`;
+            }).join("");
+          }
         }
-      }
-      const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-      $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+        const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+        $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+      };
+      paint();
+      document.addEventListener("synced", paint);
       /* kept offline: the list the reader writes, with a remove button that drops the cache entry too */
       const offlineEl = $("[data-offlinelist]");
       if (offlineEl) {
         const paintOffline = () => {
           offlineEl.innerHTML = offlineList().map((x, i) => `<div class="keep-row"><a class="result" href="${esc(x.u)}"><span class="rk">${Lh("Offline", "ऑफ़लाइन")}</span><b>${Lh(esc(x.en), esc(x.hi))}</b></a><button type="button" class="btn ghost" data-odrop="${i}" aria-label="${T("Remove from offline", "ऑफ़लाइन से हटाएँ")}">${Lh("Remove", "हटाएँ")}</button></div>`).join("")
-            || `<p class="empty">${Lh("Nothing kept offline. In any text, press “Keep offline”.", "अभी कुछ ऑफ़लाइन नहीं रखा। किसी पाठ में “ऑफ़लाइन रखें” दबाएँ।")}</p>`;
+            || `<p class="empty">${store.json("daily", null) ? Lh("The daily set is saved on this device. A single text is added with “Keep offline”.", "रोज़ का संग्रह इस डिवाइस पर रखा है। कोई एक पाठ “ऑफ़लाइन रखें” से जोड़ें।") : Lh("Nothing kept offline. In any text, press “Keep offline”.", "अभी कुछ ऑफ़लाइन नहीं रखा। किसी पाठ में “ऑफ़लाइन रखें” दबाएँ।")}</p>`;
         };
         paintOffline();
         offlineEl.addEventListener("click", async (e) => {
@@ -1021,7 +1042,7 @@
   const acct = { user: store.json("acct", null), listeners: [] };
   function setUser(u) {
     acct.user = u || null;
-    if (u) store.put("acct", u); else { try { localStorage.removeItem("acct"); localStorage.removeItem("sync:at"); localStorage.removeItem("sync:dirty"); } catch (e) {} }
+    if (u) store.put("acct", u); else { try { localStorage.removeItem("acct"); localStorage.removeItem("sync:at"); localStorage.removeItem("sync:dirty"); localStorage.removeItem("sync:base"); } catch (e) {} }
     paintAcct(); acct.listeners.forEach((f) => f(acct.user));
   }
   function paintAcct() {
@@ -1036,12 +1057,14 @@
   paintAcct();
   $$("[data-menu-logout]").forEach((b) => b.addEventListener("click", async () => {
     try { await api("/api/logout", { method: "POST", body: {} }); } catch (e) { /* the cookie expires anyway */ }
-    setUser(null); toast(T("Signed out", "साइन आउट हुआ"));
+    setUser(null); store.put("kundlis", store.json("kundlis", []).filter((k) => !k.owner)); toast(T("Signed out", "साइन आउट हुआ"));   // as on /account/
   }));
   const syncData = () => Object.fromEntries(SYNC_KEYS.map((k) => [k, store.json(k, k === "favs" ? [] : {})]));
   function mergeState(a, b) {
     const out = { favs: [...new Set([...(a.favs || []), ...(b.favs || [])])], paath: { ...(b.paath || {}) }, goals: { ...(b.goals || {}), ...(a.goals || {}) }, japalog: { ...(b.japalog || {}) }, japacount: { ...(b.japacount || {}) }, bookmarks: { ...(b.bookmarks || {}) }, notes: {},
-      sadhana: window.Sadhana ? window.Sadhana.merge(a.sadhana, b.sadhana) : (a.sadhana || b.sadhana || {}), japadays: {} };
+      sadhana: window.Sadhana ? window.Sadhana.merge(a.sadhana, b.sadhana) : (a.sadhana || b.sadhana || {}), japadays: {}, family: {} };
+    // family dates: { id: item }, the newest change of each item wins (a removed item stays as { del: 1 })
+    for (const src of [b.family || {}, a.family || {}]) for (const [id, x] of Object.entries(src)) if (x && (!out.family[id] || (x.t || 0) >= (out.family[id].t || 0))) out.family[id] = x;
     // japadays: { date: { mantraId: count } }, merged per date per mantra by the larger count
     for (const src of [a.japadays || {}, b.japadays || {}]) for (const [d, ids] of Object.entries(src)) { out.japadays[d] = out.japadays[d] || {}; for (const [id, v] of Object.entries(ids || {})) out.japadays[d][id] = Math.max(+v || 0, out.japadays[d][id] || 0); }
     for (const [k, v] of Object.entries(a.bookmarks || {})) if (!out.bookmarks[k] || (v.t || 0) >= (out.bookmarks[k].t || 0)) out.bookmarks[k] = v;
@@ -1056,24 +1079,60 @@
     return out;
   }
   function writeState(d) { for (const k of SYNC_KEYS) if (d[k]) store.set(k, JSON.stringify(d[k])); }
-  let pushT;
-  async function push() {
-    if (!acct.user) return;
-    try { const r = await api("/api/state", { method: "PUT", body: { data: syncData() } }); store.set("sync:at", String(r.updated)); store.set("sync:dirty", "0"); }
-    catch (e) { if (e.status === 401) setUser(null); }
+  // Of what can be removed (saved items, bookmarks, notes), "sync:base" keeps the names as last synced, so merging with
+  // the account's copy does not bring back something removed on one of the devices.
+  const names = (d) => [...(d.favs || []).map((x) => "favs|" + x), ...Object.keys(d.bookmarks || {}).map((x) => "bookmarks|" + x),
+    ...Object.entries(d.notes || {}).flatMap(([t, vs]) => Object.keys(vs || {}).map((n) => "notes|" + t + "|" + n))];
+  function dropRemoved(m, local, server) {
+    const l = new Set(names(local)), r = new Set(names(server));
+    for (const name of store.json("sync:base", [])) {
+      if (l.has(name) && r.has(name)) continue;
+      const [key, x, n] = name.split("|");
+      if (key === "favs") m.favs = m.favs.filter((f) => f !== x);
+      else if (key === "bookmarks") delete m.bookmarks[x];
+      else if (m.notes[x]) delete m.notes[x][n];
+    }
+    return m;
   }
-  syncSoon = () => { if (!acct.user) return; store.set("sync:dirty", "1"); clearTimeout(pushT); pushT = setTimeout(push, 1500); };
-  async function pull(merge) {
-    if (!acct.user) return;
-    const r = await api("/api/state");
-    if (!r.data) return push();
-    if (merge || store.get("sync:dirty", "0") === "1") { writeState(mergeState(syncData(), r.data)); return push(); }
-    if (r.updated > +store.get("sync:at", "0")) { writeState(r.data); store.set("sync:at", String(r.updated)); }
+  // merging the niyam needs sadhana.js, which not every page carries (/account/, where sign-in happens, does not)
+  let sdP = null;
+  const needSadhana = () => window.Sadhana ? Promise.resolve() : (sdP = sdP || new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "/assets/sadhana.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || "");
+    s.onload = () => ok(); s.onerror = () => { sdP = null; s.remove(); fail(new Error("sadhana.js not loaded")); };
+    document.head.appendChild(s);
+  }));
+  let pushT, rev = 0, chain = Promise.resolve();
+  const inTurn = (f) => { const p = chain.then(f); chain = p.catch(() => {}); return p; };   // one sync at a time
+  const synced = (at, data) => { store.set("sync:at", String(at)); store.set("sync:base", JSON.stringify(names(data))); };
+  const repaint = () => document.dispatchEvent(new Event("synced"));
+  async function send() {
+    const sent = rev, data = syncData();
+    const r = await api("/api/state", { method: "PUT", body: { data, base: +store.get("sync:at", "0") } });   // 409 if the account has a newer copy
+    synced(r.updated, data);
+    if (sent === rev) store.set("sync:dirty", "0");
   }
+  // read the account's copy, then merge it with this browser's (first sign-in, or both changed), take it, or send ours
+  async function fetchCopy(first) {
+    const r = await api("/api/state"), at = +store.get("sync:at", "0"), dirty = store.get("sync:dirty", "0") === "1";
+    if (!r.data) return send();
+    if (!first && at && r.updated <= at) return dirty ? send() : undefined;
+    if (!first && at && !dirty) { writeState(r.data); synced(r.updated, r.data); return repaint(); }
+    await needSadhana();
+    const local = syncData();
+    writeState(dropRemoved(mergeState(local, r.data), local, r.data)); store.set("sync:at", String(r.updated)); repaint();
+    return send();
+  }
+  const push = () => inTurn(async () => {
+    if (!acct.user) return;
+    try { try { await send(); } catch (e) { if (e.status !== 409) throw e; await fetchCopy(false); } }
+    catch (e) { if (e.status === 401) setUser(null); }   // offline: "sync:dirty" stays set and it is sent later
+  });
+  syncSoon = () => { if (!acct.user) return; rev++; store.set("sync:dirty", "1"); clearTimeout(pushT); pushT = setTimeout(push, 1500); };
+  const pull = (first) => inTurn(() => (acct.user ? fetchCopy(first) : undefined));
   async function refreshAccount() {
     if (!acct.user) return;
-    const last = +store.get("acct:check", "0");
-    if (Date.now() - last < 120000) return;
+    if (store.get("sync:dirty", "0") !== "1" && Date.now() - +store.get("acct:check", "0") < 120000) return;   // unsent changes do not wait
     store.set("acct:check", String(Date.now()));
     try { const r = await api("/api/me"); if (!r.user) return setUser(null); setUser(r.user); await pull(false); } catch (e) { /* offline: keep the local state */ }
   }
@@ -1103,12 +1162,12 @@
     const lab = inp.closest("label"), labHi = lab && lab.querySelector(".l-hi");
     const box = document.createElement("span");
     box.className = "dt-f " + (isDate ? "dt-date" : "dt-time");
-    box.setAttribute("role", "group"); box.setAttribute("aria-label", labHi ? labHi.textContent.trim() : isDate ? "दिनांक" : "समय");
+    box.setAttribute("role", "group"); box.setAttribute("aria-label", labHi ? labHi.textContent.trim() : isDate ? "तारीख़" : "समय");
     box.innerHTML = isDate
       ? `<select data-dt-p="d" aria-label="दिन">${optList("दिन", 1, 31, devNum)}</select>`
         + `<select data-dt-p="m" aria-label="मास">${optList("मास", 1, 12, (m) => HI_MON[m - 1])}</select>`
         + `<input data-dt-p="y" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="वर्ष" aria-label="वर्ष">`
-      : `<select data-dt-p="h" aria-label="घंटा">${optList("घंटा", 0, 23, (h) => `${devNum(pad2(h))} (${dayPart(h)} ${devNum(h % 12 || 12)} बजे)`)}</select>`
+      : `<select data-dt-p="h" aria-label="घण्टा">${optList("घण्टा", 0, 23, (h) => `${devNum(pad2(h))} (${dayPart(h)} ${devNum(h % 12 || 12)} बजे)`)}</select>`
         + `<select data-dt-p="i" aria-label="मिनट">${optList("मिनट", 0, 59, (m) => devNum(pad2(m)))}</select>`
         + (withSec ? `<select data-dt-p="s" aria-label="सेकंड">${optList("सेकंड", 0, 59, (s) => devNum(pad2(s)))}</select>` : "");
     inp.after(box);
@@ -1164,14 +1223,24 @@
   /* ---------- dates: the calendar engine is loaded only where a page needs it ---------- */
   if ($("[data-panchang]")) {
     const v = ($("script[src*='/assets/app.js']").src.split("?")[1] || "");
-    // all four are requested at once; async = false keeps them running in this order
-    for (const f of ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-ui.js"]) {
-      const s = document.createElement("script"); s.src = f + "?" + v; s.async = false; document.head.appendChild(s);
-    }
+    // all are requested at once; async = false keeps them running in this order
+    const load = (list) => { for (const f of list) { const s = document.createElement("script"); s.src = f + "?" + v; s.async = false; document.head.appendChild(s); } };
+    window.loadPanchangEngine = () => load(["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-day.js", "/assets/panchang-ui.js"]);
+    // the home page for New Delhi (saved, or nothing saved in India) takes today's values precomputed with the build
+    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
+    const place = store.get("place", "");
+    // (saved family dates are worked out with the full engine, so then it is loaded as before)
+    if ($('[data-panchang="home"]') && !store.get("family", "") && (place === "delhi" || (!place && /^Asia\/(Kolkata|Calcutta)$/.test(tz)))) load(["/assets/delhi-days.js"]);
+    else window.loadPanchangEngine();
   }
 
+  /* ---------- family dates on Today (assets/family.js), only when the reader has saved some ---------- */
+  if (document.body.classList.contains("home") && store.get("family", "")) { const s = document.createElement("script"); s.src = "/assets/family.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || ""); document.head.appendChild(s); }
+
   /* ---------- an anchor into a closed <details> opens it ---------- */
-  const openHash = () => { const h = location.hash.slice(1); if (!h) return; const el = document.getElementById(h); if (el && el.tagName === "DETAILS" && !el.open) { el.open = true; el.scrollIntoView(); } };
+  // a link to a closed section, or to something inside one, opens it (an instant jump: a smooth scroll already on its way
+  // stops short when a second one is started)
+  const openHash = () => { const h = location.hash.slice(1); if (!h) return; const el = document.getElementById(h); if (!el) return; let shut = false; for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) if (!d.open) d.open = shut = true; if (shut) requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" })); };
   openHash(); addEventListener("hashchange", openHash);
 
   /* ---------- wide tables: let the keyboard scroll them ---------- */

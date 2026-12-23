@@ -1,0 +1,102 @@
+/* One look for the parts added to /panchang/, /kundli/, /muhurta/, the festival guides, life events and the practice box:
+   the same soft tiles, pill controls and finger-sized targets as the rest of the site, and the few motions that answer a
+   tap or happen once (DESIGN.md, Components and Motion). Linked after every other module sheet (build.mjs). Nothing here
+   sets the size of what is first seen on Today; that is in style.css. */
+
+@media screen {
+  /* ---------- tiles: no border, the soft layered shadow, the large radius ---------- */
+  .pc-bar, .pc-leaf, .pc-card, .mh-form, .mh-day, .mh-rules, .mh-empty, .kx-card, .kx-week, .kx-dates, .kx-nowbox, .kx-fold, .sd-w, .jv-dates, .ut-when, .yr-mine {
+    border: 0; border-radius: var(--r-lg); box-shadow: var(--tile-shadow); }
+  .pc-bar, .sd-w, .jv-dates, .kx-fold { background: var(--card); }
+  .kx-strip { border: 0; border-radius: var(--r-lg); }
+  .kx-fold > summary { border-radius: var(--r-lg); }
+  .kx-fold[open] > summary { border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .ut-when, .yr-mine { box-shadow: inset 0 4px 0 var(--god, var(--accent)), var(--tile-shadow); }
+  .pc-leaf-sun div { border: 0; background: var(--bg2); }
+  .jv-urgent a { border: 0; border-radius: var(--r-lg); padding-inline: var(--sp-5); box-shadow: inset 4px 0 0 var(--kumkum), var(--tile-shadow); }
+  .jv-urgent a:hover { color: var(--accent); }
+
+  /* ---------- muhurta rows: the time stays beside the name, the source wraps under the name ---------- */
+  .pc-mlist li { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(55%); }
+
+  /* ---------- long text folded away: panchang's glossary and method, the reasons under each muhurta day ---------- */
+  .pc-words, .pc-how-d { margin-top: var(--sp-5); }
+  .pc-how-d { scroll-margin-top: 72px; } /* on top of the page's own scroll padding: the heading above stays in view */
+  .pc-words > summary, .pc-how-d > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); min-height: 52px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--tile-shadow); font-weight: var(--fw-semi); list-style: none; cursor: pointer; }
+  .mh-why { margin-top: var(--sp-2); }
+  .mh-why > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-weight: var(--fw-semi); font-size: var(--fs-md); list-style: none; cursor: pointer; }
+  .mh-why .mh-reasons { margin-top: var(--sp-1); }
+  .pc-words > summary::-webkit-details-marker, .pc-how-d > summary::-webkit-details-marker, .mh-why > summary::-webkit-details-marker { display: none; }
+  .pc-words > summary::after, .pc-how-d > summary::after, .mh-why > summary::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .pc-words[open] > summary::after, .pc-how-d[open] > summary::after, .mh-why[open] > summary::after { transform: rotate(225deg); }
+  .pc-words .pc-gloss { margin: var(--sp-3) var(--sp-4) 0; }
+
+  /* ---------- the day's niyam complete: a small lamp beside the line that says so ---------- */
+  .sd-done { display: flex; align-items: center; gap: var(--sp-2); }
+  .sd-lamp { flex: none; line-height: 0; }
+  .sd-lamp .diya { width: 38px; height: auto; }
+}
+
+/* ---------- room kept on /sadhana/ for what the script fills in, so the page does not jump ---------- */
+@media screen and (scripting: enabled) {
+  .sd-date:empty { min-height: 1.6em; }
+  [data-sd-vrat]:empty { min-height: 8rem; }
+  [data-sd-today]:empty { min-height: 6rem; }
+}
+@media screen and (scripting: enabled) and (max-width: 560px) {
+  [data-sd-vrat]:empty { min-height: 12.5rem; }
+  [data-sd-today]:empty { min-height: 7.5rem; }
+}
+
+/* ---------- touch: links that stand on their own get a finger-sized box ---------- */
+@media screen and (pointer: coarse) {
+  .ut-toc a, .sd-jump a, .sec-links a, .kb-all, .rhythm b a, .pn-more-link a, .pc-foot a { display: inline-flex; align-items: center; min-height: 40px; }
+  .ut-toc, .sd-jump { row-gap: 0; padding-block: var(--sp-1); }
+  .pill { min-height: 40px; justify-content: center; }
+  .pills.static .pill { min-height: 36px; align-items: center; }
+  .sd-kinds label { min-height: 40px; }
+  .r-about { padding-block: 0; }
+  .r-about > summary { padding-block: 9px; }
+  .r-about[open] > summary { margin-bottom: 0; }
+  .r-fix > summary { padding-block: 9px; }
+}
+
+/* ---------- phones ---------- */
+@media screen and (max-width: 560px) {
+  :root { --sec-gap: 40px; }
+  .leaf-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+  .leaf-more > a, .leaf-more > noscript { grid-column: 1 / -1; }
+  .leaf-more > .btn { min-height: 44px; padding-inline: var(--sp-2); font-size: var(--fs-sm); text-align: center; }
+  .sh-row .btn { min-height: 44px; padding-inline: var(--sp-3); font-size: var(--fs-sm); }
+  /* panchang controls: Print sits beside Day and Month instead of taking a row of its own */
+  .pc-bar { position: relative; }
+  .pc-bar .pc-printbtn { position: absolute; top: var(--sp-3); right: var(--sp-3); }
+  .ut-actions > *, .khead .kactions > * { flex: 1 1 calc(50% - var(--sp-2)); justify-content: center; text-align: center; }
+  .ut-actions > .primary, .ut-actions > [data-mala-open] { flex-basis: 100%; }
+  /* Today lists five dates on a phone; "All vrats" and "All festivals" above it have the rest */
+  .coming-list[data-coming] > li:nth-child(n+6) { display: none; }
+}
+
+/* ---------- motion: each one answers a tap or happens once, moves no layout, and is off with reduced motion ---------- */
+@property --ui-turn { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* a closed section fades in as it opens (where ::details-content is known; elsewhere it opens at once) */
+  details::details-content { opacity: 0; transition: opacity .25s ease-out, content-visibility .25s allow-discrete; }
+  details[open]::details-content { opacity: 1; }
+  /* kundli: the tab asked for fades in */
+  .kx-panel:not([hidden]) { animation: ui-in .22s ease-out; }
+  /* Today, once per visit: the "now" ring travels along the day line to the present time */
+  .dayline.dl-draw .dl-now { animation: dl-to-now 1.2s cubic-bezier(.35, .6, .2, 1); }
+  /* japa: a completed mala draws one gold line round the ring, from the thumb point */
+  .ml-stage.ml-done .ml-tap::before, .ml-stage.ml-tdone .ml-tap::before { content: ""; position: absolute; inset: 2px; border-radius: var(--r-full); pointer-events: none;
+    background: conic-gradient(from 180deg, var(--gold) var(--ui-turn, 360deg), transparent 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: ml-round 1.6s ease-in-out forwards; }
+  /* the lamp is lit once, at the tick that completes the day */
+  .sd-lamp.is-new .diya-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: ui-light .9s ease-out; }
+  .sd-lamp.is-new .diya-aura { animation: ui-in 1.2s ease-out; }
+}
+@keyframes ui-in { from { opacity: 0; } }
+@keyframes dl-to-now { from { left: 0; } }
+@keyframes ml-round { 0% { --ui-turn: 0deg; opacity: 1; } 70% { --ui-turn: 360deg; opacity: 1; } 100% { --ui-turn: 360deg; opacity: 0; } }
+@keyframes ui-light { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.14); } 100% { opacity: 1; transform: none; } }

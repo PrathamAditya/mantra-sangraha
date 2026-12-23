@@ -48,6 +48,22 @@ async function record(req, env, url) {
   ]);
 }
 
+// A link the browser fetched ahead of time (speculation rules) is opened without a second request, and the fetch ahead is
+// not counted above. assets/pwa.js reports such an opening here with the page's path, the same thing the server would have seen.
+async function hit(req, env, ctx, url) {
+  const ua = req.headers.get("user-agent") || "";
+  if (req.method !== "POST") return new Response("Not found", { status: 404 });
+  const same = req.headers.get("sec-fetch-site") === "same-origin" || req.headers.get("origin") === url.origin;
+  if (!same) return new Response(null, { status: 403 });
+  const path = +(req.headers.get("content-length") || 0) <= 300 ? (await req.text()).slice(0, 200) : "";
+  if (ua && !BOT.test(ua) && /^\/(?![\/\\])[^\s?#\\]*\/$/.test(path)) {
+    // only a page the site really has, so the list of top pages cannot be filled with made-up addresses
+    const page = new URL(path, url.origin);
+    ctx.waitUntil(env.ASSETS.fetch(new Request(page, { method: "HEAD" })).then((a) => a.status === 200 && record(req, env, page)).catch((e) => console.error("count failed", e)));
+  }
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+}
+
 function safeEqual(a, b) {
   if (!a || !b || a.length !== b.length) return false;
   let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
@@ -127,13 +143,16 @@ async function audio(req, env) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.pathname === "/api/hit") return hit(req, env, ctx, url);
     if (url.pathname.startsWith("/api/push/")) return pushApi(req, env, ctx, url);
     if (url.pathname.startsWith("/api/")) return api(req, env, ctx, url);
     if (url.pathname.startsWith("/cal/") && url.pathname.endsWith(".ics")) return cal(req, env, ctx, url);
     if (url.pathname === "/stats" || url.pathname === "/stats/" || url.pathname === "/stats.json") return stats(env, url);
     if (url.pathname.startsWith("/audio/")) return audio(req, env);
     const res = await env.ASSETS.fetch(req);
-    if (req.method === "GET" && res.status === 200 && (res.headers.get("content-type") || "").includes("text/html") && shouldCount(req))
+    // a repeat view is answered "304 Not Modified" when the browser already holds the page: it is a view all the same
+    const isPage = (res.headers.get("content-type") || "").includes("text/html") || (res.status === 304 && url.pathname.endsWith("/"));
+    if (req.method === "GET" && (res.status === 200 || res.status === 304) && isPage && shouldCount(req))
       ctx.waitUntil(record(req, env, url).catch((e) => console.error("count failed", e)));
     return res;
   },

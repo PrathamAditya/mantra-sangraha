@@ -2,7 +2,7 @@
 // At build time this module also writes:
 //   public/cal/data/<city>.json + names.json  every city's events, compact; worker/ics.js turns them into calendar files
 //   public/assets/reminders-names.js          festival names for the browser (window.RM_FEST, from src/library.js)
-//   public/manifest*.webmanifest, icons/      the web app manifest (iPhone push works only from the Home Screen)
+//   public/icons/                             the app icons (the manifests are written by pages/zz-app.mjs)
 // The Worker runs no astronomy: it formats calendars from that data, and each browser works out its own notifications.
 import vm from "node:vm";
 import crypto from "node:crypto";
@@ -62,7 +62,7 @@ export default function (H) {
         };
         const ev = list.map((e) => {
           const day = Date.UTC(e.y, e.m - 1, e.d);
-          const lm = (ms) => { const l = P.local(pl, ms); return (Date.UTC(l.y, l.m - 1, l.d) - day) / 60000 + l.h * 60 + l.mi; };   // minutes after the date's midnight
+          const lm = (ms) => { const l = P.local(pl, Math.round(ms / 60000) * 60000); return (Date.UTC(l.y, l.m - 1, l.d) - day) / 60000 + l.h * 60 + l.mi; };   // minutes after the date's midnight
           const g = RC.ORDER.indexOf(e.group), own = e.group === "festivals" ? null : RC.GROUPS[e.group].id || "sankranti";
           const n = e.tithi || 0, fr = P.FEST[e.id];
           const a = [(day - base) / DAY, g + 10 * zoneOf(e.start || e.ms || day + 12 * 36e5), nameOf(e.en, e.hi), e.id === own ? -1 : idOf(e.id), n,
@@ -89,21 +89,14 @@ export default function (H) {
     console.log(`reminders: calendar data ${cached ? "from .cache" : "worked out"} for ${Object.keys(PLACES).length} cities: ${n} files, ${(bytes / 1024).toFixed(0)} KB, ${((performance.now() - t0) / 1000).toFixed(1)} s`);
   }
 
-  /* ---------- manifest and icons ---------- */
+  /* ---------- icons ---------- */
   const icons = path.join(ROOT, "assets", "icons");
   if (fs.existsSync(icons)) {
     fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
     for (const f of fs.readdirSync(icons).filter((f) => f.endsWith(".png"))) fs.copyFileSync(path.join(icons, f), path.join(OUT, "icons", f));
     fs.copyFileSync(path.join(icons, "apple-touch-icon.png"), path.join(OUT, "apple-touch-icon.png"));   // iPhone asks for it at the root
   }
-  const manifest = (lang, name, short, description) => JSON.stringify({
-    id: "/", name, short_name: short, description, lang, dir: "ltr", start_url: "/", scope: "/", display: "standalone",
-    background_color: "#fbf4e7", theme_color: "#c2410c",
-    icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }]
-  }, null, 1);
-  fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), manifest("en", "Mantra Sangraha", "Mantra Sangraha", "Hindu prayers, the Gita, vrat and festival dates, in English and Hindi. No ads."));
-  fs.writeFileSync(path.join(OUT, "manifest-hi.webmanifest"), manifest("hi", "मन्त्र संग्रह", "मन्त्र संग्रह", "हिन्दू प्रार्थनाएँ, गीता, व्रत और पर्व की तिथियाँ, हिन्दी और अंग्रेज़ी में। कोई विज्ञापन नहीं।"));
+  // the manifests themselves are written by pages/zz-app.mjs
 
   /* ---------- the page ---------- */
   const opt = (v, en, hi, sel) => `<option value="${esc(v)}" data-en="${esc(en)}" data-hi="${esc(hi)}"${sel ? " selected" : ""}>${esc(en)}</option>`;

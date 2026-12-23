@@ -76,7 +76,7 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
     src/vrat.js tirtha.js manas.js stotra-more.js   new content (VRATS, TIRTHAS/TIRTHA_SETS, Sundarkand, seven stotras)
 
 ## Build, preview, deploy
-    node build.mjs                      # writes public/ (344 pages). Re-run after any change to src/ or assets/
+    node build.mjs                      # writes public/ (966 pages on 23 Dec 2026). Re-run after any change to src/ or assets/
     wrangler dev --local --port 8799 --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y
     wrangler deploy                     # from this folder; deploys Worker + public/
 Run wrangler with `npx wrangler` from this folder (the old copy under ~/Downloads/amoebax-outreach moved to the HDD archive
@@ -89,6 +89,8 @@ Gotchas:
 - Every top-level assets/*.js is copied automatically; other new folders under assets/ (besides fonts/, vendor/, gods/) must be added near the end of build.mjs.
 
 ## How changes are checked
+**Read TEST_LOG.md before running any check** (owner, 23 Dec 2026): do not re-run a test whose files have not changed
+(`sh tools/check/state.sh <files>` gives the fingerprint), and append every new test you run.
 No test suite in the repo. Changes are verified with headless Chrome (playwright-core) scripts that load every page at
 1280px and 360–390px, in English and Hindi, light and dark, and assert: HTTP 200, no JS errors, no horizontal scroll;
 then screenshots are reviewed by eye. The scripts now live in `tools/check/` (`page-check.mjs`, `axe-check.mjs`,
@@ -165,7 +167,7 @@ Secrets on Cloudflare: STATS_KEY, SALT. D1 database: mantra-sangraha-stats.
   Lakshmi, Shani and Ram chalisa and Bajrang Baan are not included yet (no reliable source checked).
 - YouTube picks were reviewed by hand; automatic search results were often the wrong text. Always review new picks.
 - All texts would benefit from proof-reading by someone knowledgeable.
-- Possible next steps the owner has heard about: BPHS house-lord readings beyond the Lagna lord, more chalisas with sources.
+- Possible next steps the owner has heard about: more chalisas with sources. (BPHS 24 house-lord readings were added 23 Dec.)
 
 ## Added 2 Dec 2026 (second round)
 - Hindi digits: `L()` in build.mjs and `Lh()` in app.js turn digits in the Hindi half into Devanagari (not digits stuck to Latin letters, so VSOP87 stays). List numbers use `Lp(n)`: `1` in English, `(१)` in Hindi.
@@ -308,3 +310,33 @@ Built by eight parallel agents on branches rd/<name>, merged into `redesign`. Th
 - /learn/ shows IAST under each letter, so ṅ ñ ṇ n and ś ṣ s are told apart.
 - Five more research agents reported (real questions people ask, life events, daily panchang tools, learning to recite, a content
   and linking audit): roadmap.md, "Research round 2, 22 Dec 2026".
+
+## 23 Dec 2026 round (owner: UI, research, design, text, animations, features, a more useful kundli, daily and occasion use,
+## an app-like experience, and a log of every test)
+Deployed 23 Dec 2026 (version 5deb9f9f; rollback fb6b1325). Deploy only when the owner says so. Test history:
+TEST_LOG.md (read it before running anything).
+- /kundli/: four tabs (Overview, Today, Dasha, Full chart). Areas of life from BPHS 24, all 144 house-lord verses
+  (assets/kundli-life.js). Today for a kundli: chandra bala, tara, chandrashtama, dasha change dates, unknown birth time,
+  calendar file (assets/kundli-today.js, kundli-day.js; Muhurta Chintamani ch. 4). The engine (assets/kundli.js) is unchanged.
+- Day tools on /panchang/ and Today: choghadiya, hora, Bhadra, Panchak, Varjyam, day yogas, eclipse and sutak
+  (assets/panchang-day.js, panchang-tools.js). Home for New Delhi is precomputed (pages/delhi-days.mjs, assets/delhi-days.js).
+- Occasions: more muhurta activities (assets/muhurta-more.js), family dates (/jeevan/dates/, assets/family.js), life events
+  (/jeevan/, pages/jeevan.mjs), sankalp (/sankalp/), festival puja guides (src/festivals-puja.js) and year pages
+  (/festivals/<id>/<year>/, pages/yearly.mjs, currently 2027 only).
+- Reader: position, resume, text size, recitation marks (assets/reader.js, recite.js). Mantra pages (/mantra/<id>/).
+- Sharing: image and link (assets/share.js); share cards: node build.mjs && node tools/share/cards.mjs && node build.mjs.
+- App: manifests, /app/, /offline/ (pages/zz-app.mjs, assets/pwa.js). Install screenshots: tools/app/shots.cjs.
+- Account sync is a three-way merge ("sync:base", "sync:at"); the API answers 409 to a stale save.
+- Text fix on the live site's list: 28 verses of the Hindi Gita (src/gita-hi.js) held the next verse's Sanskrit, speaker
+  lines or page numbers; fixed, and tools/extract_tilak_hindi.py corrected. 2.13 was corrected from the Sanskrit, not
+  checked against the 1917 print. No verse-by-verse meaning check of the Hindi Gita has ever been done.
+- Glossary for new Hindi copy: डिवाइस, तारीख़ (तिथि only for lunar), घण्टा, शहर, छापें, भेजें, मेनू, निरयण, लाहिड़ी.
+Open, for the owner:
+- Sankalp case endings and feminine form need a priest or Sanskritist; its samvatsara follows the southern cycle.
+- Mundan is in the muhurta finder although "no haircut days" was decided: keep or remove.
+- ब्रह्म or ब्राह्म मुहूर्त (the verse says ब्राह्म); the Shani stotra Hindi in src/vrat.js reads as untranslated.
+- After sign-out, synced data stays on the device and merges into the next account that signs in (shared phones).
+- Muhurta finder: MC 1.36 rules out whole days (tithis 6 and 12 never pass for upanayana or vidyarambha).
+- Computed festival dates differ from the printed rule in some years after 2029 (Govardhan, Guru Purnima, Bhai Dooj).
+- Not done: a menstruation page, Bajrang Baan, parayan plans (no citable split), eclipse rule about stored water.
+- Not tested: real phones, Safari or iOS, push delivery, calendar import into a real calendar app.

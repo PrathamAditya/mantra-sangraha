@@ -167,7 +167,7 @@
   // "add to my practice" buttons ([data-sadhana-add]) are labelled by assets/sadhana.js when it is on the page; CSS hides them while empty
   $$("[data-vr-print]").forEach((b) => b.addEventListener("click", () => G.print()));
 
-  if (!P || !A || !P.months) { $$("[data-vr-dates]").forEach((el) => { el.innerHTML = `<p class="small muted">${Lh("The calendar could not be loaded.", "पंचांग लोड नहीं हो सका।")}</p>`; }); return; }
+  if (!P || !A || !P.months) { $$("[data-vr-dates]").forEach((el) => { el.innerHTML = `<p class="small muted">${Lh("The panchang could not be loaded. Please reload the page.", "पंचांग लोड नहीं हो सका। पृष्ठ फिर से लोड करें।")}</p>`; }); return; }
   const C = makeCalc(P, A);
 
   /* ---- the place (same key and defaults as the festivals page) ---- */

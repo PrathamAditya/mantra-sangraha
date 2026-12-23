@@ -51,19 +51,19 @@ window.KTEXT = {
     ["Gains wealth, learned and happy, good-natured, religious and honoured; may marry more than once.", "धन-लाभ, विद्वान और सुखी, सुशील, धार्मिक और सम्मानित; एक से अधिक विवाह सम्भव।", "24.2"],
     ["Courage like a lion's, every kind of wealth, honoured, intelligent and happy; may marry twice.", "सिंह के समान पराक्रम, हर प्रकार का धन, सम्मानित, बुद्धिमान और सुखी; दो विवाह सम्भव।", "24.3"],
     ["Happiness from father and mother, many brothers, affectionate, virtuous and good-looking.", "माता-पिता से सुख, अनेक भाई, प्रेमपूर्ण स्वभाव, गुणवान और रूपवान।", "24.4"],
-    ["Moderate happiness from children, with possible trouble concerning the first child; honoured, quick to anger and favoured by those in power.", "सन्तान से मध्यम सुख, पहली सन्तान को लेकर कष्ट सम्भव; सम्मानित, क्रोधी और राजकृपा प्राप्त।", "24.5"],
-    ["When joined by malefics and not aspected by benefics: little physical comfort and trouble from enemies.", "यदि पापग्रहों के साथ हो और शुभ ग्रहों की दृष्टि न हो: शारीरिक सुख में कमी और शत्रुओं से कष्ट।", "24.6"],
-    ["If the lagna lord is a malefic, the spouse's health is a worry. If a benefic, the person may wander, know poverty, turn away from worldly life, or rise to high rank.", "लग्नेश पापग्रह हो तो जीवनसाथी के स्वास्थ्य की चिन्ता। शुभग्रह हो तो भ्रमण, निर्धनता, वैराग्य या ऊँचा पद सम्भव।", "24.7"],
-    ["Accomplished in learning, but prone to illness, strong anger, gambling and dishonesty.", "विद्या में निपुण, पर रोग, तीव्र क्रोध, जुआ और बेईमानी की प्रवृत्ति।", "24.8"],
+    ["Moderate happiness from children; honoured, quick to anger and favoured by those in power.", "सन्तान से मध्यम सुख; सम्मानित, क्रोधी और राजकृपा प्राप्त।", "24.5"],
+    ["When joined by malefics and not aspected by benefics: no physical comfort, and trouble from enemies.", "यदि पापग्रहों के साथ हो और शुभ ग्रहों की दृष्टि न हो: शारीरिक सुख नहीं और शत्रुओं से कष्ट।", "24.6"],
+    ["If the lagna lord is a benefic, the person may wander, know poverty, turn away from worldly life, or rise to high rank. For a malefic the verse speaks only of another person, and that line is left out.", "लग्नेश शुभग्रह हो तो भ्रमण, निर्धनता, वैराग्य या ऊँचा पद सम्भव। पापग्रह के लिए श्लोक केवल दूसरे व्यक्ति की बात करता है, वह पंक्ति छोड़ दी गई है।", "24.7"],
+    ["Accomplished in learning, but prone to illness, theft, strong anger and gambling, and drawn to other people's partners.", "विद्या में निपुण, पर रोग, चोरी, तीव्र क्रोध, जुए और पराए जीवनसाथी की ओर झुकाव।", "24.8"],
     ["Fortunate and well liked, devoted to Vishnu, skilful and eloquent, blessed with spouse, children and wealth.", "भाग्यवान और लोकप्रिय, विष्णुभक्त, कुशल और वाक्पटु, जीवनसाथी, सन्तान और धन से युक्त।", "24.9"],
     ["Happiness from the father, honoured by those in power, well known, and earns wealth by their own effort.", "पिता से सुख, सत्ता से सम्मान, प्रसिद्ध, और अपने परिश्रम से धन अर्जित करनेवाले।", "24.10"],
     ["Always gaining, good-natured and known for good qualities; may marry more than once.", "सदा लाभ, सुशील और अपने गुणों के लिए प्रसिद्ध; एक से अधिक विवाह सम्भव।", "24.11"],
-    ["Without a benefic aspect or conjunction: little physical comfort, wasteful spending and great anger.", "शुभ ग्रह की दृष्टि या युति न हो तो: शारीरिक सुख में कमी, व्यर्थ व्यय और अधिक क्रोध।", "24.12"]
+    ["Without a benefic aspect or conjunction: no physical comfort, wasteful spending and great anger.", "शुभ ग्रह की दृष्टि या युति न हो तो: शारीरिक सुख नहीं, व्यर्थ व्यय और अधिक क्रोध।", "24.12"]
   ],
   // what each house stands for (BPHS ch. 11)
   house: [
-    ["the self and body", "स्वयं और शरीर"], ["wealth, family and speech", "धन, कुटुम्ब और वाणी"], ["courage and siblings", "पराक्रम और भाई-बहन"], ["home, mother and comforts", "घर, माता और सुख"],
-    ["children and intellect", "सन्तान और बुद्धि"], ["illness, debts and rivals", "रोग, ऋण और शत्रु"], ["marriage and partnership", "विवाह और साझेदारी"], ["longevity", "आयु"],
-    ["fortune, dharma and father", "भाग्य, धर्म और पिता"], ["work and standing", "कर्म और प्रतिष्ठा"], ["gains", "लाभ"], ["expenses and loss", "व्यय और हानि"]
+    ["the self and body", "स्वयं और शरीर"], ["wealth and family", "धन और कुटुम्ब"], ["courage and siblings", "पराक्रम और भाई-बहन"], ["home, mother and comforts", "घर, माता और सुख"],
+    ["children and intellect", "सन्तान और बुद्धि"], ["rivals and wounds", "शत्रु और घाव"], ["marriage and trade", "विवाह और व्यापार"], ["longevity", "आयु"],
+    ["fortune, dharma and pilgrimage", "भाग्य, धर्म और तीर्थ"], ["work and honour", "कर्म और मान"], ["gains", "लाभ"], ["expenses and loss", "व्यय और हानि"]
   ]
 };

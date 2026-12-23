@@ -28,9 +28,93 @@
   });
   $$("[data-ut-clear]").forEach((b) => b.addEventListener("click", () => { const o = ticks(); delete o[DATA.id]; store.put(LKEY, o); $$("[data-ut-item]").forEach((cb) => { cb.checked = false; }); }));
 
+  /* ---------- the samagri as a list to copy or send; what is ticked is left out ---------- */
+  const isHi = () => document.documentElement.getAttribute("data-lang") === "hi";
+  const textOf = (el) => { const x = el && (el.querySelector(isHi() ? ".l-hi" : ".l-en") || el); return x ? x.textContent.replace(/\s+/g, " ").trim() : ""; };
+  function listText() {
+    const items = $$("[data-ut-item]"), left = items.filter((cb) => !cb.checked), some = left.length > 0 && left.length < items.length;
+    const head = some ? (isHi() ? "अभी लाना है" : "Still to get") : (isHi() ? "पूजा सामग्री" : "What you need");
+    return `${textOf($(".page-head h1"))}\n${head}:\n${(some ? left : items).map((cb) => "- " + textOf(cb.parentNode.querySelector("span"))).join("\n")}`;
+  }
+  const pageUrl = () => { const c = $('link[rel="canonical"]'); return c ? c.href : G.location.href; };
+  const copyList = async () => { if (await MS.copyText(`${listText()}\n${pageUrl()}`)) MS.toast(Lh("List copied", "सूची कॉपी हुई")); };
+  $$("[data-ut-copy]").forEach((b) => b.addEventListener("click", copyList));
+  $$("[data-ut-share]").forEach((b) => b.addEventListener("click", () => (G.navigator.share ? MS.share(textOf($(".page-head h1")), listText(), pageUrl()) : copyList())));
+
+  /* ---------- the puja one step at a time: full screen, large text, the screen kept awake (styles: dialog.paath + .ut-do) ---------- */
+  function doPuja() {
+    const steps = $$(".ut-steps > li");
+    if (!steps.length) return;
+    const n = steps.length, SKEY = "utsavStep:" + DATA.id;
+    let i = 0, scale = Math.min(1.6, Math.max(0.85, +store.get("utsavScale", "1") || 1)), lock = null, closed = false;
+    try { i = Math.max(0, Math.min(n - 1, +G.sessionStorage.getItem(SKEY) || 0)); } catch (e) { /* ignore */ }
+    const dlg = document.createElement("dialog"); dlg.className = "paath ut-do";
+    dlg.setAttribute("aria-label", isHi() ? "पूजा, एक-एक चरण" : "The puja, one step at a time");
+    dlg.innerHTML = `<div class="pm"><div class="pm-bar" aria-hidden="true"><i></i></div>
+      <div class="pm-top"><span class="pm-title">${Lh(esc(DATA.t.en), esc(DATA.t.hi))}</span><span><button type="button" class="tbtn" data-ut-size="-1" aria-label="${isHi() ? "छोटे अक्षर" : "Smaller text"}">${Lh("A−", "अ−")}</button><button type="button" class="tbtn" data-ut-size="1" aria-label="${isHi() ? "बड़े अक्षर" : "Larger text"}">${Lh("A+", "अ+")}</button><button type="button" class="x" data-ut-close aria-label="${isHi() ? "बन्द करें" : "Close"}">×</button></span></div>
+      <div class="pm-stage" tabindex="-1"></div>
+      <div class="pm-foot"><button type="button" class="btn" data-ut-prev>${Lh("Back", "पीछे")}</button><span class="pm-n" aria-live="polite"></span><button type="button" class="btn primary" data-ut-next>${Lh("Next", "आगे")}</button></div></div>`;
+    document.body.appendChild(dlg);
+    const stage = $(".pm-stage", dlg);
+    const show = () => {
+      $(".pm-bar i", dlg).style.width = (i >= n ? 100 : ((i + 1) / n) * 100) + "%";
+      $("[data-ut-prev]", dlg).disabled = i === 0;
+      $("[data-ut-next]", dlg).hidden = i >= n;
+      if (i >= n) {
+        const recite = $("#recite .pills");
+        stage.innerHTML = `<div class="ut-slide ut-end"><h2>${Lh("The steps are complete", "विधि पूरी हुई")}</h2>${recite ? `<p>${Lh("To recite", "पढ़ने के लिए")}</p><div class="pills">${recite.innerHTML}</div>` : ""}<p><button type="button" class="btn" data-ut-close>${Lh("Close", "बन्द करें")}</button></p></div>`;
+        $(".pm-n", dlg).innerHTML = "";
+      } else {
+        const body = steps[i].querySelector(":scope > div").cloneNode(true);
+        // the words are open here; their link would leave the puja, so it is kept only where the words are not on this page
+        body.querySelectorAll("details.ut-words").forEach((d) => { d.open = true; if (d.nextElementSibling && d.nextElementSibling.matches("a.linkbtn")) d.nextElementSibling.remove(); });
+        body.querySelectorAll("a.linkbtn").forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+        stage.innerHTML = `<div class="ut-slide">${body.innerHTML}</div>`;
+        $(".pm-n", dlg).innerHTML = Lh(`Step ${i + 1} of ${n}`, `चरण ${N(i + 1)} / ${N(n)}`);
+      }
+      stage.scrollTop = 0;
+      try { G.sessionStorage.setItem(SKEY, String(i >= n ? 0 : i)); } catch (e) { /* ignore */ }
+    };
+    const go = (d) => { const j = Math.max(0, Math.min(n, i + d)); if (j !== i) { i = j; show(); stage.focus({ preventScroll: true }); } };
+    const size = () => dlg.style.setProperty("--ut-scale", scale);
+    const wake = async () => {
+      try {
+        if (!("wakeLock" in G.navigator) || lock || closed || document.visibilityState !== "visible") return;
+        const l = await G.navigator.wakeLock.request("screen");
+        if (closed) { l.release().catch(() => {}); return; }
+        lock = l; l.addEventListener("release", () => { lock = null; });
+      } catch (e) { /* the phone may refuse, e.g. on low battery */ }
+    };
+    dlg.addEventListener("click", (e) => {
+      if (e.target.closest("[data-ut-close]")) return dlg.close();
+      if (e.target.closest("[data-ut-prev]")) return go(-1);
+      if (e.target.closest("[data-ut-next]")) return go(1);
+      const z = e.target.closest("[data-ut-size]");
+      if (z) { scale = Math.min(1.6, Math.max(0.85, Math.round((scale + 0.15 * +z.dataset.utSize) * 100) / 100)); store.set("utsavScale", String(scale)); size(); }
+    });
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    let tx = null, ty = 0;
+    stage.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) go(dx < 0 ? 1 : -1);
+    });
+    document.addEventListener("visibilitychange", wake);
+    dlg.addEventListener("close", () => {
+      closed = true; document.removeEventListener("visibilitychange", wake);
+      if (lock) lock.release().catch(() => {});
+      dlg.remove(); document.body.classList.remove("menu-open");
+    });
+    size(); dlg.showModal(); document.body.classList.add("menu-open"); show(); stage.focus({ preventScroll: true }); wake();
+  }
+  $$("[data-ut-do]").forEach((b) => b.addEventListener("click", doPuja));
+
   const box = $("[data-ut-when]");
   if (!box) return;
-  if (!P || typeof P.events !== "function" || typeof P.day !== "function") { box.innerHTML = `<p class="small muted">${Lh("The calendar could not be loaded.", "पंचांग लोड नहीं हो सका।")}</p>`; return; }
+  if (!P || typeof P.events !== "function" || typeof P.day !== "function") { box.innerHTML = `<p class="small muted">${Lh("The panchang could not be loaded. Please reload the page.", "पंचांग लोड नहीं हो सका। पृष्ठ फिर से लोड करें।")}</p>`; return; }
 
   /* ---------- the place: the one every page uses (Panchang.savedPlace), changeable here ---------- */
   const ZONE = { "Asia/Calcutta": "delhi", "Asia/Kolkata": "delhi", "Europe/London": "london", "America/New_York": "newyork", "America/Toronto": "toronto", "Asia/Dubai": "dubai", "Asia/Singapore": "singapore", "Australia/Sydney": "sydney" };
@@ -146,6 +230,7 @@
         row(Lh("Lakshmi puja: pradosh while Amavasya holds", "लक्ष्मी पूजन: प्रदोष, जब तक अमावस्या रहे"), main ? rangeL(main, o) : none("Amavasya does not reach pradosh at this place; see the rule below.", "इस स्थान पर प्रदोष में अमावस्या नहीं है; नीचे का नियम देखें।"), "ut-main"),
         d && d.muhurta.nishita ? row(Lh("Nishita (the middle of the night)", "निशीथ (मध्यरात्रि)"), rangeL(d.muhurta.nishita, o) + (holdsAt(am, d.muhurta.nishita[0]) ? "" : ` <small>${Lh("(Amavasya has ended)", "(अमावस्या समाप्त)")}</small>`)) : ""
       ];
+      if (G.UTSAV_CAPTURE) return dl(rows);   // the year pages take the main rows only; the lists below cost many more days
       const five = [];
       const add = (id, label, f) => { const x = firstOf([id], shift(o, id === "govardhan" || id === "bhai-dooj" ? 0 : -4), 8); five.push(row(label, x ? `${dateL(x)}${f ? " · " + f(x) : ""}` : none("date coming soon", "तिथि शीघ्र"))); };
       add("dhanteras", Lh("Dhanteras: lamp for Yama at nightfall", "धनतेरस: सन्ध्या को यम-दीप"), (x) => { const p = dayOf(x); return p && p.muhurta.pradosh ? rangeL(p.muhurta.pradosh, x) : ""; });
@@ -164,6 +249,7 @@
         row(Lh("Sthapana and puja: madhyahna while Chaturthi holds", "स्थापना और पूजा: मध्याह्न, जब तक चतुर्थी रहे"), main ? rangeL(main, o) : mid ? rangeL(mid, o) + ` <small>${Lh("(Chaturthi does not cover all of it)", "(चतुर्थी पूरे समय नहीं)")}</small>` : "", "ut-main"),
         d && d.moonrise && d.moonset ? row(Lh("The Moon is up (do not look at it)", "चन्द्रमा आकाश में (दर्शन न करें)"), `${Lh("rises ", "उदय ")}${atL(d.moonrise, o)}, ${Lh("sets ", "अस्त ")}${atL(d.moonset, o)}`) : ""
       ];
+      if (G.UTSAV_CAPTURE) return dl(rows);
       const v = firstOf(["anant-chaturdashi"], o, 15);
       const vis = [1, 2, 4, 6].map((k) => row(Lh(["", "On the next day (one and a half days)", "Third day", "", "Fifth day", "", "Seventh day"][k], ["", "अगले दिन (डेढ़ दिन)", "तीसरा दिन", "", "पाँचवाँ दिन", "", "सातवाँ दिन"][k]), dateL(shift(o, k))));
       vis.push(row(Lh("Anant Chaturdashi (the tenth day or so)", "अनन्त चतुर्दशी (प्रायः दसवाँ दिन)"), v ? dateL(v) : none("date coming soon", "तिथि शीघ्र")));
@@ -189,6 +275,7 @@
           : w ? rangeL(w, o) + ` <small>${Lh("(no part is free of ", "(इसका कोई भाग ")}${hitL}${Lh("; the morning time is kept)", " से मुक्त नहीं; प्रातःकाल ही रखा जाता है)")}</small>` : abh ? rangeL(abh, o) + ` <small>${Lh("(Abhijit)", "(अभिजित्)")}</small>` : "", "ut-main"),
         abh ? row(Lh("Abhijit muhurta, if the morning cannot be used", "अभिजित् मुहूर्त, यदि प्रातःकाल सम्भव न हो"), rangeL(abh, o)) : ""
       ];
+      if (G.UTSAV_CAPTURE) return dl(rows);
       // the nine days: the tithi at each sunrise, and a tithi that begins and ends between two sunrises
       const FORMS = [["Shailaputri", "शैलपुत्री"], ["Brahmacharini", "ब्रह्मचारिणी"], ["Chandraghanta", "चन्द्रघण्टा"], ["Kushmanda", "कूष्माण्डा"], ["Skandamata", "स्कन्दमाता"], ["Katyayani", "कात्यायनी"], ["Kalaratri", "कालरात्रि"], ["Mahagauri", "महागौरी"], ["Siddhidatri", "सिद्धिदात्री"]];
       const days = [];
@@ -323,6 +410,122 @@
         dn && dn.sunrise ? row(Lh("Morning arghya to the rising Sun", "उगते सूर्य को प्रातः अर्घ्य"), `${dateL(n)} · ${Lh("sunrise ", "सूर्योदय ")}${timeL(dn.sunrise)}`, "ut-main") : ""
       ]);
     },
+    // Chaitra Purnima: the texts read give no time; the morning is popular practice
+    hanuman(e) {
+      const o = e, d = dayOf(o), pu = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 15);
+      const morning = d && d.sunrise && d.sunset ? cut([d.sunrise, (d.sunrise + d.sunset) / 2], pu) : null;
+      return dl([
+        tithiRow(pu, 15, o),
+        d && d.sunrise ? row(Lh("Sunrise", "सूर्योदय"), timeL(d.sunrise)) : "",
+        morning ? row(Lh("Morning puja, while Purnima holds (popular practice)", "प्रातः पूजा, जब तक पूर्णिमा रहे (लोक-प्रचलित)"), rangeL(morning, o), "ut-main") : ""
+      ]);
+    },
+    // the Sun's entry into Makara and its holy time (Dharmasindhu 2, p. 85)
+    makar(e) {
+      const o = e, d = dayOf(o), ms = e.ms || null;
+      if (!d || !d.sunrise || !d.sunset) return "";
+      const half = (d.sunrise + d.sunset) / 2, byDay = !!ms && ms > d.sunrise && ms < d.sunset;
+      let punya = null, note = "";
+      if (byDay && d.sunset - ms > GHATI) punya = [ms, Math.min(d.sunset, ms + 40 * GHATI)];
+      else if (byDay) { punya = [ms - 2 * GHATI, ms]; note = Lh("(the day is almost over, so just before the entry)", "(दिन लगभग बीत चुका, इसलिए संक्रान्ति से ठीक पहले)"); }
+      else punya = [d.sunrise, d.sunset];
+      return dl([
+        ms ? row(Lh("The Sun enters Makara (Capricorn)", "सूर्य का मकर में प्रवेश"), atL(ms, o)) : "",
+        row(Lh("Punya kaal, the holy time", "पुण्यकाल"), rangeL(punya, o) + (note ? ` <small>${note}</small>` : ""), "ut-main"),
+        byDay ? "" : row(Lh("Holiest: the first two hours after sunrise", "विशेष पुण्य: सूर्योदय के बाद दो घण्टे"), rangeL([d.sunrise, d.sunrise + 5 * GHATI], o)),
+        byDay ? "" : row(Lh("The first half of the day", "दिन का पूर्वार्ध"), rangeL([d.sunrise, half], o)),
+        row(Lh("Sunrise and sunset", "सूर्योदय और सूर्यास्त"), `${timeL(d.sunrise)}, ${timeL(d.sunset)}`)
+      ]);
+    },
+    // the Panchami of the forenoon (Dharmasindhu 2, p. 89)
+    vasant(e) {
+      const o = e, d = dayOf(o), pa = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 5);
+      const fore = d && d.sunrise && d.sunset ? [d.sunrise, (d.sunrise + d.sunset) / 2] : null, main = cut(fore, pa);
+      return dl([
+        tithiRow(pa, 5, o),
+        fore ? row(Lh("Forenoon (sunrise to midday)", "पूर्वाह्न (सूर्योदय से मध्याह्न)"), rangeL(fore, o)) : "",
+        row(Lh("Saraswati puja: the forenoon while Panchami holds", "सरस्वती पूजा: पूर्वाह्न, जब तक पंचमी रहे"), main ? rangeL(main, o) : fore ? rangeL(fore, o) + ` <small>${Lh("(Panchami does not cover it)", "(पंचमी इस समय नहीं)")}</small>` : "", "ut-main")
+      ]);
+    },
+    // Ashadha Purnima present at sunrise (Dharmasindhu 2, p. 43)
+    guru(e) {
+      const o = e, d = dayOf(o), pu = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 15);
+      const morning = d && d.sunrise && d.sunset ? cut([d.sunrise, (d.sunrise + d.sunset) / 2], pu) : null;
+      return dl([
+        tithiRow(pu, 15, o),
+        d && d.sunrise ? row(Lh("Sunrise", "सूर्योदय"), timeL(d.sunrise)) : "",
+        morning ? row(Lh("Guru puja: the morning while Purnima holds (popular practice)", "गुरु पूजन: प्रातःकाल, जब तक पूर्णिमा रहे (लोक-प्रचलित)"), rangeL(morning, o), "ut-main") : ""
+      ]);
+    },
+    // Dashami in the aparahna; Vijaya muhurta, the eleventh of the day (Dharmasindhu 2, p. 71-72)
+    dussehra(e) {
+      const o = e, d = dayOf(o), da = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 10), ap = fifth(o, 4), main = cut(ap, da);
+      return dl([
+        tithiRow(da, 10, o),
+        row(Lh("Aparajita and shami puja: the aparahna while Dashami holds", "अपराजिता और शमी पूजन: अपराह्न, जब तक दशमी रहे"), main ? rangeL(main, o) : ap ? rangeL(ap, o) + ` <small>${Lh("(Dashami does not cover it)", "(दशमी इस समय नहीं)")}</small>` : "", "ut-main"),
+        d && d.muhurta.vijaya ? row(Lh("Vijaya muhurta (the eleventh of the day)", "विजय मुहूर्त (दिन का ग्यारहवाँ)"), rangeL(d.muhurta.vijaya, o)) : "",
+        d && d.sunset ? row(Lh("Sunset", "सूर्यास्त"), timeL(d.sunset)) : ""
+      ]);
+    },
+    // Trayodashi: Yama's lamp at nightfall; Chaturdashi: the bath after moonrise, before sunrise (Dharmasindhu 2, p. 76-77)
+    dhanteras(e) {
+      const dt = e.id === "dhanteras" ? e : evList(["dhanteras"], key(e) - 4 * DAY, key(e) + DAY).filter((x) => key(x) <= key(e)).pop();
+      const nc = e.id === "naraka-chaturdashi" ? e : firstOf(["naraka-chaturdashi"], e, 4);
+      const rows = [];
+      if (dt) {
+        const d = dayOf(dt), t = dt.start && dt.end ? [dt.start, dt.end] : tithiSpan(dt, 28), pd = d && d.muhurta.pradosh;
+        rows.push(row(Lh("Dhanteras", "धनतेरस"), dateL(dt, true)));
+        rows.push(tithiRow(t, 28, dt));
+        if (pd) rows.push(row(Lh("Lamp for Yama: nightfall (pradosh)", "यम-दीप: सन्ध्या (प्रदोष)"), rangeL(pd, dt), "ut-main"));
+      }
+      if (nc) {
+        const d = dayOf(nc), t = nc.start && nc.end ? [nc.start, nc.end] : tithiSpan(nc, 29), w = moonToSunrise(nc), pd = d && d.muhurta.pradosh;
+        rows.push(row(Lh("Naraka Chaturdashi", "नरक चतुर्दशी"), dateL(nc, true)));
+        rows.push(tithiRow(t, 29, nc));
+        rows.push(row(Lh("Oil bath: moonrise to sunrise", "अभ्यंग स्नान: चन्द्रोदय से सूर्योदय"), w ? rangeL(w, nc) : d && d.sunrise ? `${Lh("before sunrise, ", "सूर्योदय से पहले, ")}${timeL(d.sunrise)}` : "", "ut-main"));
+        if (pd) rows.push(row(Lh("Lamps at dusk", "सन्ध्या के दीप"), rangeL(pd, nc)));
+      }
+      return dl(rows);
+    },
+    // Pratipada: ten muhurtas from sunrise keep the rites on that day (Dharmasindhu 2, p. 78)
+    govardhan(e) {
+      const o = e, d = dayOf(o), pr = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 1);
+      const day = d && d.sunrise && d.sunset ? [d.sunrise, d.sunset] : null, main = cut(day, pr);
+      const muh = day && pr ? Math.floor((pr[1] - day[0]) / ((day[1] - day[0]) / 15)) : null;
+      return dl([
+        tithiRow(pr, 1, o),
+        day ? row(Lh("Sunrise and sunset", "सूर्योदय और सूर्यास्त"), `${timeL(day[0])}, ${timeL(day[1])}`) : "",
+        muh > 0 ? row(Lh("Pratipada after sunrise", "सूर्योदय के बाद प्रतिपदा"), muh >= 15 ? Lh("the whole day", "पूरे दिन") : Lh(`${muh} muhurtas`, `${N(muh)} मुहूर्त`)) : "",
+        main ? row(Lh("Bali and Govardhan puja: by day while Pratipada holds", "बलि और गोवर्धन पूजा: दिन में, जब तक प्रतिपदा रहे"), rangeL(main, o), "ut-main") : ""
+      ]);
+    },
+    // Dvitiya in the aparahna (Dharmasindhu 2, p. 79)
+    bhaidooj(e) {
+      const o = e, dv = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 2), ap = fifth(o, 4), main = cut(ap, dv);
+      return dl([
+        tithiRow(dv, 2, o),
+        row(Lh("Yama puja, tilak and meal: the aparahna while Dvitiya holds", "यम-पूजन, तिलक और भोजन: अपराह्न, जब तक द्वितीया रहे"), main ? rangeL(main, o) : ap ? rangeL(ap, o) + ` <small>${Lh("(Dvitiya does not cover it)", "(द्वितीया इस समय नहीं)")}</small>` : "", "ut-main")
+      ]);
+    },
+    // Bhadrapada Shukla Tritiya, the later day (Dharmasindhu 2, p. 55); no hour is fixed in the texts read
+    hartalika(e) {
+      const o = e, d = dayOf(o), tr = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 3);
+      return dl([
+        tithiRow(tr, 3, o),
+        d && d.sunrise ? row(Lh("Sunrise", "सूर्योदय"), timeL(d.sunrise), "ut-main") : "",
+        d && d.muhurta.pradosh ? row(Lh("Pradosh, when many families do the evening puja (popular practice)", "प्रदोष, जब अनेक परिवार सन्ध्या पूजा करते हैं (लोक-प्रचलित)"), rangeL(d.muhurta.pradosh, o)) : ""
+      ]);
+    },
+    // the two below serve the year pages: the part of the day that fixes the date (FEST in panchang.js), while the tithi holds
+    ramnavami(e) {
+      const o = e, na = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 9), mid = fifth(o, 3), main = cut(mid, na);
+      return dl([tithiRow(na, 9, o), main || mid ? row(Lh("Madhyahna (midday)", "मध्याह्न"), rangeL(main || mid, o), "ut-main") : ""]);
+    },
+    akshaya(e) {
+      const o = e, d = dayOf(o), tr = e.start && e.end ? [e.start, e.end] : tithiSpan(o, 3);
+      const fore = d && d.sunrise && d.sunset ? [d.sunrise, (d.sunrise + d.sunset) / 2] : null, main = cut(fore, tr);
+      return dl([tithiRow(tr, 3, o), main || fore ? row(Lh("Forenoon", "पूर्वाह्न"), rangeL(main || fore, o), "ut-main") : ""]);
+    },
     // Ashvina Shukla Shashthi to Dashami; the sandhi of Ashtami and Navami
     durga(e) {
       let first = null;
@@ -352,6 +555,9 @@
     } catch (er) { return null; }
   }
 
+  // pages/yearly.mjs runs this file at build time to get the same times for its city tables
+  if (G.UTSAV_CAPTURE) return G.UTSAV_CAPTURE({ CALC, setPlace: (k) => { KEY = k; cache = {}; } });
+
   /* ---------- fill ---------- */
   function fill() {
     cache = {};
@@ -376,7 +582,7 @@
         if (more.length) html += `<p class="ut-also">${more.join("<br>")}</p>`;
         html += `<p class="ut-tz small muted">${Lh("Times are for ", "समय ")}${Lh(esc(place().en || ""), esc(place().hi || place().en || ""))}${Lh(", in ", " के लिए, ")}${tzL()}${Lh(".", " में।")}</p>`;
       }
-    } catch (er) { if (G.console) console.error(er); html = `<p class="small muted">${Lh("The dates could not be worked out.", "तिथियाँ नहीं निकाली जा सकीं।")}</p>`; }
+    } catch (er) { if (G.console) console.error(er); html = `<p class="small muted">${Lh("The dates could not be worked out. Please reload the page.", "तारीख़ें नहीं निकल सकीं। पृष्ठ फिर से लोड करें।")}</p>`; }
     box.innerHTML = html;
   }
 

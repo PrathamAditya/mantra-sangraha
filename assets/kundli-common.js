@@ -119,12 +119,23 @@
   function chartOf(d) { const inp = inputOf(d); return { data: d, inp, r: K.compute(inp) }; }
   const errText = (e) => esc(hi() && e.hi ? e.hi : e.message);
 
-  // Binds a form that has fields name, date, time, place, lat, lon, tz, off, node, plus [data-kgeo] and [data-kplaces].
+  // "Birth time not known": the chart is worked out for the middle of the hours chosen in the tu field (kundli-today.js)
+  const TU_TIME = { day: "12:00", n: "02:00", e: "06:00", m: "10:00", a: "14:00", v: "18:00", r: "22:00" };
+
+  // Binds a form that has fields name, date, time, place, lat, lon, tz, off, node (and optionally tu), plus [data-kgeo] and [data-kplaces].
   function bindForm(f) {
     const F = (n) => f.elements[n];
     const geoLine = f.querySelector("[data-kgeo]"), placesBox = f.querySelector("[data-kplaces]");
+    // the time field is put away while "time not known" is chosen
+    function paintTu() {
+      if (!F("tu")) return;
+      const on = !!F("tu").value;
+      F("time").closest("label").hidden = on;
+    }
+    if (F("tu")) F("tu").addEventListener("change", paintTu);
     function read() {
-      const d = { name: F("name").value.trim().slice(0, 60), date: F("date").value, time: F("time").value, place: F("place").value.trim().slice(0, 120),
+      const tu = F("tu") ? (TU_TIME[F("tu").value] ? F("tu").value : "") : "";
+      const d = { name: F("name").value.trim().slice(0, 60), date: F("date").value, time: tu ? TU_TIME[tu] : F("time").value, place: F("place").value.trim().slice(0, 120),
         lat: F("lat").value.trim(), lon: F("lon").value.trim(), tz: F("tz").value.trim(), off: F("off").value.trim(), node: F("node").value === "true" ? "true" : "mean" };
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) err("Enter the date of birth.", "जन्म तिथि भरें।");
       const y = +d.date.slice(0, 4); if (y < 1800 || y > 2100) err("Dates from 1800 to 2100 are supported.", "१८०० से २१०० तक की तिथियाँ ही मान्य हैं।");
@@ -135,11 +146,15 @@
       if (Number.isNaN(offManual) || (offManual !== null && Math.abs(offManual) > 14 * 60)) err("The UTC offset should look like +05:30.", "यूटीसी अन्तर +05:30 जैसा लिखें।");
       if (offManual === null && !d.tz) err("Choose the place from the list, or enter the UTC offset under More options.", "सूची से स्थान चुनें, या ‘और विकल्प’ में यूटीसी अन्तर भरें।");
       d.lat = Math.round(lat * 1e4) / 1e4; d.lon = Math.round(lon * 1e4) / 1e4;
+      // a form without the tu field keeps the mark of a filled-in kundli while its time is left as it was
+      if (tu) d.tu = tu; else if (!F("tu") && f.dataset.tu && d.time === TU_TIME[f.dataset.tu]) d.tu = f.dataset.tu;
       return d;
     }
     function fill(d) {
       for (const k of ["name", "date", "time", "place", "lat", "lon", "tz", "off"]) F(k).value = d[k] == null ? "" : d[k];
       F("node").value = d.node === "true" ? "true" : "mean";
+      if (F("tu")) { F("tu").value = d.tu && TU_TIME[d.tu] ? d.tu : ""; if (F("tu").value) F("time").value = ""; paintTu(); }
+      else f.dataset.tu = d.tu && TU_TIME[d.tu] ? d.tu : "";
       paintGeo();
     }
     function paintGeo() {
@@ -167,7 +182,7 @@
           const r = await api("/api/geo?q=" + encodeURIComponent(q) + "&lang=" + (hi() ? "hi" : "en"));
           if (seq !== gseq) return;
           results = r.results || []; renderPlaces();
-          if (!results.length) { placesBox.hidden = false; placesBox.innerHTML = `<p class="muted">${Lh("No place found. Try the nearest town, or enter latitude and longitude under More options.", "स्थान नहीं मिला। निकट का नगर लिखें, या ‘और विकल्प’ में अक्षांश-देशान्तर भरें।")}</p>`; }
+          if (!results.length) { placesBox.hidden = false; placesBox.innerHTML = `<p class="muted">${Lh("No place found. Try the nearest town, or enter latitude and longitude under More options.", "स्थान नहीं मिला। निकट का शहर लिखें, या ‘और विकल्प’ में अक्षांश-देशान्तर भरें।")}</p>`; }
         } catch (e) { placesBox.hidden = false; placesBox.innerHTML = `<p class="muted">${Lh("Place search is not available offline. Enter latitude, longitude and UTC offset under More options.", "ऑफ़लाइन स्थान खोज उपलब्ध नहीं। ‘और विकल्प’ में अक्षांश, देशान्तर और यूटीसी अन्तर भरें।")}</p>`; }
       }, 300);
     });
@@ -179,12 +194,12 @@
       results = []; renderPlaces(); paintGeo();
     });
     ["lat", "lon", "tz"].forEach((n) => F(n).addEventListener("input", paintGeo));
-    f.addEventListener("reset", () => setTimeout(() => { results = []; renderPlaces(); paintGeo(); }, 0));
+    f.addEventListener("reset", () => setTimeout(() => { results = []; f.dataset.tu = ""; renderPlaces(); paintGeo(); paintTu(); }, 0));
     return { read, fill, paintGeo };
   }
 
   /* ---------- links ---------- */
-  const slim = (d) => { const o = {}; for (const k of ["name", "date", "time", "place", "lat", "lon", "tz", "off", "node"]) if (d[k] !== "" && d[k] != null) o[k] = d[k]; return o; };
+  const slim = (d) => { const o = {}; for (const k of ["name", "date", "time", "place", "lat", "lon", "tz", "off", "node", "tu"]) if (d[k] !== "" && d[k] != null) o[k] = d[k]; return o; };
   const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
 

@@ -233,7 +233,10 @@ export async function api(req, env, ctx, url) {
       if (keys.length > 32 || keys.some((k) => !/^[A-Za-z][A-Za-z0-9:_-]{0,31}$/.test(k))) return err("data");
       const data = JSON.stringify(b.data), now = Date.now();
       if (data.length > 200000) return err("size");
-      await db.prepare("INSERT INTO user_state(user_id, data, updated) VALUES (?1, ?2, ?3) ON CONFLICT(user_id) DO UPDATE SET data = ?2, updated = ?3").bind(u.id, data, now).run();
+      // `base` is the copy the browser last saw: a newer one (from another device) is not overwritten, the browser merges first
+      const base = Number.isFinite(b.base) ? b.base : Number.MAX_SAFE_INTEGER;
+      const w = await db.prepare("INSERT INTO user_state(user_id, data, updated) VALUES (?1, ?2, ?3) ON CONFLICT(user_id) DO UPDATE SET data = ?2, updated = ?3 WHERE user_state.updated <= ?4").bind(u.id, data, now, base).run();
+      if (!w.meta.changes) return err("stale", 409);
       return json({ ok: true, updated: now });
     }
     return err("not found", 404);

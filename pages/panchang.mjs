@@ -5,14 +5,16 @@ export default function (H) {
   const li = (en, hi) => `<li>${L(en, hi)}</li>`;
 
   const method = `
-<section class="pc-how" id="method">
+<section class="pc-how">
 <h2 class="sec-title">${L("How this is calculated", "गणना कैसे की गई है")}</h2>
+<details class="pc-how-d" id="method">
+<summary>${L("Read the rules and sources", "नियम और स्रोत पढ़ें")}</summary>
 <div class="pc-how-grid">
 <div>
 <h3>${L("Sun and Moon", "सूर्य और चन्द्र")}</h3>
 <ul>
-${li("Positions of the Sun and Moon come from Astronomy Engine 2.1.19 (VSOP87 for the Sun, a lunar theory for the Moon), computed in your browser. Nothing is sent to a server except a town name when you search for a place.", "सूर्य और चन्द्र की स्थिति एस्ट्रोनॉमी इंजन २.१.१९ से आपके ब्राउज़र में ही निकाली जाती है। स्थान खोजने पर केवल नगर का नाम सर्वर को जाता है, और कुछ नहीं।")}
-${li("Sidereal (nirayana) longitudes use the Lahiri (Chitrapaksha) ayanamsa of the Indian Calendar Reform Committee (1955), the same as on the kundli page.", "निरयण भोगांश के लिए भारतीय पंचांग सुधार समिति (१९५५) का लाहिरी (चित्रापक्ष) अयनांश लिया गया है, वही जो कुण्डली पृष्ठ पर है।")}
+${li("Positions of the Sun and Moon come from Astronomy Engine 2.1.19 (VSOP87 for the Sun, a lunar theory for the Moon), computed in your browser. Nothing is sent to a server except a town name when you search for a place.", "सूर्य और चन्द्र की स्थिति एस्ट्रोनॉमी इंजन २.१.१९ से आपके ब्राउज़र में ही निकाली जाती है। स्थान खोजने पर केवल शहर का नाम सर्वर को जाता है, और कुछ नहीं।")}
+${li("Sidereal (nirayana) longitudes use the Lahiri (Chitrapaksha) ayanamsa of the Indian Calendar Reform Committee (1955), the same as on the kundli page.", "निरयण भोगांश के लिए भारतीय पंचांग सुधार समिति (१९५५) का लाहिड़ी (चित्रापक्ष) अयनांश लिया गया है, वही जो कुण्डली पृष्ठ पर है।")}
 ${li("Sunrise and sunset are the moments the upper edge of the Sun touches the horizon, allowing for refraction. Moonrise and moonset are taken for the centre of the Moon on the true horizon. Both match Drik Panchang.", "सूर्योदय और सूर्यास्त वह क्षण है जब सूर्य का ऊपरी किनारा क्षितिज को छूता है (वायुमण्डलीय अपवर्तन सहित)। चन्द्रोदय और चन्द्रास्त चन्द्रबिम्ब के केन्द्र के वास्तविक क्षितिज पर आने के क्षण हैं। दोनों दृक् पंचांग से मेल खाते हैं।")}
 ${li("The Hindu day runs from one sunrise to the next. A day is known by the tithi current at its sunrise (udaya tithi); this is the almanac convention.", "हिन्दू दिन एक सूर्योदय से अगले सूर्योदय तक चलता है। दिन उसी तिथि से जाना जाता है जो सूर्योदय के समय हो (उदया तिथि); यह पंचांगों की परम्परा है।")}
 </ul>
@@ -50,28 +52,61 @@ ${li("Festivals follow the rules described on the <a href=\"/festivals/\">festiv
 </ul>
 <h3>${L("Checked against Drik Panchang", "दृक् पंचांग से मिलान")}</h3>
 <ul>
-${li("Compared with Drik Panchang for New Delhi, Mumbai, Chennai, London and New York on twenty days: sunrise, sunset, moonrise and moonset within a minute; the end times of tithi, nakshatra, yoga and karana within one and a half minutes; Rahu kaal, Yamaganda, Gulika, dur muhurta, Abhijit, Brahma muhurta and Nishita within a minute; months, paksha, samvat, ritu and ayana the same. The comparison can be re-run: tools/panchang_drik_check.cjs in the site’s source.", "दृक् पंचांग से नई दिल्ली, मुम्बई, चेन्नई, लन्दन और न्यूयॉर्क के बीस दिनों का मिलान: सूर्योदय, सूर्यास्त, चन्द्रोदय और चन्द्रास्त एक मिनट के भीतर; तिथि, नक्षत्र, योग और करण के समाप्ति-समय डेढ़ मिनट के भीतर; राहुकाल, यमगण्ड, गुलिक, दुर्मुहूर्त, अभिजित्, ब्रह्म मुहूर्त और निशीथ एक मिनट के भीतर; मास, पक्ष, संवत्, ऋतु और अयन समान।")}
+${li("Compared with Drik Panchang for New Delhi, Mumbai, Chennai, London and New York on twenty days: sunrise, sunset, moonrise and moonset within a minute; the end times of tithi, nakshatra, yoga and karana within one and a half minutes; Rahu kaal, Yamaganda, Gulika, dur muhurta, Abhijit, Brahma muhurta and Nishita within a minute; months, paksha, samvat, ritu and ayana the same.", "दृक् पंचांग से नई दिल्ली, मुम्बई, चेन्नई, लन्दन और न्यूयॉर्क के बीस दिनों का मिलान: सूर्योदय, सूर्यास्त, चन्द्रोदय और चन्द्रास्त एक मिनट के भीतर; तिथि, नक्षत्र, योग और करण के समाप्ति-समय डेढ़ मिनट के भीतर; राहुकाल, यमगण्ड, गुलिक, दुर्मुहूर्त, अभिजित्, ब्रह्म मुहूर्त और निशीथ एक मिनट के भीतर; मास, पक्ष, संवत्, ऋतु और अयन समान।")}
 ${li("Every Ekadashi (Smarta and Vaishnava), Pradosh, Sankashti, Vinayaka Chaturthi, Masik Shivratri, Purnima, Amavasya and sankranti date of 2026 and 2027 for New Delhi agrees with Drik Panchang.", "नई दिल्ली के लिए २०२६ और २०२७ की हर एकादशी (स्मार्त और वैष्णव), प्रदोष, संकष्टी, विनायक चतुर्थी, मासिक शिवरात्रि, पूर्णिमा, अमावस्या और संक्रान्ति की तिथि दृक् पंचांग से मेल खाती है।")}
-${li("Sankranti moments come out about six minutes earlier than Drik’s, because Drik’s Lahiri ayanamsa is about 15 seconds of arc larger than the one used here.", "संक्रान्ति के क्षण दृक् से लगभग छह मिनट पहले आते हैं, क्योंकि दृक् का लाहिरी अयनांश यहाँ के अयनांश से लगभग १५ विकला अधिक है।")}
+${li("Sankranti moments come out about six minutes earlier than Drik’s, because Drik’s Lahiri ayanamsa is about 15 seconds of arc larger than the one used here.", "संक्रान्ति के क्षण दृक् से लगभग छह मिनट पहले आते हैं, क्योंकि दृक् का लाहिड़ी अयनांश यहाँ के अयनांश से लगभग १५ विकला अधिक है।")}
 </ul>
 </div>
 </div>
+<details class="pn-how" id="method-times">
+<summary>${L("Choghadiya, hora, Bhadra, the day’s yogas and eclipses: rules and sources", "चौघड़िया, होरा, भद्रा, दिन के योग और ग्रहण: नियम और स्रोत")}</summary>
+<div class="pc-how-grid">
+<div>
+<h3 id="method-choghadiya">${L("Choghadiya and hora", "चौघड़िया और होरा")}</h3>
+<ul>
+${li("Choghadiya is popular practice; no classical text is cited for it, here or by Drik Panchang. The day and the night are each cut into eight equal parts. The day begins with the weekday’s lord and the night with the lord of the fifth weekday; only this order of lords follows the hora order. The “Next good” line shows the next good stretch with Rahu kaal, Bhadra, Varjyam and the other periods to avoid taken out.", "चौघड़िया लोक-प्रचलित है; इसके लिए न यहाँ कोई शास्त्र-ग्रन्थ उद्धृत है, न दृक् पंचांग में। दिन और रात के आठ-आठ बराबर भाग होते हैं। दिन वार के स्वामी से आरम्भ होता है और रात पाँचवें वार के स्वामी से; केवल स्वामियों का यह क्रम होरा-क्रम से चलता है। “अगला शुभ” पंक्ति वह अगला शुभ समय दिखाती है जिसमें से राहुकाल, भद्रा, वर्ज्य काल आदि अशुभ समय निकाल दिए गए हैं।")}
+${li("Hora: the lords run downward in order from Saturn (Surya Siddhanta 12.78–79), and one hora is two and a half ghatis, one hour (Muhurta Chintamani 1.55). This page counts 24 equal hours from local sunrise, the first belonging to the lord of the weekday. Muhurta Chintamani 1.54 reckons the start of the weekday from the meridian of Lanka, and Drik Panchang cuts day and night into twelve parts each, so other hora tables differ by some minutes. What is prescribed for a weekday may be done in its lord’s hora (1.56).", "होरा: स्वामी शनि से नीचे की ओर क्रम से चलते हैं (सूर्यसिद्धान्त १२.७८–७९), और एक होरा ढाई घटी, अर्थात् एक घण्टा, है (मुहूर्तचिन्तामणि १.५५)। यह पृष्ठ स्थानीय सूर्योदय से २४ बराबर घण्टे गिनता है, पहला घण्टा वार के स्वामी का। मुहूर्तचिन्तामणि १.५४ वार का आरम्भ लंका के याम्योत्तर से गिनता है, और दृक् पंचांग दिन और रात के बारह-बारह भाग करता है, इसलिए दूसरी होरा-सारणियाँ कुछ मिनट भिन्न होती हैं। जो कार्य जिस वार में विहित है वह उस वार के स्वामी की होरा में किया जा सकता है (१.५६)।")}
+</ul>
+<h3>${L("Bhadra, Panchak, Varjyam", "भद्रा, पंचक, वर्ज्य काल")}</h3>
+<ul>
+${li("Bhadra is the Vishti karana. Muhurta Chintamani 1.43 says in which halves of which tithis it falls; 1.44 gives its mouth (the first five ghatis of one eighth of the tithi, to be avoided) and tail (the last three ghatis of another, counted good), and calls a second-half Bhadra by day and a first-half one by night harmless; 1.45 places it on earth, in heaven or in the netherworld by the Moon’s sign; 1.34 lists Bhadra among the things to leave out of auspicious work. A ghati here is a sixtieth of the tithi.", "भद्रा विष्टि करण है। मुहूर्तचिन्तामणि १.४३ बताता है कि वह किन तिथियों के किस आधे में होती है; १.४४ उसका मुख (तिथि के एक अष्टमांश की पहली पाँच घटी, त्याज्य) और पुच्छ (दूसरे अष्टमांश की अन्तिम तीन घटी, शुभ) देता है, और तिथि के उत्तरार्ध की भद्रा दिन में तथा पूर्वार्ध की भद्रा रात में शुभ कहता है; १.४५ चन्द्रमा की राशि से उसका वास पृथ्वी, स्वर्ग या पाताल में बताता है; १.३४ भद्रा को शुभ कार्य में वर्जित गिनता है। यहाँ घटी तिथि का साठवाँ भाग है।")}
+${li("Panchak is the Moon’s passage through Kumbha and Meena. Muhurta Chintamani 2.48 says not to burn a dead body, travel south, make a cot or roof a house during it. A funeral is not put off for this: the Dharmasindhu (3, pp. 334–335) has the body cremated with five effigies of darbha grass, and a rite of peace later. The names Raja, Chora, Agni, Mrityu and Roga Panchak by weekday are popular and are not shown.", "पंचक चन्द्रमा का कुम्भ और मीन राशि में रहना है। मुहूर्तचिन्तामणि २.४८ इसमें शवदाह, दक्षिण-यात्रा, खाट बनाना और घर की छत डालना मना करता है। पर इस कारण अन्त्येष्टि टाली नहीं जाती: धर्मसिन्धु (३, पृ. ३३४–३३५) के अनुसार कुश के पाँच पुतलों के साथ दाह होता है और बाद में शान्ति। वार के अनुसार राज, चोर, अग्नि, मृत्यु और रोग पंचक के नाम लोक-प्रचलित हैं और यहाँ नहीं दिए।")}
+${li("Varjyam (visha ghati): four ghatis in each nakshatra, starting after a set number for each, scaled to the nakshatra’s real length (Muhurta Chintamani 6.49–51). Amrit kaal, which some panchangs print, is left out: no text for it was found.", "वर्ज्य काल (विष घटी): हर नक्षत्र में चार घटी, जो हर नक्षत्र के अपने निश्चित अंक के बाद आरम्भ होती हैं और नक्षत्र की वास्तविक अवधि के अनुपात में घटती-बढ़ती हैं (मुहूर्तचिन्तामणि ६.४९–५१)। कुछ पंचांगों का अमृत काल यहाँ नहीं है, क्योंकि उसका कोई ग्रन्थ-आधार नहीं मिला।")}
+</ul>
+</div>
+<div>
+<h3>${L("The day’s yogas and your birth star", "दिन के योग और आपका जन्म नक्षत्र")}</h3>
+<ul>
+${li("Sarvartha Siddhi yoga: weekday and nakshatra (Muhurta Chintamani 1.28–29). Ravi yoga: the Moon’s nakshatra is the 4th, 6th, 9th, 10th, 13th or 20th from the Sun’s (1.27). Anandadi yogas: 28 in order, counted with Abhijit from a starting nakshatra for each weekday (1.23–26, Abhijit’s span from 6.55). Dvipushkar and Tripushkar: a Bhadra tithi (2, 7 or 12) on Sunday, Tuesday or Saturday with certain nakshatras (2.50). The barred combinations are those of 1.20–21; 1.31 says such combinations bar only in the Huna, Bengal and Khasha lands.", "सर्वार्थसिद्धि योग: वार और नक्षत्र (मुहूर्तचिन्तामणि १.२८–२९)। रवि योग: सूर्य के नक्षत्र से चन्द्रमा का नक्षत्र चौथा, छठा, नवाँ, दसवाँ, तेरहवाँ या बीसवाँ हो (१.२७)। आनन्दादि योग: क्रम से २८, हर वार के आरम्भ-नक्षत्र से अभिजित् सहित गिने जाते हैं (१.२३–२६; अभिजित् का विस्तार ६.५५ से)। द्विपुष्कर और त्रिपुष्कर: रविवार, मंगलवार या शनिवार को भद्रा तिथि (२, ७ या १२) और विशेष नक्षत्र (२.५०)। वर्जित योग १.२०–२१ के हैं; १.३१ कहता है कि ऐसे योग केवल हूण, बंग और खश देश में वर्जित हैं।")}
+${li("Tara bala counts from your birth nakshatra to the day’s, in three rounds of nine (Muhurta Chintamani 4.11–13). Chandra bala counts the day’s Moon from your birth sign: good in the 1st, 3rd, 6th, 7th, 10th and 11th, and in Shukla paksha also the 2nd, 5th and 9th (4.1–4). The planets that can block a place (vedha) are not checked, and nothing is predicted beyond the verses.", "तारा बल आपके जन्म नक्षत्र से दिन के नक्षत्र तक गिना जाता है, नौ-नौ के तीन चक्रों में (मुहूर्तचिन्तामणि ४.११–१३)। चन्द्र बल आपकी जन्म राशि से दिन के चन्द्रमा की गिनती है: पहले, तीसरे, छठे, सातवें, दसवें और ग्यारहवें में शुभ, और शुक्ल पक्ष में दूसरे, पाँचवें और नवें में भी (४.१–४)। वेध (अन्य ग्रहों की रुकावट) नहीं देखा जाता, और श्लोकों से आगे कोई फल नहीं बताया जाता।")}
+</ul>
+<h3 id="method-eclipse">${L("Eclipses and sutak", "ग्रहण और सूतक")}</h3>
+<ul>
+${li("Eclipse times come from Astronomy Engine for your place; only eclipses that can be seen there are listed, and faint penumbral lunar eclipses are left out. Dharmasindhu (pariccheda 1, on eclipses; read in the Nirnaya Sagar edition of 1888) gives the rules: the sacred time lasts only while the eclipse can be seen; sutak begins four prahars (quarters of the day or night) before the prahar in which a solar eclipse begins and three before a lunar one; for a Moon that rises eclipsed, the whole day before; for children, the old and the sick, one and a half prahars. Drik Panchang counts some of these differently: one prahar for children and the sick, and three prahars for a Moon that rises partly eclipsed.", "ग्रहण के समय आपके स्थान के लिए एस्ट्रोनॉमी इंजन से निकाले जाते हैं; केवल वहाँ दिखनेवाले ग्रहण दिए गए हैं, और धुँधले उपच्छाया चन्द्र ग्रहण छोड़े गए हैं। धर्मसिन्धु (प्रथम परिच्छेद, ग्रहण निर्णय; १८८८ का निर्णयसागर संस्करण पढ़ा गया) के नियम: पुण्यकाल तभी तक जब तक ग्रहण दिखाई दे; सूर्य ग्रहण में, जिस प्रहर में ग्रहण लगे उससे चार प्रहर पहले से सूतक, और चन्द्र ग्रहण में तीन प्रहर पहले से; ग्रहण लगा चन्द्रमा उदय हो तो पूरे पिछले दिन से; बच्चों, वृद्धों और रोगियों के लिए डेढ़ प्रहर। दृक् पंचांग इनमें कुछ भिन्न गिनता है: बच्चों और रोगियों के लिए एक प्रहर, और खण्ड ग्रस्तोदय चन्द्रमा के लिए तीन प्रहर।")}
+</ul>
+<h3>${L("How these were checked", "इनकी जाँच")}</h3>
+<ul>
+${li("Choghadiya, Bhadra with its mouth and tail, Panchak, Varjyam, the day yogas and the eclipse times were compared with Drik Panchang and another eclipse table for New Delhi and London: within a minute or two.", "चौघड़िया, भद्रा और उसका मुख-पुच्छ, पंचक, वर्ज्य काल, दिन के योग और ग्रहण के समय नई दिल्ली और लन्दन के लिए दृक् पंचांग और एक अन्य ग्रहण-सारणी से मिलाए गए: एक-दो मिनट के भीतर।")}
+</ul>
+</div>
+</div>
+</details>
+</details>
 <p class="note pc-note">${L("Where dates can differ by a day: when a tithi begins or ends close to the moment its rule looks at (sunrise, midday, moonrise, midnight), another place, another almanac or another tradition can put the observance a day earlier or later. South and west India name months the amanta way, Vaishnava communities keep Ekadashi by their own rule, and regional festivals follow local custom. For a vow or a ceremony, follow your family tradition, your temple or your local panchang.", "तिथि एक दिन कहाँ भिन्न हो सकती है: जब कोई तिथि उस क्षण के पास आरम्भ या समाप्त हो जिसे उसका नियम देखता है (सूर्योदय, मध्याह्न, चन्द्रोदय, मध्यरात्रि), तब दूसरा स्थान, दूसरा पंचांग या दूसरी परम्परा व्रत को एक दिन पहले या बाद रख सकती है। दक्षिण और पश्चिम भारत में मास अमान्त रीति से गिने जाते हैं, वैष्णव सम्प्रदाय एकादशी अपने नियम से रखते हैं, और क्षेत्रीय पर्व स्थानीय रीति से चलते हैं। व्रत या संस्कार के लिए अपनी कुल-परम्परा, मन्दिर या स्थानीय पंचांग का पालन करें।")}</p>
 </section>`;
 
   page({
     path: "/panchang/", title: { en: "Panchang", hi: "पंचांग" }, active: "/panchang/", bodyClass: "pc-page",
-    desc: "Today's Hindu panchang for your town: tithi, nakshatra, yoga, karana, sunrise, Rahu kaal and muhurtas, with a month calendar of Ekadashi, Purnima, Amavasya and festivals.",
-    scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-page.js"],
+    desc: "Today's Hindu panchang for your town: tithi, nakshatra, choghadiya, hora, Rahu kaal, Bhadra, Panchak, eclipses with sutak, and a month calendar of Ekadashi and festivals.",
+    scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-day.js", "/assets/panchang-tools.js", "/assets/panchang-page.js"],
     body: `<div class="wrap pc" data-pc>
 ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
-<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("The Hindu almanac for any day and place: tithi, nakshatra, yoga and karana with their end times, sunrise and moonrise, the auspicious and inauspicious hours, and a month calendar of vrats and festivals.", "किसी भी दिन और स्थान का पंचांग: तिथि, नक्षत्र, योग और करण उनके समाप्ति-समय सहित, सूर्योदय और चन्द्रोदय, शुभ और अशुभ काल, और व्रत-पर्वों का मासिक कैलेंडर।")}</p></header>
-<p class="pc-gloss small muted">${L("In plain words: Tithi, the lunar day; Nakshatra, the Moon’s mansion; Yoga, a division of the Sun-Moon longitude; Karana, half a tithi; Vara, the weekday; Muhurta, a fifteenth of the day or night. The page is worked out from the Lahiri ayanamsa (the reckoning Drik Panchang uses); how each part is found, with its texts, is under “How this is calculated” below.", "सरल शब्दों में: तिथि, चान्द्र दिन; नक्षत्र, चन्द्रमा का भवन; योग, सूर्य-चन्द्र भोगांश का भाग; करण, आधी तिथि; वार, सप्ताह का दिन; मुहूर्त, दिन या रात का पन्द्रहवाँ भाग। यह पृष्ठ लाहिड़ी अयनांश से बनता है (वही गणना जो दृक् पंचांग लगाता है); हर अंग कैसे निकलता है, उसके ग्रन्थों के साथ नीचे “गणना कैसे होती है” में है।")}</p>
+<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("Tithi, nakshatra, sunrise, Rahu kaal and what is running now, for any day and place, with a month calendar of vrats and festivals.", "किसी भी दिन और स्थान की तिथि, नक्षत्र, सूर्योदय, राहुकाल और अभी क्या चल रहा है, साथ में व्रत-पर्वों का मासिक कैलेंडर।")}</p></header>
 <div class="pc-bar noprint">
   <div class="seg pc-views" role="group" aria-label="View"><button type="button" data-pc-view="day" aria-pressed="true">${L("Day", "दिन")}</button><button type="button" data-pc-view="month" aria-pressed="false">${L("Month", "महीना")}</button></div>
   <div class="pc-nav">
     <button type="button" class="btn ghost pc-step" data-pc-step="-1"><span class="pc-step-t" data-pc-prev>${L("Previous day", "पिछला दिन")}</span></button>
-    <span class="pc-datewrap"><button type="button" class="btn ghost pc-datebtn" data-pc-datebtn>${L("Choose a date", "दिनांक चुनें")}</button><input type="date" class="pc-date" data-pc-date min="1900-01-01" max="2099-12-31" tabindex="-1" aria-hidden="true"></span>
+    <span class="pc-datewrap"><button type="button" class="btn ghost pc-datebtn" data-pc-datebtn>${L("Choose a date", "तारीख़ चुनें")}</button><input type="date" class="pc-date" data-pc-date min="1900-01-01" max="2099-12-31" tabindex="-1" aria-hidden="true"></span>
     <button type="button" class="btn ghost pc-step" data-pc-step="1"><span class="pc-step-t" data-pc-next>${L("Next day", "अगला दिन")}</span></button>
     <button type="button" class="btn ghost" data-pc-today>${L("Today", "आज")}</button>
     <button type="button" class="btn ghost pc-printbtn" data-pc-printbtn>${L("Print", "छापें")}</button>
@@ -84,7 +119,12 @@ ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
     </div>
   </div>
 </div>
+<style>@media (scripting: enabled) { .pc-out { min-height: 100vh; } }</style>
 <div class="pc-out" data-pc-out aria-live="polite"><p class="muted">${L("The panchang is worked out in your browser. It needs JavaScript; if nothing appears, reload the page.", "पंचांग आपके ब्राउज़र में निकाला जाता है। इसके लिए जावास्क्रिप्ट चाहिए; कुछ न दिखे तो पृष्ठ फिर से लोड करें।")}</p></div>
+<details class="pc-words noprint">
+<summary>${L("What tithi, nakshatra, yoga and karana mean", "तिथि, नक्षत्र, योग और करण क्या हैं")}</summary>
+<p class="pc-gloss small muted">${L("In plain words: Tithi, the lunar day; Nakshatra, the Moon’s mansion; Yoga, a division of the Sun-Moon longitude; Karana, half a tithi; Vara, the weekday; Muhurta, a fifteenth of the day or night. The page is worked out from the Lahiri ayanamsa (the reckoning Drik Panchang uses); how each part is found, with its texts, is under “How this is calculated” below.", "सरल शब्दों में: तिथि, चान्द्र दिन; नक्षत्र, चन्द्रमा के मार्ग का भाग; योग, सूर्य-चन्द्र भोगांश के जोड़ का भाग; करण, आधी तिथि; वार, सप्ताह का दिन; मुहूर्त, दिन या रात का पन्द्रहवाँ भाग। यह पृष्ठ लाहिड़ी अयनांश से बनता है (वही गणना जो दृक् पंचांग लगाता है); हर अंग कैसे निकलता है, उसके ग्रन्थों के साथ नीचे “गणना कैसे की गई है” में है।")}</p>
+</details>
 ${method}
 </div>`
   });
@@ -93,6 +133,11 @@ ${method}
     { u: "/panchang/", k: "tool", g: "", en: "Panchang (today's Hindu almanac)", hi: "पंचांग (आज का)", x: "panchang panchangam aaj ka panchang today hindu calendar tithi nakshatra yoga karana vara sunrise sunset moonrise पंचांग आज का पंचांग तिथि नक्षत्र योग करण वार सूर्योदय चन्द्रोदय" },
     { u: "/panchang/", k: "tool", g: "", en: "Today's tithi", hi: "आज की तिथि", x: "tithi today aaj ki tithi paksha shukla krishna purnima amavasya तिथि आज की तिथि पक्ष शुक्ल कृष्ण" },
     { u: "/panchang/", k: "tool", g: "", en: "Rahu kaal, Yamaganda, Gulika", hi: "राहुकाल, यमगण्ड, गुलिक", x: "rahu kaal rahukaal rahu kalam yamaganda yamagandam gulika gulikai muhurat abhijit brahma muhurta राहुकाल राहु काल यमगण्ड गुलिक अभिजित् ब्रह्म मुहूर्त शुभ मुहूर्त" },
+    { u: "/panchang/#choghadiya", k: "tool", g: "", en: "Choghadiya today", hi: "आज का चौघड़िया", x: "choghadiya chaughadiya chogadia chogadiya aaj ka choghadiya day night shubh labh amrit muhurat gujarati चौघड़िया आज का चौघड़िया शुभ लाभ अमृत" },
+    { u: "/panchang/#hora", k: "tool", g: "", en: "Hora today", hi: "आज की होरा", x: "hora today shubh hora guru hora venus hora planetary hour होरा आज की होरा गुरु होरा" },
+    { u: "/panchang/#keep-in-mind", k: "tool", g: "", en: "Bhadra and Panchak today", hi: "आज भद्रा और पंचक", x: "bhadra kaal bhadra today vishti panchak panchaka varjyam visha ghati sarvartha siddhi yoga ravi yoga dvipushkar tripushkar भद्रा भद्रा काल पंचक वर्ज्य विष घटी सर्वार्थसिद्धि रवि योग" },
+    { u: "/panchang/#eclipses", k: "tool", g: "", en: "Eclipses and sutak", hi: "ग्रहण और सूतक", x: "grahan sutak surya grahan chandra grahan solar eclipse lunar eclipse sutak time ग्रहण सूतक सूर्य ग्रहण चन्द्र ग्रहण" },
+    { u: "/panchang/#tarabalam", k: "tool", g: "", en: "Tara bala and Chandra bala", hi: "तारा बल और चन्द्र बल", x: "tarabalam chandrabalam tara bala chandra bala chandrashtama birth star today तारा बल चन्द्र बल चन्द्राष्टम" },
     { u: "/panchang/#month", k: "tool", g: "", en: "Ekadashi dates and the month calendar", hi: "एकादशी की तिथियाँ और मासिक कैलेंडर", x: "ekadashi dates ekadashi calendar purnima amavasya pradosh sankashti chaturthi masik shivratri sankranti hindu calendar month एकादशी तिथि कैलेंडर पूर्णिमा अमावस्या प्रदोष संकष्टी मासिक शिवरात्रि संक्रान्ति" }
   );
 }

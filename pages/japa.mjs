@@ -97,6 +97,7 @@ ${crumbs([[null, { en: "Japa mala", hi: "जप माला" }]])}
 ${ways}
 ${csec("Your japa log", "आपका जप-हिसाब", "जपसंख्या")}
 <div data-mala-hist></div>
+<p><a class="linkbtn" href="/sadhana/">${L("Keep japa in your daily niyam", "जप को नित्य नियम में रखें")} →</a> <a class="linkbtn" href="/beej/">${L("Beej mantras", "बीज मन्त्र")} →</a></p>
 ${csec("How japa is done", "जप की विधि", "जपविधिः")}
 <div class="ml-how">${how}</div>
 <p class="ml-texts">${L("Texts read for this section, on Sanskrit Wikisource", "इस भाग के लिए पढ़े गए ग्रन्थ, संस्कृत विकिस्रोत पर")}: <a href="${SRC.tantrasara}" rel="noopener">${L("Brihat Tantrasara, ch. 1", "बृहत् तन्त्रसार, प्रथम परिच्छेद")}</a> · <a href="${SRC.jayakhya}" rel="noopener">${L("Jayakhya Samhita, ch. 14", "जयाख्य संहिता, पटल १४")}</a> · <a href="${SRC.kurma}" rel="noopener">${L("Kurma Purana, Uttara-bhaga ch. 11", "कूर्म पुराण, उत्तर भाग, अध्याय ११")}</a> · <a href="${SRC.manu}" rel="noopener">${L("Manusmriti, ch. 2", "मनुस्मृति, अध्याय २")}</a>. ${L("Where your family tradition or guru teaches otherwise, follow them.", "जहाँ आपकी कुल-परम्परा या गुरु कुछ और सिखाते हों, उन्हीं का पालन करें।")}</p>

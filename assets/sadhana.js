@@ -62,6 +62,7 @@
   /* ---------- small helpers ---------- */
   const nowT = () => Math.floor((Date.now() - EPOCH) / 1000);
   const pad = (n) => String(n).padStart(2, "0");
+  const guide = (h) => (G.guideHref ? G.guideHref(h) : h);   // to the guide page where there is one (app.js)
   const dkey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   const today = () => dkey(new Date());
   const ymd = (k) => k.split("-").map(Number);
@@ -485,11 +486,11 @@
     try {
       if (typeof P.events === "function") {
         out = P.events(pk, from, to).filter((e) => e.kind === "vrat" || e.kind === "festival")
-          .map((e) => ({ id: e.id, kind: e.kind, date: e.y + "-" + pad(e.m) + "-" + pad(e.d), en: e.en || (VRAT[e.id] || [e.id])[0], hi: e.hi || (VRAT[e.id] || [, e.id])[1], href: e.href || (e.kind === "vrat" ? "/vrat/#" + e.id : "/festivals/#" + e.id) }));
+          .map((e) => ({ id: e.id, kind: e.kind, date: e.y + "-" + pad(e.m) + "-" + pad(e.d), en: e.en || (VRAT[e.id] || [e.id])[0], hi: e.hi || (VRAT[e.id] || [, e.id])[1], href: guide(e.href || (e.kind === "vrat" ? "/vrat/#" + e.id : "/festivals/#" + e.id)) }));
       } else {
         for (const id of Object.keys(P.VRATA || {})) {
           if (!VRAT[id] || (only && !only.includes(id))) continue;
-          for (const x of P.nextVrata(pk, id, Date.now())) out.push({ id, kind: "vrat", date: x.y + "-" + pad(x.m) + "-" + pad(x.d), en: VRAT[id][0], hi: VRAT[id][1], href: "/vrat/#" + id });
+          for (const x of P.nextVrata(pk, id, Date.now())) out.push({ id, kind: "vrat", date: x.y + "-" + pad(x.m) + "-" + pad(x.d), en: VRAT[id][0], hi: VRAT[id][1], href: guide("/vrat/#" + id) });
         }
       }
     } catch (e) { if (G.console) console.error(e); return null; }
@@ -625,6 +626,16 @@
     return `<div class="sd-week"><div class="sd-week-top"><span class="sd-week-l">${Lh("Last seven days", "पिछले सात दिन")}</span><button type="button" class="sd-week-hide" data-sdw-weekhide aria-label="${esc(MSx().T("Hide the seven-day mark", "सात दिन का चिह्न छिपाएँ"))}">${Lh("Hide", "छिपाएँ")}</button></div><ul class="sd-week-row">${marks}</ul></div>`;
   }
 
+  // The line that says the day's niyam is complete carries the footer's lamp. It is lit (a short animation, see
+  // assets/css/ui.css) only when the day goes from incomplete to complete while the page is open.
+  function doneLine(box, cls, all, text) {
+    if (box._all === false && all) box._lit = Date.now();
+    box._all = all;
+    if (!all) return `<p class="${cls}">${text}</p>`;
+    const lamp = document.querySelector(".foot-diya .diya");
+    return `<p class="${cls} sd-done">${lamp ? `<span class="sd-lamp${Date.now() - box._lit < 1500 ? " is-new" : ""}">${lamp.outerHTML}</span>` : ""}<span>${text}</span></p>`;
+  }
+
   function mountToday(el) {
     if (!el || typeof document === "undefined") return;
     let vr = null;
@@ -632,7 +643,7 @@
       const s = read(), cx = ctxNow(vr), td = cx.td, items = live(s).filter((it) => current(it, td));
       if (!items.length) {
         el.innerHTML = `<div class="sd-w sd-w-empty"><h2 class="sd-w-h">${Lh("Your practice today", "आज की साधना")}</h2>
-          <p>${Lh("Keep your daily niyam here: the prayers, japa and reading you do each day, ticked off as you go. It stays in this browser.", "अपना नित्य नियम यहाँ रखें: रोज़ के पाठ, जप और स्वाध्याय, जिन्हें करते-करते टिक करते जाएँ। यह इसी ब्राउज़र में रहता है।")}
+          <p>${Lh("Keep your daily niyam here: the prayers, japa and reading you do each day, ticked off as you go. It stays in this browser.", "अपना नित्य नियम यहाँ रखें: रोज़ के पाठ, जप और स्वाध्याय; जो हो जाए उस पर टिक लगाएँ। यह इसी ब्राउज़र में रहता है।")}
           <a class="linkbtn" href="/sadhana/#sd-niyam">${Lh("Set up your niyam", "अपना नियम बनाएँ")}</a></p>${weekHTML(s, cx, true)}</div>`;
         el.hidden = false; return;
       }
@@ -640,14 +651,14 @@
       const rows = list.map((it) => {
         const ok = done(s, it, td, cx), c = count(s, it, td, cx), tg = target(it);
         const prog = (it.kind === "text" && tg > 1) || it.kind === "japa" ? `<small>${Ng(c)} / ${Ng(tg)}</small>` : it.kind === "gita" ? `<small>${portionL(it.ref, planPos(s, it, td, cx))}</small>` : "";
-        const go = it.kind === "japa" ? japaLink(it, Lh("Count", "गिनें")) : it.u && it.kind !== "free" ? `<a class="sd-open" href="${esc(it.kind === "gita" ? portionUrl(it.ref, planPos(s, it, td, cx)) : it.u)}">${it.kind === "vrat" ? Lh("About", "विवरण") : Lh("Read", "पढ़ें")}</a>` : "";
+        const go = it.kind === "japa" ? japaLink(it, Lh("Count", "गिनें")) : it.u && it.kind !== "free" ? `<a class="sd-open" href="${esc(it.kind === "gita" ? portionUrl(it.ref, planPos(s, it, td, cx)) : guide(it.u))}">${it.kind === "vrat" ? Lh("About", "विवरण") : Lh("Read", "पढ़ें")}</a>` : "";
         return `<li class="sd-w-row${ok ? " is-done" : ""}"><input type="checkbox" id="sdw-${it.id}" data-sdw-tick="${it.id}"${ok ? " checked" : ""}><label for="sdw-${it.id}">${titleL(it)}${prog}</label>${go}</li>`;
       }).join("");
       const vows = Object.values(s.vows).filter((v) => !v.del && v.st === "a" && s.items[v.item]).slice(0, 2)
         .map((v) => `<p class="sd-w-vow"><b>${Lh("Sankalp", "संकल्प")}</b> ${vowTitle(s, v)}: ${vowLine(s, v, cx).text}</p>`).join("");
       const next = vr && vr.list && vr.list.find((e) => e.kind === "vrat");
       el.innerHTML = `<div class="sd-w"><div class="sd-w-top"><h2 class="sd-w-h">${Lh("Your practice today", "आज की साधना")}</h2><a class="sd-w-more" href="/sadhana/">${Lh("My Sadhana", "मेरी साधना")}</a></div>
-        ${list.length ? `<p class="sd-w-sum">${n === list.length ? Lh("All of today’s niyam is done.", "आज का पूरा नियम हो गया।") : Lh(`${n} of ${list.length} done`, `${list.length} में से ${n} पूरे`)}</p><ul class="sd-w-list">${rows}</ul>` : `<p class="sd-w-sum">${Lh("Nothing in your niyam is due today.", "आज के लिए नियम में कुछ नहीं है।")}</p>`}
+        ${list.length ? `${doneLine(el, "sd-w-sum", n === list.length, n === list.length ? Lh("All of today’s niyam is done.", "आज का पूरा नियम हो गया।") : Lh(`${n} of ${list.length} done`, `${list.length} में से ${n} पूरे`))}<ul class="sd-w-list">${rows}</ul>` : `<p class="sd-w-sum">${Lh("Nothing in your niyam is due today.", "आज के लिए नियम में कुछ नहीं है।")}</p>`}
         ${vows}${next ? `<p class="sd-w-vrat"><a href="${next.href}">${Lh(esc(next.en), esc(next.hi))}</a> ${relDay(next.date)}</p>` : ""}${weekHTML(s, cx)}</div>`;
       el.hidden = false;
     };
@@ -731,7 +742,7 @@
   /* ---------- start ---------- */
   const api = {
     // for other pages
-    add, mountToday, read, merge, onChange: (f) => listeners.push(f), upcoming, paint: () => addBtns().forEach(paintAdd),
+    add, mountToday, doneLine, read, merge, onChange: (f) => listeners.push(f), upcoming, paint: () => addBtns().forEach(paintAdd),
     // for the /sadhana/ page and tests
     _: { EPOCH, DETAIL, GITA, VRAT, PLAN, WHEN, WD, WDS, MON, MONL, nowT, today, dkey, addDays, diff, wdOf, ymd, h4, group, fresh, norm, merge, restore, write, wipe, ls, ext,
       live, current, due, done, count, own, target, shares, dayInfo, vowInfo, runs, seal, portions, planPos, addItem, removeItem, updateItem, tick, addCount, addVow, vowAct,

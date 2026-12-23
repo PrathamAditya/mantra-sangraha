@@ -38,6 +38,13 @@
   const APPLIED = { vivaha: ["B1", "B3", "B5", "V1", "V2", "V4", "V5", "V6", "V8"], griha: ["B1", "B3", "B5", "G1", "G2", "G4a", "G4b", "G5", "G6"] };
   const MAX_DAYS = 120;
 
+  // more activities (assets/muhurta-more.js): their rules join the same tables
+  const MORE = (G.MuhurtaMore && G.MuhurtaMore.ACTS) || {};
+  for (const [act, a] of Object.entries(MORE)) {
+    APPLIED[act] = (a.ayana ? ["B1"] : []).concat("B3", "B5", a.rules.map((r) => r.id));
+    for (const r of a.rules) RULES[r.id] = { src: r.src, kind: r.kind, en: r.en, hi: r.hi };
+  }
+
   /* ---------- the rule tables ---------- */
   // B3, MC 1.20-21: nakshatra index (0 = Ashvini), weekday (0 = Sunday) and tithi within the paksha
   const B3 = [{ nak: 12, wd: 0, tithi: 5 }, { nak: 0, wd: 2, tithi: 7 }, { nak: 4, wd: 1, tithi: 6 }, { nak: 16, wd: 3, tithi: 8 }, { nak: 26, wd: 5, tithi: 10 }, { nak: 7, wd: 4, tithi: 9 }, { nak: 3, wd: 6, tithi: 11 }];
@@ -75,9 +82,9 @@
     const P = G.Panchang, t = D.tithi[0], nk = D.nakshatra[0], wd = D.wd, tl = tithiL(t);
     const out = [], add = (id, ok, en, hi) => out.push({ id, ok, en, hi });
 
-    // B1: no marriage or house entry in Dakshinayana (Karka to Makara sankranti)
-    const utt = D.ayana.en === "Uttarayana";
-    add("B1", utt, utt ? "Uttarayana" : "Dakshinayana", utt ? "उत्तरायण" : "दक्षिणायन");
+    // B1: no marriage or house entry in Dakshinayana (Karka to Makara sankranti); 5.26 names a few rites only
+    const utt = D.ayana.en === "Uttarayana", more = MORE[act];
+    if (!more || more.ayana) add("B1", utt, utt ? "Uttarayana" : "Dakshinayana", utt ? "उत्तरायण" : "दक्षिणायन");
 
     // B3: the seven barred nakshatra + weekday + tithi combinations
     const b3 = B3.find((c) => c.nak === nk.i && c.wd === wd && c.tithi === t.k);
@@ -103,6 +110,8 @@
       // V8: dagdha tithi by the Sun's sign
       const dg = DAGDHA.find(([n, signs]) => n === t.k && signs.includes(D.sunSign.i));
       add("V8", !dg, dg ? `${tl.en} in ${D.sunSign.en}` : "none", dg ? `${tl.hi}, ${D.sunSign.hi} में` : "कोई नहीं");
+    } else if (more) {
+      for (const r of more.rules) add(r.id, ...r.test(D, ctx));
     } else {
       // G1: Uttarayana, or Jyeshtha, Magha, Phalguna, Vaishakha; Chaitra is barred (purnimanta month)
       const mo = masaL(D.masa), monthOk = D.masa && D.masa.i !== 0 && (utt || G1_MONTHS.includes(D.masa.i));
@@ -176,6 +185,8 @@
   const ymd = (x) => `${x.y}-${pad(x.m)}-${pad(x.d)}`;
   const parseDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? { y: +m[1], m: +m[2], d: +m[3] } : null; };
 
+  G.addEventListener("beforeprint", () => root.querySelectorAll(".mh-why").forEach((d) => { d.open = true; }));
+
   function paintPlaces() {
     const hi = lang() === "hi", keys = Object.keys(P.PLACES);
     const nm = (k) => (hi ? P.PLACES[k].hi : P.PLACES[k].en);
@@ -196,23 +207,26 @@
   const rangeL = (r) => `${timeL(r[0])}${Lh("–", "–")}${timeL(r[1])}`;
   const dateTxt = (y, m, d, wd, hi) => (hi ? `${WD[wd][1]}, ${d} ${MON[m - 1][1]} ${y}` : `${WD[wd][0]}, ${d} ${MON[m - 1][0]} ${y}`);
   const srcL = (s) => Lh("MC " + s, "मु.चि. " + s);
-  const tagL = (kind) => `<span class="mh-tag mh-tag-${kind === "commentary" ? "com" : "text"}">${kind === "commentary" ? Lh("commentary", "टीका") : Lh("text", "मूल")}</span>`;
+  const tagL = (kind) => `<span class="mh-tag mh-tag-${kind === "commentary" ? "com" : "text"}">${kind === "commentary" ? Lh("commentary", "टीका") : Lh("text", "ग्रन्थ")}</span>`;
   const placeL = () => (S.pl.key === "custom" ? Lh(esc(S.pl.en || ""), esc(S.pl.hi || S.pl.en || "")) : Lh(esc(S.pl.en), esc(S.pl.hi)));
 
   /* ---------- one day card ---------- */
   function dayCard(r) {
     const tl = tithiL(r.tithi);
-    const reasons = r.reasons.filter((x) => x.ok).map((x) => {
+    const passed = r.reasons.filter((x) => x.ok);
+    const reasons = passed.map((x) => {
       const rule = RULES[x.id];
       return `<li>${tagL(rule.kind)} <span class="mh-rl">${Lh(rule.en, rule.hi)}</span>: <b>${Lh(esc(x.en), esc(x.hi))}</b> <span class="mh-src">${srcL(rule.src)}</span></li>`;
     }).join("");
     const dur = r.dur.length ? `<p class="mh-avoid"><span class="mh-rl">${Lh("Dur muhurta", "दुर्मुहूर्त")}</span>: ${r.dur.map(rangeL).join(", ")} ${Lh("avoid it for the ceremony", "संस्कार के लिए इसे टालें")} <span class="mh-src">${srcL("6.54")}</span></p>` : "";
+    const no = S.act === "yatra" ? G.MuhurtaMore.barred(r.wd, r.nak.i) : null;
+    const way = no && no.en ? `<p class="mh-avoid"><span class="mh-rl">${Lh("Do not set out towards", "इस दिशा में प्रस्थान न करें")}</span>: <b>${Lh(no.en, no.hi)}</b> <span class="mh-src">${srcL("11.10")}</span></p>` : "";
     return `<article class="mh-day">
 <header class="mh-dhead"><h2>${Lh(dateTxt(r.y, r.m, r.d, r.wd, false), dateTxt(r.y, r.m, r.d, r.wd, true))}</h2>
 <p class="mh-sub">${Lh(esc(r.nak.en), esc(r.nak.hi))} · ${Lh(esc(tl.en), esc(tl.hi))} · ${Lh(WD[r.wd][0], WD[r.wd][1])}</p>
 <p class="mh-times"><span>${Lh("Sunrise", "सूर्योदय")} ${timeL(r.sunrise)}</span> <span>${Lh("Sunset", "सूर्यास्त")} ${timeL(r.sunset)}</span></p></header>
-<ul class="mh-reasons">${reasons}</ul>
-${dur}
+${way}${dur}
+<details class="mh-why"><summary>${Lh(`Why this day passes: ${passed.length} rules`, `यह दिन क्यों चुना गया: ${MS.devNum(passed.length)} नियम`)}</summary><ul class="mh-reasons">${reasons}</ul></details>
 </article>`;
   }
 
@@ -222,21 +236,27 @@ ${dur}
       const r = RULES[id];
       return `<li><span class="mh-rn">${Lh(r.en, r.hi)}</span> ${tagL(r.kind)} <span class="mh-src">${srcL(r.src)}</span></li>`;
     }).join("");
-    const notChecked = `<ul class="mh-nc">
-<li>${Lh("Lagna and planets (V12, G8, G11; MC 6.67–91, 13.1–6): the finder has no lagna scan and no planet positions in the houses.", "लग्न और ग्रह (मु.चि. ६.६७–९१, १३.१–६): इस साधन में लग्न-गणना और भावों में ग्रहों की स्थिति नहीं है।")}</li>
-<li>${Lh("Birth data (B4, V13, V14, G10; MC 1.34–35, 6.14, 6.21–35, 13.4): janma nakshatra, month and tithi, the parents’ tithi, the couple’s matching, varna and vashya.", "जन्म-विवरण (मु.चि. १.३४–३५, ६.१४, ६.२१–३५, १३.४): जन्म-नक्षत्र, जन्म-मास और तिथि, माता-पिता की तिथि, कन्या-वर का मिलान, वर्ण और वश्य।")}</li>
-<li>${Lh("Tables and planet states the engine lacks (B2, V3, V7, G7, G9; MC 5.26–28, 6.55–60, 6.80, 2.2–8, 13.2): vedha, the Jupiter and Venus states, planet sankrantis, the nakshatra classes.", "जो सारणियाँ और ग्रह-दशाएँ गणना में नहीं हैं (मु.चि. ५.२६–२८, ६.५५–६०, ६.८०, २.२–८, १३.२): वेध, गुरु-शुक्र की दशाएँ, ग्रह-संक्रान्तियाँ, नक्षत्र-वर्ग।")}</li>
-<li>${Lh("The door direction (G3, G11; MC 13.1, 13.5–6): this form does not ask it.", "द्वार की दिशा (मु.चि. १३.१, १३.५–६): यह फ़ॉर्म इसे नहीं पूछता।")}</li>
-<li>${Lh("Partly computable, not applied (V9, V10, V11, G9, G12; MC 6.94, 6.100–102, 13.2): the godhuli window, sankirna-varna marriages, the old-house exceptions, kala-shuddhi. These depend on facts this form does not ask. Family custom (kulachara, sampradaya) is not in any text.", "अंशतः गणनीय, इसलिए लागू नहीं (मु.चि. ६.९४, ६.१००–१०२, १३.२): गोधूलि काल, संकीर्ण-वर्ण विवाह, पुराने घर की छूट, काल-शुद्धि। ये ऐसी बातों पर निर्भर हैं जो यह फ़ॉर्म नहीं पूछता। कुलाचार और सम्प्रदाय किसी ग्रन्थ में नहीं हैं।")}</li>
+    const more = MORE[act];
+    const notChecked = more ? `<ul class="mh-nc">
+<li>${Lh(esc(more.not[0]), esc(more.not[1]))}</li>
+<li>${Lh("The lagna and planets, your birth details and family custom.", "लग्न और ग्रह, आपका जन्म-विवरण और कुल-परम्परा।")}</li>
+<li>${Lh("MC 1.36 lets the later part of the tithis 4, 6, 8, 9, 12 and 14 be used when the work cannot move; the finder leaves out the whole day, even where the rite’s own verse names one of them.", "मु.चि. १.३६ कार्य टल न सके तो ४, ६, ८, ९, १२, १४ तिथियों का बाद का भाग लेने देता है; यह खोज पूरा दिन छोड़ती है, चाहे कर्म का अपना श्लोक उनमें से कोई तिथि बताता हो।")}</li>
+</ul>` : `<ul class="mh-nc">
+<li>${Lh("Lagna and planets (MC 6.67–91, 13.1–6): the finder has no lagna scan and no planet positions in the houses.", "लग्न और ग्रह (मु.चि. ६.६७–९१, १३.१–६): इस खोज में लग्न-गणना और भावों में ग्रहों की स्थिति नहीं है।")}</li>
+<li>${Lh("Birth data (MC 1.34–35, 6.14, 6.21–35, 13.4): janma nakshatra, month and tithi, the parents’ tithi, the couple’s matching, varna and vashya.", "जन्म-विवरण (मु.चि. १.३४–३५, ६.१४, ६.२१–३५, १३.४): जन्म-नक्षत्र, जन्म-मास और तिथि, माता-पिता की तिथि, कन्या-वर का मिलान, वर्ण और वश्य।")}</li>
+<li>${Lh("Tables and planet positions not computed here (MC 5.26–28, 6.55–60, 6.80, 2.2–8, 13.2): vedha, the Jupiter and Venus states, planet sankrantis, the nakshatra classes.", "जो सारणियाँ और ग्रह-दशाएँ गणना में नहीं हैं (मु.चि. ५.२६–२८, ६.५५–६०, ६.८०, २.२–८, १३.२): वेध, गुरु-शुक्र की दशाएँ, ग्रह-संक्रान्तियाँ, नक्षत्र-वर्ग।")}</li>
+<li>${Lh("The door direction (MC 13.1, 13.5–6): this form does not ask it.", "द्वार की दिशा (मु.चि. १३.१, १३.५–६): यह फ़ॉर्म इसे नहीं पूछता।")}</li>
+<li>${Lh("Not applied, as only part can be computed (MC 6.94, 6.100–102, 13.2): the godhuli window, sankirna-varna marriages, the old-house exceptions, kala-shuddhi. These depend on facts this form does not ask. Family custom (kulachara, sampradaya) is not in any text.", "गणना से पूरे नहीं जाँचे जा सकते, इसलिए लागू नहीं (मु.चि. ६.९४, ६.१००–१०२, १३.२): गोधूलि काल, संकीर्ण-वर्ण विवाह, पुराने घर की छूट, काल-शुद्धि। ये ऐसी बातों पर निर्भर हैं जो यह फ़ॉर्म नहीं पूछता। कुलाचार और सम्प्रदाय किसी ग्रन्थ में नहीं हैं।")}</li>
 </ul>`;
     return `<details class="mh-rules">
 <summary>${Lh("Rules and sources", "नियम और स्रोत")}</summary>
 <h2>${Lh("Applied in this search", "इस खोज में लगाए गए")}</h2>
 <ul class="mh-ar">${applied}</ul>
+<p class="small muted">${Lh("Barred combination: MC 1.31 says the bad combinations of tithi, weekday and nakshatra, those of 1.20-21 among them, are to be avoided only in the Huna, Vanga (Bengal) and Khasha lands. The finder applies the 1.20-21 rule everywhere, so it may leave out a day that the text would allow where you are.", "वर्जित योग: मु.चि. १.३१ के अनुसार तिथि, वार और नक्षत्र से बने कुयोग, जिनमें १.२०–२१ के योग भी हैं, केवल हूण, वंग (बंगाल) और खश देशों में वर्जनीय हैं। यह खोज १.२०–२१ का नियम हर स्थान पर लगाती है, इसलिए हो सकता है कि वह कोई ऐसा दिन छोड़ दे जिसे ग्रन्थ आपके स्थान पर मानता है।")}</p>
 <h2>${Lh("Shown, not a bar on the whole day", "दिखाया गया, पूरा दिन वर्जित नहीं")}</h2>
 <ul class="mh-nc">
-<li>${Lh("The dur muhurta of the weekday (B6; MC 6.54) is a window inside the day; it is shown on each day to be avoided, not used to bar the day.", "वार का दुर्मुहूर्त (मु.चि. ६.५४) दिन के भीतर का काल है; हर दिन पर टालने के लिए दिखाया जाता है, दिन वर्जित करने के लिए नहीं।")}</li>
-<li>${Lh("Godhuli on Jupiter’s day after sunset and on Saturn’s day before sunset (V10; MC 6.102) concerns only the godhuli muhurta, and the godhuli window itself is marked partly computable (V9; MC 6.100–101).", "गुरुवार को सूर्यास्त के बाद और शनिवार को सूर्यास्त से पहले गोधूलि (मु.चि. ६.१०२) केवल गोधूलि मुहूर्त का नियम है, और गोधूलि का काल ही अंशतः गणनीय है (मु.चि. ६.१००–१०१)।")}</li>
+<li>${Lh("The dur muhurta of the weekday (MC 6.54) is a window inside the day; it is shown on each day to be avoided, not used to bar the day.", "वार का दुर्मुहूर्त (मु.चि. ६.५४) दिन के भीतर का काल है; हर दिन पर टालने के लिए दिखाया जाता है, दिन वर्जित करने के लिए नहीं।")}</li>
+${more ? "" : `<li>${Lh("Godhuli on Jupiter’s day after sunset and on Saturn’s day before sunset (MC 6.102) concerns only the godhuli muhurta, and the godhuli window itself can only partly be computed (MC 6.100–101).", "गुरुवार को सूर्यास्त के बाद और शनिवार को सूर्यास्त से पहले गोधूलि (मु.चि. ६.१०२) केवल गोधूलि मुहूर्त का नियम है, और गोधूलि का काल ही गणना से पूरा नहीं निकलता (मु.चि. ६.१००–१०१)।")}</li>`}
 </ul>
 <h2>${Lh("Not checked", "जो नहीं जाँचा गया")}</h2>
 ${notChecked}
@@ -248,33 +268,35 @@ ${notChecked}
 
   function run() {
     const f = parseDate(fromIn.value), t = parseDate(toIn.value);
-    if (!f || !t) { out.innerHTML = `<p>${Lh("Choose both dates.", "दोनों तिथियाँ चुनें।")}</p>`; return; }
-    if (Date.UTC(t.y, t.m - 1, t.d) < Date.UTC(f.y, f.m - 1, f.d)) { out.innerHTML = `<p>${Lh("The end date is before the start date.", "अन्तिम तिथि आरम्भिक तिथि से पहले है।")}</p>`; return; }
+    if (!f || !t) { out.innerHTML = `<p>${Lh("Choose both dates.", "दोनों तारीख़ें चुनें।")}</p>`; return; }
+    if (Date.UTC(t.y, t.m - 1, t.d) < Date.UTC(f.y, f.m - 1, f.d)) { out.innerHTML = `<p>${Lh("The end date is before the start date. Change the dates.", "अन्तिम तारीख़ पहली तारीख़ से पहले है। तारीख़ें बदलें।")}</p>`; return; }
     let count = Math.round((Date.UTC(t.y, t.m - 1, t.d) - Date.UTC(f.y, f.m - 1, f.d)) / DAY) + 1, cut = false;
     if (count > MAX_DAYS) { count = MAX_DAYS; cut = true; }
     busy();
     setTimeout(() => {
       let rows;
       try { rows = G.Muhurta.findDays(S.pl, f, count, S.act); }
-      catch (e) { if (G.console) G.console.error(e); out.innerHTML = `<p>${Lh("Could not work out the days for this range and place.", "इस सीमा और स्थान के दिन निकाले नहीं जा सके।")}</p>`; return; }
+      catch (e) { if (G.console) G.console.error(e); out.innerHTML = `<p>${Lh("Could not work out the days. Try a shorter range or another place.", "इस अवधि और स्थान के दिन नहीं निकल सके। कम अवधि या दूसरा स्थान चुनें।")}</p>`; return; }
       const pass = rows.filter((r) => r.reasons.every((x) => x.ok));
       const last = shift(f, count - 1), wd0 = rows[0].wd, wd1 = rows[rows.length - 1].wd;
       const cutL = cut ? ` ${Lh(`Only the first ${MAX_DAYS} days were checked.`, `केवल पहले ${MAX_DAYS} दिन जाँचे गए।`)}` : "";
       if (!pass.length) {
-        out.innerHTML = `<div class="mh-empty"><p><b>${Lh("No day in this range passes every computable rule.", "इस सीमा में कोई दिन हर जाँचे जाने योग्य नियम से पास नहीं होता।")}</b> ${Lh("Widen the range or choose another place. The rules not checked (lagna, birth stars, family custom) can still bar a date, so a day outside this list may be chosen by your purohit.", "सीमा बढ़ाएँ या दूसरा स्थान चुनें। जो नियम नहीं जाँचे गए (लग्न, जन्म-नक्षत्र, कुल-परम्परा) वे भी तिथि रोक सकते हैं, इसलिए इस सूची से बाहर का दिन आपके पुरोहित चुन सकते हैं।")}${cutL}</p>
+        out.innerHTML = `<div class="mh-empty"><p><b>${Lh("No day in this range passes all the rules checked.", "इस अवधि में कोई दिन सभी जाँचे गए नियमों पर खरा नहीं उतरता।")}</b> ${Lh("Widen the range or choose another place. The rules not checked (lagna, birth stars, family custom) can still bar a date, so a day outside this list may be chosen by your purohit.", "अवधि बढ़ाएँ या दूसरा स्थान चुनें। जो नियम नहीं जाँचे गए (लग्न, जन्म-नक्षत्र, कुल-परम्परा) वे भी किसी दिन को रोक सकते हैं, और आपके पुरोहित इस सूची से बाहर का दिन भी चुन सकते हैं।")}${cutL}</p>
 <p class="mh-count small muted">${Lh(`${count} days checked, ${dateTxt(f.y, f.m, f.d, wd0, false)} to ${dateTxt(last.y, last.m, last.d, wd1, false)}, at ${S.pl.en}.`, `${dateTxt(f.y, f.m, f.d, wd0, true)} से ${dateTxt(last.y, last.m, last.d, wd1, true)} तक, ${S.pl.hi} में, ${count} दिन जाँचे गए।`)}</p></div>` + rulesBlock(S.act);
         return;
       }
       const sumEn = `${pass.length} ${pass.length === 1 ? "day passes" : "days pass"} every checked rule, ${dateTxt(f.y, f.m, f.d, wd0, false)} to ${dateTxt(last.y, last.m, last.d, wd1, false)}, at ${S.pl.en}.`;
-      const sumHi = `${dateTxt(f.y, f.m, f.d, wd0, true)} से ${dateTxt(last.y, last.m, last.d, wd1, true)} तक, ${S.pl.hi} में, ${pass.length} दिन हर जाँचे नियम से ${pass.length === 1 ? "पास होता है" : "पास होते हैं"}।`;
+      const sumHi = `${dateTxt(f.y, f.m, f.d, wd0, true)} से ${dateTxt(last.y, last.m, last.d, wd1, true)} तक, ${S.pl.hi} में, ${pass.length} दिन सभी जाँचे गए नियमों पर ${pass.length === 1 ? "खरा उतरता है" : "खरे उतरते हैं"}।`;
       out.innerHTML = `<p class="mh-sum">${Lh(esc(sumEn), esc(sumHi))}${cutL}</p>
-<p class="mh-count small muted">${Lh(`${count} days checked; ${count - pass.length} were barred by at least one rule.`, `${count} दिन जाँचे; ${count - pass.length} किसी न किसी नियम से वर्जित थे।`)}</p>
+<p class="mh-count small muted">${Lh(`${count} days checked; ${count - pass.length} were barred by at least one rule.`, `${count} दिन जाँचे गए; ${count - pass.length} किसी न किसी नियम से वर्जित हैं।`)}</p>
 <div class="mh-days">${pass.map(dayCard).join("")}</div>` + rulesBlock(S.act);
     }, 30);
   }
 
   /* ---------- events ---------- */
   initPlace();
+  const want = new URLSearchParams(location.search).get("act");
+  if (want && APPLIED[want]) { actIn.value = want; S.act = want; }
   const today = P.local(S.pl, Date.now()), end = addMonths(today, 3);
   fromIn.value = ymd(today); toIn.value = ymd(end);
   paintPlaces();

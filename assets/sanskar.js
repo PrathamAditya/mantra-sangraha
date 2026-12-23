@@ -383,7 +383,8 @@
 
     /* ---------- results ---------- */
     let last = null, lastEvents = null, lastSeed = "";   // lastEvents: () => events, in the language of the moment
-    const actions = (withIcs) => `<div class="sk-actions noprint">${withIcs ? `<button type="button" class="btn" data-sk-ics>${Lh("Add to calendar (.ics)", "कैलेंडर में जोड़ें")}</button>` : ""}<button type="button" class="btn ghost" data-sk-copy>${Lh("Copy link", "लिंक कॉपी करें")}</button><button type="button" class="btn ghost" data-sk-print>${Lh("Print", "प्रिंट करें")}</button></div>`;
+    let lastSave = null;   // saves the result to the family dates (assets/family.js)
+    const actions = (withIcs) => `<div class="sk-actions noprint">${withIcs ? `<button type="button" class="btn" data-sk-ics>${Lh("Add to calendar", "कैलेंडर में जोड़ें")}</button>` : ""}${tool === "nama" ? "" : `<button type="button" class="btn" data-sk-save>${Lh("Save to family dates", "परिवार की तिथियों में सहेजें")}</button>`}<button type="button" class="btn ghost" data-sk-copy>${Lh("Copy link", "लिंक कॉपी करें")}</button><button type="button" class="btn ghost" data-sk-print>${Lh("Print", "छापें")}</button></div>`;
     const priest = tool === "nama" ? `<p class="sk-priest">${Lh("Families and regions follow different tables and customs. Please follow your family priest.", "कुलों और क्षेत्रों में भिन्न सारणियाँ और रीतियाँ हैं। कृपया अपने कुल-पुरोहित का मार्गदर्शन लें।")}</p>`
       : `<p class="sk-priest">${Lh("Customs differ between families and regions. Please confirm the day with your family priest.", "कुल और क्षेत्र के अनुसार रीतियाँ भिन्न होती हैं। कृपया दिन की पुष्टि अपने कुल-पुरोहित से कर लें।")}</p>`;
     const whoLine = (d, en, h) => d.name ? `<p class="sk-who">${Lh(`${en} <b>${esc(d.name)}</b>`, `${h} <b>${esc(d.name)}</b>`)}</p>` : "";
@@ -424,6 +425,7 @@
       const ppRange = r.pitru[0] && r.pitru[0].pp ? `<p class="small muted">${Lh(`Pitru Paksha ${r.pitru[0].days[0].y}: ${fdateShort(r.pitru[0].pp.from)} to ${fdateShort(r.pitru[0].pp.to)} (Pratipada to Amavasya).`, `पितृपक्ष ${r.pitru[0].days[0].y}: ${fdateShort(r.pitru[0].pp.from)} से ${fdateShort(r.pitru[0].pp.to)} तक (प्रतिपदा से अमावस्या)।`)}</p>` : "";
       const special = r.pitru[0] && r.pitru[0].special ? `<p class="sk-n">${Lh("For a death on Chaturdashi or Purnima the Dharmasindhu says the Mahalaya is done not on that tithi but on Dvadashi, Amavasya or a similar day; both are shown. Chaturdashi of the Pitru Paksha is kept for those who died by weapons, accidents and the like. For a Purnima death the day of Bhadrapada Purnima is also shown: the Dharmasindhu has the Proshthapadi shraddha on it, and almanacs list the Purnima shraddha there (popular practice).", "चतुर्दशी या पूर्णिमा को मृत्यु होने पर धर्मसिन्धु कहता है कि महालय उस तिथि को नहीं, द्वादशी, अमावस्या या ऐसे दिन होता है; दोनों दिखाए हैं। पितृपक्ष की चतुर्दशी शस्त्र, दुर्घटना आदि से मरे लोगों के लिए है। पूर्णिमा को मृत्यु होने पर भाद्रपद पूर्णिमा का दिन भी दिखाया है: धर्मसिन्धु उस दिन प्रौष्ठपदी श्राद्ध बताता है, और पंचांग पूर्णिमा श्राद्ध वहीं देते हैं (लोक-प्रचलित)।")}</p>` : "";
       const nm = d.name ? `: ${d.name}` : "";
+      lastSave = () => G.FamilyDates.save(G.FamilyDates.fromMoment("shraddha", m, ms, d.name || T("Unnamed", "बिना नाम"), d.date));
       lastEvents = () => { const ev = [];
       for (const x of r.list) ev.push({ kind: "shraddha", y: x.y, m: x.m, d: x.d, title: T(`Annual shraddha${nm} (${plainLunar(m, "en")})`, `वार्षिक श्राद्ध${nm} (${plainLunar(m, "hi")})`), desc: T(`Tithi of death: ${plainLunar(m, "en")}. Dates for ${A.name[0]}, by the afternoon (aparahna) rule. Confirm with your family priest. https://mantra.amoebax.in/sanskar/shraddha/`, `मृत्यु-तिथि: ${plainLunar(m, "hi")}। ${A.name[1]} के लिए, अपराह्न नियम से। कुल-पुरोहित से पुष्टि कर लें। https://mantra.amoebax.in/sanskar/shraddha/`) });
       for (const x of r.pitru) for (const dd of x.days) ev.push({ kind: "pitru", y: dd.y, m: dd.m, d: dd.d, title: T(`Pitru Paksha shraddha${nm} (${tithiTxt(dd.t)[0]})`, `पितृपक्ष श्राद्ध${nm} (${tithiTxt(dd.t)[1]})`), desc: T(`Mahalaya shraddha for the tithi of death. Dates for ${A.name[0]}. https://mantra.amoebax.in/sanskar/shraddha/`, `मृत्यु-तिथि का महालय श्राद्ध। ${A.name[1]} के लिए। https://mantra.amoebax.in/sanskar/shraddha/`) });
@@ -453,6 +455,7 @@ ${actions(true)}${priest}`;
       const howTxt = { nakshatra: ["On this day the tithi of birth meets the birth star.", "इस दिन जन्म-तिथि और जन्म-नक्षत्र साथ हैं।"], sunrise: ["The tithi holds at sunrise.", "सूर्योदय पर तिथि है।"],
         short: ["The tithi holds at sunrise for less than three muhurtas, so the day before is taken.", "सूर्योदय पर तिथि तीन मुहूर्त से कम है, इसलिए पहला दिन लिया गया।"], one: ["The tithi falls within this one day.", "तिथि इसी एक दिन में है।"], start: ["", ""] };
       const items = r.list.map((x) => `<li><span class="sk-d">${fdate(x)}</span>${howTxt[x.how][0] ? `<small>${Lh(howTxt[x.how][0], howTxt[x.how][1])}${x.adhikaYear ? " " + Lh("A leap month of the same name falls this year; the birthday is in the regular month.", "इस वर्ष इसी नाम का अधिक मास है; जन्मदिन शुद्ध मास में।") : ""}</small>` : ""}</li>`).join("");
+      lastSave = () => G.FamilyDates.save(G.FamilyDates.fromMoment("birthday", m, ms, d.name || T("Unnamed", "बिना नाम"), d.date));
       lastEvents = () => r.list.map((x) => ({ kind: "janma", y: x.y, m: x.m, d: x.d, title: T(`Hindu birthday${d.name ? ": " + d.name : ""} (${plainLunar(m, "en")})`, `जन्म-तिथि${d.name ? ": " + d.name : ""} (${plainLunar(m, "hi")})`),
         desc: T(`Janma tithi: ${plainLunar(m, "en")}; birth star ${P.NAKSHATRA[m.nak][0]}. Dates for ${A.name[0]}. https://mantra.amoebax.in/sanskar/janma-tithi/`, `जन्म-तिथि: ${plainLunar(m, "hi")}; जन्म-नक्षत्र ${P.NAKSHATRA[m.nak][1]}। ${A.name[1]} के लिए। https://mantra.amoebax.in/sanskar/janma-tithi/`) }));
       const namaLink = `/sanskar/namakshar/#s=${KC.b64(JSON.stringify(Object.assign(pick(d), { t: "n" })))}`;
@@ -507,6 +510,10 @@ ${mn ? `<div><dt>${Lh("Month name (Dharmasindhu)", "मास-नाम (धर�
       if (b.hasAttribute("data-sk-time")) { form.elements.time.value = b.dataset.skTime; try { run(readForm()); } catch (x) { out.innerHTML = errBox(x); } }
       else if (b.hasAttribute("data-sk-ics") && lastEvents) { const ev = lastEvents(); if (ev.length) download(tool === "shraddha" ? "shraddha.ics" : "janma-tithi.ics", ics(ev, lastSeed)); }
       else if (b.hasAttribute("data-sk-copy")) { MS.copyText(G.location.href); }
+      else if (b.hasAttribute("data-sk-save") && lastSave && G.FamilyDates) {
+        lastSave();
+        const a = D.createElement("a"); a.className = "btn"; a.href = "/jeevan/dates/"; a.innerHTML = Lh("Saved. Open family dates", "सहेजा गया। परिवार की तिथियाँ खोलें"); b.replaceWith(a);
+      }
       else if (b.hasAttribute("data-sk-print")) G.print();
     });
 

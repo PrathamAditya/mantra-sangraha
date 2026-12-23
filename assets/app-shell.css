@@ -1,0 +1,29 @@
+/* The installed-app layer that must be there at first paint. build.mjs inlines this file into every page, so keep it small;
+   everything that can wait is in assets/css/app.css. */
+
+/* a short cross-fade between pages, with the header and the phone bar held still. Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: ms-top; }
+  .tabbar { view-transition-name: ms-tabs; }
+  ::view-transition-group(root) { animation-duration: .18s; }
+  ::view-transition-group(ms-top), ::view-transition-group(ms-tabs) { animation: none; }
+  ::view-transition-old(ms-top), ::view-transition-old(ms-tabs) { display: none; }
+  ::view-transition-new(ms-top), ::view-transition-new(ms-tabs) { animation: none; }
+}
+
+/* html.app: opened from the home screen, with no browser bar around it (set by the first script in the head) */
+.top .ap-back { display: none; }
+html.app .top .ap-back { display: grid; flex: none; margin-inline: calc(-1 * var(--sp-2)) 0; }
+/* on phones and tablets the header takes the field of the hour, so it runs unbroken from the status bar to the page title */
+@media (max-width: 1139px) {
+  html.app .top { background: var(--sky-a); color: var(--sky-ink); border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.app .top .brand-dev { color: var(--sky-orn); }
+  html.app .top .icon, html.app .top .icon:hover { color: var(--sky-ink); background: transparent; }
+  html.app .top .seg { background: transparent; border-color: color-mix(in srgb, var(--sky-ink) 35%, transparent); }
+  html.app .top .seg button { color: var(--sky-muted); }
+  html.app .top .seg button[aria-pressed="true"] { background: var(--sky-ink); color: var(--sky-a); }
+  html.app .top .givebtn { background: var(--sky-orn); border-color: var(--sky-orn); color: var(--sky-a); }
+  html.app .top .acct, html.app .top .menubtn { background: transparent; color: var(--sky-ink); border-color: color-mix(in srgb, var(--sky-ink) 35%, transparent); }
+  html.app .top :focus-visible { outline-color: var(--sky-ink); }
+}

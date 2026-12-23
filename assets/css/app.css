@@ -1,0 +1,40 @@
+/* The site as an installed app: touch behaviour, safe areas, /app/, /offline/ and the one install line on Today.
+   Classes are prefixed ap-. First-paint rules are in assets/app-shell.css. */
+
+/* a second quick tap on a control is a second tap, not a zoom (pinch zoom is untouched) */
+a, button, input, select, textarea, summary, label, [role="button"] { touch-action: manipulation; }
+
+/* installed: no rubber band or pull-to-refresh by accident, no text selection or call-out on the bars */
+html.app, html.app body { overscroll-behavior-y: none; }
+html.app .top, html.app .tabbar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.app .top a, html.app .top button, html.app .tabbar a, html.app .tabbar button { -webkit-tap-highlight-color: transparent; }
+html.app .tabbar a:active, html.app .tabbar button:active { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+/* the reading-progress line lies on the header, which in the installed app is the field of the hour */
+@media (max-width: 1139px) { html.app .rprogress i { background: var(--sky-orn); } }
+/* narrow phones: the back button takes room in the header, so the wordmark gives a little */
+@media (max-width: 400px) { html.app .top .ap-back ~ .brand .brand-dev { font-size: 1.1rem; } html.app .top-in { gap: var(--sp-1); } }
+@media (max-width: 340px) { html.app .top-in { padding: 0 var(--sp-2); } html.app .top .givebtn { padding: 0 var(--sp-2); } }
+
+/* a phone held sideways: keep text clear of the notch (the viewport is viewport-fit=cover) */
+@media (orientation: landscape) and (min-width: 561px) {
+  .wrap, .top-in { padding-left: max(var(--sp-6), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp-6), env(safe-area-inset-right, 0px)); }
+}
+.tabbar { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+/* /app/ and /offline/ */
+.ap section { margin: 0 0 var(--sp-10); }
+.ap ol { margin: var(--sp-3) 0; padding-left: 1.6em; display: grid; gap: var(--sp-2); }
+[data-lang="hi"] .ap ol { list-style-type: devanagari; }
+.ap details { border-bottom: 1px solid var(--line); }
+.ap summary { cursor: pointer; padding: var(--sp-3) 0; font: var(--fw-semi) var(--fs-lg)/var(--lh-tight) var(--head); min-height: 44px; }
+[data-lang="hi"] .ap summary { font-size: var(--fs-xl); }
+.ap details > :last-child { margin-bottom: var(--sp-4); }
+.ap .btn { min-height: 48px; }
+.ap-btns { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.ap [role="status"]:empty { display: none; }
+
+/* the one line on Today that offers the home screen */
+.ap-row { margin-top: var(--sp-10); margin-bottom: var(--sp-6); }
+.ap-row p { margin: 0 0 var(--sp-3); }
+.ap-row .ap-btns { margin: 0; }
+@media print { .ap-row { display: none !important; } }

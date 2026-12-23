@@ -390,7 +390,7 @@
     if (!host || host.nodeType !== 1) return;
     const spot = (sel) => (host.matches(sel) ? [host] : [...host.querySelectorAll(sel)]);
     // reading bar: right after "Paath mode", so it is in view on a phone too (the bar scrolls sideways there)
-    spot(".rtools").forEach((bar) => { if (!bar.querySelector(".sc-pick")) { const pm = bar.querySelector(".pm-open"); if (pm && pm.parentNode) pm.parentNode.insertBefore(picker("bar"), pm.nextSibling); else bar.insertBefore(picker("bar"), bar.firstChild); } });
+    spot(".rtools").forEach((bar) => { if (!bar.querySelector(".sc-pick")) { const more = bar.querySelector(".rt-more"); if (more) { more.insertBefore(picker("bar"), more.firstChild); return; } const pm = bar.querySelector(".pm-open"); if (pm && pm.parentNode) pm.parentNode.insertBefore(picker("bar"), pm.nextSibling); else bar.insertBefore(picker("bar"), bar.firstChild); } });
     spot("dialog.paath .pm-top > span:not(.pm-title)").forEach((s) => { if (!s.querySelector(".sc-pick")) s.insertBefore(picker("pm"), s.firstChild); });
     // the mantra list: one more row under the God and Purpose filters
     spot(".filters").forEach((f) => {

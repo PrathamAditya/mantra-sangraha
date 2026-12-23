@@ -68,8 +68,17 @@ way once in eight, while the yantra keeps its gates to the four directions. chak
 each ring turns as one composited layer (`rotate`, with `translate: 0 -50%` for the placement so the pivot is the centre). The line of the day moves its
 "now" ring once a minute, as time passes. Since the finish of 22 Dec (the owner: "a touch like it's been coded by an Apple
 website designer"): tiles lift 2px on hover with a deeper shadow, and each tile rises 22px and fades in once as it scrolls
-into view (`animation-timeline: view()`, entry 4% to cover 20%; only where the browser supports scroll timelines). No page
-transitions, nothing that loops. `prefers-reduced-motion: reduce` and print stop all of it.
+into view (`animation-timeline: view()`, over the first 140px of its entry, so a tall tile is never left half faded; it moves
+`translate` and `scale`, so the hover `transform` still works; only where the browser supports scroll timelines). One page transition only: a 0.18 s
+cross-fade between pages with the header and the phone bar held still (assets/app-shell.css; the owner asked for an
+app-like feel, 23 Dec 2026). Nothing loops. `prefers-reduced-motion: reduce` and print stop all of it.
+
+Added 23 Dec 2026 (assets/css/ui.css). Each answers a tap or happens once, and none moves the layout:
+- a closed section (`details`) fades in as it opens (0.25 s); a kundli tab's panel fades in (0.22 s);
+- japa: when a mala is complete, one gold line draws once round the ring from the thumb point (1.6 s);
+- the day's niyam: the footer's diya sits beside "All of today's niyam is done", and its flame is lit (0.9 s) only at the tick
+  that completes the day;
+- Today, once per visit: the "now" ring travels along the day line from midnight to the present time (1.2 s).
 
 ## The finish (22 Dec 2026)
 Soft tiles in place of bordered boxes: `--tile-shadow` (a hairline ring, a near shadow and a long soft one), `--r-lg` 22px,
@@ -77,6 +86,16 @@ the reader's verse panel 28px. Controls are pills. The header, the phone bar, th
 glass (`--glass`, `backdrop-filter: saturate(180%) blur(20px)`) with a half-pixel hairline. English display headings are
 tracked in by -0.014em; sections on home are `--sec-gap` apart. The Shirorekha bands, the colour of the hour, the mystic
 layer and the type are unchanged.
+
+assets/css/ui.css is linked after every module sheet and holds what brings the newer pages into this look: tiles for the
+panchang, kundli, muhurta, festival, life-event and practice boxes, 40px touch targets for links that stand on their own
+(coarse pointers), and two-column button rows on phones. A box that is filled in by script and is seen first (the day line on
+Today) has its space reserved in style.css, so nothing jumps.
+
+## Length on a phone
+Long explanation is folded, not removed: /panchang/ keeps "What tithi, nakshatra, yoga and karana mean" and the method as
+closed sections (a link to #method opens it), and /muhurta/ keeps each day's passing rules under "Why this day passes"
+(opened for print). Today lists today's vrat and "keep in mind" above the four limbs, and five coming dates on a phone.
 
 ## Rhythm and scale
 The spacing (`--sp-*`), type (`--fs-*`), line-height, weight, radius and button tokens of 19 Dec are kept (see git history

@@ -82,7 +82,7 @@
     }
     return x;
   }
-  const hrefOf = (group, id) => (group === "festivals" ? `/festivals/#${id}` : group === "sankranti" ? "/panchang/" : `/vrat/#${id}`);
+  const hrefOf = (group, id) => { const h = group === "festivals" ? `/festivals/#${id}` : group === "sankranti" ? "/panchang/" : `/vrat/#${id}`; return G.guideHref ? G.guideHref(h) : h; };
   function festTithi(id) { const r = P().FEST[id]; return r && r.t ? (r.p === "S" ? r.t : 15 + r.t) : null; }
   function windowFor(pl, e, ts) {
     const s = P().sun(pl, e.y, e.m, e.d), base = s.sr || localMidnight(pl, e.y, e.m, e.d) + DAY / 4;
@@ -206,8 +206,9 @@
   const pad = (n) => String(n).padStart(2, "0");
   const dateVal = (y, m, d) => `${y}${pad(m)}${pad(d)}`;
   function fmtDay(y, m, d, hi) { const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); return hi ? `${WD[wd][1]} ${devNum(d)} ${MON[m - 1][1]}` : `${WD[wd][0]} ${d} ${MON[m - 1][0]}`; }
-  function fmtTime(pl, ms, hi) { const l = P().local(pl, ms); return hi ? devNum(`${pad(l.h)}:${pad(l.mi)}`) : `${l.h % 12 || 12}:${pad(l.mi)} ${l.h < 12 ? "am" : "pm"}`; }
-  const fmtDT = (pl, ms, hi) => { const l = P().local(pl, ms); return `${fmtDay(l.y, l.m, l.d, hi)}, ${fmtTime(pl, ms, hi)}`; };
+  const atMin = (ms) => Math.round(ms / 60000) * 60000;   // to the nearest minute, as on /panchang/
+  function fmtTime(pl, ms, hi) { const l = P().local(pl, atMin(ms)); return hi ? devNum(`${pad(l.h)}:${pad(l.mi)}`) : `${l.h % 12 || 12}:${pad(l.mi)} ${l.h < 12 ? "am" : "pm"}`; }
+  const fmtDT = (pl, ms, hi) => { const l = P().local(pl, atMin(ms)); return `${fmtDay(l.y, l.m, l.d, hi)}, ${fmtTime(pl, ms, hi)}`; };
   const masaName = (e, hi) => (e.masa == null ? "" : (e.adhika ? (hi ? "अधिक " : "Adhika ") : "") + P().MASA[e.masa][hi ? 1 : 0]);
   // the name: the engine's; full and new moons get their month, as almanacs print them (e.g. Margashirsha Purnima)
   function summary(e, hi) {

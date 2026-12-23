@@ -273,6 +273,10 @@
     "bhai-dooj": { mas: 7, p: "S", t: 2, rule: "yamaDvitiya" },
     "tulsi-vivah": { mas: 7, p: "S", t: 12, rule: "sunrise" },
     "kartik-purnima": { mas: 7, p: "S", t: 15, rule: "sunrise" },
+    "shani-jayanti": { mas: 2, p: "K", t: 15, rule: "sunrise" },
+    "gayatri-jayanti": { mas: 2, p: "S", t: 11, rule: "sunrise" },
+    "skanda-shashti": { mas: 7, p: "S", t: 6, rule: "sunset" },      // Soorasamharam
+    "kali-puja": { mas: 7, p: "K", t: 15, rule: "nishita" },         // Bengal: Shyama puja at midnight
     // solar and nakshatra festivals (regional solar calendars, solarMonths() below)
     "lohri": { eve: "makar-sankranti" },
     "pongal": { solar: "tamil", month: 9 },
@@ -328,6 +332,7 @@
     const pl = typeof place === "string" ? PLACES[place] : place, out = [], lean = !!(opt && opt.lean);
     for (const id of Object.keys(FEST)) {
       const r = FEST[id];
+      if (opt && opt.only && !opt.only.includes(id)) continue;   // a caller that wants a few ids only (pages/yearly.mjs)
       if (r.solar || r.solarDay !== undefined || r.eve || r.span || r.rakhi || NEW_RULE[r.rule]) { out.push(...festRules(id, r, pl, fromMs, toMs, lean)); continue; }
       if (r.sankranti !== undefined) {
         for (const ms of sankranti(r.sankranti, fromMs, toMs)) {
@@ -672,7 +677,9 @@
     "tulsi-vivah": ["Tulsi Vivah", "तुलसी विवाह"], "kartik-purnima": ["Kartik Purnima", "कार्तिक पूर्णिमा"], lohri: ["Lohri", "लोहड़ी"],
     pongal: ["Pongal", "पोंगल"], puthandu: ["Puthandu", "पुथण्डु"], vishu: ["Vishu", "विषु"], baisakhi: ["Baisakhi", "बैसाखी"],
     "bohag-bihu": ["Bohag Bihu", "बोहाग बिहू"], "pohela-boishakh": ["Pohela Boishakh", "पोइला बैशाख"], onam: ["Onam", "ओणम"],
-    thaipusam: ["Thaipusam", "थैपूसम"], "karthigai-deepam": ["Karthigai Deepam", "कार्तिगै दीपम्"]
+    thaipusam: ["Thaipusam", "थैपूसम"], "karthigai-deepam": ["Karthigai Deepam", "कार्तिगै दीपम्"],
+    "shani-jayanti": ["Shani Jayanti", "शनि जयन्ती"], "gayatri-jayanti": ["Gayatri Jayanti", "गायत्री जयन्ती"],
+    "skanda-shashti": ["Skanda Shashthi (Soorasamharam)", "स्कन्द षष्ठी (सूरसंहारम्)"], "kali-puja": ["Kali Puja", "काली पूजा"]
   };
   // the first and last day of a span festival, as listed in events()
   const SPAN_NAME = {
@@ -682,8 +689,9 @@
   // festival ids that have no article of their own on /festivals/; the annual vrats link to /vrat/
   const FEST_ANCHOR = { "ram-navami": "chaitra-navratri" };
   const VRAT_ANCHOR = { "vat-purnima": "vat-savitri" };
-  const festHref = (id) => (FEST[id] && FEST[id].vrat ? "/vrat/#" + (VRAT_ANCHOR[id] || id) : "/festivals/#" + (FEST_ANCHOR[id] || id));
-  const vratHref = (id) => "/vrat/#" + id;
+  const guide = (h) => (G.guideHref ? G.guideHref(h) : h);   // the guide page where there is one (app.js, in the browser)
+  const festHref = (id) => guide(FEST[id] && FEST[id].vrat ? "/vrat/#" + (VRAT_ANCHOR[id] || id) : "/festivals/#" + (FEST_ANCHOR[id] || id));
+  const vratHref = (id) => guide("/vrat/#" + id);
 
   // the first civil day (from the one the span starts on) whose `rule` moment falls inside the span, or null
   function firstDay(pl, sp, rule, k0 = 0, k1 = 2) {

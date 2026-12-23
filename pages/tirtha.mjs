@@ -130,6 +130,10 @@ export default function (H) {
   }
 
   /* ---------- circuit pages ---------- */
+  // whose places these are: the deity's own page (and for the Char Dham with Gangotri, Ganga and Bhagiratha)
+  const SHIVA = [["/gods/shiva/", "About Shiva Ji", "शिव जी के बारे में"]];
+  const DEITY = { jyotirlinga: SHIVA, "panch-kedar": SHIVA, ashtavinayak: [["/gods/ganesha/", "About Ganesha", "गणेश के बारे में"]],
+    "shakti-peetha": [["/gods/durga/", "About the Goddess", "देवी के बारे में"]], "chota-char-dham": [["/who/ganga/", "Ganga", "गंगा"], ["/who/bhagiratha/", "Bhagiratha", "भगीरथ"]] };
   for (const set of SETS) {
     const g = GOD_PROFILES[set.god] || GOD_PROFILES.shiva;
     const pts = set.places.flatMap((pid, i) => spots(P[pid]).map((s) => ({ ll: s.ll, href: `#${pid}`, en: `${i + 1}. ${s.n.en}`, hi: `${devNum(i + 1)}. ${s.n.hi}`, label: String(i + 1) })));
@@ -138,6 +142,7 @@ export default function (H) {
 <div class="wrap">
   ${crumbs([crumbTop, [null, set.t]])}
   <header class="page-head"><h1>${Lo(set.t)}</h1><p>${L(`${esc(set.sub.en)}. ${esc(set.intro.en)}`, `${esc(set.sub.hi)}। ${esc(set.intro.hi)}`)}</p></header>
+  ${DEITY[set.id] ? `<div class="pills static">${DEITY[set.id].map(([h, en, hi]) => `<a class="pill" href="${h}">${L(en, hi)}</a>`).join("")}</div>` : ""}
   ${set.verse ? `<div class="tr-leaf">${verses(TX[set.verse], { id: "verse" })}</div>` : ""}
   ${set.lead ? set.lead.map((x) => `<p class="tr-lead">${Lo(x)}</p>`).join("") : ""}
   ${set.notes && set.notes.length ? `<ul class="tr-notes">${set.notes.map((n) => `<li>${Lo(n)}</li>`).join("")}</ul>` : ""}

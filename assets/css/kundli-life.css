@@ -1,0 +1,28 @@
+/* "Areas of life" on /kundli/ (assets/kundli-life.js). Prefix: klife- */
+.klife-list { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--tile-shadow); overflow: hidden; }
+.klife-h + .klife-h { border-top: 1px solid var(--line); }
+.klife-h > summary { display: flex; align-items: center; gap: var(--sp-3); min-height: 60px; padding: var(--sp-2) var(--sp-4); cursor: pointer; list-style: none; }
+.klife-h > summary::-webkit-details-marker { display: none; }
+.klife-h > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+.klife-h[open] > summary::after { transform: rotate(225deg); }
+.klife-h > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.klife-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
+.klife-t { min-width: 0; line-height: var(--lh-snug); }
+.klife-t b { display: block; font-weight: var(--fw-semi); }
+.klife-t small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-sm); }
+.klife-b { max-width: 70ch; padding: 0 var(--sp-4) var(--sp-5); }
+.klife-b p { margin: var(--sp-2) 0; }
+.klife .klife-b h3 { margin: var(--sp-5) 0 var(--sp-2); font-size: var(--fs-base); color: var(--kumkum); }
+.klife-b cite { font-style: normal; font-size: var(--fs-sm); color: var(--muted); white-space: nowrap; }
+.klife-cover { color: var(--muted); }
+.klife-f { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; padding: var(--sp-3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.klife-f dt { color: var(--muted); }
+.klife-f dd { margin: 0; }
+.klife-if { padding-left: var(--sp-3); border-left: 2px solid var(--rule); }
+.klife-if b { font-weight: var(--fw-semi); }
+.klife-note, .klife-p small { color: var(--muted); font-size: var(--fs-sm); }
+.klife-src { margin-top: 0 !important; }
+.klife-p + .klife-p { margin-top: var(--sp-4); }
+.klife-p b { margin-right: var(--sp-1); font-weight: var(--fw-semi); }
+.klife-p .klife-note { margin-top: 0; }
+@media print { .klife-list { box-shadow: none; border: 1px solid var(--print-rule); } .klife-h > summary::after { display: none; } }

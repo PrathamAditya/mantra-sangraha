@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { translit } from "./build/translit.mjs";
+import { breadcrumbs, creativeWork } from "./build/jsonld.mjs";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const SRC = path.join(ROOT, "src"), OUT = path.join(ROOT, "public"), ASSETS = path.join(ROOT, "assets");
@@ -36,7 +37,7 @@ const TEXT = Object.fromEntries(ALL.map((t) => [t.id, t]));
 for (const t of ALL) if (!t.credit && W.CREDITS && W.CREDITS[t.id]) t.credit = W.CREDITS[t.id];
 const MANTRA = Object.fromEntries(MANTRAS.map((m) => [m.id, m]));
 const KINDS = {
-  mantra:  { en: "Mantra", hi: "मन्त्र", pl: { en: "Mantras", hi: "मन्त्र" }, intro: { en: "Beej mantras, name mantras, Gayatris and single shlokas, with meaning and traditional use.", hi: "बीज मन्त्र, नाम मन्त्र, गायत्री और एक-एक श्लोक, अर्थ और पारम्परिक उपयोग सहित।" } },
+  mantra:  { en: "Mantra", hi: "मन्त्र", pl: { en: "Mantras", hi: "मन्त्र" }, intro: { en: "Beej mantras, name mantras, Gayatris and single shlokas, with meaning and traditional use.", hi: "बीज मन्त्र, नाम मन्त्र, गायत्री और एक श्लोक वाले मन्त्र, अर्थ और पारम्परिक उपयोग सहित।" } },
   chalisa: { en: "Chalisa", hi: "चालीसा", pl: { en: "Chalisas", hi: "चालीसा" }, intro: { en: "Forty-verse hymns in Awadhi and Hindi, read daily in many north Indian homes.", hi: "अवधी और हिन्दी में चालीस चौपाइयों की स्तुतियाँ, जो उत्तर भारत के अनेक घरों में प्रतिदिन पढ़ी जाती हैं।" } },
   aarti:   { en: "Aarti", hi: "आरती", pl: { en: "Aartis", hi: "आरतियाँ" }, intro: { en: "Sung while the lamp is waved before the deity, morning and evening.", hi: "देवता के सामने दीप घुमाते हुए, प्रातः और सायं गाई जाती हैं।" } },
   stotra:  { en: "Stotra", hi: "स्तोत्र", pl: { en: "Stotras", hi: "स्तोत्र" }, intro: { en: "Sanskrit hymns, many by Adi Shankaracharya, checked against old printed editions.", hi: "संस्कृत स्तोत्र, अधिकतर आदि शंकराचार्य के, पुराने मुद्रित संस्करणों से मिलाकर जाँचे हुए।" } },
@@ -78,7 +79,11 @@ const godEpic = (id) => { const pid = id === "guru" ? "brihaspati" : id, p = W.P
 const SPEAKER_WHO = (sp) => { const m = /^(धृतराष्ट्र|सञ्जय|संजय|अर्जुन|श्रीभगवान)/.exec(sp || ""); const id = m && { "धृतराष्ट्र": "dhritarashtra", "सञ्जय": "sanjaya", "संजय": "sanjaya", "अर्जुन": "arjuna", "श्रीभगवान": "krishna" }[m[1]];
   return id && W.PEOPLE && W.PEOPLE.some((p) => p.id === id) ? id : null; };
 const url = { text: (id) => `/read/${id}/`, god: (id) => `/gods/${id}/`, gita: (n) => `/gita/${n}/`, kind: (k) => `/${k}/`, mantra: (id) => `/mantra/#${id}` };
-const itemUrl = (id) => (TEXT[id] ? url.text(id) : MANTRA[id] ? url.mantra(id) : "#");
+// Gita 12 and 15 are also in the library as texts; links go to /gita/<n>/, which has the Hindi meaning and the audio
+const itemUrl = (id) => { const g = /^gita-chapter-(\d+)$/.exec(id); return g ? url.gita(+g[1]) : TEXT[id] ? url.text(id) : MANTRA[id] ? url.mantra(id) : "#"; };
+// vrat and festival anchors that have a guide page of their own (static links here, window.guideHref in the browser)
+const GUIDES = Object.fromEntries([...(W.VRATS || []).filter((v) => v.page).map((v) => [`/vrat/#${v.id}`, `/vrat/${v.id}/`]), ...Object.entries(W.FESTIVAL_GUIDE || {}).map(([id, u]) => [`/festivals/#${id}`, u])]);
+const guideHref = (h) => GUIDES[h] || h;
 const itemTitle = (id) => (TEXT[id] || MANTRA[id]).t;
 const itemKind = (id) => (TEXT[id] ? TEXT[id].kind : "mantra");
 
@@ -94,7 +99,7 @@ const NAV = [
 ];
 // which header item lights up for pages that are not in NAV
 const NAV_OF = { "/mantra/": "/prayers/", "/chalisa/": "/prayers/", "/aarti/": "/prayers/", "/stotra/": "/prayers/", "/stuti/": "/prayers/", "/paath/": "/prayers/", "/veda/": "/prayers/", "/bhajan/": "/prayers/", "/listen/": "/prayers/", "/beej/": "/prayers/", "/calendar/": "/panchang/",
-  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/sanskar/": "/puja/", "/muhurta/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
+  "/granth/": "/gita/", "/gods/": "/puja/", "/puja-vidhi/": "/puja/", "/festivals/": "/puja/", "/vrat/": "/puja/", "/tirtha/": "/puja/", "/sanskar/": "/puja/", "/muhurta/": "/puja/", "/jeevan/": "/puja/", "/japa/": "/sadhana/", "/reminders/": "/sadhana/" };
 const kindCount = (k) => (k === "mantra" ? MANTRAS.length : ALL.filter((t) => t.kind === k).length);
 // every page on the site, in groups: used by the menu panel and the footer
 const GROUPS = [
@@ -117,11 +122,13 @@ const GROUPS = [
     ["/granth/", { en: "Library", hi: "ग्रन्थालय" }, { en: "The books every text here comes from", hi: "वे ग्रन्थ जिनसे यहाँ के पाठ लिए गए" }]] },
   { id: "worship", t: { en: "Worship", hi: "पूजा" }, items: [
     ["/puja/", { en: "Worship: start here", hi: "पूजा: यहाँ से आरम्भ" }, { en: "Puja, vrat, festivals and tirtha on one page", hi: "पूजा, व्रत, पर्व और तीर्थ एक पृष्ठ पर" }],
+    ["/jeevan/", { en: "Life events", hi: "जीवन के पड़ाव" }, { en: "Birth to shraddha, illness, and your family’s dates", hi: "जन्म से श्राद्ध तक, बीमारी, और परिवार की तिथियाँ" }],
     ["/gods/", { en: "Gods & Goddesses", hi: "देवी-देवता" }, { en: "Stories, festivals and offerings for 20 deities", hi: "२० देवताओं की कथाएँ, पर्व और भोग" }],
     ["/puja-vidhi/", { en: "Puja vidhi", hi: "पूजा विधि" }, { en: "Step-by-step daily puja, with what to say", hi: "दैनिक पूजा क्रम से, मन्त्रों सहित" }],
+    ["/sankalp/", { en: "Sankalp", hi: "संकल्प" }, { en: "The words before a puja, with today’s date filled in", hi: "पूजा से पहले का संकल्प, आज की तिथि सहित" }],
     ["/vrat/", { en: "Vrat", hi: "व्रत" }, { en: "Ekadashi, Pradosh and the other fasting days", hi: "एकादशी, प्रदोष और अन्य व्रत" }],
     ["/sanskar/", { en: "Sanskar", hi: "संस्कार" }, { en: "The sixteen samskaras, shraddha date, Hindu birthday", hi: "सोलह संस्कार, श्राद्ध-तिथि, जन्म-तिथि" }],
-    ["/muhurta/", { en: "Muhurta finder", hi: "मुहूर्त खोज" }, { en: "Auspicious days for marriage and house entry", hi: "विवाह और गृह-प्रवेश के शुभ दिन" }],
+    ["/muhurta/", { en: "Muhurta finder", hi: "मुहूर्त खोज" }, { en: "Auspicious days for marriage, a house, samskaras and travel", hi: "विवाह, गृह-प्रवेश, संस्कार और यात्रा के शुभ दिन" }],
     ["/festivals/", { en: "Festivals", hi: "पर्व-त्योहार" }, { en: "Dates for your place, and what to read", hi: "आपके स्थान की तिथियाँ, और क्या पढ़ें" }],
     ["/tirtha/", { en: "Tirtha", hi: "तीर्थ" }, { en: "Holy places and pilgrimages", hi: "तीर्थ स्थान और यात्राएँ" }]] },
   { id: "jyotish", t: { en: "Jyotish", hi: "ज्योतिष" }, items: [
@@ -136,9 +143,11 @@ const GROUPS = [
     ["/about/", { en: "Sources & about", hi: "स्रोत व परिचय" }, { en: "Where the texts come from, privacy", hi: "पाठ कहाँ से हैं, निजता" }],
     ["/credits/", { en: "Credits for every text", hi: "हर पाठ का श्रेय" }, { en: "Composer, source, licence and what was checked", hi: "रचयिता, स्रोत, लाइसेंस और क्या जाँचा गया" }],
     ["/support/", { en: "Support this work", hi: "इस कार्य में सहयोग" }, { en: "By UPI, or with your time: checking texts, recordings", hi: "यूपीआई से, या समय देकर: पाठ-जाँच, रिकॉर्डिंग" }],
-    ["/account/", { en: "Account", hi: "खाता" }, { en: "Keep your progress on every device", hi: "अपनी प्रगति हर डिवाइस पर रखें" }]] }
+    ["/account/", { en: "Account", hi: "खाता" }, { en: "Keep your progress on every device", hi: "अपनी प्रगति हर डिवाइस पर रखें" }],
+    ["/app/", { en: "Put on your phone", hi: "फ़ोन पर रखें" }, { en: "Open it like an app, and read without a connection", hi: "ऐप की तरह खोलें, बिना इंटरनेट भी पढ़ें" }]] }
 ];
 const ICON = {
+  back: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>`,
   search: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg>`,
   menu: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h11"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>`,
@@ -146,6 +155,7 @@ const ICON = {
   paath: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5h16v13H4zM8 9.5h8M8 12.5h8M8 15.5h5"/></svg>`,
   copy: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></svg>`,
   share: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0-12L8 7m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>`,
+  image: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l4.5-4.5 3.5 3.5 3-3 5 5"/></svg>`,
   print: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M7 9V4h10v5M6 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-2M7 14h10v6H7z"/></svg>`,
   offline: `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>`,
   play: `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>`,
@@ -185,7 +195,7 @@ const MENU = `<dialog id="menu" class="menu" aria-label="All sections"><div clas
   <div class="menu-top"><b>${L("All sections", "सभी विभाग")}</b><button type="button" class="x" data-menu-close aria-label="Close">×</button></div>
   <form class="search" action="/search/" role="search"><button type="submit" class="sgo" aria-label="Search">${ICON.search}</button><input name="q" type="search" autocomplete="off" aria-label="Search" data-ph-en="Search the site…" data-ph-hi="साइट में खोजें…" placeholder="Search the site…"></form>
   <div class="menu-groups" data-menu-groups></div>
-  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><button type="button" class="btn ghost" data-menu-logout hidden>${L("Sign out", "साइन आउट")}</button><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button></div>
+  <div class="menu-foot"><a class="btn" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a><button type="button" class="btn ghost" data-menu-logout hidden>${L("Sign out", "साइन आउट")}</button><a class="btn" href="/saved/">${ICON.star} ${L("Saved", "सहेजे गए")}</a><button type="button" class="btn ghost" data-theme-btn>${ICON.theme} ${L("Light / dark", "हल्का / गहरा")}</button><button type="button" class="btn ghost" data-textsize>${L("Text size", "अक्षर का आकार")}</button></div>
 </div></dialog>`;
 /* ---------- 14 KB first-RTT helpers: zero-dependency minifiers, critical CSS & per-module CSS ---------- */
 function minCSS(src) {
@@ -270,11 +280,16 @@ const stripCritHeavy = (css) => minCSS(css)
   .replace(/--svg-fs-[a-z]+:[^;]+;/g, "");
 const BASE_CRIT = stripCritHeavy([
   RAW_CORE_CSS.slice(0, RAW_CORE_CSS.indexOf("/* ---------- menu panel")),
-  CORE_SECTIONS["band"] || ""
+  CORE_SECTIONS["band"] || "",
+  // the phones' bottom bar (and hiding it on wide screens): without it the bar draws at the top until style.css arrives
+  cssRules(CORE_SECTIONS["phones"] || "", /(?:^|,)\s*(?:\.tabbar\b(?! \[aria)|body\b|\.top \.menubtn|\[data-lang="hi"\] \.tabbar)/)
 ].join("\n"));
 const CRIT_HOME = stripCritHeavy(
-  BASE_CRIT + "\n" +
-  cssRules(CORE_SECTIONS["home"] || "", /(?:^|,)\s*(?:\.sky-home|\.hero|\.hang-|\.dayline|\.dl-|\[data-lang="hi"\] \.sky|\.sky \.(?:invocation|tday-)|\.home-wrap|\.leaf\b|\.leaf-|\.tday-)/)
+  // the home page has no breadcrumbs, page title band or hanging sub-titles: leaving those rules out keeps it within 14 KB
+  cssRules(BASE_CRIT, /^(?!\.sky \.(?:crumbs|page-head|read-head)|\.hangs\b|\.mandala\b|\.sky:focus-visible|(?:\.sky )?\.hang-t\b|\[data-lang="hi"\] \.sky h1|\.sky h1)/) + "\n" +
+  cssRules(CORE_SECTIONS["home"] || "", /(?:^|,)\s*(?:\.sky-home|\.hero|\.hang-|\.dayline|\.dl-|\[data-lang="hi"\] \.sky|\.sky \.(?:invocation|tday-)|\.home-wrap|\.leaf\b|\.leaf-|\.tday-|\.sky \.hang-|\[data-sky\] \.dayline|\[data-sky\]\[data-lang|\[data-lang="en"\] \.sky \.(?:hang|tday)-|\[data-lang="hi"\] \.hang-)/) +
+  // the chakra art is drawn by script: kept out of sight until style.css arrives, or it draws unstyled and jumps
+  "\n.chakra{display:none}"
 );
 const CRIT_READ = stripCritHeavy(
   BASE_CRIT + "\n" +
@@ -282,15 +297,24 @@ const CRIT_READ = stripCritHeavy(
 );
 const CRIT_OTHER = stripCritHeavy(
   BASE_CRIT + "\n" +
-  cssRules(RAW_CORE_CSS, /(?:^|,)\s*(?:\.crumbs|\.page-head|\.eyebrow|\.sec-title|\.wrap\b|\.doors\b|\.door\b|\.gtiles\b|\.gtile\b|\.gimg\b|\.filters\b|\.row\b|\.chip\b)/)
+  cssRules(RAW_CORE_CSS, /(?:^|,)\s*(?:\.crumbs|\.page-head|\.eyebrow|\.sec-title|\.wrap\b|\.doors\b|\.door\b|\.gtiles\b|\.gtile\b|\.gimg\b|\.filters\b|\.row\b|\.chip\b|\.chips\b|\.search\b|\.lbl\b|\.bar\b|\.pills\b|\.btn\b|\.gita-intro\b|\.gplans\b|\[data-sky\] \.japa-page)/)
 );
+// the installed-app layer that must be there at first paint (view transition, header of the installed app)
+const APP_SHELL_CSS = minCSS(fs.readFileSync(path.join(ASSETS, "app-shell.css"), "utf8"));
 const MOD_CSS_RULES = [
+  ["app.css", () => true],
   ["beej.css", (p, b) => p.startsWith("/beej") || /class="[^"]*\bbj-/.test(b)],
   ["calendar.css", (p, b) => p.startsWith("/calendar") || /class="[^"]*\bcl-/.test(b)],
   ["granth.css", (p, b) => p.startsWith("/granth") || /class="[^"]*\bgr-/.test(b)],
+  ["kundli-life.css", (p) => p === "/kundli/"],
+  ["kundli.css", (p) => p.startsWith("/kundli")],
+  ["jeevan.css", (p, b) => p.startsWith("/jeevan") || /class="[^"]*\bjv-/.test(b)],
   ["muhurta.css", (p, b) => p.startsWith("/muhurta") || /class="[^"]*\bmh-/.test(b)],
   ["panchang.css", (p, b) => p.startsWith("/panchang") || /class="[^"]*\bpc-/.test(b)],
+  ["reader.css", (p, b, bc) => /\breader\b/.test(bc)],
   ["reminders.css", (p, b) => p.startsWith("/reminders") || /class="[^"]*\brm-/.test(b)],
+  ["sankalp.css", (p) => p.startsWith("/sankalp")],
+  ["share.css", (p, b) => SHARE_RE.test(b)],
   ["sanskar.css", (p, b) => p.startsWith("/sanskar") || /class="[^"]*\bsk-/.test(b)],
   ["sources.css", (p, b) => p.startsWith("/sources") || /class="[^"]*\bsrc-/.test(b)],
   ["tirtha.css", (p, b) => p.startsWith("/tirtha") || /class="[^"]*\btr-/.test(b)],
@@ -303,7 +327,7 @@ const asyncCSS = (href) => `<link rel="preload" as="style" href="${href}" onload
    The phase comes from the sunrise and sunset cached on the last visit (app.js writes them where the panchang engine runs),
    shifted to today; with nothing cached, from the clock. ?sky=dawn|day|dusk|night forces a phase (for checking the design).
    app.js uses the same thresholds (SKY in app.js): dawn = 96 min before sunrise to 20 min after; dusk = 30 min before sunset to 45 min after. */
-const INIT = `(function(){var d=document.documentElement,s=localStorage;try{var l=s.getItem('lang');if(!l)l=/^hi/i.test(navigator.language||'')?'hi':'en';d.setAttribute('data-lang',l);d.lang=l;var t=s.getItem('theme');if(t)d.setAttribute('data-theme',t);if(s.getItem('roman')==='0')d.classList.add('noroman');var sc=s.getItem('script');if(sc&&sc!=='iast'){d.setAttribute('data-script-pending','');setTimeout(function(){d.removeAttribute('data-script-pending')},3000)}
+const INIT = `(function(){var d=document.documentElement,s=localStorage;try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)d.classList.add('app');var l=s.getItem('lang');if(!l)l=/^hi/i.test(navigator.language||'')?'hi':'en';d.setAttribute('data-lang',l);d.lang=l;var t=s.getItem('theme');if(t)d.setAttribute('data-theme',t);var z=s.getItem('textsize');if(z==='l'||z==='xl')d.setAttribute('data-text',z);if(s.getItem('roman')==='0')d.classList.add('noroman');var sc=s.getItem('script');if(sc&&sc!=='iast'){d.setAttribute('data-script-pending','');setTimeout(function(){d.removeAttribute('data-script-pending')},3000)}
 var k=(location.search.match(/[?&]sky=(dawn|day|dusk|night)\\b/)||[])[1];if(!k){var n=Date.now(),c=JSON.parse(s.getItem('sun')||'null'),r,e,D=864e5,M=6e4;
 if(c&&c.sr&&c.ss&&(!c.t||n-c.t<2*D)){var j=Math.round((n-(c.sr+c.ss)/2)/D);r=c.sr+j*D;e=c.ss+j*D}else{var z=new Date();r=z.setHours(6,30,0,0);e=z.setHours(18,0,0,0)}
 k=n<r-96*M?'night':n<r+20*M?'dawn':n<e-30*M?'day':n<e+45*M?'dusk':'night'}d.setAttribute('data-sky',k)}catch(x){d.setAttribute('data-sky','day')}})();`;
@@ -319,6 +343,8 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
   const t = title ? `${title.en} · ${title.hi} | Mantra Sangraha` : "Mantra Sangraha · मन्त्र संग्रह | Today’s panchang, prayers, Gita";
   const clampDesc = (s) => { s = String(s).replace(/\s+/g, " ").trim(); if (s.length <= 160) return s; return s.slice(0, 157).replace(/[\s,;:·–-]+\S*$/, "") + "…"; };
   const on = NAV_OF[active] || active;
+  const needShare = SHARE_RE.test(body);   // verses, mantra cards, the panchang: assets/share.js
+  const card = shareCard(p);
   // the sadhana core binds [data-sadhana-*] elements and the sadhana widget: pages without them do not need it
   const needSadhana = SADHANA_JS && (/data-sadhana/.test(body) || scripts.includes("/assets/sadhana.js"));
   // the mala opens from a [data-mala-open] or [data-act="japa"] button, is mounted on /japa/, and the home page adds its
@@ -335,7 +361,9 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
   if (needSadhana && fs.existsSync(path.join(ASSETS, "css", "sadhana.css"))) modLinks.push(asyncCSS(`/assets/css/sadhana.css?${VERSION}`));
   if (needMala && fs.existsSync(path.join(ASSETS, "css", "mala.css"))) modLinks.push(asyncCSS(`/assets/css/mala.css?${VERSION}`));
   if (fs.existsSync(path.join(ASSETS, "css", "script.css"))) modLinks.push(asyncCSS(`/assets/css/script.css?${VERSION}`));
-  const critCSS = p === "/" ? CRIT_HOME : bodyClass.includes("reader") ? CRIT_READ : CRIT_OTHER;
+  // last, so it can bring the newer parts into one look (DESIGN.md, Components and Motion)
+  if (fs.existsSync(path.join(ASSETS, "css", "ui.css"))) modLinks.push(asyncCSS(`/assets/css/ui.css?${VERSION}`));
+  const critCSS = (p === "/" ? CRIT_HOME : bodyClass.includes("reader") ? CRIT_READ : CRIT_OTHER) + APP_SHELL_CSS;
   // Externalize Home's heavy #page-data JSON so public/index.html stays comfortably under the 14 KB first-RTT budget
   if (p === "/" && data) {
     fs.mkdirSync(path.join(OUT, "assets"), { recursive: true });
@@ -354,17 +382,20 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
 <meta property="og:title" content="${esc(title ? title.en : "Mantra Sangraha")}">
 <meta property="og:description" content="${esc(clampDesc(desc || "Hindu prayers, the Gita, vrat and festival dates, in English and Hindi. No ads."))}">
 <meta property="og:url" content="${SITE}${p}">
-<meta property="og:image" content="${SITE}/icons/icon-512.png">
-<meta property="og:image:alt" content="Mantra Sangraha">
+<meta property="og:image" content="${card || `${SITE}/icons/icon-512.png`}">${card ? `
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ""}
+<meta property="og:image:alt" content="${esc(title ? title.en : "Mantra Sangraha")}">
 <meta property="og:locale" content="en_IN">
 <meta property="og:locale:alternate" content="hi_IN">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="${card ? "summary_large_image" : "summary"}">
 ${p.startsWith("/404") ? "" : `<link rel="canonical" href="${SITE}${p}">
-`}<meta name="color-scheme" content="light dark">
+${breadcrumbs(p, body, SITE)}${creativeWork(p, { SITE, TEXT, MANTRA, KINDS, GITA_META, image: card })}`}<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1022" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23a9301a'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23fff8f0'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Mantra Sangraha">
 <link rel="preload" href="/assets/fonts/eczar-deva-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/eczar-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 ${p === "/" ? "" : `<link rel="preload" href="/assets/fonts/tiro-deva.woff2" as="font" type="font/woff2" crossorigin>
@@ -377,16 +408,18 @@ ${asyncCSS(`/assets/style.css?${VERSION}`)}${modLinks.join("")}
 <body class="${bodyClass}"${theme ? ` style="--god:${theme[0]};--god2:${theme[1]}"` : ""}>
 <a class="skip" href="#main">${L("Skip to content", "मुख्य सामग्री पर जाएँ")}</a>
 <header class="top">
-  <div class="top-in">
+  <div class="top-in">${p === "/" ? "" : `
+    <button type="button" class="icon ap-back" data-back>${ICON.back}<span class="vh">${L("Back", "पीछे")}</span></button>`}
     <a class="brand" href="/" aria-label="Mantra Sangraha, मन्त्र संग्रह"><span class="brand-dev" lang="hi">मन्त्र संग्रह</span><span class="brand-en l-en">Mantra Sangraha</span></a>
     <nav class="mainnav" aria-label="Main sections">${nav}</nav>
     <div class="tools">
       <a class="icon" href="/search/" aria-label="Search">${ICON.search}</a>
       <a class="icon xwide-only" href="/saved/" aria-label="Saved">${ICON.star}</a>
       <a class="acct xwide-only" href="/account/" data-acct>${L("Sign in", "साइन इन")}</a>
+      <button type="button" class="icon tsize" data-textsize aria-label="Text size"><span class="tsize-g" aria-hidden="true"></span></button>
       <div class="seg" role="group" aria-label="Language"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="hi" lang="hi">हिं</button></div>
       <button id="theme" class="icon xwide-only" type="button" aria-label="Light or dark">${ICON.theme}</button>
-      <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="Menu / मेन्यू">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
+      <button type="button" class="menubtn" data-menu aria-haspopup="dialog" aria-label="Menu / मेनू">${ICON.menu}<span>${L("Menu", "मेनू")}</span></button>
       <a class="givebtn" href="/support/">${L("Support", "सहयोग")}</a>
     </div>
   </div>
@@ -416,7 +449,7 @@ ${skyWrap(body, title)}
 ${MENU}
 ${body.includes("data-yt") ? YT_DIALOG : ""}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
-${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.js?${VERSION}" defer></script>\n` : ""}${scripts.includes("/assets/search-synonyms.js") ? `<script src="/assets/search-synonyms.js?${VERSION}" defer></script>\n` : ""}<script src="/assets/app.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js" && s !== "/assets/search-key.js" && s !== "/assets/search-synonyms.js" && (s !== "/assets/mala.js" || needMala)).map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}
+${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.js?${VERSION}" defer></script>\n` : ""}${scripts.includes("/assets/search-synonyms.js") ? `<script src="/assets/search-synonyms.js?${VERSION}" defer></script>\n` : ""}<script src="/assets/app.js?${VERSION}" defer></script>\n<script src="/assets/pwa.js?${VERSION}" defer></script>${fs.existsSync(path.join(ASSETS, "script.js")) ? `\n<script src="/assets/script.js?${VERSION}" defer></script>` : ""}${needSadhana ? `\n<script src="/assets/sadhana.js?${VERSION}" defer></script>` : ""}${scripts.filter((s) => s !== "/assets/sadhana.js" && s !== "/assets/search-key.js" && s !== "/assets/search-synonyms.js" && (s !== "/assets/mala.js" || needMala)).map((s) => `\n<script src="${s}?${VERSION}" defer></script>`).join("")}${needShare ? `\n<script src="/assets/share.js?${VERSION}" defer></script>` : ""}
 </body>
 </html>`);
   const file = path.join(OUT, p, p.endsWith(".html") ? "" : "index.html");
@@ -425,10 +458,24 @@ ${scripts.includes("/assets/search-key.js") ? `<script src="/assets/search-key.j
   PAGES.push(p);
 }
 const PAGES = [];
+// the link preview pictures drawn by tools/share/cards.mjs; a page without one takes its section's, then the home page's
+const CARDS = fs.existsSync(path.join(ASSETS, "share", "index.json")) ? JSON.parse(fs.readFileSync(path.join(ASSETS, "share", "index.json"), "utf8")) : {};
+function shareCard(p) {
+  const parts = p.split("/").filter(Boolean);
+  for (;;) {
+    const c = CARDS[parts.length ? `/${parts.join("/")}/` : "/"];
+    if (c) return `${SITE}/assets/share/${c.f}?${c.h}`;
+    if (!parts.length) return "";
+    parts.pop();
+  }
+}
+const SHARE_RE = /class="[^"]*\b(?:mcard|read-wrap)\b|class="verses|id="votd"|data-pc[ >]/;
 // the sadhana core (assets/sadhana.js, from the sadhana work): loaded on every page right after app.js when present
 const SADHANA_JS = fs.existsSync(path.join(ASSETS, "sadhana.js"));
 // the mala (japa) component, when the mala work is merged: loaded on home, mantra listing, deity and reader pages
 const MALA_JS = fs.existsSync(path.join(ASSETS, "mala.js")) ? ["/assets/mala.js"] : [];
+// reader pages: position in a long text, reopening, the "More" panel (assets/reader.js)
+const READER_JS = ["/assets/reader.js"];
 const gpic = (id, sizes = "(max-width: 560px) 30vw, 130px") => GOD_IMG[id] ? `<span class="gimg"><img src="/assets/gods/${id}-s.webp" srcset="/assets/gods/${id}-s.webp 240w, /assets/gods/${id}-m.webp 480w" sizes="${sizes}" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
   : `<span class="gimg gseal"><span lang="hi">${GOD_PROFILES[id].glyph}</span></span>`;
 const gcredit = (g) => L(`<i>${esc(g.t.en)}</i>. ${esc(g.by.en)}, ${esc(g.date.en)}. ${esc(g.lic.en)}. <a href="${g.url}" rel="noopener">Wikimedia Commons</a>`, `<i>${esc(g.t.hi)}</i>। ${esc(g.by.hi)}, ${esc(g.date.hi)}। ${esc(g.lic.hi).replace(/CC0/g, "सीसी-शून्य")}। <a href="${g.url}" rel="noopener">विकिमीडिया कॉमन्स</a>`);
@@ -464,6 +511,8 @@ const GPLAYER = `<div id="gplayer" class="gplayer" hidden role="region" aria-lab
     <span class="gp-now" data-gp-now aria-live="polite"></span>
     <button type="button" class="gp-opt" data-gp-mode title="What to play"></button>
     <button type="button" class="gp-opt" data-gp-rate title="Speed"></button>
+    <button type="button" class="gp-opt" data-gp-rep></button>
+    <button type="button" class="gp-opt" data-gp-echo aria-pressed="false"></button>
     <label class="gp-cont"><input type="checkbox" data-gp-cont> ${L("Next chapter", "अगला अध्याय")}</label>
     <button type="button" class="x gp-x" data-gp-close aria-label="Close player">×</button>
   </div>
@@ -471,9 +520,10 @@ const GPLAYER = `<div id="gplayer" class="gplayer" hidden role="region" aria-lab
 /* ---------------- shared renderers ---------------- */
 function mantraCard(m) {
   const s = [m.t.en, m.t.hi, m.sa, m.rom, m.m.en, m.m.hi, GODS[m.god].en, GODS[m.god].hi, GODS[m.god].alias, ...m.tags.map((x) => TAGS[x].en + " " + TAGS[x].hi + " " + (TAG_KW[x] || "")), TYPES[m.type].en].join(" ");
-  return `<article class="card mcard" id="${m.id}" data-id="${m.id}" data-god="${m.god}" data-tags="${[...m.tags, ...(m.type === "beej" ? ["beej"] : [])].join(" ")}" data-s="${esc(s)}">
+  const from = (W.MANTRA_SRC || {})[m.id];   // the named source, printed on the shared picture (src/mantra-src.js)
+  return `<article class="card mcard" id="${m.id}" data-id="${m.id}" data-god="${m.god}" data-tags="${[...m.tags, ...(m.type === "beej" ? ["beej"] : [])].join(" ")}" data-s="${esc(s)}"${from ? ` data-src-en="${esc(from.en)}" data-src-hi="${esc(from.hi)}"` : ""}>
   <div class="card-head">${godChip(m.god)}<span class="type">${Lo(TYPES[m.type])}</span></div>
-  <h3>${Lo(m.t)}</h3>
+  <h3><a href="/mantra/${m.id}/">${Lo(m.t)}</a></h3>
   <p class="sa" lang="sa">${nl(m.sa)}</p>
   <p class="rom">${nl(m.rom)}</p>
   <p class="meaning"><b>${L("Meaning", "अर्थ")}:</b> ${Lo(m.m)}</p>
@@ -485,7 +535,8 @@ function mantraCard(m) {
     ${VID[m.id] ? `<button type="button" class="act" data-act="listen" data-yt="${VID[m.id].v}" data-yt-label="${esc(m.t.en)}" data-yt-label-hi="${esc(m.t.hi)}">${ICON.play}${L("Listen", "सुनें")}</button>` : ""}
     <button type="button" class="act" data-act="copy">${ICON.copy}${L("Copy", "कॉपी")}</button>
     <button type="button" class="act" data-act="fav" data-fav="${m.id}">${ICON.star}${L("Save", "सहेजें")}</button>
-    <button type="button" class="act" data-act="share">${ICON.share}${L("Share", "साझा")}</button>
+    <button type="button" class="act" data-act="share">${ICON.share}${L("Share", "भेजें")}</button>
+    <button type="button" class="act" data-share-img>${ICON.image}${L("Share image", "चित्र भेजें")}</button>
     <button type="button" class="act" data-sadhana-add='{"kind":"mantra","id":"${m.id}"}'></button>
   </div>
 </article>`;
@@ -514,7 +565,7 @@ function textCard(t, opts = {}) {
   const first = (t.v.find((v) => v.k !== "dhyana" && v.k !== "purva") || t.v[0]).x.split("\n").slice(0, 2).join("\n");
   const g = GOD_PROFILES[t.god];
   const s = [t.t.en, t.t.hi, GODS[t.god].en, GODS[t.god].hi, GODS[t.god].alias, t.form ? t.form.en + " " + t.form.hi : "", t.about.en, t.about.hi, first, t.poet ? t.poet.en + " " + t.poet.hi : "", t.credit && t.credit.author ? t.credit.author.en + " " + t.credit.author.hi : ""].join(" ");
-  return `<a class="card tcard kind-${t.kind}" href="${url.text(t.id)}" data-id="${t.id}" data-god="${t.god}" data-tags="${(t.tags || []).join(" ")}" data-s="${esc(s)}" style="--god:${g.color};--god2:${g.color2}">
+  return `<a class="card tcard kind-${t.kind}" href="${itemUrl(t.id)}" data-id="${t.id}" data-god="${t.god}" data-tags="${(t.tags || []).join(" ")}" data-s="${esc(s)}" style="--god:${g.color};--god2:${g.color2}">
   <div class="card-head"><span class="god-tag">${Lo(GODS[t.god])}${t.form ? ` · ${Lo(t.form)}` : ""}</span><span class="type">${Lo(KINDS[t.kind])}</span></div>
   <h3>${Lo(t.t)}</h3>
   ${t.poet ? `<p class="poet">${Lo(t.poet)}</p>` : ""}
@@ -553,26 +604,35 @@ function versesHTML(vs, lang, { refrain, kind, gita } = {}) {
 </li>`;
   }).join("\n");
 }
-// the reading bar; Paath mode (one stanza at a time, full screen) is built by app.js
-function readerTools(id, isAarti) {
+// the reading bar; Paath mode (one stanza at a time, full screen) is built by app.js. The first group is what is used
+// every day; .rt-more sits behind the "More" button on a phone (assets/reader.js) and runs on in the same row on a desktop.
+// o: n = number of verses, sa = the text has Sanskrit verses (recitation marks, assets/recite.js), extra = more controls
+function readerTools(id, isAarti, o = {}) {
   return `<div class="rtools" id="rtools">
   <div class="rt-grp">
-    <button type="button" class="tbtn pm-open" data-r="paath" aria-haspopup="dialog">${ICON.paath}<span>${L("Paath mode", "पाठ मोड")}</span></button>
+    ${o.n >= 10 ? `<button type="button" class="tbtn rd-pos" data-rd-pos aria-expanded="false">${L(`1 of ${o.n}`, `${devNum(1)}/${devNum(o.n)}`)}</button>` : ""}
+    <button type="button" class="tbtn pm-open" data-r="paath" aria-haspopup="dialog">${ICON.paath}<span>${L('Paath<span class="rd-mode"> mode</span>', 'पाठ<span class="rd-mode"> मोड</span>')}</span></button>
     <button type="button" class="tbtn" data-r="smaller">${L("A−", "अ−")}<span class="vh">${L("smaller text", "छोटा अक्षर")}</span></button>
     <button type="button" class="tbtn" data-r="bigger">${L("A+", "अ+")}<span class="vh">${L("larger text", "बड़ा अक्षर")}</span></button>
-    <button type="button" class="tbtn" data-r="auto">${L("Auto-scroll", "स्वतः स्क्रॉल")}</button>
+    <button type="button" class="tbtn" data-r="auto">${L('<span class="rd-lg">Auto-scroll</span><span class="rd-sm">Scroll</span>', '<span class="rd-lg">स्वतः स्क्रॉल</span><span class="rd-sm">स्क्रॉल</span>')}</button>
+    <button type="button" class="tbtn rd-more" data-rd-more aria-expanded="false">${L("More", "और")}</button>
+  </div>
+  <div class="rt-more">
     <button type="button" class="tbtn" data-r="straight" aria-pressed="false">${L("Text only", "केवल पाठ")}</button>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="rt-grp">
+      <button type="button" class="tbtn rt-ico" data-r="copy">${ICON.copy}<span class="vh">${L("Copy", "कॉपी")}</span></button>
+      <button type="button" class="tbtn rt-ico" data-r="share">${ICON.share}<span class="vh">${L("Share", "भेजें")}</span></button>
+      <button type="button" class="tbtn rt-ico" data-r="print">${ICON.print}<span class="vh">${L("Print", "छापें")}</span></button>
+      <button type="button" class="tbtn rt-ico" data-keep aria-pressed="false">${ICON.offline}<span class="vh">${L("Keep offline", "ऑफ़लाइन रखें")}</span></button>
+      <button type="button" class="tbtn" data-fav="${id}">${L("Save", "सहेजें")}</button>
+      <button type="button" class="tbtn" data-sadhana-add='{"kind":"text","id":"${id}"}'></button>
+    </div>
+    ${o.sa ? `<label class="rtoggle rd-aid"><input type="checkbox" data-aid="sounds"> ${L("Sounds to watch", "उच्चारण पर ध्यान")}</label>
+    <label class="rtoggle rd-aid"><input type="checkbox" data-aid="guru"> ${L("Heavy syllables", "गुरु अक्षर")}</label>` : ""}
+    <label class="rtoggle l-en"><input type="checkbox" data-roman> Roman</label>
+    ${o.extra || ""}
   </div>
-  <span class="sep" aria-hidden="true"></span>
-  <div class="rt-grp">
-    <button type="button" class="tbtn rt-ico" data-r="copy">${ICON.copy}<span class="vh">${L("Copy", "कॉपी")}</span></button>
-    <button type="button" class="tbtn rt-ico" data-r="share">${ICON.share}<span class="vh">${L("Share", "साझा")}</span></button>
-    <button type="button" class="tbtn rt-ico" data-r="print">${ICON.print}<span class="vh">${L("Print", "छापें")}</span></button>
-    <button type="button" class="tbtn rt-ico" data-keep aria-pressed="false">${ICON.offline}<span class="vh">${L("Keep offline", "ऑफ़लाइन रखें")}</span></button>
-    <button type="button" class="tbtn" data-fav="${id}">${L("Save", "सहेजें")}</button>
-    <button type="button" class="tbtn" data-sadhana-add='{"kind":"text","id":"${id}"}'></button>
-  </div>
-  <label class="rtoggle l-en"><input type="checkbox" data-roman> Roman</label>
 </div>`;
 }
 function readerEnd(id, path, title) {
@@ -686,11 +746,12 @@ function chakraSVG() {
   ].map(([h, sa, t, d]) => `<a class="door" href="${h}"><span class="door-arch" aria-hidden="true"></span><span class="door-sa l-en" lang="hi" aria-hidden="true">${sa}</span><b>${Lo(t)}</b><small>${Lo(d)}</small></a>`).join("");
   const dash = `<span class="dash" aria-hidden="true">…</span>`;
   const cell = (en, hi, key) => `<div class="leaf-c"><dt>${L(en, hi)}</dt><dd data-l="${key}">${dash}</dd></div>`;
-  // the weekday and date are written by a tiny inline script before first paint, so the masthead does not flash
+  // the weekday and date are written by a tiny inline script before first paint, so the masthead does not flash;
+  // it also sizes a long weekday to the screen, as fitHang() in assets/panchang-ui.js does again once fonts are in
   const WDN = JSON.stringify([["Sunday", "रविवार"], ["Monday", "सोमवार"], ["Tuesday", "मंगलवार"], ["Wednesday", "बुधवार"], ["Thursday", "गुरुवार"], ["Friday", "शुक्रवार"], ["Saturday", "शनिवार"]]);
   const MON = JSON.stringify([["January", "जनवरी"], ["February", "फ़रवरी"], ["March", "मार्च"], ["April", "अप्रैल"], ["May", "मई"], ["June", "जून"], ["July", "जुलाई"], ["August", "अगस्त"], ["September", "सितम्बर"], ["October", "अक्टूबर"], ["November", "नवम्बर"], ["December", "दिसम्बर"]]);
   const FILL = `(function(){var W=${WDN},M=${MON},d=new Date(),v=function(n){return String(n).replace(/\\d/g,function(x){return"०१२३४५६७८९"[x]})},L=function(e,h){return'<span class="l-en">'+e+'</span><span class="l-hi" lang="hi">'+h+'</span>'},q=function(s){return document.querySelector(s)};
-q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-hang-w]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()))})();`;
+q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-hang-w]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-gdate]').innerHTML=L(d.getDate()+' '+M[d.getMonth()][0]+' '+d.getFullYear(),v(d.getDate())+' '+M[d.getMonth()][1]+' '+v(d.getFullYear()));var g=d.getDay(),h=q('[data-hang-w]'),r=h.parentNode;r.style.cssText='--hr-en:'+[4.37,4.68,4.95,6.72,5.85,3.97,5.75][g]+';--hr-hi:'+[2.97,3.32,3.67,2.88,2.96,3.19,3.29][g];if(r.querySelector('.hero-sub').offsetTop>h.offsetTop+8)r.classList.add('stacked')})();`;
   page({ path: "/", bodyClass: "home", active: "/", scripts: MALA_JS, body: `
 <section class="sky sky-home" aria-labelledby="home-h"><div class="sky-bg" aria-hidden="true" data-chakra></div>
   <div class="hero">
@@ -710,19 +771,21 @@ q('[data-wd]').innerHTML=L(W[d.getDay()][0],W[d.getDay()][1]);q('[data-hang-w]')
 </section>
 <script>${FILL}</script>
 <div class="wrap home-wrap">
+  <p class="recent rd-left" id="resume-line" hidden></p>
   <section class="leaf" data-panchang="home" aria-labelledby="leaf-h">
     <header class="leaf-h"><h2 id="leaf-h">${L("Today’s panchang", "आज का पंचांग")}</h2><p class="leaf-place"><span data-place-name></span> <a href="/panchang/#place">${L("Change place", "स्थान बदलें")}</a></p></header>
-    <dl class="leaf-grid">${cell("Tithi", "तिथि", "tithi")}${cell("Nakshatra", "नक्षत्र", "nak")}${cell("Yoga", "योग", "yoga")}${cell("Karana", "करण", "kar")}</dl>
     <div class="leaf-obs" data-l="obs"><b>${L("Today", "आज")}</b> ${dash}</div>
+    <dl class="leaf-grid">${cell("Tithi", "तिथि", "tithi")}${cell("Nakshatra", "नक्षत्र", "nak")}${cell("Yoga", "योग", "yoga")}${cell("Karana", "करण", "kar")}</dl>
     <p class="leaf-more"><a href="/panchang/">${L("Full panchang for today", "आज का पूरा पंचांग")}</a> <button type="button" class="btn ghost" data-share-today hidden>${ICON.share}${L("Share today’s panchang", "आज का पंचांग भेजें")}</button><noscript> ${L("The panchang is worked out in your browser, so JavaScript must be on.", "पंचांग आपके ब्राउज़र में बनता है, इसलिए जावास्क्रिप्ट चालू होनी चाहिए।")}</noscript></p>
   </section>
+  <p class="sec-links hq">${[["/chalisa/", "Chalisa", "चालीसा"], ["/aarti/", "Aarti", "आरती"], ["/gita/", "Gita", "गीता"], ["/vrat/", "Vrat", "व्रत"], ["/kundli/", "Kundli", "कुण्डली"]].map(([h, en, hi]) => `<a href="${h}">${L(en, hi)}</a>`).join("")}</p>
   <section class="now" id="now" aria-label="Now"></section>
-  <p class="recent" id="recent" hidden></p>
   <section data-sadhana-today hidden></section>
   <div class="home-two">
     <section class="dday" id="dday" aria-label="Today’s deity"></section>
     <section class="votd" id="votd" aria-label="Verse of the day"></section>
   </div>
+  <p class="recent" id="recent" hidden></p>
   <section class="coming" aria-labelledby="coming-h">
     <div class="sec-row"><h2 class="sec-title" id="coming-h">${L("Vrats and festivals ahead", "आनेवाले व्रत और पर्व")}</h2><p class="sec-links"><a href="/vrat/">${L("All vrats", "सभी व्रत")}</a> <a href="/festivals/">${L("All festivals", "सभी पर्व")}</a> <a href="/calendar/">${L("Hindu calendar", "हिन्दू कैलेंडर")}</a></p></div>
     <ol class="coming-list" data-coming></ol>
@@ -758,7 +821,7 @@ function listing(kind, items, cardFn) {
     <label class="search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg><input type="search" data-filter autocomplete="off" data-ph-en="Filter ${esc(KINDS[kind].pl.en.toLowerCase())}…" data-ph-hi="${esc(KINDS[kind].pl.hi)} में खोजें…" placeholder="Filter…"></label>
     <div class="row"><span class="lbl">${L("God", "देवता")}</span><div class="chips">${chips}</div></div>${tags}
   </div>
-  <div class="bar"><span data-count-shown></span>${kind === "mantra" ? `<label class="toggle l-en"><input type="checkbox" data-roman> Show roman letters</label>` : ""}</div>
+  <div class="bar"><span data-count-shown></span>${kind === "mantra" ? `<label class="toggle l-en"><input type="checkbox" data-roman> Show roman letters</label><a class="small" href="/learn/">${L("How to read Devanagari aloud", "देवनागरी कैसे पढ़ें")}</a>` : ""}</div>
   <h2 class="vh">${L(esc("All " + KINDS[kind].pl.en.toLowerCase()), "सभी " + KINDS[kind].pl.hi)}</h2>
   <div class="grid" data-list>${items.map(cardFn).join("\n")}</div>
   <p class="empty" data-empty hidden>${L("Nothing matches. Try another spelling, or search the whole site.", "कुछ नहीं मिला। दूसरी वर्तनी आज़माएँ, या पूरी साइट में खोजें।")} <a href="/search/">${L("Search →", "खोजें →")}</a> · <a href="mailto:prathamadityasalhotra@gmail.com?subject=Mantra%20Sangraha%3A%20a%20text%20I%20could%20not%20find">${L("Tell me what you were looking for", "क्या ढूँढ रहे थे, बताइए")}</a></p>
@@ -784,22 +847,39 @@ for (const k of TEXT_KINDS) listing(k, ALL.filter((t) => t.kind === k), (t) => t
   page({ path: "/prayers/", title: { en: "Prayers", hi: "पाठ और प्रार्थना" }, active: "/prayers/", desc: "Mantras, chalisas, aartis, stotras, stutis, paath, Vedic hymns and bhajans: what each one is, how long it takes, and where to start.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Prayers", hi: "पाठ" }]])}
 <header class="page-head"><h1>${L("Prayers to recite", "पाठ और प्रार्थना")}</h1>
-<p>${L("Eight kinds of text, from a one-line mantra to an hour-long paath. Each opens with its meaning, a recording where there is one, and a button to mark it as read.", "आठ प्रकार के पाठ, एक पंक्ति के मन्त्र से लेकर घंटे भर के पाठ तक। हर पाठ के साथ उसका परिचय, जहाँ हो वहाँ रिकॉर्डिंग, और पाठ पूरा होने पर चिह्नित करने का बटन है।")}</p></header>
+<p>${L("Eight kinds of text, from a one-line mantra to an hour-long paath. Each opens with its meaning, a recording where there is one, and a button to mark it as read.", "आठ प्रकार के पाठ, एक पंक्ति के मन्त्र से लेकर घण्टे भर के पाठ तक। हर पाठ के साथ उसका परिचय, जहाँ हो वहाँ रिकॉर्डिंग, और पाठ पूरा होने पर चिह्नित करने का बटन है।")}</p></header>
 <aside class="tipbox"><b>${L("Not sure where to begin?", "समझ न आए कहाँ से शुरू करें?")}</b>
 <ul><li>${L("A few minutes: a mantra, repeated 11 or 108 times on the <a href=\"/japa/\">japa counter</a>.", "कुछ मिनट हों तो: कोई मन्त्र, <a href=\"/japa/\">जप माला</a> पर ११ या १०८ बार।")}</li>
 <li>${L("Every day: the chalisa of your deity, then an aarti at the end of puja.", "प्रतिदिन: अपने इष्टदेव की चालीसा, और पूजा के अन्त में आरती।")}</li>
 <li>${L("To go deeper: a stotra or a chapter of the <a href=\"/gita/\">Gita</a>, read slowly with its meaning.", "गहराई के लिए: कोई स्तोत्र या <a href=\"/gita/\">गीता</a> का एक अध्याय, अर्थ के साथ धीरे-धीरे।")}</li></ul></aside>
+<nav class="jv-want" aria-labelledby="jv-want-h"><h2 id="jv-want-h">${L("I want to…", "मुझे यह करना है…")}</h2><ul>${[
+  ["/learn/", "learn to read Devanagari", "देवनागरी पढ़ना सीखना"], ["/puja-vidhi/", "do a puja at home", "घर पर पूजा करना"],
+  ["/puja-vidhi/#day", "say a shloka at a time of day", "समय के अनुसार श्लोक बोलना"], ["/japa/", "count a mantra on a mala", "माला पर मन्त्र-जप गिनना"],
+  ["/sadhana/", "keep a daily practice", "रोज़ का नियम रखना"], ["/listen/", "listen to a recitation", "पाठ सुनना"],
+  ["/vrat/", "know the next vrat", "अगला व्रत जानना"], ["/festivals/", "see festival dates", "पर्वों की तिथियाँ देखना"],
+  ["/panchang/", "see today’s tithi", "आज की तिथि देखना"], ["/muhurta/", "find a day for a rite", "किसी शुभ कार्य का दिन निकालना"],
+  ["/jeevan/dates/", "remember family dates", "परिवार की तिथियाँ याद रखना"], ["/sanskar/shraddha/", "find a shraddha date", "श्राद्ध का दिन निकालना"],
+  ["/jeevan/ill/", "recite for someone who is ill", "रोगी के लिए पाठ करना"], ["/jeevan/death/", "know what to do after a death", "देहान्त के बाद के काम जानना"]
+].map(([h, en, hi]) => `<li><a href="${h}">${L(en, hi)}</a></li>`).join("")}</ul></nav>
 ${kinds.map(block).join("")}
 </div>` });
 }
 
 /* ---- text reader pages ---- */
+// the vrats and festivals on this site that list a text for reading (recite in src/vrat.js, read in FESTIVALS)
+const listedFor = (id) => {
+  const at = new Map(), put = (x, href) => { if (!at.has(x.id)) at.set(x.id, [guideHref(href), x.t]); };
+  for (const v of W.VRATS || []) if ((v.recite || []).includes(id)) put(v, `/vrat/#${v.id}`);
+  for (const f of FESTIVALS) if ((f.read || []).includes(id)) put(f, `/festivals/#${f.id}`);
+  if (id === "dwadasha-jyotirlinga-stotram") at.set("tirtha", ["/tirtha/jyotirlinga/", { en: "The twelve Jyotirlingas", hi: "द्वादश ज्योतिर्लिंग" }]);
+  return at.size ? `<p class="gita-topics"><span class="eyebrow">${L("Listed for", "इन अवसरों के पाठ में")}</span> ${[...at.values()].slice(0, 8).map(([h, t]) => `<a class="pill" href="${h}">${Lo(t)}</a>`).join("")}</p>` : "";
+};
 for (const t of ALL) {
   const g = GOD_PROFILES[t.god], book = BOOK_OF[t.id];
   const sameKind = ALL.filter((x) => x.kind === t.kind), i = sameKind.indexOf(t);
   const prev = sameKind[i - 1], next = sameKind[i + 1];
   const more = ALL.filter((x) => x.god === t.god && x.id !== t.id).slice(0, 6);
-  page({ path: url.text(t.id), title: t.t, desc: t.about.en, active: url.kind(t.kind), bodyClass: `reader kind-${t.kind}`, theme: [g.color, g.color2], scripts: MALA_JS, body: `
+  page({ path: url.text(t.id), title: t.t, desc: t.about.en, active: url.kind(t.kind), bodyClass: `reader kind-${t.kind}`, theme: [g.color, g.color2], scripts: [...MALA_JS, ...READER_JS, ...(t.v.some((v) => (v.lang || t.lang) === "sa") ? ["/assets/recite.js"] : [])], body: `
 <div class="rprogress"><i></i></div>
 <article class="wrap read-wrap" data-text="${t.id}" data-title-en="${esc(t.t.en)}" data-title-hi="${esc(t.t.hi)}">
   ${crumbs([[url.kind(t.kind), KINDS[t.kind].pl], [null, t.t]])}
@@ -811,10 +891,11 @@ for (const t of ALL) {
   <details class="r-about"><summary>${L("About this text", "इस पाठ के बारे में")}${t.credit ? ` <span class="r-ab-sep">·</span> <span class="r-ab-cr">${L("Credits below", "नीचे श्रेय")}</span>` : ""}</summary><p>${Lo(t.about)}</p>
     ${t.credit ? `<p class="r-src"><a href="#credits">${L("See full credits and sources →", "पूरा श्रेय और स्रोत देखें →")}</a></p>` : `<p class="r-src">${t.srcNote ? Lo(t.srcNote) : t.src === "wikisource-raw" ? L("Text: Sanskrit Wikisource (CC BY-SA), verse count checked; not yet proof-read word by word against a printed edition.", "पाठ: संस्कृत विकिस्रोत (साझा-अनुमति लाइसेंस के अधीन), मन्त्र-संख्या जाँची गई; छपे संस्करण से शब्द-शब्द मिलान अभी नहीं हुआ।") : t.src === "wikisource" ? L("Text: Sanskrit Wikisource (public domain), proof-read against the standard version.", "पाठ: संस्कृत विकिस्रोत (सार्वजनिक), मानक पाठ से मिलाकर जाँचा गया।") : L("Text: the popular traditional version; wording varies by region.", "पाठ: प्रचलित पारम्परिक रूप; क्षेत्र के अनुसार शब्दों में भेद मिलता है।")}</p>`}</details>
   ${ytBlock(t.id, t.t.en + (t.kind === "aarti" && !/aarti/i.test(t.t.en) ? " aarti" : ""))}
-  ${readerTools(t.id, t.kind === "aarti")}
+  ${readerTools(t.id, t.kind === "aarti", { n: t.v.length, sa: t.v.some((v) => (v.lang || t.lang) === "sa") })}
   ${t.v.some((v) => v.h) ? `<nav class="gr-toc" aria-label="Sections"><h2>${L("Sections", "प्रसंग")}</h2><ol>${t.v.map((v, i) => v.h ? `<li><a href="#s${i + 1}">${Lo(v.h)}</a></li>` : "").join("")}</ol></nav>` : ""}
   <ol class="verses">${versesHTML(t.v, t.lang, { refrain: t.refrain, kind: t.kind })}</ol>
   ${readerEnd(t.id, url.text(t.id), t.t)}
+  ${listedFor(t.id)}<p class="small"><a href="/learn/">${L("How to read Devanagari aloud", "देवनागरी कैसे पढ़ें")}</a></p>
   ${creditBlock(t)}
   <nav class="prevnext" aria-label="Previous and next">${prev ? `<a href="${url.text(prev.id)}"><small>${L("← Previous", "← पिछला")}</small>${Lo(prev.t)}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.text(next.id)}"><small>${L("Next →", "अगला →")}</small>${Lo(next.t)}</a>` : ""}</nav>
   ${more.length ? `<section><h2 class="sec-title">${L("More for", "और पाठ:")} ${Lo(GODS[t.god])}</h2><div class="grid small">${more.map((x) => textCard(x, { noAbout: true })).join("")}</div></section>` : ""}
@@ -823,6 +904,13 @@ for (const t of ALL) {
 }
 
 /* ---- gods ---- */
+// links to the chapter a deity story cites, when the site has it
+const citeLinks = (src) => {
+  const dm = /^Devi Mahatmya.*ch\. (\d+)(?:–(\d+))?/.exec(src), gita = /^Bhagavad Gita (\d+)\./.exec(src);
+  const list = dm ? Array.from({ length: (+(dm[2] || dm[1])) - dm[1] + 1 }, (_, i) => +dm[1] + i).filter((n) => TEXT[`devi-mahatmya-${n}`]).map((n) => [url.text(`devi-mahatmya-${n}`), n])
+    : gita ? [[url.gita(+gita[1]), +gita[1]]] : [];
+  return list.map(([h, n]) => ` · <a href="${h}">${L(`Read chapter ${n}`, `अध्याय ${devNum(n)} पढ़ें`)}</a>`).join("");
+};
 {
   const ids = Object.keys(GOD_PROFILES);
   page({ path: "/gods/", title: { en: "Gods & Goddesses", hi: "देवी-देवता" }, active: "/gods/", desc: "Twenty Hindu deities: forms, festivals, offerings and sourced stories, with the mantras and prayers for each.", body: `
@@ -855,11 +943,12 @@ for (const t of ALL) {
   ${p.avatars ? `<section><h2 class="sec-title">${L("The ten avatars (Dashavatara)", "दशावतार")}</h2><p class="muted">${L("Bhagavata Purana 1.3 lists the Lord's avatars and says they are innumerable (1.3.26). The ten names here are the familiar Dashavatara list; below is a short story for each, with its source.", "भागवत पुराण १.३ भगवान के अवतारों की सूची देता है और कहता है कि वे अगणित हैं (१.३.२६)। यहाँ दिए दस नाम परिचित दशावतार सूची के हैं; नीचे हर एक की छोटी कथा उसके स्रोत के साथ है।")}</p>${list(p.avatars)}<div class="stories">${(p.avatarStories || []).map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p>${s.href ? `<p><a class="linkbtn" href="${s.href}">${L("Read more", "और पढ़ें")} →</a></p>` : ""}</article>`).join("")}</div></section>` : ""}
   ${p.forms ? `<section><h2 class="sec-title">${id === "durga" ? L("Nine forms (Navadurga)", "नवदुर्गा") : L("Eight forms (Ashta-Lakshmi)", "अष्टलक्ष्मी")}</h2>${list(p.forms)}</section>` : ""}
   <section id="stories"><h2 class="sec-title">${L("Stories from the scriptures", "शास्त्रों की कथाएँ")}</h2>
-  <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}</p></article>`).join("")}</div>
+  <div class="stories">${p.stories.map((s) => `<article class="story"><h3>${Lo(s.t)}</h3><p>${Lo(s.d)}</p><p class="cite">${L("Source", "स्रोत")}: ${Lo(s.src)}${citeLinks(s.src.en)}</p></article>`).join("")}</div>
   ${godEpic(id)}</section>
   ${byKind}
   ${gm.length ? `<h3 class="kind-h">${Lo(KINDS.mantra.pl)}</h3>${gm.some((m) => m.type === "beej") ? `<p class="small"><a href="/beej/${id === "navagraha" ? "#navagraha" : ""}">${L("About beej mantras", "बीज मन्त्रों के विषय में")} →</a></p>` : ""}<div class="grid">${gm.map(mantraCard).join("")}</div>` : ""}
-  ${fests.length ? `<section><h2 class="sec-title">${L("Festivals", "पर्व")}</h2><div class="fest-list">${fests.map((f) => `<a class="fest-row" href="/festivals/#${f.id}"><b>${Lo(f.t)}</b><span>${Lo(f.when)}</span></a>`).join("")}</div></section>` : ""}
+  ${((vr) => vr.length ? `<section><h2 class="sec-title">${L("Fasts", "व्रत")}</h2><div class="fest-list">${vr.map((v) => `<a class="fest-row" href="/vrat/${v.id}/"><b>${Lo(v.t)}</b><span>${Lo(v.short)}</span></a>`).join("")}</div></section>` : "")((W.VRATS || []).filter((v) => v.page && v.god === id && !fests.some((f) => f.id === v.id)))}
+  ${fests.length ? `<section><h2 class="sec-title">${L("Festivals", "पर्व")}</h2><div class="fest-list">${fests.map((f) => `<a class="fest-row" href="${guideHref(`/festivals/#${f.id}`)}"><b>${Lo(f.t)}</b><span>${Lo(f.when)}</span></a>`).join("")}</div></section>` : ""}
 </div>
 `, data: gm.length ? { mantras: Object.fromEntries(gm.map((m) => [m.id, { en: m.t.en, hi: m.t.hi, sa: m.sa }])) } : null });
   }
@@ -879,7 +968,7 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
 <section><h2 class="sec-title">${L("Famous verses", "प्रसिद्ध श्लोक")}</h2><div class="famous-list">${GITA_FAMOUS.map(([c, n, m]) => `<a class="fv" href="${url.gita(c)}#v${n}"><span class="fvn">${L(`${c}.${n}`, `${devNum(c)}.${devNum(n)}`)}</span><span class="sa small" lang="sa">${nl(GITA_TEXT[c - 1].v[n - 1].x)}</span><span class="fvm">${Lo(m)}</span></a>`).join("")}</div></section>${gitaTopicIndex()}</div>` });
   GITA_TEXT.forEach((c, i) => {
     const prev = GITA_TEXT[i - 1], next = GITA_TEXT[i + 1];
-    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: [...(hasAudio(c.n) ? ["/assets/gita-audio.js"] : []), ...MALA_JS], body: `
+    page({ path: url.gita(c.n), title: { en: `Gita Chapter ${c.n}: ${GITA_META[i].en}`, hi: `गीता अध्याय ${devNum(c.n)}: ${GITA_META[i].hi}` }, desc: GITA_META[i].s.en, active: "/gita/", bodyClass: "reader", theme: ["#1e3a8a", "#f59e0b"], scripts: [...(hasAudio(c.n) ? ["/assets/gita-audio.js"] : []), ...MALA_JS, ...READER_JS, "/assets/recite.js"], body: `
 <div class="rprogress"><i></i></div>
 <article class="wrap read-wrap" data-text="gita-${c.n}" data-title-en="Bhagavad Gita ${c.n}" data-title-hi="गीता अध्याय ${devNum(c.n)}">
   ${crumbs([["/gita/", { en: "Gita", hi: "गीता" }], [null, { en: `Chapter ${c.n}`, hi: `अध्याय ${devNum(c.n)}` }]])}
@@ -889,9 +978,10 @@ const gitaTopicIndex = () => `<section class="gtopics-sec"><h2 class="sec-title"
   <details class="r-about"><summary>${L("What happens in this chapter", "इस अध्याय में")}</summary><p>${Lo(GITA_META[i].s)}</p><p class="r-src">${L("Sanskrit: Sanskrit Wikisource (public domain).", "संस्कृत पाठ: संस्कृत विकिस्रोत (सार्वजनिक)।")}${GITA_HI_SRC ? ` ${L(esc(GITA_HI_SRC.en), esc(GITA_HI_SRC.hi))} <a href="${GITA_HI_SRC.url}" rel="noopener">${L("Source", "स्रोत")}</a>.` : ""}${hasAudio(c.n) ? ` ${L("Audio: a computer voice made with AI4Bharat’s Indic Parler-TTS (Apache 2.0), not a recorded recitation.", "ऑडियो: एआई४भारत के इंडिक पार्लर-टीटीएस (अपाचे २.०) से बनी कंप्यूटर आवाज़, किसी का गाया पाठ नहीं।")}` : ""}</p></details>
   ${hasAudio(c.n) ? `<div class="glisten" data-gaudio="${c.n}"${next ? ` data-next="${url.gita(next.n)}"` : ""}><button type="button" class="glisten-btn" data-gaudio-open><span class="yt-btn" aria-hidden="true">▶</span><span><b>${L("Listen, verse by verse", "सुनें, श्लोक-दर-श्लोक")}</b><small>${L("Audio only: each verse in Sanskrit, then its meaning in Hindi. Keeps playing with the screen locked.", "केवल ऑडियो: हर श्लोक संस्कृत में, फिर उसका हिन्दी अर्थ। स्क्रीन बन्द होने पर भी चलता रहता है।")}</small></span></button></div>` : ""}
   ${ytBlock("gita-" + c.n, `Bhagavad Gita chapter ${c.n} sanskrit chanting`)}
-  <div class="rtools-wrap">${readerTools("gita-" + c.n, false)}${GITA_HI ? `<label class="rtoggle ghi-toggle"><input type="checkbox" data-ghi checked> ${L("Hindi meaning", "हिन्दी अर्थ")}</label>` : ""}</div>
+  ${readerTools("gita-" + c.n, false, { n: c.v.length, sa: true, extra: GITA_HI ? `<label class="rtoggle ghi-toggle"><input type="checkbox" data-ghi checked> ${L("Hindi meaning", "हिन्दी अर्थ")}</label>` : "" })}
   <ol class="verses">${versesHTML(c.v, "sa", { gita: c.n })}</ol>
   ${readerEnd("gita-" + c.n, url.gita(c.n), { en: `Bhagavad Gita, chapter ${c.n}`, hi: `श्रीमद्भगवद्गीता, अध्याय ${devNum(c.n)}` })}
+  ${listedFor("gita-chapter-" + c.n)}
   ${(() => { const here = GITA_TOPICS.filter((tp) => tp.v.some(([cc]) => cc === c.n)); return here.length ? `<p class="gita-topics"><span class="eyebrow">${L("Also listed for", "इन सूचियों में भी")}</span> ${here.map((tp) => `<a class="pill" href="/gita/#topic-${tp.id}">${Lo(tp.t)}</a>`).join(" ")}</p>` : ""; })()}
   ${hasAudio(c.n) ? GPLAYER : ""}
   <nav class="prevnext" aria-label="Previous and next">${prev ? `<a href="${url.gita(prev.n)}"><small>${L("← Chapter", "← अध्याय")} ${Ln(prev.n)}</small>${Lo(GITA_META[i - 1])}</a>` : "<span></span>"}${next ? `<a class="next" href="${url.gita(next.n)}"><small>${L("Chapter", "अध्याय")} ${Ln(next.n)} ${L("→", "→")}</small>${Lo(GITA_META[i + 1])}</a>` : ""}</nav>
@@ -926,7 +1016,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 <div class="ftimeline"></div>
 <div class="months">${byMonth.map((mo) => `<section class="month" data-month="${mo.m}"><h2>${L(mo.en, mo.hi)}</h2>${mo.fs.map((f) => { const g = GOD_PROFILES[f.god];
   return `<article class="fest" id="${f.id}" style="--god:${g.color};--god2:${g.color2}" data-months="${f.m.join(" ")}"><div class="fest-dot"></div><div><h3>${Lo(f.t)} <span class="soon" hidden>${L("coming up", "आनेवाला")}</span></h3><p class="when">${Lo(f.when)}</p>${f.region ? `<p class="fregion small muted">${Lo(f.region)}</p>` : ""}<p>${Lo(f.d)}</p>
-  <div class="pills static">${godChip(f.god)}${f.id === "pitru-paksha" ? `<a class="pill" href="/sanskar/shraddha/">${L("Find your shraddha day", "अपना श्राद्ध-दिन निकालें")}</a>` : ""}${FEST_GUIDE[f.id] ? `<a class="pill" href="${FEST_GUIDE[f.id]}">${L("Puja guide", "पूजा विधि")}</a>` : ""}${VRAT_GUIDE[f.id] ? `<a class="pill" href="${VRAT_GUIDE[f.id]}">${L("Vrat guide", "व्रत विधि")}</a>` : ""}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div>${f.src && f.src.length ? `<p class="fsrc small muted">${L("Sources: ", "स्रोत: ")}${f.src.map((x) => x.url ? `<a href="${esc(x.url)}" rel="noopener">${Lo(x)}</a>` : Lo(x)).join("; ")}</p>` : ""}</div></article>`; }).join("")}</section>`).join("")}</div>
+  <div class="pills static">${godChip(f.god)}${f.id === "pitru-paksha" ? `<a class="pill" href="/sanskar/shraddha/">${L("Find your shraddha day", "अपना श्राद्ध-दिन निकालें")}</a>` : ""}${FEST_GUIDE[f.id] ? `<a class="pill" href="${FEST_GUIDE[f.id]}">${L("Puja guide", "पूजा विधि")}</a>` : ""}${(W.YEAR_PAGES?.list || []).some(([id]) => id === f.id) ? `<a class="pill" href="/festivals/${f.id}/${W.YEAR_PAGES.year}/">${L(`${W.YEAR_PAGES.year}: city by city`, `${W.YEAR_PAGES.year}: शहर के अनुसार`)}</a>` : ""}${VRAT_GUIDE[f.id] ? `<a class="pill" href="${VRAT_GUIDE[f.id]}">${L("Vrat guide", "व्रत विधि")}</a>` : ""}${(f.read || []).filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${f.gita ? `<a class="pill" href="/gita/">${L("Bhagavad Gita", "भगवद्गीता")}</a>` : ""}</div>${f.src && f.src.length ? `<p class="fsrc small muted">${L("Sources: ", "स्रोत: ")}${f.src.map((x) => x.url ? `<a href="${esc(x.url)}" rel="noopener">${Lo(x)}</a>` : Lo(x)).join("; ")}</p>` : ""}</div></article>`; }).join("")}</section>`).join("")}</div>
 <section><h2 class="sec-title">${L("Every month", "हर महीने")}</h2><div class="fest-list">${MONTHLY.map((x, i) => `<a class="fest-row" data-vrata="${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}" href="/vrat/#${["ekadashi", "pradosh", "sankashti", "purnima", "amavasya"][i]}"><b>${Lo(x.t)}</b><span>${Lo(x.d)}</span></a>`).join("")}</div></section>
 <details class="fmethod"><summary>${L("How these dates are worked out", "ये तिथियाँ कैसे निकाली जाती हैं")}</summary>
 <ul>
@@ -947,7 +1037,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 <div class="wrap">${crumbs([[null, { en: "Puja Vidhi", hi: "पूजा विधि" }]])}
 <header class="page-head"><h1>${L("Daily home puja", "दैनिक गृह पूजा")}</h1><p>${L("A simple panchopachara puja anyone can do, step by step. Tick the steps as you go; ticks reset each day.", "सरल पंचोपचार पूजा, क्रम से, जिसे कोई भी कर सकता है। हर चरण पूरा होने पर टिक करें; टिक हर दिन नए सिरे से शुरू होते हैं।")}</p></header>
 <section class="vidhi-block"><div class="v-prog"><i></i></div><p class="meta" data-steps-done></p>
-<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Lp(i + 1)}</span></label><div class="step-body"><h2>${Lo(s.t)}</h2><p>${Lo(s.d)}</p>
+<ol class="steps">${VIDHI.steps.map((s, i) => `<li class="step"><label class="tick"><input type="checkbox" data-step="${i}"><span class="num">${Lp(i + 1)}</span></label><div class="step-body"><h2>${Lo(s.t)}</h2><p>${Lo(s.d)}</p>${s.t.en.startsWith("Sankalp") ? `\n  <p><a href="/sankalp/">${L("The sankalp with today’s date filled in", "आज की तिथि के साथ संकल्प")} →</a></p>` : ""}
   ${s.items ? `<p class="lbl2">${L("Keep ready", "तैयार रखें")}</p><div class="pills static">${s.items.en.map((x, j) => `<span class="pill">${L(esc(x), esc(s.items.hi[j]))}</span>`).join("")}</div>` : ""}
   ${s.list ? `<ul class="offer">${s.list.en.map((x, j) => `<li>${L(esc(x), esc(s.list.hi[j]))}</li>`).join("")}</ul>` : ""}${saBlock(s.sa)}${link(s.link)}</div></li>`).join("")}</ol>
 <button type="button" class="btn" data-vidhi-reset>${L("Start again", "फिर से शुरू करें")}</button></section>
@@ -966,7 +1056,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
     ["/japa/", "जप", { en: "Japa", hi: "जप" }, { en: "Count a mantra 108 times on a mala and keep a daily record.", hi: "माला पर मन्त्र का १०८ बार जप गिनें और रोज़ का हिसाब रखें।" }]
   ].map(([h, sa, t, d]) => `<a class="door" href="${h}"><span class="door-arch" aria-hidden="true"></span><span class="door-sa l-en" lang="hi" aria-hidden="true">${sa}</span><b>${Lo(t)}</b><small>${Lo(d)}</small></a>`).join("");
   const godsPreview = ["ganesha", "shiva", "vishnu", "krishna", "durga"].filter((id) => GOD_IMG[id]).map((id) => `<span class="gimg"><img src="/assets/gods/${id}-s.webp" width="96" height="120" alt="" loading="lazy" decoding="async"></span>`).join("");
-  const godsBanner = `<a class="door door-gods" href="/gods/"><span class="door-gods-t"><span class="door-sa l-en" lang="hi" aria-hidden="true">देवता</span><b>${L("Gods &amp; Goddesses", "देवी-देवता")}</b><small>${L("Twenty deities: iconography, festivals, offerings and sourced stories.", "बीस देवता: स्वरूप, पर्व, भोग और स्रोत सहित कथाएँ।")}</small><span class="door-cta">${L("Explore all twenty →", "सभी बीस देखें →")}</span></span><span class="door-gods-row" aria-hidden="true">${godsPreview}</span></a>`;
+  const godsBanner = `<a class="door door-gods" href="/gods/"><span class="door-gods-t"><span class="door-sa l-en" lang="hi" aria-hidden="true">देवता</span><b>${L("Gods &amp; Goddesses", "देवी-देवता")}</b><small>${L("Twenty deities: iconography, festivals, offerings and sourced stories.", "बीस देवता: स्वरूप, पर्व, भोग और स्रोत सहित कथाएँ।")}</small><span class="door-cta">${L("See all twenty →", "सभी बीस देखें →")}</span></span><span class="door-gods-row" aria-hidden="true">${godsPreview}</span></a>`;
   const part = (h) => (h < 6 ? { en: "Waking", hi: "जागरण" } : h < 12 ? { en: "Morning", hi: "प्रातः" } : h < 17 ? { en: "Midday", hi: "मध्याह्न" } : h < 21 ? { en: "Evening", hi: "सन्ध्या" } : { en: "Night", hi: "रात्रि" });
   const rhythm = VIDHI.day.map((x) => `<li><span class="rt">${Lo(part(x.from))}</span><span><b>${Lo(x.t)}</b><small>${Lo(x.d)}</small></span></li>`).join("");
   const WDE = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -975,6 +1065,7 @@ const FEST_GUIDE = W.FESTIVAL_GUIDE || {};   // festivals with a home-puja guide
 <div class="wrap">${crumbs([[null, { en: "Worship", hi: "पूजा" }]])}
 <header class="page-head"><h1>${L("Worship", "पूजा")}</h1><p>${L("Puja at home, the fasting days, the festivals of the year and the holy places. Begin with what you need today.", "घर पर पूजा, व्रत के दिन, वर्ष भर के पर्व और तीर्थ। जो आज चाहिए, वहीं से आरम्भ करें।")}</p></header>
 <nav class="ways doors" aria-label="Worship">${doors}</nav>
+<p><a class="linkbtn" href="/jeevan/">${L("Life events: birth, marriage, illness, death, and your family’s dates", "जीवन के पड़ाव: जन्म, विवाह, बीमारी, देहान्त और परिवार की तिथियाँ")} →</a></p>
 ${godsBanner}
 <div class="home-two">
 <section><h2 class="sec-title">${L("Through the day", "दिन भर")}</h2><ul class="rhythm one">${rhythm}</ul><a class="linkbtn" href="/puja-vidhi/#day">${L("The shlokas for each of these", "इनमें से हर एक का श्लोक")}</a></section>
@@ -1047,15 +1138,16 @@ page({ path: "/search/", title: { en: "Search", hi: "खोज" }, desc: "Search
 <div class="wrap narrow">${crumbs([[null, { en: "Search", hi: "खोज" }]])}
 <header class="page-head"><h1>${L("Search", "खोज")}</h1><p>${L("Any god, title or line, in Devanagari or in roman letters.", "कोई भी देवता, पाठ का नाम या पंक्ति, देवनागरी या रोमन अक्षरों में।")}</p></header>
 <form class="search big" role="search" data-search-form><button type="submit" class="sgo" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.2-4.2"/></svg></button><input name="q" type="search" autocomplete="off" autofocus aria-label="Search" data-ph-en="Search everything, gods, mantras, chalisa lines, Gita verses…" data-ph-hi="सब कुछ खोजें, देवता, मन्त्र, चालीसा की पंक्ति, गीता…" placeholder="Search everything…"></form>
-<p class="meta" data-search-status role="status" aria-live="polite"></p><div class="chips skind" data-skind role="group" aria-label="Filter results by kind" hidden></div><div class="results" data-results data-gita-meta="${esc(JSON.stringify(GITA_META.map((m) => [m.en, m.hi])))}"></div></div>` });
+<p class="meta" data-search-status role="status" aria-live="polite"></p><div class="chips skind" data-skind role="group" aria-label="Filter results by kind" hidden></div><div class="results" data-results data-gita-meta="${esc(JSON.stringify(GITA_META.map((m) => [m.en, m.hi])))}"></div>
+<div class="s-start"><p class="lbl">${L("Start with", "यहाँ से शुरू करें")}</p><div class="pills static">${["hanuman-chalisa", "om-jai-jagdish-hare", "gayatri-mantra", "shiva-mahamrityunjaya", "shiv-chalisa", "durga-chalisa", "ram-raksha-stotram", "vishnu-sahasranama"].filter((id) => TEXT[id] || MANTRA[id]).map((id) => `<a class="pill" href="${itemUrl(id)}">${Lo(itemTitle(id))}</a>`).join("")}${[["/gita/", "Bhagavad Gita", "भगवद्गीता"], ["/japa/", "Japa mala", "जप माला"], ["/panchang/", "Panchang", "पंचांग"], ["/vrat/", "Vrat", "व्रत"]].map(([h, en, hi]) => `<a class="pill" href="${h}">${L(en, hi)}</a>`).join("")}</div></div></div>` });
 page({ path: "/saved/", title: { en: "Saved & progress", hi: "सहेजे गए व प्रगति" }, desc: "Your saved texts, bookmarks, private verse notes and paath count, kept in your browser or synced to your account.", body: `
 <div class="wrap narrow">${crumbs([[null, { en: "Saved", hi: "सहेजे गए" }]])}
-<header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser. Sign in to sync it to your account and your other devices; <a href=\"/account/\">the account page</a> explains what that adds.", "यह सब केवल इसी ब्राउज़र में रहता है। खाते और दूसरे उपकरणों से सिंक करने के लिए साइन इन करें; <a href=\"/account/\">खाता पृष्ठ</a> बताता है कि उससे क्या जुड़ता है।")}</p></header>
+<header class="page-head"><h1>${L("Saved &amp; your progress", "सहेजे गए पाठ व प्रगति")}</h1><p>${L("Everything here lives only in this browser. Sign in to sync it to your account and your other devices; <a href=\"/account/\">the account page</a> explains what that adds.", "यह सब केवल इसी ब्राउज़र में रहता है। खाते और दूसरे डिवाइस से सिंक करने के लिए साइन इन करें; <a href=\"/account/\">खाता पृष्ठ</a> बताता है कि उससे क्या जुड़ता है।")}</p></header>
 <p class="tipbox">${L("Your daily niyam and sankalps are on <a href=\"/sadhana/\">My Sadhana</a>.", "आपका नित्य नियम और संकल्प <a href=\"/sadhana/\">मेरी साधना</a> में हैं।")}</p>
 <h2 class="sec-title">${L("Saved", "सहेजे गए")}</h2><div class="results" data-saved></div>
 <h2 class="sec-title">${L("Bookmarks", "पुस्तक-चिह्न")}</h2><div class="results" data-marklist></div>
 <section data-notes-sec hidden><h2 class="sec-title">${L("Your notes", "आपकी टिप्पणियाँ")}</h2><div class="results" data-notelist></div></section>
-<h2 class="sec-title">${L("Kept offline", "ऑफ़लाइन रखे")}</h2><div class="results" data-offlinelist></div>
+<h2 class="sec-title">${L("Kept offline", "ऑफ़लाइन रखे")}</h2><p><a class="linkbtn" href="/app/#offline">${L("Keep the daily set, or remove it", "रोज़ का संग्रह रखें या हटाएँ")}</a></p><div class="results" data-offlinelist></div>
 <section data-pothi-sec>
 <h2 class="sec-title">${L("My pothi", "मेरी पोथी")}</h2>
 <p class="small muted">${L("Gather every bookmarked verse onto one leaf, to read again or to print.", "सभी चिह्नित पद एक ही पत्ते पर जमा करें, दोबारा पढ़ने या छापने के लिए।")}</p>
@@ -1072,12 +1164,12 @@ page({ path: "/about/", title: { en: "Sources & About", hi: "स्रोत व
 <h2>${L("Accounts", "खाते")}</h2>
 <p>${L("An account is optional. It stores your email, an optional name, your password as a salted PBKDF2 hash, the birth details of kundlis you save, and your saved prayers, paath counts, japa counts, bookmarks, private verse notes and My Sadhana (niyam, sankalps and the record of days), so they appear on every device. Signing in sets one cookie that keeps you signed in for 30 days. Nothing is shared with anyone. You can delete the account and all of this from the Account page at any time.", "खाता वैकल्पिक है। उसमें आपका ईमेल, वैकल्पिक नाम, पासवर्ड (नमक-मिश्रित पीबीकेडीएफ़२ हैश के रूप में), आपकी सहेजी कुण्डलियों का जन्म-विवरण, और सहेजे पाठ, पाठ-गिनती, जप-गिनती, बुकमार्क, निजी टिप्पणियाँ और ‘मेरी साधना’ (नियम, संकल्प और दिनों का लेखा) रखे जाते हैं, ताकि वे हर डिवाइस पर दिखें। साइन इन करने पर एक कुकी लगती है जो ३० दिन तक साइन इन रखती है। किसी से कुछ साझा नहीं किया जाता। खाता और यह सब कभी भी ‘खाता’ पृष्ठ से हटाया जा सकता है।")}</p>
 <h2>${L("Reminders", "व्रत-पर्व सूचना")}</h2>
-<p>${L("A calendar link on the <a href=\"/reminders/\">Reminders</a> page holds only a city, a language and the kinds of days you picked. The server builds that calendar from dates worked out in advance for each city and keeps a copy for 12 hours; nothing about you is stored.", "<a href=\"/reminders/\">व्रत-पर्व सूचना</a> पृष्ठ के कैलेंडर लिंक में केवल शहर, भाषा और आपके चुने दिनों के प्रकार होते हैं। सर्वर हर शहर के लिए पहले से निकाली गई तिथियों से वह कैलेंडर बनाता है और उसकी प्रति १२ घंटे रखता है; आपके बारे में कुछ नहीं रखा जाता।")}</p>
+<p>${L("A calendar link on the <a href=\"/reminders/\">Reminders</a> page holds only a city, a language and the kinds of days you picked. The server builds that calendar from dates worked out in advance for each city and keeps a copy for 12 hours; nothing about you is stored.", "<a href=\"/reminders/\">व्रत-पर्व सूचना</a> पृष्ठ के कैलेंडर लिंक में केवल शहर, भाषा और आपके चुने दिनों के प्रकार होते हैं। सर्वर हर शहर के लिए पहले से निकाली गई तिथियों से वह कैलेंडर बनाता है और उसकी प्रति १२ घण्टे रखता है; आपके बारे में कुछ नहीं रखा जाता।")}</p>
 <p>${L("If you turn on notifications, we store the push address your browser gives (issued by Google, Mozilla, Apple or Microsoft, depending on the browser), your time zone and language, the daily reminder time if you chose one, and the notices for the next twelve months: when each is due and its words (for example, ‘Tomorrow: Ekadashi’). Your browser works these out from your place and choices; the place itself is not sent. No email, no IP address, no account. A push carries no text; when one arrives, your browser fetches the words from this site. Turning notifications off deletes all of it at once, and it is also deleted when the push service says the address no longer works. To stop misuse, sign-ups are counted per network for one day using a hashed IP address, which is deleted after a day.", "सूचनाएँ चालू करने पर हम आपके ब्राउज़र का दिया पुश-पता (ब्राउज़र के अनुसार गूगल, मोज़िला, एप्पल या माइक्रोसॉफ़्ट का), आपका समय-क्षेत्र और भाषा, दैनिक याद का समय (यदि चुना हो), और अगले बारह महीनों की सूचनाएँ रखते हैं: हर सूचना कब जानी है और उसके शब्द (जैसे ‘कल: एकादशी’)। इन्हें आपका ब्राउज़र आपके स्थान और पसंद से निकालता है; स्थान स्वयं नहीं भेजा जाता। न ईमेल, न आईपी पता, न खाता। पुश अपने साथ कोई शब्द नहीं लाता; उसके आने पर ब्राउज़र शब्द इसी साइट से लेता है। सूचनाएँ बन्द करते ही यह सब तुरन्त मिट जाता है; पुश सेवा बताए कि पता अब काम नहीं करता, तब भी मिट जाता है। दुरुपयोग रोकने के लिए एक दिन तक हर नेटवर्क से हुए पंजीकरण आईपी पते के हैश रूप से गिने जाते हैं, जो एक दिन बाद मिट जाता है।")}</p>
 <h2>${L("Kundli", "कुण्डली")}</h2>
 <p>${L("The kundli is calculated in your browser; birth details are not sent anywhere unless you save them to an account. The place search goes through our server to the Open-Meteo geocoder and is not logged. Kundli matching works the same way: both charts are calculated in your browser. See <a href=\"/kundli/method/\">how the kundli is calculated</a>.", "कुण्डली आपके ब्राउज़र में बनती है; जन्म-विवरण कहीं नहीं भेजा जाता, जब तक आप उसे खाते में न सहेजें। स्थान-खोज हमारे सर्वर से होकर ओपन-मीटियो जियोकोडर तक जाती है और दर्ज नहीं की जाती। कुण्डली मिलान भी इसी प्रकार होता है: दोनों कुण्डलियाँ आपके ब्राउज़र में बनती हैं। देखें <a href=\"/kundli/method/\">कुण्डली की गणना कैसे होती है</a>।")}</p>
 <h2>${L("Visitor count", "विज़िटर गिनती")}</h2>
-<p>${L("To know how many people the site helps, our server counts page views and daily unique visitors. No script runs in your browser and nothing is stored on your device. Your IP address is never saved: it is mixed with a secret that changes every day into a one-way code, used only to avoid counting you twice on the same day, and deleted after two days. Only the daily totals, page names and country totals are kept.", "साइट कितने लोगों के काम आ रही है, यह जानने के लिए हमारा सर्वर पृष्ठ-दर्शन और दैनिक अद्वितीय विज़िटर गिनता है। आपके ब्राउज़र में कोई स्क्रिप्ट नहीं चलती और आपके डिवाइस पर कुछ नहीं रखा जाता। आपका आईपी पता कभी सहेजा नहीं जाता: उसे हर दिन बदलनेवाले एक गुप्त कोड के साथ मिलाकर एकतरफ़ा कोड बनाया जाता है, जो केवल उसी दिन आपको दोबारा गिनने से बचाता है और दो दिन बाद मिटा दिया जाता है। केवल दैनिक योग, पृष्ठों के नाम और देशवार योग रखे जाते हैं।")}</p>
+<p>${L("To know how many people the site helps, our server counts page views and daily unique visitors. Nothing is stored on your device for this. When your browser had fetched a page ahead of time and you then open it, a few lines on the page tell our server the page’s address, and nothing else. Your IP address is never saved: it is mixed with a secret that changes every day into a one-way code, used only to avoid counting you twice on the same day, and deleted after two days. Only the daily totals, page names and country totals are kept.", "साइट कितने लोगों के काम आ रही है, यह जानने के लिए हमारा सर्वर पृष्ठ-दर्शन और दैनिक अद्वितीय विज़िटर गिनता है। इसके लिए आपके डिवाइस पर कुछ नहीं रखा जाता। जब ब्राउज़र ने कोई पृष्ठ पहले से मँगा रखा हो और आप उसे खोलें, तो पृष्ठ की कुछ पंक्तियाँ हमारे सर्वर को केवल उस पृष्ठ का पता बताती हैं। आपका आईपी पता कभी सहेजा नहीं जाता: उसे हर दिन बदलनेवाले एक गुप्त कोड के साथ मिलाकर एकतरफ़ा कोड बनाया जाता है, जो केवल उसी दिन आपको दोबारा गिनने से बचाता है और दो दिन बाद मिटा दिया जाता है। केवल दैनिक योग, पृष्ठों के नाम और देशवार योग रखे जाते हैं।")}</p>
 <h2>${L("Videos", "वीडियो")}</h2>
 <p>${L("Recitations are YouTube videos by their creators, chosen automatically from popular recordings and checked to be available. The player loads from youtube-nocookie.com only after you press play; until then no request is made to YouTube or Google.", "गायन यूट्यूब पर उनके निर्माताओं के वीडियो हैं, जो लोकप्रिय रिकॉर्डिंग में से स्वतः चुने गए और उपलब्धता के लिए जाँचे गए। प्लेयर यूट्यूब के बिना-कुकी वाले पते (नोकुकी) से तभी लोड होता है जब आप प्ले दबाते हैं; उससे पहले यूट्यूब या गूगल को कोई अनुरोध नहीं जाता।")}</p>
 <h2>${L("Where the texts come from", "पाठ कहाँ से आए")}</h2>
@@ -1165,7 +1257,7 @@ page({ path: "/404.html", title: { en: "Page not found", hi: "पृष्ठ �
    Modules own their own CSS (assets/css/<name>.css, appended to style.css) and scripts (assets/<name>.js, copied automatically). */
 // the sources directory (pages/sources.mjs): read at build time, never copied into public/
 const SOURCES = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "sources_catalog.json"), "utf8"));
-const H = { crSrc, crCheck, creditBlock, page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION, SOURCES,
+const H = { crSrc, crCheck, creditBlock, page, L, Lo, Ln, Lp, devNum, hiDigits, esc, nl, crumbs, csec, orn, url, itemUrl, guideHref, itemTitle, itemKind, SITE, ICON, LOTUS, VERSION, SOURCES,
   GODS, GOD_PROFILES, GOD_IMG, gpic, gcredit, godChip, TEXT, MANTRA, ALL, MANTRAS, TEXTS, KINDS, TEXT_KINDS, FESTIVALS, MONTHLY, BOOKS, WEEK, VIDHI,
   GITA_TEXT, GITA_META, INDEX, PAGES, W, translit, textCard, mantraCard, versesHTML, readerTools, readerEnd, ytBlock, ROOT, OUT, ASSETS, fs, path };
 if (fs.existsSync(path.join(ROOT, "pages")))
@@ -1179,6 +1271,7 @@ if (fs.existsSync(path.join(ROOT, "pages")))
   fs.writeFileSync(path.join(OUT, "assets", "menu.json"), JSON.stringify(GROUPS)); }
 for (const f of fs.readdirSync(ASSETS).filter((f) => f.endsWith(".js") && f !== "sw.js")) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.copyFileSync(path.join(ASSETS, "app.js"), path.join(OUT, "assets", "app.js"));
+{ const p = path.join(OUT, "assets", "app.js"); fs.writeFileSync(p, `window.GUIDES=${JSON.stringify(GUIDES)};\n` + fs.readFileSync(p, "utf8")); }
 for (const f of ["panchang.js", "panchang-ui.js", "kundli.js", "kundli-common.js", "kundli-text.js", "kundli-ui.js", "kundli-match.js", "account.js"]) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, "assets", f));
 fs.mkdirSync(path.join(OUT, "assets", "vendor"), { recursive: true });
 fs.cpSync(path.join(ASSETS, "fonts"), path.join(OUT, "assets", "fonts"), { recursive: true });
@@ -1190,9 +1283,10 @@ if (fs.existsSync(path.join(ASSETS, "yantra.svg"))) fs.copyFileSync(path.join(AS
 // pictures of the people of the two epics (tools/people/images.py)
 if (fs.existsSync(path.join(ASSETS, "people"))) fs.cpSync(path.join(ASSETS, "people"), path.join(OUT, "assets", "people"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "support"))) fs.cpSync(path.join(ASSETS, "support"), path.join(OUT, "assets", "support"), { recursive: true });
+if (fs.existsSync(path.join(ASSETS, "share"))) fs.cpSync(path.join(ASSETS, "share"), path.join(OUT, "assets", "share"), { recursive: true, filter: (f) => !f.endsWith(".json") });
 // Cloudflare static-asset headers: fonts, deity pictures and icons are cached by the browser for 30 days, so a repeat visit
 // on a slow connection does not ask for them again (CSS and JS carry ?VERSION and stay revalidated)
-fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/assets/people/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
+fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/assets/people/*", "/assets/share/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));
@@ -1220,7 +1314,7 @@ fs.writeFileSync(path.join(OUT, "assets", "gita-verses.json"), JSON.stringify({
   }))
 }));
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nDisallow: /api/\nDisallow: /stats\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((x) => !x.startsWith("/404") && !x.startsWith("/account")).map((x) => `<url><loc>${SITE}${x}</loc></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((x) => !x.startsWith("/404") && !x.startsWith("/account") && !x.startsWith("/offline")).map((x) => `<url><loc>${SITE}${x}</loc></url>`).join("\n")}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "sw.js"), fs.readFileSync(path.join(ASSETS, "sw.js"), "utf8").replace("__VERSION__", VERSION));
 console.log(`built ${PAGES.length} pages, ${INDEX.length} index entries, version ${VERSION}`);
 
@@ -1232,11 +1326,12 @@ function KUNDLI_PAGES() {
   const opt = (v, en, hi, sel) => `<option value="${v}" data-en="${esc(en)}" data-hi="${esc(hi)}"${sel ? " selected" : ""}>${esc(en)}</option>`;
   const field = (labEn, labHi, input, cls = "") => `<label class="kf ${cls}"><span>${L(labEn, labHi)}</span>${input}</label>`;
   const ph = (en, hi) => `data-ph-en="${esc(en)}" data-ph-hi="${esc(hi)}" placeholder="${esc(en)}"`;
-  const KBASE = ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/kundli-common.js"], KSCRIPTS = KBASE.concat("/assets/kundli-text.js", "/assets/kundli-ui.js");
+  const KBASE = ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/kundli-common.js"];
+  const KSCRIPTS = KBASE.concat("/assets/kundli-text.js", "/assets/kundli-today.js", "/assets/kundli-day.js", "/assets/kundli-life.js", "/assets/kundli-ui.js");
   // the birth-details fields, shared by the kundli and matching forms
-  const birthFields = () => `
+  const birthFields = (afterTime = "") => `
   ${field("Name", "नाम", `<input type="text" name="name" maxlength="60" ${ph("Optional", "वैकल्पिक")}>`)}
-  <div class="krow">${field("Date of birth", "जन्म तिथि", `<input name="date" type="date" min="1800-01-01" max="2100-12-31" required>`)}${field("Time of birth", "जन्म समय", `<input name="time" type="time" step="1" required>`)}</div>
+  <div class="krow">${field("Date of birth", "जन्म तिथि", `<input name="date" type="date" min="1800-01-01" max="2100-12-31" required>`)}${field("Time of birth", "जन्म समय", `<input name="time" type="time" required>`)}</div>${afterTime}
   ${field("Place of birth", "जन्म स्थान", `<input type="text" name="place" maxlength="120" ${ph("Type a city, town or village", "नगर, कस्बा या गाँव लिखें")}>`, "kplace")}<div class="kplaces" data-kplaces hidden></div>
   <p class="kgeo" data-kgeo></p>
   <details class="kmore"><summary>${L("More options", "और विकल्प")}</summary>
@@ -1251,17 +1346,18 @@ function KUNDLI_PAGES() {
     body: `
 <div class="wrap">${crumbs([[null, { en: "Kundli", hi: "कुण्डली" }]])}
 <header class="page-head noprint"><h1>${L("Kundli", "जन्म कुण्डली")}</h1>
-<p>${L("Enter the date, time and place of birth. The chart is worked out in your browser with the sidereal zodiac (Lahiri ayanamsa), following the rules of Brihat Parashara Hora Shastra. <a href=\"/kundli/method/\">How it is calculated</a>. To compare two kundlis for marriage, use <a href=\"/kundli/match/\">kundli matching</a>.", "जन्म की तिथि, समय और स्थान भरें। कुण्डली आपके ब्राउज़र में निरयन राशिचक्र (लाहिड़ी अयनांश) से, बृहत्पाराशरहोराशास्त्र के नियमों के अनुसार बनती है। <a href=\"/kundli/method/\">गणना कैसे होती है</a>। विवाह के लिए दो कुण्डलियाँ मिलाने हेतु <a href=\"/kundli/match/\">कुण्डली मिलान</a> देखें।")}</p></header>
+<p>${L("Enter the date, time and place of birth. The chart is worked out in your browser with the sidereal zodiac (Lahiri ayanamsa), following the rules of Brihat Parashara Hora Shastra. <a href=\"/kundli/method/\">How it is calculated</a>. To compare two kundlis for marriage, use <a href=\"/kundli/match/\">kundli matching</a>.", "जन्म की तिथि, समय और स्थान भरें। कुण्डली आपके ब्राउज़र में निरयण राशिचक्र (लाहिड़ी अयनांश) से, बृहत्पाराशरहोराशास्त्र के नियमों के अनुसार बनती है। <a href=\"/kundli/method/\">गणना कैसे होती है</a>। विवाह के लिए दो कुण्डलियाँ मिलाने के लिए <a href=\"/kundli/match/\">कुण्डली मिलान</a> देखें।")}</p></header>
 <div class="kgrid noprint" data-kundli>
-<form id="kform" class="kform" autocomplete="off" novalidate>${birthFields()}
+<form id="kform" class="kform" autocomplete="off" novalidate>${birthFields(field("If the exact time is not known", "सही समय पता न हो तो", `<select name="tu">${[["", "I know the time", "समय पता है", true], ["day", "Not known at all", "बिलकुल पता नहीं"], ["n", "Night, 12 am to 4 am", "रात, १२ से ४ बजे"], ["e", "Early morning, 4 to 8 am", "भोर, ४ से ८ बजे"], ["m", "Morning, 8 am to 12 noon", "सुबह, ८ से १२ बजे"], ["a", "Afternoon, 12 to 4 pm", "दोपहर, १२ से ४ बजे"], ["v", "Evening, 4 to 8 pm", "शाम, ४ से ८ बजे"], ["r", "Night, 8 pm to 12 am", "रात, ८ से १२ बजे"]].map((o) => opt(...o)).join("")}</select>`))}
   <div class="kbtns"><button type="submit" class="btn primary">${L("Make kundli", "कुण्डली बनाएँ")}</button><button type="reset" class="btn ghost">${L("Clear", "साफ़ करें")}</button></div>
 </form>
 <div class="kside"><div class="ksavedwrap" data-ksaved></div>
 <aside class="khow"><h2>${L("How it works", "कैसे बनती है")}</h2>
 <ol><li>${L("Type the date and time of birth as exactly as you know them. A few minutes can change the Lagna.", "जन्म की तिथि और समय जितना ठीक पता हो, भरें। कुछ मिनट से भी लग्न बदल सकता है।")}</li>
 <li>${L("Start typing the place and pick it from the list. Latitude, longitude and time zone fill in by themselves.", "स्थान लिखना शुरू करें और सूची से चुनें। अक्षांश, देशान्तर और समय-क्षेत्र अपने-आप भर जाते हैं।")}</li>
+<li>${L("If the time is not known, say so under “If the exact time is not known”. The page then shows only what still holds, and says what it left out.", "समय पता न हो तो ‘सही समय पता न हो तो’ में चुनें। तब पृष्ठ वही दिखाता है जो फिर भी ठीक रहता है, और बताता है कि क्या छोड़ा गया।")}</li>
 <li>${L("Press Make kundli. The chart is worked out in your browser. Birth details are kept only if you press Save: in this browser, or in your account if you are signed in.", "‘कुण्डली बनाएँ’ दबाएँ। गणना आपके ब्राउज़र में होती है। जन्म विवरण तभी रखे जाते हैं जब आप ‘सहेजें’ दबाएँ: इसी ब्राउज़र में, या साइन इन हों तो आपके खाते में।")}</li></ol>
-<p class="khow-get"><b>${L("You get:", "आपको मिलेगा:")}</b> ${L("a summary with what the classical texts say, Lagna, Navamsa and divisional charts, planets and houses, Vimshottari dasha, yogas, ashtakavarga, transits and Sade Sati dates.", "शास्त्रीय वर्णन सहित सार, लग्न, नवांश और वर्ग कुण्डलियाँ, ग्रह और भाव, विंशोत्तरी दशा, योग, अष्टकवर्ग, गोचर और साढ़ेसाती की तिथियाँ।")}</p></aside></div>
+<p class="khow-get"><b>${L("You get, in four parts:", "आपको मिलेगा, चार भागों में:")}</b> ${L("an overview in plain words; today’s Moon, tara and dasha for this kundli, with dates ahead for your calendar; the dasha periods and Sade Sati; and the full chart with every table.", "सरल शब्दों में सार; इस कुण्डली के लिए आज का चन्द्रमा, तारा और दशा, और कैलेंडर के लिए आगे की तिथियाँ; दशा के काल और साढ़ेसाती; और सारी तालिकाओं सहित पूरी कुण्डली।")}</p></aside></div>
 </div>
 <div id="kout" class="kout" hidden></div>
 <noscript><p>${L("The kundli is calculated in the browser, so JavaScript must be on.", "कुण्डली ब्राउज़र में बनती है, इसलिए जावास्क्रिप्ट चालू होनी चाहिए।")}</p></noscript>
@@ -1319,7 +1415,7 @@ function KUNDLI_PAGES() {
   const yoniStars = YO.map((y) => `<tr><th scope="row">${yN(y)}</th><td>${K.NAKS.map((n, i) => i).filter((i) => KYONI[i] === y).map((i) => L(K.NAKS[i][0], K.NAKS[i][1])).join(", ")}</td></tr>`).join("");
   const VSN = { quad: ["Chatushpada", "चतुष्पद"], human: ["Manava", "मानव"], water: ["Jalachara", "जलचर"], wild: ["Vanachara", "वनचर"], insect: ["Keeta", "कीट"] };
   const half = (v) => (v === 0.5 ? "½" : String(v));
-  const grid = (order, names, pts) => `<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Groom ↓ Bride →", "वर ↓ कन्या →")}</th>${order.map((x) => `<th scope="col">${L(names[x][0], names[x][1])}</th>`).join("")}</tr></thead><tbody>${order.map((x, i) => `<tr><th scope="row">${L(names[x][0], names[x][1])}</th>${pts[i].map((v) => `<td class="kn">${Ln(half(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const grid = (order, names, pts) => `<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col">${L("Groom ↓ Bride →", "वर ↓ कन्या →")}</th>${order.map((x) => `<th scope="col">${L(names[x][0], names[x][1])}</th>`).join("")}</tr></thead><tbody>${order.map((x, i) => `<tr><th scope="row">${L(names[x][0], names[x][1])}</th>${pts[i].map((v) => `<td class="kn">${Ln(half(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const GNN = { deva: ["Deva", "देव"], manushya: ["Manushya", "मनुष्य"], rakshasa: ["Rakshasa", "राक्षस"] };
   const maitriRows = SEVEN.map((p) => `<tr><th scope="row">${pn(p)}</th>${SEVEN.map((q) => { const v = p === q ? 5 : K.MAITRI[[K.NAISARGIKA[p][q], K.NAISARGIKA[q][p]].sort((x, y) => x - y).join(",")]; return `<td class="kn">${Ln(half(v))}</td>`; }).join("")}</tr>`).join("");
   const verse = (sa, refEn, refHi) => `<blockquote class="kverse"><p lang="sa">${sa}</p><cite>${L(refEn, refHi)}</cite></blockquote>`;
@@ -1334,7 +1430,7 @@ function KUNDLI_PAGES() {
 <p>${L("Positions come from <a href=\"https://github.com/cosinekitty/astronomy\">Astronomy Engine</a> by Don Cross: the VSOP87 theory for the Sun and planets, the Moon from the Improved Lunar Ephemeris based on E. W. Brown’s theory, and IAU 2000B nutation. Positions are apparent (corrected for light-time and aberration), seen from the centre of the Earth.", "स्थितियाँ डॉन क्रॉस के <a href=\"https://github.com/cosinekitty/astronomy\">एस्ट्रोनॉमी इंजन</a> से आती हैं: सूर्य और ग्रहों के लिए VSOP87 सिद्धान्त, चन्द्र के लिए ई. डब्ल्यू. ब्राउन के सिद्धान्त पर आधारित इम्प्रूव्ड लूनर एफ़ेमेरिस, और आई.ए.यू. २०००बी अयन-चलन। स्थितियाँ दृश्य हैं (प्रकाश-काल और विपथन संशोधित), पृथ्वी के केन्द्र से देखी हुई।").replace("लिए VSOP87 सिद्धान्त", "लिए वीएसओपी-८७ सिद्धान्त").replace("और आई.ए.यू. २०००बी अयन-चलन", "और आईएयू २००० बी न्यूटेशन")}</p>
 <p>${L("Before publishing, the results were compared with the Swiss Ephemeris, which most astrology software uses, on 120 random charts between 1850 and 2090. The largest differences: planets 12 arcseconds, Moon 47 arcseconds, Lagna 2 arcseconds, Rahu under 1 arcsecond (mean node) or 32 arcseconds (true node). A degree has 3,600 arcseconds, so none of these can move a planet into another sign or nakshatra except within a few seconds of a boundary.", "प्रकाशन से पहले परिणाम स्विस एफ़ेमेरिस (जिसे अधिकतर ज्योतिष सॉफ़्टवेयर प्रयोग करते हैं) से १८५० से २०९० के बीच की १२० यादृच्छिक कुण्डलियों पर मिलाए गए। सबसे बड़ा अन्तर: ग्रह १२ विकला, चन्द्र ४७ विकला, लग्न २ विकला, राहु १ विकला से कम (मध्यम) या ३२ विकला (स्पष्ट)। एक अंश में ३,६०० विकला होती हैं, इसलिए सीमा के बिलकुल पास की स्थिति को छोड़कर कोई ग्रह दूसरी राशि या नक्षत्र में नहीं जा सकता।")}</p>
 <p>${L("Rahu is the Moon’s ascending node. The mean node uses the formula in Jean Meeus, <i>Astronomical Algorithms</i> (2nd ed., 1998), eq. 47.7. The true node is worked out from the Moon’s orbit at the moment of birth. Ketu is always opposite Rahu.", "राहु चन्द्र का आरोही पात है। मध्यम पात ज्याँ मीयस की <i>एस्ट्रोनॉमिकल एल्गोरिद्म्स</i> (द्वितीय संस्करण, १९९८) के सूत्र ४७.७ से है। स्पष्ट पात जन्म के क्षण की चन्द्र-कक्षा से निकाला जाता है। केतु सदा राहु के सामने रहता है।")}</p>
-<h2>${L("2. The sidereal zodiac", "२. निरयन राशिचक्र")}</h2>
+<h2>${L("2. The sidereal zodiac", "२. निरयण राशिचक्र")}</h2>
 <p>${L(`BPHS 3.4–5 divides the circle into 27 nakshatras from Ashwini and 12 signs from Aries, fixed to the stars. Western astronomy measures from the equinox, which drifts back by about 50 arcseconds a year, so the difference (the ayanamsa) is subtracted. This page uses the Lahiri (Chitrapaksha) ayanamsa adopted by the Government of India’s Calendar Reform Committee in 1955: 23°15′00.66″ on 21 March 1956, carried forward by the general precession. It is about ${ayTxt.en}.`, `बृ.पा.हो. ३.४–५ में वृत्त को अश्विनी से २७ नक्षत्रों और मेष से १२ राशियों में बाँटा गया है, जो तारों से बँधी हैं। पाश्चात्य गणना वसन्त-सम्पात से होती है, जो हर वर्ष लगभग ५० विकला पीछे खिसकता है, इसलिए यह अन्तर (अयनांश) घटाया जाता है। यहाँ भारत सरकार की पंचांग सुधार समिति (१९५५) द्वारा अपनाया गया लाहिड़ी (चित्रापक्ष) अयनांश लिया गया है: २१ मार्च १९५६ को २३°१५′००.६६″, आगे अयन-गति से। यह ${ayTxt.hi} के आसपास है।`)}</p>
 ${verse("भचक्रस्य नगाश्व्यंशा अश्विन्यादिसमाह्वयाः॥<br>तद्द्वादशविभागास्तु तुल्या मेषादिसंज्ञकाः।", "BPHS 3.4–5", "बृ.पा.हो. ३.४–५")}
 <h2>${L("3. Lagna and houses", "३. लग्न और भाव")}</h2>
@@ -1344,20 +1440,20 @@ ${verse("राशीनामुदयो लग्नं तद्वशाद
 <h2>${L("4. The sixteen divisional charts", "४. षोडश वर्ग")}</h2>
 <p>${L("BPHS chapter 6 names sixteen vargas and how each sign is divided for them:", "बृ.पा.हो. अध्याय ६ में सोलह वर्ग और उनके लिए राशि-विभाजन बताया गया है:")}</p>
 ${verse("क्षेत्रं होरा च द्रेष्काणस्तुर्यांशः सप्तमांशकः।<br>नवांशो दशमांशश्च सूर्यांशः षोडशांशकः॥<br>विंशांशो वेदबाह्वंशो भांशस्त्रिंशांशकस्ततः।<br>खवेदांशोऽक्षवेदांशः षष्ट्यंशश्च ततः परम्॥", "BPHS 6.3–4", "बृ.पा.हो. ६.३–४")}
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Varga", "वर्ग")}</span></th><th scope="col">${L("Name", "नाम")}</th><th scope="col">${L("Rule", "नियम")}</th><th scope="col">${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Varga", "वर्ग")}</span></th><th scope="col">${L("Name", "नाम")}</th><th scope="col">${L("Rule", "नियम")}</th><th scope="col">${L("Verse", "श्लोक")}</th></tr></thead><tbody>${vRows}</tbody></table></div>
 ${verse("नवांशेशाश्चरे तस्मात्स्थिरे तन्नवमादितः।<br>उभये तत्पंचमादेरिति चिन्त्यं विचक्षणैः॥", "BPHS 6.12, the Navamsha", "बृ.पा.हो. ६.१२, नवांश")}
 <p>${L("Each rule was coded as written and then checked against an independent formula where one exists (Navamsha, Dvadashamsha, Shashtyamsha) at every thousandth of a degree around the zodiac.", "हर नियम जैसा लिखा है वैसा कोड किया गया, और जहाँ स्वतन्त्र सूत्र उपलब्ध है (नवांश, द्वादशांश, षष्ट्यंश) वहाँ पूरे राशिचक्र में हर हज़ारवें अंश पर मिलाया गया।")}</p>
 <h2>${L("5. Dignity and friendship", "५. उच्च-नीच और मैत्री")}</h2>
 ${verse("मेषो वृषो मृगः कन्या कर्को मीनस्तथा तुला।<br>सूर्यादीनां क्रमादेते कथिता उच्चराशयः॥", "BPHS 3.49", "बृ.पा.हो. ३.४९")}
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Exaltation", "उच्च")}</th><th scope="col">${L("Debilitation", "नीच")}</th><th scope="col">${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Exaltation", "उच्च")}</th><th scope="col">${L("Debilitation", "नीच")}</th><th scope="col">${L("Moolatrikona", "मूलत्रिकोण")}</th></tr></thead><tbody>${exRows}</tbody></table></div>
 <p>${L("BPHS 3.55 gives a rule for natural friendship rather than a list: the lords of the 2nd, 4th, 5th, 8th, 9th and 12th from a planet’s moolatrikona sign, and the lord of its exaltation sign, are its friends; lords of the other signs are enemies; a planet that falls in both groups is neutral. The table below is computed from that rule, and matches the table found in almanacs.", "बृ.पा.हो. ३.५५ नैसर्गिक मैत्री की सूची नहीं, नियम देता है: ग्रह की मूलत्रिकोण राशि से दूसरे, चौथे, पाँचवें, आठवें, नौवें और बारहवें के स्वामी, और उच्च राशि का स्वामी, उसके मित्र; शेष राशियों के स्वामी शत्रु; जो दोनों में आए वह सम। नीचे की सारणी उसी नियम से गणना की गई है और पंचांगों की सारणी से मेल खाती है।")}</p>
 ${verse("त्रिकोणात्स्वात्सुखस्वान्त्यधीधर्मायुःस्वतुङ्गपाः।<br>सुहृदो रिपवश्चान्ये समाश्चोभयलक्षणाः॥", "BPHS 3.55", "बृ.पा.हो. ३.५५")}
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Friends", "मित्र")}</th><th scope="col">${L("Neutral", "सम")}</th><th scope="col">${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th><th scope="col">${L("Friends", "मित्र")}</th><th scope="col">${L("Neutral", "सम")}</th><th scope="col">${L("Enemies", "शत्रु")}</th></tr></thead><tbody>${friendRows}</tbody></table></div>
 <p>${L("Verses 3.56–57 add temporary friendship (planets in the 2nd, 3rd, 4th, 10th, 11th or 12th from each other) and combine the two into great friend, friend, neutral, enemy or great enemy. That combined relationship with the sign’s lord is what the Dignity column shows when a planet is not exalted, debilitated, in moolatrikona or in its own sign. Combustion uses the distances from the Sun found in most almanacs: Moon 12°, Mars 17°, Mercury 14° (12° when retrograde), Jupiter 11°, Venus 10° (8°), Saturn 15°.", "श्लोक ३.५६–५७ तात्कालिक मैत्री (एक-दूसरे से २, ३, ४, १०, ११ या १२वें भाव में स्थित ग्रह) जोड़ते हैं और दोनों को मिलाकर अधिमित्र, मित्र, सम, शत्रु या अधिशत्रु बनाते हैं। ग्रह उच्च, नीच, मूलत्रिकोण या स्वराशि में न हो तो ‘अवस्था’ स्तम्भ राशि-स्वामी से यही पंचधा मैत्री दिखाता है। अस्त होने के लिए सूर्य से वे दूरियाँ ली गई हैं जो अधिकतर पंचांगों में मिलती हैं: चन्द्र १२°, मंगल १७°, बुध १४° (वक्री १२°), गुरु ११°, शुक्र १०° (८°), शनि १५°।")}</p>
 <h2>${L("6. Vimshottari dasha", "६. विंशोत्तरी दशा")}</h2>
 ${verse("कृत्तिकातः समारभ्य त्रिरावृत्य दशाधिपाः।<br>आचंकुरागुशबुकेशुपूर्वा विहगाः क्रमात्॥<br>…<br>दशासमाः क्रमादेषां षड् दशाऽश्वा गजेन्दवः।<br>नृपाला नवचन्द्राश्च नवचन्द्रा नगा नखाः॥", "BPHS 46.12, 46.15", "बृ.पा.हो. ४६.१२, ४६.१५")}
 <p>${L("The nine lords rule the nakshatras in turn, three rounds from Krittika (or, counted from Ashwini, starting with Ketu). The first dasha is that of the lord of the Moon’s nakshatra; the part already passed at birth is in proportion to how far the Moon has gone through that nakshatra (46.16). Each dasha is divided into nine antardashas in the same order, starting with its own lord, each lasting dasha years × antardasha lord’s years ÷ 120 (51.1–2); pratyantardashas divide again the same way.", "नौ स्वामी क्रम से नक्षत्रों पर शासन करते हैं, कृत्तिका से तीन आवृत्तियाँ (अश्विनी से गिनें तो केतु से आरम्भ)। पहली दशा चन्द्र के नक्षत्र के स्वामी की होती है; जन्म के समय बीता भाग उतना ही है जितना चन्द्र उस नक्षत्र में चल चुका (४६.१६)। हर दशा उसी क्रम में, अपने स्वामी से आरम्भ करके, नौ अन्तर्दशाओं में बँटती है, प्रत्येक दशा-वर्ष × अन्तर्दशा-स्वामी के वर्ष ÷ १२० की (५१.१–२); प्रत्यन्तर्दशा फिर इसी प्रकार।")}</p>
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Lord", "स्वामी")}</th><th scope="col">${L("Years", "वर्ष")}</th><th scope="col">${L("Nakshatras", "नक्षत्र")}</th></tr></thead><tbody>${dRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col">${L("Lord", "स्वामी")}</th><th scope="col">${L("Years", "वर्ष")}</th><th scope="col">${L("Nakshatras", "नक्षत्र")}</th></tr></thead><tbody>${dRows}</tbody></table></div>
 <h2>${L("7. Yogas", "७. योग")}</h2>
 <p>${L("Only yogas with a clear rule in BPHS are checked: the five Mahapurusha yogas (75.1–2), Gajakesari (36.3), Amala (36.5), Adhi (37.5), Sunapha, Anapha and Durudhara (37.7), Kemadruma (37.11–12), and Veshi, Voshi and Ubhayachari (38.1). For the Moon and Sun yogas only Mars, Mercury, Jupiter, Venus and Saturn are counted. The waning Moon, and Mercury in a sign with a malefic, are treated as malefic (BPHS 3).", "केवल वे योग जाँचे जाते हैं जिनका नियम बृ.पा.हो. में स्पष्ट है: पाँच महापुरुष योग (७५.१–२), गजकेसरी (३६.३), अमल (३६.५), अधि (३७.५), सुनफा, अनफा और दुरधरा (३७.७), केमद्रुम (३७.११–१२), और वेशि, वोशि व उभयचरी (३८.१)। चन्द्र और सूर्य के योगों में केवल मंगल, बुध, गुरु, शुक्र और शनि गिने जाते हैं। क्षीण चन्द्र, और पाप ग्रह के साथ बुध, पाप माने गए हैं (बृ.पा.हो. ३)।")}</p>
 ${verse("केन्द्रे देवगुरौ लग्नाच्चन्द्राद्वा शुभदृग्युते।<br>नीचास्तारिगृहैर्हीने योगोऽयं गजकेसरी॥", "BPHS 36.3", "बृ.पा.हो. ३६.३")}
@@ -1365,10 +1461,10 @@ ${verse("केन्द्रे देवगुरौ लग्नाच्च
 <p>${L("Tithi: each 12° the Moon gains on the Sun. Yoga: the sum of the Sun’s and Moon’s longitudes in parts of 13°20′. Karana: half a tithi. Vara: the weekday, which in the Hindu reckoning begins at sunrise, so a birth before sunrise belongs to the previous day.", "तिथि: चन्द्र सूर्य से हर १२° आगे बढ़े। योग: सूर्य और चन्द्र के भोगांशों का योग, १३°२०′ के भागों में। करण: आधी तिथि। वार: दिन, जो हिन्दू गणना में सूर्योदय से आरम्भ होता है, इसलिए सूर्योदय से पहले का जन्म पिछले दिन का माना जाता है।")}</p>
 <h2>${L("9. Ashtakavarga", "९. अष्टकवर्ग")}</h2>
 <p>${L("BPHS chapter 66 lists, for each of the seven planets, the houses counted from each of eight contributors (the seven planets and the Lagna) in which that contributor gives a benefic point. The planet’s own ashtakavarga is the count in each sign (0 to 8); the seven added together are the Sarvashtakavarga, 337 points in all. The text lists the malefic places first (66.16–42) and then the benefic ones (66.43–60); the table here was checked against both. BPHS calls the benefic points rekhas and the malefic ones bindus, but most almanacs now call the benefic points bindus, and the kundli page follows that usage.", "बृ.पा.हो. अध्याय ६६ सातों ग्रहों में से हर एक के लिए आठ दाताओं (सात ग्रह और लग्न) से गिने वे भाव बताता है जिनमें वह दाता शुभ अंक देता है। ग्रह का अपना अष्टकवर्ग हर राशि में इन अंकों की गिनती है (० से ८); सातों का योग सर्वाष्टकवर्ग है, कुल ३३७। ग्रन्थ पहले अशुभ स्थान (६६.१६–४२) और फिर शुभ स्थान (६६.४३–६०) देता है; यहाँ की सारणी दोनों से मिलाई गई है। बृ.पा.हो. शुभ अंकों को रेखा और अशुभ को बिन्दु कहता है, पर आज अधिकतर पंचांग शुभ अंकों को बिन्दु कहते हैं, और कुण्डली पृष्ठ यही प्रयोग करता है।")}</p>
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col">${L("Planet (total)", "ग्रह (योग)")}</th>${avHead}</tr></thead><tbody>${avRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col">${L("Planet (total)", "ग्रह (योग)")}</th>${avHead}</tr></thead><tbody>${avRows}</tbody></table></div>
 <p class="small muted">${L("Read across: in the Sun’s ashtakavarga, the Sun itself gives a point to the 1st, 2nd, 4th … houses from where it stands, the Moon to the 3rd, 6th, 10th and 11th from the Moon, and so on.", "पंक्ति पढ़ें: सूर्य के अष्टकवर्ग में सूर्य स्वयं अपने से पहले, दूसरे, चौथे … भाव को अंक देता है, चन्द्र अपने से तीसरे, छठे, दसवें और ग्यारहवें को, इसी प्रकार।")}</p>
 <h2>${L("10. Transits and Sade Sati", "१०. गोचर और साढ़ेसाती")}</h2>
-<p>${L("The transit table works out the planets’ positions for the chosen date with the same astronomy as the birth chart, and counts their houses from the Lagna and from the Moon sign, from which transits are traditionally read. Saturn’s movement is followed for a hundred years from birth; each change of sign is found to within a minute by halving the interval. Near a station Saturn moves very slowly, so a sign change then can shift by an hour or two between ephemerides; compared with the Swiss Ephemeris over 1950–2050 the largest difference was about two hours.", "गोचर सारणी चुनी गई तिथि के ग्रह उसी गणित से निकालती है जिससे जन्म कुण्डली, और उनके भाव लग्न से और चन्द्र राशि से गिनती है, जहाँ से गोचर परम्परा से देखा जाता है। शनि की गति जन्म से सौ वर्ष तक देखी जाती है; हर राशि-परिवर्तन अन्तराल को बार-बार आधा करके एक मिनट के भीतर निकाला जाता है। स्तम्भन के पास शनि बहुत धीमा चलता है, इसलिए तब राशि-परिवर्तन विभिन्न एफ़ेमेरिस में घंटे-दो घंटे आगे-पीछे हो सकता है; १९५०–२०५० में स्विस एफ़ेमेरिस से सबसे बड़ा अन्तर लगभग दो घंटे रहा।")}</p>
+<p>${L("The transit table works out the planets’ positions for the chosen date with the same astronomy as the birth chart, and counts their houses from the Lagna and from the Moon sign, from which transits are traditionally read. Saturn’s movement is followed for a hundred years from birth; each change of sign is found to within a minute by halving the interval. Near a station Saturn moves very slowly, so a sign change then can shift by an hour or two between ephemerides; compared with the Swiss Ephemeris over 1950–2050 the largest difference was about two hours.", "गोचर सारणी चुनी गई तिथि के ग्रह उसी गणित से निकालती है जिससे जन्म कुण्डली, और उनके भाव लग्न से और चन्द्र राशि से गिनती है, जहाँ से गोचर परम्परा से देखा जाता है। शनि की गति जन्म से सौ वर्ष तक देखी जाती है; हर राशि-परिवर्तन अन्तराल को बार-बार आधा करके एक मिनट के भीतर निकाला जाता है। स्तम्भन के पास शनि बहुत धीमा चलता है, इसलिए तब राशि-परिवर्तन विभिन्न एफ़ेमेरिस में घण्टे-दो घण्टे आगे-पीछे हो सकता है; १९५०–२०५० में स्विस एफ़ेमेरिस से सबसे बड़ा अन्तर लगभग दो घण्टे रहा।")}</p>
 <p>${L("Sade Sati (Saturn in the 12th, 1st and 2nd from the Moon sign) and dhaiya (Saturn in the 4th or 8th) are not in BPHS. They come from later practice and are shown because families ask about them.", "साढ़ेसाती (चन्द्र राशि से बारहवें, पहले और दूसरे में शनि) और ढैय्या (चौथे या आठवें में शनि) बृ.पा.हो. में नहीं हैं। ये बाद की परम्परा से हैं और इसलिए दिखाए गए हैं कि परिवार इनके बारे में पूछते हैं।")}</p>
 <h2 id="matching">${L("11. Kundli matching (Ashtakoota)", "११. कुण्डली मिलान (अष्टकूट)")}</h2>
 <p>${L("BPHS does not deal with marriage matching. The eight kootas are set out in the muhurta texts; this page follows <i>Muhurta Chintamani</i> of Daivajna Rama (1600), chapter 6 (vivaha prakarana), verses 21–35. Each koota is worth one more guna than the one before it, 36 in all:", "बृ.पा.हो. विवाह-मिलान का विषय नहीं लेता। आठ कूट मुहूर्त-ग्रन्थों में दिए गए हैं; यह पृष्ठ दैवज्ञ राम के <i>मुहूर्तचिन्तामणि</i> (१६००), अध्याय ६ (विवाह प्रकरण), श्लोक २१–३५ का अनुसरण करता है। हर कूट पिछले से एक गुण अधिक का है, कुल ३६:")}</p>
@@ -1384,12 +1480,12 @@ ${grid(K.VASHYA_ORDER, VSN, K.VASHYA_PTS)}
 <li>${L("<b>Yoni (4).</b> Each nakshatra has an animal (6.25–26); the same animal gives 4, natural enemies nothing.", "<b>योनि (४)।</b> हर नक्षत्र का एक पशु है (६.२५–२६); एक ही पशु पर ४, स्वाभाविक शत्रुओं पर शून्य।")}</li>
 </ul>
 <details class="kmore"><summary>${L("Yoni of each nakshatra, and the yoni table", "नक्षत्रों की योनि, और योनि सारणी")}</summary>
-<div class="tscroll"><table class="ktable"><tbody>${yoniStars}</tbody></table></div>
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Yoni", "योनि")}</span></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
+<div class="tscroll" tabindex="0"><table class="ktable"><tbody>${yoniStars}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Yoni", "योनि")}</span></th>${yoniHead}</tr></thead><tbody>${yoniRows}</tbody></table></div></details>
 <ul>
 <li>${L("<b>Graha maitri (5).</b> The natural friendship of the two Moon-sign lords (6.27–28, the same as BPHS 3.55): both friends 5, friend and neutral 4, both neutral 3, friend and enemy 1, neutral and enemy ½, both enemies 0.", "<b>ग्रह मैत्री (५)।</b> दोनों राशि-स्वामियों की नैसर्गिक मैत्री (६.२७–२८, बृ.पा.हो. ३.५५ के समान): दोनों मित्र ५, मित्र और सम ४, दोनों सम ३, मित्र और शत्रु १, सम और शत्रु ½, दोनों शत्रु ०।")}</li>
 </ul>
-<div class="tscroll"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th>${SEVEN.map((q) => `<th scope="col">${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
+<div class="tscroll" tabindex="0"><table class="ktable"><thead><tr><th scope="col"><span class="vh">${L("Graha", "ग्रह")}</span></th>${SEVEN.map((q) => `<th scope="col">${pn(q)}</th>`).join("")}</tr></thead><tbody>${maitriRows}</tbody></table></div>
 <ul>
 <li>${L("<b>Gana (6).</b> Deva, Manushya or Rakshasa by nakshatra (6.29). The text says the same gana is best, Deva with Manushya middling, Rakshasa with Deva hostile and Rakshasa with Manushya the worst (6.30).", "<b>गण (६)।</b> नक्षत्र से देव, मनुष्य या राक्षस (६.२९)। ग्रन्थ कहता है कि एक ही गण सर्वोत्तम, देव-मनुष्य मध्यम, राक्षस-देव में वैर और राक्षस-मनुष्य सबसे बुरा (६.३०)।")}</li>
 </ul>
@@ -1411,19 +1507,34 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
 <p><a class="linkbtn" href="/kundli/match/">${L("Match two kundlis", "दो कुण्डलियाँ मिलाएँ")}</a></p>
 <h2 id="summary">${L("12. The summary", "१२. सार")}</h2>
 <p>${L("The summary at the top of a kundli has two parts. The first is read straight off the chart: Lagna, Moon sign, birth star, the running dasha, planets in exaltation, own sign or fall, the yogas found, the houses with the most and fewest ashtakavarga bindus (house topics from BPHS chapter 11), and the Sade Sati position.", "कुण्डली के ऊपर का सार दो भागों में है। पहला सीधे कुण्डली से: लग्न, राशि, जन्म नक्षत्र, चल रही दशा, उच्च, स्वराशि या नीच के ग्रह, बने हुए योग, सबसे अधिक और सबसे कम अष्टकवर्ग बिन्दुवाले भाव (भावों के विषय बृ.पा.हो. अध्याय ११ से), और साढ़ेसाती की स्थिति।")}</p>
-<p>${L("The second gives what three classical passages say about this chart: Brihat Jataka chapter 16 on the Moon’s nakshatra, chapter 17 on the Moon’s sign, and BPHS chapter 24, verses 1–12, on the house the Lagna lord occupies. Verses 24.6 and 24.12 apply only under a condition (malefics joined, or no benefic aspect), which the page checks and states; for 24.7 the page picks the branch for a benefic or malefic Lagna lord. The descriptions are paraphrased in plain, gender-neutral words from the translations below, checked against each other; a few remarks about other people’s spouses are left out.", "दूसरा भाग बताता है कि तीन शास्त्रीय प्रसंग इस कुण्डली के बारे में क्या कहते हैं: बृहज्जातक अध्याय १६ चन्द्र के नक्षत्र पर, अध्याय १७ चन्द्र की राशि पर, और बृ.पा.हो. अध्याय २४, श्लोक १–१२, लग्नेश जिस भाव में हो उस पर। श्लोक २४.६ और २४.१२ एक शर्त (पापग्रहों की युति, या शुभ दृष्टि का अभाव) पर लागू होते हैं, जिसे यह पृष्ठ जाँचकर बताता है; २४.७ के लिए लग्नेश के शुभ या पाप होने के अनुसार अंश चुना जाता है। वर्णन नीचे दिए अनुवादों से, आपस में मिलाकर, सरल शब्दों में दिए गए हैं; दूसरों के जीवनसाथी सम्बन्धी कुछ बातें छोड़ दी गई हैं।")}</p>
+<p>${L("The second gives what three classical passages say about this chart: Brihat Jataka chapter 16 on the Moon’s nakshatra, chapter 17 on the Moon’s sign, and BPHS chapter 24, verses 1–12, on the house the Lagna lord occupies. Verses 24.6 and 24.12 apply only under a condition (malefics joined, or no benefic aspect), which the page checks and states; for 24.7 the page gives the line for a benefic Lagna lord, and for a malefic one says that the line, which is about another person, is left out. Benefic and malefic follow BPHS 3.11: the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon are malefic, and so is Mercury when joined with one of them. The descriptions are paraphrased in plain, gender-neutral words from the translations below, checked against each other; a few remarks about other people’s spouses are left out.", "दूसरा भाग बताता है कि तीन शास्त्रीय प्रसंग इस कुण्डली के बारे में क्या कहते हैं: बृहज्जातक अध्याय १६ चन्द्र के नक्षत्र पर, अध्याय १७ चन्द्र की राशि पर, और बृ.पा.हो. अध्याय २४, श्लोक १–१२, लग्नेश जिस भाव में हो उस पर। श्लोक २४.६ और २४.१२ एक शर्त (पापग्रहों की युति, या शुभ दृष्टि का अभाव) पर लागू होते हैं, जिसे यह पृष्ठ जाँचकर बताता है; २४.७ में लग्नेश शुभग्रह हो तो उसका फल दिया जाता है, और पापग्रह हो तो बताया जाता है कि वह पंक्ति, जो दूसरे व्यक्ति के बारे में है, छोड़ दी गई है। शुभ और पाप बृ.पा.हो. ३.११ के अनुसार: सूर्य, मंगल, शनि, राहु, केतु और क्षीण चन्द्र पाप हैं, और इनमें से किसी के साथ बैठा बुध भी। वर्णन नीचे दिए अनुवादों से, आपस में मिलाकर, सरल शब्दों में दिए गए हैं; दूसरों के जीवनसाथी सम्बन्धी कुछ बातें छोड़ दी गई हैं।")}</p>
 <p>${L("Varahamihira himself warns that these results hold fully only when the Moon, its sign and that sign’s lord are strong (Brihat Jataka 17.13). Read them as what the text says about one factor, not as a verdict on a person.", "वराहमिहिर स्वयं कहते हैं कि ये फल पूरे तभी मिलते हैं जब चन्द्रमा, उसकी राशि और राशि-स्वामी बलवान हों (बृहज्जातक १७.१३)। इन्हें एक कारक के बारे में ग्रन्थ का कथन समझें, किसी व्यक्ति पर निर्णय नहीं।")}</p>
 <h3 id="upaya">${L("Upayas on the kundli page", "कुण्डली पृष्ठ पर उपाय")}</h3>
-<p>${L("Under the summary, the kundli page lists upayas only for periods running now: the running dasha, a running Sade Sati or dhaiya, and Mangal dosha when its rule is met. Each item is tagged <b>In the text</b>, <b>Commentary</b>, <b>Popular tradition</b> or <b>No remedy found</b>, with the same test as on the kundli matching page. The text items are the ones already source-checked for matching: BPHS chapter 84 on graha shanti (image of the planet, its mantra, havan and feeding Brahmins), BPHS 80.47–49 and Muhurta Chintamani 6.7 for the Mangal yoga. For the running dasha lord specifically, and for Sade Sati readings such as the Hanuman Chalisa, no classical prescription was found in the texts checked for this site, so they are tagged popular tradition or no remedy found, never presented as a textual remedy. Nothing on the page predicts results from a dasha.", "सार के नीचे, कुण्डली पृष्ठ अभी चल रही अवधियों के लिए ही उपाय देता है: चल रही दशा, चलती साढ़ेसाती या ढैय्या, और मंगल दोष का नियम लागू हो तो वह। हर बिन्दु पर <b>मूल पाठ में</b>, <b>टीका में</b>, <b>लोक-परम्परा</b> या <b>कोई उपाय नहीं मिला</b> का टैग है, वही कसौटी जो कुण्डली मिलान पृष्ठ पर है। पाठ वाले बिन्दु वही हैं जो मिलान के लिए पहले से स्रोत-जाँचे हैं: ग्रह-शान्ति पर बृ.पा.हो. अध्याय ८४ (ग्रह की प्रतिमा, उसका मन्त्र, हवन और ब्राह्मण-भोजन), मंगल योग के लिए बृ.पा.हो. ८०.४७–४९ और मुहूर्तचिन्तामणि ६.७। चल रही दशा के स्वामी के लिए विशेष उपाय, और साढ़ेसाती में हनुमान चालीसा जैसे पाठ, इस साइट के लिए देखे गए ग्रन्थों में नहीं मिले, इसलिए वे लोक-परम्परा या कोई उपाय नहीं मिला के टैग से ही दिए हैं, पाठ का उपाय कहकर नहीं। दशा से फल बताना इस पृष्ठ पर नहीं किया गया है।")}</p>
-<h2>${L("13. What this page does not do", "१३. यह पृष्ठ क्या नहीं करता")}</h2>
-<p>${L("Beyond the classical descriptions in the summary, it does not write predictions. BPHS judges results from the strength of planets (shadbala, ashtakavarga and much else), and a short automatic paragraph would not be faithful to the text. For anything important, take the chart to an astrologer you trust.", "सार के शास्त्रीय वर्णनों के अतिरिक्त यह फलादेश नहीं लिखता। बृ.पा.हो. फल ग्रहों के बल (षड्बल, अष्टकवर्ग और बहुत कुछ) से निकालता है, और स्वचालित छोटा अनुच्छेद ग्रन्थ के प्रति न्याय नहीं करेगा। किसी महत्त्वपूर्ण निर्णय के लिए कुण्डली किसी विश्वसनीय ज्योतिषी को दिखाएँ।")}</p>
+<p>${L("In the Today tab, the kundli page lists upayas only for periods running now: the running dasha, a running Sade Sati or dhaiya, and Mangal dosha when its rule is met. Each item is tagged <b>In the text</b>, <b>Commentary</b>, <b>Popular tradition</b> or <b>No remedy found</b>, with the same test as on the kundli matching page. The text items are the ones already source-checked for matching: BPHS chapter 84 on graha shanti (image of the planet, its mantra, havan and feeding Brahmins), BPHS 80.47–49 and Muhurta Chintamani 6.7 for the Mangal yoga. For the running dasha lord specifically, and for Sade Sati readings such as the Hanuman Chalisa, no classical prescription was found in the texts checked for this site, so they are tagged popular tradition or no remedy found, never presented as a textual remedy. Nothing on the page predicts results from a dasha.", "‘आज’ भाग में कुण्डली पृष्ठ अभी चल रही अवधियों के लिए ही उपाय देता है: चल रही दशा, चलती साढ़ेसाती या ढैय्या, और मंगल दोष का नियम लागू हो तो वह। हर बिन्दु पर <b>मूल पाठ में</b>, <b>टीका में</b>, <b>लोक-परम्परा</b> या <b>कोई उपाय नहीं मिला</b> का टैग है, वही कसौटी जो कुण्डली मिलान पृष्ठ पर है। पाठ वाले बिन्दु वही हैं जो मिलान के लिए पहले से स्रोत-जाँचे हैं: ग्रह-शान्ति पर बृ.पा.हो. अध्याय ८४ (ग्रह की प्रतिमा, उसका मन्त्र, हवन और ब्राह्मण-भोजन), मंगल योग के लिए बृ.पा.हो. ८०.४७–४९ और मुहूर्तचिन्तामणि ६.७। चल रही दशा के स्वामी के लिए विशेष उपाय, और साढ़ेसाती में हनुमान चालीसा जैसे पाठ, इस साइट के लिए देखे गए ग्रन्थों में नहीं मिले, इसलिए वे लोक-परम्परा या कोई उपाय नहीं मिला के टैग से ही दिए हैं, पाठ का उपाय कहकर नहीं। दशा से फल बताना इस पृष्ठ पर नहीं किया गया है।")}</p>
+<h3 id="areas">${L("Areas of life", "जीवन के क्षेत्र")}</h3>
+<p>${L("Below the summary, the kundli page goes through the twelve houses. What each house covers is from BPHS 11.2–13. Its sign, lord and planets are read from the chart (whole-sign houses), and the aspects shown are the full aspects of the seven grahas (BPHS 26.3–4): every graha on the 7th, Mars also on the 4th and 8th, Jupiter on the 5th and 9th, Saturn on the 3rd and 10th. Benefic and malefic follow BPHS 3.11: the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon are malefic, and so is Mercury when joined with one of them.", "सार के नीचे कुण्डली पृष्ठ बारहों भाव क्रम से देता है। किस भाव से क्या देखा जाता है, यह बृ.पा.हो. ११.२–१३ से है। राशि, स्वामी और ग्रह कुण्डली से (पूर्ण-राशि भाव) पढ़े जाते हैं, और दिखाई गई दृष्टि सात ग्रहों की पूर्ण दृष्टि है (बृ.पा.हो. २६.३–४): हर ग्रह की सातवें पर, मंगल की चौथे और आठवें पर भी, गुरु की पाँचवें और नौवें पर, शनि की तीसरे और दसवें पर। शुभ और पाप बृ.पा.हो. ३.११ के अनुसार: सूर्य, मंगल, शनि, राहु, केतु और क्षीण (कृष्ण पक्ष का) चन्द्र पापग्रह, और इनमें से किसी के साथ बुध भी।")}</p>
+<p>${L("For the lord of each house, the page gives the verse for the house it sits in: BPHS chapter 24 has one for every lord in every house, 144 in all (24.1–144), paraphrased here from the Sanskrit. A condition at the end of a verse (a planet beside the lord, a benefic aspect) is checked against the chart and stated; in 24.6, 24.12 and 24.94 it is read as governing the whole verse. Verse 24.37 says “2nd house” in the online text, but its place in the chapter shows it is the 4th lord in the 1st. A planet that rules two houses gives two verses (24.146), and results grow or shrink with its strength (24.147–148), which this page does not measure in full. “Support for this house” states the facts that BPHS 11.14–16 weighs: benefics and the house’s own lord on it, and its lord joined with the lord of the 6th, 8th or 12th. That passage also weighs the state (avastha) of the lord, which this page does not work out.", "हर भाव के स्वामी के लिए वह श्लोक दिया जाता है जो उसके बैठने के भाव का है: बृ.पा.हो. अध्याय २४ में हर भावेश के हर भाव में होने पर एक श्लोक है, कुल १४४ (२४.१–१४४), जिनका भाव यहाँ संस्कृत से दिया गया है। श्लोक के अन्त की शर्त (स्वामी के साथ कोई ग्रह, शुभ दृष्टि) कुण्डली में जाँचकर बताई जाती है; २४.६, २४.१२ और २४.९४ में शर्त पूरे श्लोक पर लागू मानी गई है। श्लोक २४.३७ में ऑनलाइन पाठ ‘धन भाव’ लिखता है, पर अध्याय में उसका क्रम बताता है कि यह चतुर्थेश के लग्न में होने का श्लोक है। दो भावों का स्वामी ग्रह दो श्लोक देता है (२४.१४६), और फल ग्रह के बल के अनुसार घटता-बढ़ता है (२४.१४७–१४८), जिसे यह पृष्ठ पूरा नहीं आँकता। ‘इस भाव का बल’ वे तथ्य बताता है जिन्हें बृ.पा.हो. ११.१४–१६ तौलता है: भाव पर शुभ ग्रह और उसका अपना स्वामी, और स्वामी का छठे, आठवें या बारहवें के स्वामी के साथ होना। वह प्रकरण स्वामी की अवस्था भी तौलता है, जिसे यह पृष्ठ नहीं निकालता।")}</p>
+<p>${L("For planets in the houses the page uses Brihat Jataka chapter 20: verses 1–9 for the seven grahas (it says nothing of Rahu and Ketu), with Satyacharya’s rule from 20.10 (benefics add to a house and malefics take from it, reversed in the 6th, 8th and 12th) and the share of a good result by sign from 20.11 (all in exaltation, three quarters in moolatrikona, half in own sign, a quarter in a friend’s, a little in an enemy’s, none when debilitated or combust). The Sanskrit on Wikisource is missing verse 20.3 (the Sun in the 7th to 12th houses); it is taken from the two translations below.", "भावों में ग्रहों के लिए बृहज्जातक का २०वाँ अध्याय लिया गया है: सात ग्रहों के श्लोक १–९ (राहु-केतु के बारे में यह कुछ नहीं कहता), २०.१० से सत्याचार्य का नियम (शुभ ग्रह भाव को बढ़ाते और पापग्रह घटाते हैं, ६, ८ और १२वें में उलटा) और २०.११ से राशि के अनुसार शुभ फल का अंश (उच्च में पूरा, मूलत्रिकोण में तीन चौथाई, स्वराशि में आधा, मित्र राशि में चौथाई, शत्रु राशि में थोड़ा, नीच या अस्त में कुछ नहीं)। विकिस्रोत के संस्कृत पाठ में श्लोक २०.३ (सातवें से बारहवें भाव में सूर्य) नहीं है; वह नीचे दिए दोनों अनुवादों से लिया गया है।")}</p>
+<p>${L("The wording is plain and gender-neutral, and harsh lines are kept as they stand. Lines about death or length of life, and remarks about other people (a spouse’s health or character, a parent, a child), are left out; where this happens in a verse on a house lord, the page says so.", "शब्द सरल और लिंग-निरपेक्ष हैं, और कठोर पंक्तियाँ वैसी ही रखी गई हैं। मृत्यु या आयु सम्बन्धी पंक्तियाँ और दूसरे लोगों (जीवनसाथी के स्वास्थ्य या स्वभाव, माता-पिता, सन्तान) पर टिप्पणियाँ छोड़ दी गई हैं; भावेश के किसी श्लोक में ऐसा हो तो पृष्ठ पर बताया जाता है।")}</p>
+<h2 id="today">${L("13. Today for a kundli", "१३. कुण्डली के लिए आज")}</h2>
+<p>${L("The Today tab applies the day-choosing rules of the Muhurta Chintamani (chapter 4, on the planets’ transit) to the birth Moon and birth star. The verses, from the Sanskrit text on Wikisource:", "‘आज’ भाग मुहूर्तचिन्तामणि के गोचर-प्रकरण (अध्याय ४) के दिन-विचार के नियम जन्म के चन्द्रमा और जन्म नक्षत्र पर लगाता है। विकिस्रोत के संस्कृत पाठ से श्लोक:")}</p>
+${verse("सूर्यो रसान्त्ये खयुगेऽग्निनन्दे शिवाक्षयोर्भौमशनी तमश्च ।<br>रसाङ्कयोर्लाभशरे गुणान्त्ये चन्द्रोम्बराब्धौ गुणनन्दयोश्च ॥<br>लाभाष्टमे चाद्यशरे रसान्त्ये नगद्वये ज्ञो द्विशरेऽब्धिरामे ।<br>रसाङ्कयोर्नागविधौ खनागे लाभव्यये देवगुरुः शराब्धौ ॥", "Muhurta Chintamani 4.1–2", "मुहूर्तचिन्तामणि ४.१–२")}
+<p>${L("These verses, with 4.3 for the rest of Jupiter’s places and for Venus, give each planet its good places counted from the birth rashi, and for each good place the place of obstruction (vedha): a planet standing there takes the good away, except between Sun and Saturn and between Moon and Mercury (4.4). The Moon’s good places are the 1st, 3rd, 6th, 7th, 10th and 11th.", "ये श्लोक, गुरु के शेष स्थानों और शुक्र के लिए ४.३ सहित, हर ग्रह के जन्म राशि से शुभ स्थान और हर शुभ स्थान का वेध-स्थान बताते हैं: वहाँ कोई ग्रह हो तो शुभ फल रुकता है, सूर्य-शनि और चन्द्र-बुध के बीच को छोड़कर (४.४)। चन्द्रमा के शुभ स्थान १, ३, ६, ७, १० और ११ हैं।")}</p>
+${verse("दुष्टोऽपि खेटो विपरीतवेधाच्छुभो द्विकोणे शुभदः सितेऽब्जः ॥", "Muhurta Chintamani 4.4", "मुहूर्तचिन्तामणि ४.४")}
+<p>${L("A planet in a bad place turns good by the reverse vedha, and in the bright fortnight the Moon is also good in the 2nd, 5th and 9th. Verse 4.5 records Kashyapa’s view that vedha applies only between the Himalaya and the Vindhya; the page says so when vedha decides a result. Verse 4.7 adds conditions about planets joining or aspecting the Moon, which the page does not judge.", "अशुभ स्थान का ग्रह विपरीत वेध से शुभ हो जाता है, और शुक्ल पक्ष में चन्द्रमा दूसरे, पाँचवें और नौवें में भी शुभ है। श्लोक ४.५ कश्यप का मत देता है कि वेध केवल हिमालय और विन्ध्य के बीच लागू है; वेध से निर्णय हो तो पृष्ठ यह बताता है। श्लोक ४.७ चन्द्रमा पर अन्य ग्रहों की युति-दृष्टि की शर्तें जोड़ता है, जिनका आकलन पृष्ठ नहीं करता।")}</p>
+${verse("जन्माख्यसम्पद्विपदः क्षेमप्रत्यरिसाधकाः ।<br>वधमैत्राऽतिमैत्राः स्युस्तारा नामसदृक्फलाः ॥", "Muhurta Chintamani 4.12", "मुहूर्तचिन्तामणि ४.१२")}
+<p>${L("The tara is the day’s nakshatra counted from the birth star, in three rounds of nine (4.11): Janma, Sampat, Vipat, Kshema, Pratyari, Sadhaka, Vadha, Maitra, Atimaitra. Verse 4.13: Vipat, Pratyari and Vadha are wholly bad in the first round; in the second only the first quarter of Vipat, the last of Pratyari and the third of Vadha; in the third round none. The same verse names gifts: greens for the birth tara, jaggery for Vipat, salt for Pratyari, gold and sesame for Vadha.", "तारा जन्म नक्षत्र से दिन के नक्षत्र की गिनती है, नौ-नौ की तीन आवृत्तियों में (४.११): जन्म, सम्पत्, विपत्, क्षेम, प्रत्यरि, साधक, वध, मैत्र, अतिमैत्र। श्लोक ४.१३: पहली आवृत्ति में विपत्, प्रत्यरि और वध पूरे अशुभ; दूसरी में विपत् का केवल पहला, प्रत्यरि का अन्तिम और वध का तीसरा चरण; तीसरी में कोई नहीं। उसी श्लोक में दान बताए हैं: जन्म तारा में शाक, विपत् में गुड़, प्रत्यरि में लवण, वध में स्वर्ण और तिल।")}</p>
+<p>${L("The Moon in the 8th sign from the birth rashi is commonly called chandrashtama; the name is popular usage, and the page shows the times because the 8th is not among the good places above. The Moon’s sign and nakshatra changes are found with the same astronomy as the panchang. The dates for the calendar file are the dasha changes (section 6), Saturn’s periods (section 10) and the Hindu birthday as on the <a href=\"/sanskar/janma-tithi/\">janma tithi page</a>.", "जन्म राशि से आठवीं राशि के चन्द्रमा को प्रायः चन्द्राष्टम कहते हैं; यह नाम लोक-प्रचलित है, और पृष्ठ इसके समय इसलिए दिखाता है कि आठवाँ स्थान ऊपर के शुभ स्थानों में नहीं है। चन्द्रमा की राशि और नक्षत्र का परिवर्तन पंचांग वाली ही खगोल-गणना से निकलता है। कैलेंडर फ़ाइल की तिथियाँ दशा-परिवर्तन (खण्ड ६), शनि की अवधियाँ (खण्ड १०) और <a href=\"/sanskar/janma-tithi/\">जन्म-तिथि पृष्ठ</a> वाला हिन्दू जन्मदिन हैं।")}</p>
+<p>${L("When the birth time is not known, the chart is computed for the middle of the chosen hours, the whole span is checked, and whatever changes within it (rashi, nakshatra, tithi, dasha dates) is marked. Lagna, houses, divisional charts and ashtakavarga are left out.", "जन्म-समय ज्ञात न हो तो चुने गए घण्टों के मध्य के लिए गणना होती है, पूरी अवधि जाँची जाती है, और उसमें जो बदलता है (राशि, नक्षत्र, तिथि, दशा की तिथियाँ) वह बताया जाता है। लग्न, भाव, वर्ग कुण्डलियाँ और अष्टकवर्ग छोड़ दिए जाते हैं।")}</p>
+<h2>${L("14. What this page does not do", "१४. यह पृष्ठ क्या नहीं करता")}</h2>
+<p>${L("Beyond the classical descriptions in the summary and under Areas of life, it does not write predictions. BPHS judges results from the strength of planets (shadbala, ashtakavarga and much else), and a short automatic paragraph would not be faithful to the text. For anything important, take the chart to an astrologer you trust.", "सार और ‘जीवन के क्षेत्र’ के शास्त्रीय वर्णनों के अतिरिक्त यह फलादेश नहीं लिखता। बृ.पा.हो. फल ग्रहों के बल (षड्बल, अष्टकवर्ग और बहुत कुछ) से निकालता है, और स्वचालित छोटा अनुच्छेद ग्रन्थ के प्रति न्याय नहीं करेगा। किसी महत्त्वपूर्ण निर्णय के लिए कुण्डली किसी विश्वसनीय ज्योतिषी को दिखाएँ।")}</p>
 <h2>${L("Sources", "स्रोत")}</h2>
 <p>${L("For the composer, source, licence and checks of each prayer, see <a href=\"/credits/\">Credits for every text</a>.", "हर पाठ के रचयिता, स्रोत, लाइसेंस और जाँच के लिए <a href=\"/credits/\">हर पाठ का श्रेय</a> देखें।")}</p>
 <ul>
-<li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">Brihat Parashara Hora Shastra</a>, Sanskrit text on Wikisource, chapters 3, 6, 11, 24, 36–38, 46, 51, 66, 75, 80 and 84. Obvious typing errors in the online text (such as विचक्षणौः for विचक्षणैः) are corrected in the verses quoted here.", "<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">बृहत्पाराशरहोराशास्त्र</a>, विकिस्रोत पर संस्कृत पाठ, अध्याय ३, ६, ११, २४, ३६–३८, ४६, ५१, ६६, ७५, ८० और ८४। यहाँ उद्धृत श्लोकों में ऑनलाइन पाठ की स्पष्ट टंकण-त्रुटियाँ (जैसे विचक्षणैः के स्थान पर विचक्षणौः) सुधारी गई हैं।")}</li>
-<li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">Muhurta Chintamani</a> of Daivajna Rama, Sanskrit text on Wikisource, vivaha prakarana (chapter 6), verses 21–35, for kundli matching.", "दैवज्ञ राम का <a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">मुहूर्तचिन्तामणि</a>, विकिस्रोत पर संस्कृत पाठ, विवाह प्रकरण (अध्याय ६), श्लोक २१–३५, कुण्डली मिलान के लिए।")}</li>
+<li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">Brihat Parashara Hora Shastra</a>, Sanskrit text on Wikisource, chapters 3, 6, 11, 24, 26, 36–38, 46, 51, 66, 75, 80 and 84. Obvious typing errors in the online text (such as विचक्षणौः for विचक्षणैः) are corrected in the verses quoted here.", "<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%B0%E0%A4%B9%E0%A5%8B%E0%A4%B0%E0%A4%BE%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%AE%E0%A5%8D\">बृहत्पाराशरहोराशास्त्र</a>, विकिस्रोत पर संस्कृत पाठ, अध्याय ३, ६, ११, २४, २६, ३६–३८, ४६, ५१, ६६, ७५, ८० और ८४। यहाँ उद्धृत श्लोकों में ऑनलाइन पाठ की स्पष्ट टंकण-त्रुटियाँ (जैसे विचक्षणैः के स्थान पर विचक्षणौः) सुधारी गई हैं।")}</li>
+<li>${L("<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">Muhurta Chintamani</a> of Daivajna Rama, Sanskrit text on Wikisource, vivaha prakarana (chapter 6), verses 21–35, for kundli matching, and gochara prakarana (chapter 4) for the Today part.", "दैवज्ञ राम का <a href=\"https://sa.wikisource.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%B9%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%9A%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%A3%E0%A4%BF%E0%A4%83\">मुहूर्तचिन्तामणि</a>, विकिस्रोत पर संस्कृत पाठ, विवाह प्रकरण (अध्याय ६), श्लोक २१–३५, कुण्डली मिलान के लिए, और ‘आज’ भाग के लिए गोचर प्रकरण (अध्याय ४)।")}</li>
 <li>${L("R. Santhanam, <i>Brihat Parasara Hora Sastra</i>, English translation, Ranjan Publications: vol. 1, chapter 24, for the summary, and vol. 2, chapter 66, to check the ashtakavarga tables.", "आर. सन्थानम, <i>बृहत् पराशर होरा शास्त्र</i>, अंग्रेज़ी अनुवाद, रंजन पब्लिकेशंस: खण्ड १, अध्याय २४, सार के लिए, और खण्ड २, अध्याय ६६, अष्टकवर्ग सारणियाँ मिलाने के लिए।")}</li>
-<li>${L("Varahamihira, <i>Brihat Jataka</i>, chapters 16–17, in the translations of <a href=\"https://archive.org/details/brihatjataka00varaiala\">N. Chidambaram Aiyar</a> (2nd edition, Madras, 1905), B. Suryanarain Rao (Bangalore reprint, 1957) and <a href=\"https://archive.org/details/BrihatJatakaOfVarahamihiraBySwamiVijnananda\">Swami Vijnanananda</a>, for the summary.", "वराहमिहिर, <i>बृहज्जातक</i>, अध्याय १६–१७, <a href=\"https://archive.org/details/brihatjataka00varaiala\">एन. चिदम्बरम अय्यर</a> (द्वितीय संस्करण, मद्रास, १९०५), बी. सूर्यनारायण राव (बेंगलुरु पुनर्मुद्रण, १९५७) और <a href=\"https://archive.org/details/BrihatJatakaOfVarahamihiraBySwamiVijnananda\">स्वामी विज्ञानानन्द</a> के अनुवाद, सार के लिए।")}</li>
+<li>${L("Varahamihira, <i>Brihat Jataka</i>, chapters 16–17 and 20 (also <a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%9C%E0%A5%8D%E0%A4%9C%E0%A4%BE%E0%A4%A4%E0%A4%95%E0%A4%AE%E0%A5%8D\">Sanskrit on Wikisource</a>), in the translations of <a href=\"https://archive.org/details/brihatjataka00varaiala\">N. Chidambaram Aiyar</a> (2nd edition, Madras, 1905), B. Suryanarain Rao (Bangalore reprint, 1957) and <a href=\"https://archive.org/details/BrihatJatakaOfVarahamihiraBySwamiVijnananda\">Swami Vijnanananda</a>, for the summary and Areas of life (chapter 20 from Aiyar and Vijnanananda).", "वराहमिहिर, <i>बृहज्जातक</i>, अध्याय १६–१७ और २० (<a href=\"https://sa.wikisource.org/wiki/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%9C%E0%A5%8D%E0%A4%9C%E0%A4%BE%E0%A4%A4%E0%A4%95%E0%A4%AE%E0%A5%8D\">विकिस्रोत पर संस्कृत</a> भी), <a href=\"https://archive.org/details/brihatjataka00varaiala\">एन. चिदम्बरम अय्यर</a> (द्वितीय संस्करण, मद्रास, १९०५), बी. सूर्यनारायण राव (बेंगलुरु पुनर्मुद्रण, १९५७) और <a href=\"https://archive.org/details/BrihatJatakaOfVarahamihiraBySwamiVijnananda\">स्वामी विज्ञानानन्द</a> के अनुवाद, सार और ‘जीवन के क्षेत्र’ के लिए (अध्याय २० अय्यर और विज्ञानानन्द से)।")}</li>
 <li>${L("Jean Meeus, <i>Astronomical Algorithms</i>, 2nd edition, Willmann-Bell, 1998.", "ज्याँ मीयस, <i>एस्ट्रोनॉमिकल एल्गोरिद्म्स</i>, द्वितीय संस्करण, विलमन-बेल, १९९८।")}</li>
 <li>${L("<i>Report of the Calendar Reform Committee</i>, Council of Scientific and Industrial Research, New Delhi, 1955 (the Lahiri ayanamsa).", "<i>पंचांग सुधार समिति का प्रतिवेदन</i>, वैज्ञानिक तथा औद्योगिक अनुसन्धान परिषद्, नई दिल्ली, १९५५ (लाहिड़ी अयनांश)।")}</li>
 <li>${L("Astronomy Engine 2.1.19, MIT licence. Place search uses the <a href=\"https://open-meteo.com/\">Open-Meteo</a> geocoder (GeoNames data), called through this site’s server so your address is not passed on.", "एस्ट्रोनॉमी इंजन २.१.१९, एमआईटी लाइसेंस। स्थान-खोज <a href=\"https://open-meteo.com/\">ओपन-मीटियो</a> जियोकोडर (जियोनेम्स डेटा) से होती है, इस साइट के सर्वर के माध्यम से, ताकि आपका पता आगे न जाए।")}</li>
@@ -1438,7 +1549,7 @@ ${verse("राश्यैक्ये चेद्भिन्नमृक्�
     desc: "Sign in to keep saved kundlis, saved prayers, paath counts and japa logs on every device.",
     body: `
 <div class="wrap narrow" data-account>${crumbs([[null, { en: "Account", hi: "खाता" }]])}
-<header class="page-head"><h1>${L("Account", "खाता")}</h1><p>${L("Everything on this site works without an account, and is kept in this browser. An account adds one thing: your saved kundlis, bookmarks, japa counts and sadhana are synced, so they appear on your other devices too. A screenshot or the backup file on My Sadhana is enough for one device.", "इस साइट पर सब कुछ बिना खाते के चलता है, और इसी ब्राउज़र में रहता है। खाता एक ही चीज़ जोड़ता है: आपकी सहेजी कुण्डलियाँ, पुस्तक-चिह्न, जप-गिनती और साधना सिंक हो जाते हैं, ताकि वे आपके दूसरे उपकरणों पर भी दिखें। एक ही उपकरण के लिए स्क्रीनशॉट या ‘मेरी साधना’ से बैकअप फ़ाइल काफ़ी है।")}</p></header>
+<header class="page-head"><h1>${L("Account", "खाता")}</h1><p>${L("Everything on this site works without an account, and is kept in this browser. An account adds one thing: your saved kundlis, bookmarks, japa counts, sadhana and family dates are synced, so they appear on your other devices too. With only one device, the backup file on My Sadhana is enough.", "इस साइट पर सब कुछ बिना खाते के चलता है, और इसी ब्राउज़र में रहता है। खाता एक ही चीज़ जोड़ता है: आपकी सहेजी कुण्डलियाँ, पुस्तक-चिह्न, जप-गिनती, साधना और परिवार की तिथियाँ सिंक हो जाती हैं, ताकि वे आपके दूसरे डिवाइस पर भी दिखें। एक ही डिवाइस हो तो ‘मेरी साधना’ की बैकअप फ़ाइल काफ़ी है।")}</p></header>
 <section data-view="out" class="acc-view">
 <div class="acc-grid">
 <form id="login" class="acc-form" novalidate><h2>${L("Sign in", "साइन इन")}</h2>

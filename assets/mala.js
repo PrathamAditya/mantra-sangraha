@@ -659,6 +659,11 @@ ${dlg ? `<p class="ml-more small"><a href="/japa/" data-ml="japapage">${Lh("Japa
     if (fwd) inst.add(1); else inst.back();
   });
   doc.addEventListener("langchange", () => { INST.forEach((i) => i.lang()); renderHistory(); });
+  // a page left open past midnight: "Today" and the day bars move to the new date without waiting for the next bead
+  let seenDay = today();
+  const dayTurn = () => { if (today() === seenDay) return; seenDay = today(); INST.forEach((i) => { if (i.id) i.paint(false); }); renderHistory(); };
+  doc.addEventListener("visibilitychange", dayTurn);
+  setInterval(dayTurn, 60000);
   addEventListener("storage", (e) => {
     if (e.key && !["japacount", "japalog", "japadays", "mala:session"].includes(e.key)) return;
     INST.forEach((i) => { if (i.id) { i.n = countOf(i.id); i.paint(false); } });

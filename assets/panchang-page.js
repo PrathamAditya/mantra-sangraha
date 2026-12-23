@@ -29,7 +29,7 @@
     if (k === "custom") { const o = store.json("placeObj", null); if (okPlace(o)) return { key: "custom", en: String(o.en || "").slice(0, 80), hi: "", lat: +o.lat, lon: +o.lon, tz: o.tz }; }
     if (k && P.PLACES[k]) return placeFromKey(k);
     let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
-    return placeFromKey(ZONE[tz] || "delhi");
+    return placeFromKey(ZONE[tz] || Object.keys(P.PLACES).find((x) => P.PLACES[x].tz === tz) || "delhi");   // as Panchang.savedPlace
   }
   function remember(pl) {
     if (pl.key !== "custom") store.set("place", pl.key);
@@ -152,7 +152,7 @@ ${limb(D.yoga, Lh("Yoga", "योग"))}
 ${limb(D.karana, Lh("Karana", "करण"))}
 ${row(Lh("Vara", "वार"), nm(D.vara))}
 </tbody></table>
-<p class="pc-foot small muted">${Lh("Each lasts from the end of the one before it. Times after midnight show the date.", "हर अंग पिछले के समाप्त होने से आरम्भ होता है। मध्यरात्रि के बाद के समय के साथ दिनांक दिया है।")}</p></section>`;
+<p class="pc-foot small muted">${Lh("Each lasts from the end of the one before it. Times after midnight show the date.", "हर अंग पिछले के समाप्त होने से आरम्भ होता है। मध्यरात्रि के बाद के समय के साथ तारीख़ दी है।")}</p></section>`;
     const cal = `<section class="pc-card pc-calcard"><h3>${Lh("Month, year and season", "मास, वर्ष और ऋतु")}</h3>
 <table class="pc-tab"><tbody>
 ${row(Lh("Month", "मास"), `${masaL(D.purnimanta)} <small class="pc-src">${Lh("purnimanta", "पूर्णिमान्त")}</small><br>${masaL(D.amanta)} <small class="pc-src">${Lh("amanta", "अमान्त")}</small>`)}
@@ -171,8 +171,12 @@ ${row(Lh("Night length", "रात्रिमान"), durL(D.ratrimana))}
 <div><h4 class="pc-bad">${Lh("Inauspicious", "अशुभ")}</h4><ul class="pc-mlist">${bad.map(mrow).join("")}</ul></div></div>
 ${D.sunrise && D.sunset ? strip(D) : ""}
 <p class="pc-foot small muted"><a href="#method">${Lh("How these are worked out, with sources", "ये कैसे निकाले गए हैं, स्रोत सहित")}</a></p></section>`;
+    // the day tools (assets/panchang-tools.js): now and next, what to keep in mind, choghadiya, hora, eclipses
+    const tools = window.PanchangTools ? window.PanchangTools({ pl: S.pl, D, isToday, timeL, rangeL, placeName }) : null;
     // the page h1 sits in the sky band, which print hides; the sheet keeps one h1 of its own
-    out.innerHTML = `<div class="pc-day"><h1 class="pc-print-h">${Lh("Panchang", "पंचांग")}</h1>${head}<div class="pc-grid">${limbs}${muh}${cal}</div></div>`;
+    out.innerHTML = `<div class="pc-day"><h1 class="pc-print-h">${Lh("Panchang", "पंचांग")}</h1>${head}${tools ? tools.top : ""}<div class="pc-grid">${limbs}${muh}${cal}</div>${tools ? tools.bottom : ""}</div>`;
+    if (tools) tools.bind(out);
+    root.dispatchEvent(new CustomEvent("pc:day", { detail: (root.pcDay = { D, ev, pl: S.pl, y: S.y, m: S.m, d: S.d }) }));   // for assets/share.js
   }
   // a short note after an observance in the day view: the sankranti moment, the source of an Ekadashi's name
   function evNote(e, ref) {
@@ -260,7 +264,7 @@ ${list}</div>`;
   }
   function render(push) {
     try { if (S.view === "month") monthView(); else dayView(); }
-    catch (e) { if (window.console) console.error(e); out.innerHTML = `<p>${Lh("Could not work out the panchang for this date and place.", "इस दिनांक और स्थान का पंचांग नहीं निकाला जा सका।")}</p>`; }
+    catch (e) { if (window.console) console.error(e); out.innerHTML = `<p>${Lh("Could not work out the panchang. Try another date or place.", "इस तारीख़ और स्थान का पंचांग नहीं निकल सका। दूसरी तारीख़ या स्थान चुनें।")}</p>`; }
     paintControls(); writeUrl(push);
   }
   viewBtns.forEach((b) => b.addEventListener("click", () => { S.view = b.dataset.pcView; if (S.view === "month") S.d = Math.min(S.d, 28) || 1; render(true); }));
@@ -311,7 +315,7 @@ ${list}</div>`;
         const r = await api("/api/geo?q=" + encodeURIComponent(q) + "&lang=" + (lang() === "hi" ? "hi" : "en"));
         if (seq !== gseq) return;
         found = (r.results || []).filter((p) => p.tz && validTz(p.tz)); paintResults();
-        if (!found.length) paintResults(Lh("No place found. Try the nearest town.", "स्थान नहीं मिला। निकट का नगर लिखें।"));
+        if (!found.length) paintResults(Lh("No place found. Try the nearest town.", "स्थान नहीं मिला। निकट का शहर लिखें।"));
       } catch (e) { paintResults(Lh("Place search is not available offline. Choose a place from the list.", "ऑफ़लाइन स्थान खोज उपलब्ध नहीं। सूची से स्थान चुनें।")); }
     }, 300);
   });

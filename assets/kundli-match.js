@@ -133,8 +133,8 @@
       <div class="kactions noprint">
         <button type="button" class="btn" data-msave>${Lh("Save both kundlis", "दोनों कुण्डलियाँ सहेजें")}</button>
         <button type="button" class="btn ghost" data-mshare>${Lh("Copy link", "लिंक कॉपी करें")}</button>
-        <button type="button" class="btn ghost" data-mprint>${Lh("Print", "प्रिंट")}</button>
-      </div></header>`;
+        <button type="button" class="btn ghost" data-mprint>${Lh("Print", "छापें")}</button>
+      </div></header>${[[a, na], [b, nb]].filter(([c]) => c.data.tu).map(([c, n]) => `<p class="kx-warn">${Lh(`The birth time of ${esc(n)} is not known, so ${c.data.time} is assumed. If the Moon changed sign or nakshatra that day, the points can differ, and Mangal dosha from the Lagna cannot be judged.`, `${esc(n)} का जन्म-समय ज्ञात नहीं, इसलिए ${devNum(c.data.time)} माना गया है। उस दिन चन्द्रमा ने राशि या नक्षत्र बदला हो तो गुण बदल सकते हैं, और लग्न से मंगल दोष नहीं आँका जा सकता।`)}</p>`).join("")}`;
     const score = `<section class="ksec mscore">
       <p class="mtotal"><b>${pts(total)}</b> <span>${Lh("of 36 gunas", "/ ३६ गुण")}</span></p>
       <div class="mbar" role="img" aria-label="${total} of 36"><span style="width:${pct.toFixed(1)}%"></span><i style="left:${(18 / 36 * 100).toFixed(1)}%"></i></div>

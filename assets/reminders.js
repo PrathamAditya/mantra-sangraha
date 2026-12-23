@@ -13,12 +13,11 @@
   const PLACES = Object.fromEntries(DATA.places.map(([k, en, hi, tz]) => [k, { en, hi, tz }]));
 
   /* ---------- stored choices ---------- */
-  const ZONE = { "Asia/Calcutta": "delhi", "Asia/Kolkata": "delhi", "Europe/London": "london", "America/New_York": "newyork", "America/Toronto": "toronto", "Asia/Dubai": "dubai", "Asia/Singapore": "singapore", "Australia/Sydney": "sydney" };
+  // the place every page uses (Panchang.savedPlace): a listed city, or the custom place set on /panchang/
   function guessPlace() {
-    const k = store.get("place", "");
-    if (PLACES[k]) return { k };
-    let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* ignore */ }
-    return { k: PLACES[ZONE[tz]] ? ZONE[tz] : Object.keys(PLACES)[0] };
+    const p = window.Panchang && window.Panchang.savedPlace ? window.Panchang.savedPlace() : store.get("place", "");
+    if (p && typeof p === "object") return { lat: p.lat, lon: p.lon, tz: p.tz, name: p.en };
+    return { k: PLACES[p] ? p : Object.keys(PLACES)[0] };
   }
   const DEF = () => ({ place: guessPlace(), cal: { ev: ["festivals", "ekadashi", "purnima", "amavasya"], lang: lang() },
     push: { ev: { festivals: "d", ekadashi: "ed", purnima: "d", amavasya: "d" }, am: "06:00", pm: "19:00", daily: "", lang: lang() }, t: 0 });
@@ -53,7 +52,7 @@
         if (n !== qn) return;
         const list = (r.results || []).filter((x) => x.tz && Math.abs(x.lat) <= 65);
         results.innerHTML = list.length ? list.map((x, i) => `<li><button type="button" class="linkbtn" data-i="${i}">${esc([x.name, x.admin, x.country].filter(Boolean).join(", "))}</button></li>`).join("")
-          : `<li class="muted">${Lh("No place found.", "कोई स्थान नहीं मिला।")}</li>`;
+          : `<li class="muted">${Lh("No place found. Try the nearest town.", "स्थान नहीं मिला। निकट का शहर लिखें।")}</li>`;
         $$("[data-rm-results] [data-i]").forEach((b) => b.addEventListener("click", () => {
           const x = list[+b.dataset.i];
           S.place = { lat: x.lat, lon: x.lon, tz: x.tz, name: x.name };
@@ -89,7 +88,7 @@
   const savedKinds = Array.isArray(S.cal.ev) ? S.cal.ev : RC.VARIANTS[S.cal.variant] || RC.VARIANTS.main;
   $$("[data-rm-cal]").forEach((c) => { c.checked = savedKinds.includes(c.dataset.rmCal); c.addEventListener("change", () => { S.cal.ev = calGroups(); save(); refresh(); }); });
   $$("[data-rm-cal-lang]").forEach((r) => { r.checked = r.value === S.cal.lang; r.addEventListener("change", () => { if (r.checked) { S.cal.lang = r.value; save(); paintCal(); } }); });
-  $("[data-rm-copy]").addEventListener("click", async () => { if (!calGroups().length) return; toast((await copyText($("[data-rm-url]").value)) ? Lh("Link copied", "लिंक कॉपी हुआ") : Lh("Could not copy", "कॉपी नहीं हो सका")); });
+  $("[data-rm-copy]").addEventListener("click", async () => { if (!calGroups().length) return; toast((await copyText($("[data-rm-url]").value)) ? Lh("Link copied", "लिंक कॉपी हुआ") : Lh("Could not copy. Select the link and copy it.", "कॉपी नहीं हुआ। लिंक चुनकर कॉपी करें।")); });
   root.addEventListener("click", (e) => { if (e.target.closest(".rm-off")) { e.preventDefault(); toast(Lh("Choose at least one kind of day.", "कम से कम एक तरह का दिन चुनें।")); } });
 
   // the next few dates in the chosen calendar, worked out here (the same engine made the files)

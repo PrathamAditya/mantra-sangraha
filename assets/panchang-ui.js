@@ -29,16 +29,18 @@
   const wdOf = (y, m, d) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
   const D = (y, m, d) => ({ y, m, d, wd: wdOf(y, m, d) });
   const dateL = (d) => { d = d.wd === undefined ? D(d.y, d.m, d.d) : d; return Lh(dateEn(d), dateHi(d)); };
+  // times are rounded to the nearest minute, as on /panchang/ (assets/panchang-page.js), so the two pages agree
+  const atMin = (pl, ms) => P.local(pl, Math.round(ms / 60000) * 60000);
   function timeL(ms) {
-    const l = P.local(place(), ms), h12 = l.h % 12 || 12, mm = String(l.mi).padStart(2, "0");
+    const l = atMin(place(), ms), h12 = l.h % 12 || 12, mm = String(l.mi).padStart(2, "0");
     return Lh(`${h12}:${mm} ${l.h < 12 ? "am" : "pm"}`, `${N(String(l.h).padStart(2, "0"))}:${N(mm)}`);
   }
   // a span of time: "9:35–10:53 am", "11:40 am–1:02 pm"; Hindi in 24-hour time
   function rangeL(a, b) {
-    const x = P.local(place(), a), y = P.local(place(), b), f = (l) => `${l.h % 12 || 12}:${String(l.mi).padStart(2, "0")}`, ap = (l) => (l.h < 12 ? "am" : "pm"), g = (l) => `${N(String(l.h).padStart(2, "0"))}:${N(String(l.mi).padStart(2, "0"))}`;
+    const x = atMin(place(), a), y = atMin(place(), b), f = (l) => `${l.h % 12 || 12}:${String(l.mi).padStart(2, "0")}`, ap = (l) => (l.h < 12 ? "am" : "pm"), g = (l) => `${N(String(l.h).padStart(2, "0"))}:${N(String(l.mi).padStart(2, "0"))}`;
     return Lh(ap(x) === ap(y) ? `${f(x)}–${f(y)} ${ap(y)}` : `${f(x)} ${ap(x)}–${f(y)} ${ap(y)}`, `${g(x)}–${g(y)}`);
   }
-  const dtL = (ms) => { const l = P.local(place(), ms); return Lh(`${l.d} ${MON[l.m - 1][0]}, `, `${N(l.d)} ${MON[l.m - 1][1]}, `) + timeL(ms); };
+  const dtL = (ms) => { const l = atMin(place(), ms); return Lh(`${l.d} ${MON[l.m - 1][0]}, `, `${N(l.d)} ${MON[l.m - 1][1]}, `) + timeL(ms); };
   const tzL = () => {
     const p = place();
     if (p.tz === "Asia/Kolkata") return Lh("IST", "भारतीय समय");
@@ -155,8 +157,8 @@
   function eventsBetween(fromMs, toMs, names) {
     if (typeof P.events === "function") { try { return P.events(KEY, fromMs, toMs); } catch (e) { /* fall back */ } }
     const out = [];
-    for (const e of P.festivals(KEY, fromMs, toMs)) if (names.fest[e.id]) out.push({ id: e.id, kind: "festival", y: e.y, m: e.m, d: e.d, href: "/festivals/#" + e.id });
-    for (const id of VRATA_IDS) for (const x of P.nextVrata(KEY, id, fromMs)) if (keyOf(x) <= toMs) out.push({ id, kind: "vrat", y: x.y, m: x.m, d: x.d, href: "/vrat/#" + id });
+    for (const e of P.festivals(KEY, fromMs, toMs)) if (names.fest[e.id]) out.push({ id: e.id, kind: "festival", y: e.y, m: e.m, d: e.d, href: window.guideHref("/festivals/#" + e.id) });
+    for (const id of VRATA_IDS) for (const x of P.nextVrata(KEY, id, fromMs)) if (keyOf(x) <= toMs) out.push({ id, kind: "vrat", y: x.y, m: x.m, d: x.d, href: window.guideHref("/vrat/#" + id) });
     return out.sort((a, b) => keyOf(a) - keyOf(b));
   }
   const evName = (e, names) => { const f = (e.kind === "festival" ? names.fest[e.id] : names.vrata[e.id]) || {}; return Lh(esc(e.en || f.en || e.id), esc(e.hi || f.hi || e.id)); };
@@ -191,31 +193,36 @@
   function dayline(d, l) {
     const el = $("[data-dayline]"); if (!el) return;
     let m0 = null; try { m0 = P._.localMidnight(place(), l.y, l.m, l.d); } catch (e) { m0 = null; }
-    if (!m0 || !d.sunrise || !d.sunset) { el.innerHTML = ""; return; }
+    if (!m0 || !d.sunrise || !d.sunset) { el.innerHTML = ""; el.hidden = true; return; }
     const m1 = m0 + DAY, now = Date.now(), mu = d.muhurta || {};
     const pct = (t) => Math.max(0, Math.min(100, ((t - m0) / (m1 - m0)) * 100)).toFixed(2);
     const seg = (a, b, cls) => (a && b && b > m0 && a < m1 ? `<span class="${cls}" style="left:${pct(a)}%;width:${(pct(b) - pct(a)).toFixed(2)}%"></span>` : "");
+    // Wednesday has no Abhijit (Muhurta Chintamani 6.54): the strip says so, and keeps the same entries every day
+    const none = [];
     const items = [
-      ["good", "Brahma muhurta", "ब्राह्म मुहूर्त", mu.brahma],
+      ["good", "Brahma muhurta", "ब्रह्म मुहूर्त", mu.brahma],
       ["", "Sunrise", "सूर्योदय", [d.sunrise]],
-      ["good", "Abhijit muhurta", "अभिजित् मुहूर्त", mu.abhijit],
+      ["good", "Abhijit muhurta", "अभिजित् मुहूर्त", mu.abhijit || (l.wd === 3 ? none : null)],
       ["bad", "Rahu kaal", "राहुकाल", mu.rahu],
       ["", "Sunset", "सूर्यास्त", [d.sunset]],
       ["good", "Pradosh kaal", "प्रदोष काल", mu.pradosh]
-    ].filter((x) => x[3] && x[3][0]);
+    ].filter((x) => x[3] && (x[3][0] || x[3] === none));
     const inDay = now >= m0 && now < m1;
     const track = `<div class="dl-track" aria-hidden="true">${seg(d.sunrise, d.sunset, "dl-day")}${items.filter((x) => x[0]).map((x) => seg(x[3][0], x[3][1], "dl-seg" + (x[0] === "bad" ? " bad" : ""))).join("")}${inDay ? `<span class="dl-now" style="left:${pct(now)}%"></span>` : ""}</div>`;
     const hl = (h) => Lh(h % 24 === 0 ? "12 am" : h === 12 ? "noon" : h < 12 ? `${h} am` : `${h - 12} pm`, `${N(String(h % 24).padStart(2, "0"))}:${N("00")}`);
     const hours = `<div class="dl-hours" aria-hidden="true">${[0, 6, 12, 18, 24].map((h) => `<span style="left:${(h / 24) * 100}%">${hl(h)}</span>`).join("")}</div>`;
     const on = (x) => x[3][1] && now >= x[3][0] && now < x[3][1];
-    const legend = `<dl class="dl-legend">${inDay ? `<div class="k-now"><dt>${Lh("Now", "अभी")}</dt><dd>${timeL(now)}</dd></div>` : ""}${items.map((x) => `<div class="k-${x[0] || "sun"}${on(x) ? " on" : ""}"><dt>${Lh(x[1], x[2])}</dt><dd>${x[3][1] ? rangeL(x[3][0], x[3][1]) : timeL(x[3][0])}</dd></div>`).join("")}</dl>`;
+    const legend = `<dl class="dl-legend">${inDay ? `<div class="k-now"><dt>${Lh("Now", "अभी")}</dt><dd>${timeL(now - (now % 60000))}</dd></div>` : ""}${items.map((x) => `<div class="k-${x[0] || "sun"}${on(x) ? " on" : ""}"><dt>${Lh(x[1], x[2])}</dt><dd>${x[3][1] ? rangeL(x[3][0], x[3][1]) : x[3][0] ? timeL(x[3][0]) : Lh("not on Wednesday", "बुधवार को नहीं")}</dd></div>`).join("")}</dl>`;
     el.innerHTML = `<h2 class="vh">${Lh("The day at a glance", "एक दृष्टि में आज का दिन")}</h2>${track}${hours}${legend}`;
+    // once per visit the "now" ring travels from midnight to its place; the minute refresh redraws without it
+    if (!el.dataset.drawn) { el.dataset.drawn = "1"; el.classList.add("dl-draw"); setTimeout(() => el.classList.remove("dl-draw"), 1500); }
   }
   // the hanging word must fit its row: shrink the shared size (the bar is drawn from the same size, so it stays aligned);
   // the date column sits beside the word when there is room and wraps under it when there is not (class "stacked")
   function fitHang() {
     const w = $("[data-hang-w]"), row = w && w.closest(".hang-row"); if (!w || !row) return;
-    row.style.removeProperty("--hang-fs"); row.classList.remove("stacked");
+    // (the inline script's --hr-en/--hr-hi go too: they are for the weekday, and a festival name may stand here instead)
+    row.removeAttribute("style"); row.classList.remove("stacked");
     const word = w.querySelector(lang() === "hi" ? ".l-hi" : ".l-en") || w, ww = word.getBoundingClientRect().width, room = row.clientWidth;
     if (ww > room && room > 0) row.style.setProperty("--hang-fs", `${Math.floor((parseFloat(getComputedStyle(w).fontSize) * room * 0.98) / ww)}px`);
     const sub = row.querySelector(".hero-sub"); if (sub && sub.offsetTop > w.offsetTop + 8) row.classList.add("stacked");
@@ -235,7 +242,7 @@
     const sr = d.sunrise, ss = d.sunset, mu = d.muhurta || {};
     if (MS.sky && sr && ss) MS.sky.update(sr, ss, mu.brahma || null);
     const nextSr = d.nextSunrise || (sr ? sr + DAY : null);
-    const until = (ms) => { if (!ms) return ""; const x = P.local(pl, ms), other = keyOf(x) !== keyOf(l); return Lh("until ", "") + (other ? Lh(`${x.d} ${MON[x.m - 1][0]}, `, `${N(x.d)} ${MON[x.m - 1][1]}, `) : "") + timeL(ms) + Lh("", " तक"); };
+    const until = (ms) => { if (!ms) return ""; const x = atMin(pl, ms), other = keyOf(x) !== keyOf(l); return Lh("until ", "") + (other ? Lh(`${x.d} ${MON[x.m - 1][0]}, `, `${N(x.d)} ${MON[x.m - 1][1]}, `) : "") + timeL(ms) + Lh("", " तक"); };
     const pk = (p) => (p === "S" ? Lh("Shukla ", "शुक्ल ") : Lh("Krishna ", "कृष्ण "));
     const t0 = d.tithi[0], t1 = d.tithi[1], n0 = d.nakshatra && d.nakshatra[0];
     const set = (k, h) => { const el = $(`[data-l="${k}"]`, leaf); if (el) el.innerHTML = h; };
@@ -248,24 +255,36 @@
     const today = keyOf(l);
     const ahead = eventsBetween(Date.now() - DAY / 2, Date.now() + 75 * DAY, names).filter((e) => keyOf(e) >= today);
     const todays = (d.events && d.events.length ? d.events : ahead.filter((e) => keyOf(e) === today));
-    const link = (e) => `<a href="${e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id}">${evName(e, names)}</a> <span class="k">${kindL(e.kind)}</span>`;
+    const link = (e) => `<a href="${window.guideHref(e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id)}">${evName(e, names)}</a> <span class="k">${kindL(e.kind)}</span>`;
     const nxt = ahead.find((e) => keyOf(e) > today);
     set("obs", `<b>${Lh("Today", "आज")}</b> ` + (todays.length ? todays.map(link).join(" ") : `<span>${Lh("No vrat or festival.", "कोई व्रत या पर्व नहीं।")}</span>` + (nxt ? ` <span class="k">${Lh("Next:", "अगला:")}</span> ${link(nxt)} <span class="k">${keyOf(nxt) - today === DAY ? Lh("tomorrow", "कल") : dateL(D(nxt.y, nxt.m, nxt.d))}</span>` : "")));
+    // an eclipse, Bhadra or Panchak that touches today: one short line, with the details on /panchang/ (assets/panchang-day.js)
+    if (P.dayNotes && d.karana) {
+      let notes = [];
+      try { notes = P.dayNotes(pl, d); } catch (e) { if (window.console) console.error(e); }
+      // a start on another date is not shown as a bare time
+      const onToday = (ms) => keyOf(P.local(pl, ms)) === today;
+      const text = (n) => n.id === "bhadra" ? `${Lh("Bhadra", "भद्रा")} ${onToday(n.start) ? rangeL(n.start, n.end) : until(n.end)}` : n.id === "panchak" ? Lh("Panchak", "पंचक")
+        : `${n.e.body === "sun" ? Lh("Solar eclipse, sutak from", "सूर्य ग्रहण, सूतक") : Lh("Lunar eclipse, sutak from", "चन्द्र ग्रहण, सूतक")} ${onToday(n.start) ? timeL(n.start) : dtL(n.start)}${Lh("", " से")}`;
+      const obs = $('[data-l="obs"]', leaf);
+      if (obs && notes.length) obs.insertAdjacentHTML("beforeend", ` <span class="obs-note"><span class="k">${Lh("Keep in mind:", "ध्यान रखें:")}</span> <a href="/panchang/#keep-in-mind">${notes.map(text).join(", ")}</a></span>`);
+    }
     // masthead: weekday and date at the place, the lunar date and the samvat
     const q = (s) => $(s), adh = d.masa && d.masa.adhika ? Lh("Adhika ", "अधिक ") : "";
     if (q("[data-wd]")) q("[data-wd]").innerHTML = Lh(WDL[l.wd][0], WDL[l.wd][1]);
     if (q("[data-gdate]")) q("[data-gdate]").innerHTML = Lh(`${l.d} ${MONL[l.m - 1]} ${l.y}`, `${N(l.d)} ${MON[l.m - 1][1]} ${N(l.y)}`);
     if (q("[data-lunar]")) q("[data-lunar]").innerHTML = d.masa ? `${adh}${Lh(esc(d.masa.en), esc(d.masa.hi))} ${pk(d.paksha || t0.p)}${Lh(esc(t0.en), esc(t0.hi))}` : `${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}`;
     if (q("[data-samvat]") && d.samvat) q("[data-samvat]").innerHTML = Lh(`Vikram Samvat ${d.samvat.vikram}`, `विक्रम संवत् ${N(d.samvat.vikram)}`);
-    try { const A = window.Astronomy; if (q("[data-moon]") && A) q("[data-moon]").innerHTML = moonGlyph(A.MoonPhase(new Date()), place().lat < 0); } catch (e) { /* no glyph */ }
+    // P.moonPhase: the precomputed New Delhi values (assets/delhi-days.js), which come without the astronomy library
+    try { const A = window.Astronomy, e = P.moonPhase ? P.moonPhase(Date.now()) : A ? A.MoonPhase(new Date()) : null; if (q("[data-moon]") && e != null) q("[data-moon]").innerHTML = moonGlyph(e, place().lat < 0); } catch (e) { /* no glyph */ }
     const fest = todays.find((e) => e.kind === "festival"), hw = q("[data-hang-w]"), sk = q(".sky-home");
     if (hw && fest) { const f = names.fest[fest.id] || {}; const hi = fest.hi || f.hi, en = fest.en || f.en; if (hi) { hw.innerHTML = Lh(esc(en || hi), esc(hi)); if (sk) sk.classList.add("is-fest"); } }
     homeD = d; homeL = l; dayline(d, l); fitHang();
     // "Share today's panchang": plain text in the reader's language, WhatsApp's *bold* for the heading, the link added by share()
     const sb = q("[data-share-today]");
-    if (sb && !sb._on) { sb._on = true; sb.hidden = false; sb.addEventListener("click", () => {
+    if (sb && !sb._on) { sb._on = true; sb.hidden = false; const msg = () => {
       const hi = lang() === "hi", pl2 = place(), dd = homeD, ll = homeL;
-      const tp = (ms) => { const x = P.local(pl2, ms); return hi ? `${N(String(x.h).padStart(2, "0"))}:${N(String(x.mi).padStart(2, "0"))}` : `${x.h % 12 || 12}:${String(x.mi).padStart(2, "0")} ${x.h < 12 ? "am" : "pm"}`; };
+      const tp = (ms) => { const x = atMin(pl2, ms); return hi ? `${N(String(x.h).padStart(2, "0"))}:${N(String(x.mi).padStart(2, "0"))}` : `${x.h % 12 || 12}:${String(x.mi).padStart(2, "0")} ${x.h < 12 ? "am" : "pm"}`; };
       const t = dd.tithi[0], n = dd.nakshatra && dd.nakshatra[0], mr = (dd.muhurta || {}).rahu, nx = dd.nextSunrise;
       const tEnd = t.end && nx && t.end < nx ? (hi ? `, ${tp(t.end)} तक` : `, until ${tp(t.end)}`) : "";
       const nEnd = n && n.end && nx && n.end < nx ? (hi ? `, ${tp(n.end)} तक` : `, until ${tp(n.end)}`) : "";
@@ -275,8 +294,14 @@
           dd.sunrise && dd.sunset ? `सूर्योदय ${tp(dd.sunrise)}, सूर्यास्त ${tp(dd.sunset)}` : "", mr ? `राहुकाल: ${tp(mr[0])}–${tp(mr[1])}` : "", ev ? `आज: ${ev}` : ""]
         : [`*Today's panchang, ${pl2.en}*`, `${WDL[ll.wd][0]}, ${ll.d} ${MONL[ll.m - 1]} ${ll.y}`, `Tithi: ${pk}${t.en}${tEnd}`, n ? `Nakshatra: ${n.en}${nEnd}` : "",
           dd.sunrise && dd.sunset ? `Sunrise ${tp(dd.sunrise)}, sunset ${tp(dd.sunset)}` : "", mr ? `Rahu kaal: ${tp(mr[0])}–${tp(mr[1])}` : "", ev ? `Today: ${ev}` : ""];
-      MS.share(hi ? "आज का पंचांग" : "Today's panchang", lines.filter(Boolean).join("\n"), location.origin + "/");
-    }); }
+      return { title: hi ? "आज का पंचांग" : "Today's panchang", text: lines.filter(Boolean).join("\n") };
+    };
+      sb.addEventListener("click", () => { const m = msg(); MS.share(m.title, m.text, location.origin + "/"); });
+      // the same text on the clipboard, for pasting into WhatsApp, with the site's address at the end
+      const wa = document.createElement("button"); wa.type = "button"; wa.className = "btn ghost"; wa.innerHTML = Lh("Copy for WhatsApp", "व्हाट्सऐप के लिए कॉपी");
+      wa.addEventListener("click", async () => MS.toast((await MS.copyText(msg().text + "\n\nhttps://mantra.amoebax.in/")) ? MS.T("Copied. Paste it in WhatsApp.", "कॉपी हुआ। व्हाट्सऐप में चिपकाएँ।") : MS.T("Could not copy. Try again.", "कॉपी नहीं हो सका। फिर आज़माएँ।")));
+      sb.after(" ", wa);
+    }
     if (!fitHang._on) { fitHang._on = true; addEventListener("resize", fitHang); document.addEventListener("langchange", fitHang); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHang); }
     $$("[data-place-name]").forEach((x) => { x.innerHTML = Lh(esc(pl.en), esc(pl.hi)); });
     // the days ahead
@@ -284,7 +309,7 @@
     if (list) {
       const rows = ahead.filter((e) => keyOf(e) > today).filter((e, i, a) => a.findIndex((x) => x.id === e.id && keyOf(x) === keyOf(e)) === i).slice(0, 8);
       list.innerHTML = rows.map((e) => { const dd = daysFromNow(e.y, e.m, e.d), dt = D(e.y, e.m, e.d);
-        return `<li><a href="${e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id}"><span class="cdate"><b>${Lh(e.d, N(e.d))}</b><span>${Lh(MON[e.m - 1][0], MON[e.m - 1][1])}</span><span>${Lh(WD[dt.wd][0], WD[dt.wd][1])}</span></span><span class="cname"><b>${evName(e, names)}</b><small>${kindL(e.kind)} · ${dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`)}</small></span></a></li>`; }).join("");
+        return `<li><a href="${window.guideHref(e.href || (e.kind === "festival" ? "/festivals/#" : "/vrat/#") + e.id)}"><span class="cdate"><b>${Lh(e.d, N(e.d))}</b><span>${Lh(MON[e.m - 1][0], MON[e.m - 1][1])}</span><span>${Lh(WD[dt.wd][0], WD[dt.wd][1])}</span></span><span class="cname"><b>${evName(e, names)}</b><small>${kindL(e.kind)} · ${dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`)}</small></span></a></li>`; }).join("");
     }
     placeMoon(sr, ss);
     homeDay = `${l.y}-${l.m}-${l.d}`; homeSr = sr; homeSs = ss;

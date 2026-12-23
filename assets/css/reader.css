@@ -1,0 +1,40 @@
+/* Reader additions (assets/reader.js, assets/recite.js). The toolbar's layout is in style.css, so that it is in the
+   first paint; these are the parts a script adds afterwards. */
+
+/* the go-to-verse panel and the "opened where you stopped" note: a full-width row of the sticky toolbar */
+.rd-go, .rd-note { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-2) 0 var(--sp-1); border-top: 1px solid var(--line); }
+.rd-go-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.rd-go label, .rd-note p { font-size: var(--fs-md); margin: 0; }
+.rd-go input { width: 5em; min-height: 44px; font: inherit; font-size: var(--fs-lg); text-align: center; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); }
+.rd-go-list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; max-width: 100%; }
+.rd-go select { min-height: 44px; max-width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 0 var(--sp-2); }
+.rd-note { justify-content: space-between; }
+.rd-note p { flex: 1 1 15em; }
+.rd-note div { display: flex; align-items: center; gap: var(--sp-2); }
+.rd-note .x { min-width: 44px; min-height: 44px; font-size: var(--fs-3xl); }
+
+/* recitation marks, both off until the reader turns them on */
+.rd-snd { display: none; }
+.show-sounds .rd-snd { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-1) var(--sp-2); margin: var(--sp-3) auto 0; padding: 0; list-style: none; max-width: 56ch; font-size: var(--fs-sm); color: var(--muted); }
+.rd-snd li { border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-05) var(--sp-2); }
+.rd-snd b { font: var(--fw-semi) var(--fs-base)/1.5 var(--display); color: var(--kumkum); }
+.rd-snd .rd-w { font-family: var(--display); font-size: var(--fs-base); color: var(--ink); }
+.straight .rd-snd { display: none; }
+/* a tint under each heavy (guru) syllable, painted by the CSS Highlight API: the verse's own text is not changed.
+   Literal colours: a highlight does not inherit the page's custom properties in every browser. */
+::highlight(ms-guru) { background-color: rgba(233, 163, 33, .34); }
+:root[data-theme="dark"] ::highlight(ms-guru) { background-color: rgba(240, 180, 90, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ::highlight(ms-guru) { background-color: rgba(240, 180, 90, .3); } }
+
+.rd-legend { display: none; margin: 0 0 var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); padding: var(--sp-2) var(--sp-4); font-size: var(--fs-sm); }
+.show-sounds .rd-legend, .show-guru .rd-legend { display: block; }
+.rd-legend summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; font-weight: var(--fw-semi); }
+.rd-legend ul { margin: var(--sp-1) 0 var(--sp-2); padding-left: 1.2em; }
+.rd-legend li { margin: var(--sp-1) 0; }
+.rd-legend p { margin: var(--sp-2) 0; color: var(--muted); }
+.rd-legend .rd-l-sounds, .rd-legend .rd-l-guru { display: none; }
+.show-sounds .rd-legend .rd-l-sounds, .show-guru .rd-legend .rd-l-guru { display: block; }
+.rd-legend mark { background: rgba(233, 163, 33, .34); color: var(--ink); }
+/* the marked verse has a tinted ground, and a long reading now often opens on one: keep its two buttons readable */
+.verse.cur .vmark { color: var(--ink); opacity: 1; }
+@media print { .rd-go, .rd-note, .rd-legend { display: none !important; } }

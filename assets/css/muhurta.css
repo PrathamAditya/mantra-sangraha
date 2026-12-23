@@ -46,5 +46,6 @@
 @media (max-width: 640px) {
   .mh-row { flex-direction: column; align-items: stretch; }
   .mh-go { margin-left: 0; }
+  .mh-place { flex: 0 0 auto; }
   .mh-dates { flex-direction: column; }
 }

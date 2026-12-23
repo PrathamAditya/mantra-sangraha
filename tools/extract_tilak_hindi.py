@@ -11,6 +11,7 @@ keeps his own glosses in round brackets; drops page markers. The PDF's text laye
 fragment cannot stand alone. Verses translated together (4.30–31 and so on) get the joint translation on the last
 verse of the group and a pointer on the others."""
 import json
+import os
 import re
 import sys
 
@@ -22,13 +23,13 @@ vocab = {w for w in vocab if not any(w.endswith(p) and w[: -len(p)] in vocab for
 VERSES = [47, 72, 43, 42, 29, 47, 30, 28, 34, 42, 55, 20, 34, 27, 20, 24, 28, 78]
 
 body = text[text.find("\n(1.1)") - 200:].replace("\x0c", "\n")
-body = re.sub(r"\n[ \t]*पृ\.\s*\d+\.[ \t]*\n", "\n", body)   # page markers on their own line
-body = re.sub(r"\s*पृ\.\s*\d+\.\s*", " ", body)                # and mid-sentence
+body = re.sub(r"\n[ \t]*पृ\.\s*\d+\.?[ \t]*\n", "\n", body)   # page markers on their own line
+body = re.sub(r"\s*पृ\.\s*\d+\.?\s*", " ", body)                # and mid-sentence
 lines = body.split("\n")
 
 START = re.compile(r"^(?P<sp>[^\(\[§]{0,40}?ने (?:कहा|पूछा))?\s*[–-]?\s*\((?P<c>\d{1,2})\.(?P<v>\d{1,2})(?:\s*[–-]\s*(?P<w>\d{1,2}))?\)\s*(?P<rest>.*)$")
 SANSKRIT = re.compile(r"॥\s*\d+\.\d+\s*॥|उवाच\s*$|^§§|^इति श्रीमद्")
-found = {}
+candidates = {}   # (chapter, verse) -> every place a "(c.v)" opens a line, in page order
 k = 0
 pending_sp = ""
 while k < len(lines):
@@ -42,6 +43,7 @@ while k < len(lines):
     c, v = int(m["c"]), int(m["v"]); w = int(m["w"]) if m["w"] else v
     sp = m["sp"] or pending_sp
     pending_sp = ""
+    at = k
     parts = [m["rest"]]
     k += 1
     while k < len(lines):
@@ -55,8 +57,15 @@ while k < len(lines):
         parts.append(nx); k += 1
     t = " ".join(parts)
     t = re.sub(r"\s+", " ", t).strip()
-    if (c, v) not in found and 1 <= c <= 18 and 1 <= v <= VERSES[c - 1]:
-        found[(c, v)] = {"w": w, "sp": (sp or "").strip(), "t": t}
+    if 1 <= c <= 18 and 1 <= v <= VERSES[c - 1]:
+        candidates.setdefault((c, v), []).append((at, {"w": w, "sp": (sp or "").strip(), "t": t}))
+
+# Tilak's commentary also opens lines with cross-references such as "(10.42)", sometimes pages before the translation.
+# The translation is the first candidate after the one chosen for the verse before it.
+found, last = {}, -1
+for key in sorted(candidates):
+    later = [x for x in candidates[key] if x[0] > last]
+    last, found[key] = later[0] if later else candidates[key][0]
 
 # rejoin letters the PDF split off their word
 FRAG = re.compile(r"(\S*[कफछ][ुूृेैॅँ]{1,2})\s+(\S+)")
@@ -119,7 +128,24 @@ for c in range(18):
                 out[c][u] = {"see": e["w"]}
 
 # slips in the 1933/2020 retyping, corrected from the 1917 first edition (Hindi Wikisource scan, page 888)
-CORRECTIONS = {(18, 73): ("हे पार्थ!", "हे अच्युत!")}
+CORRECTIONS = {(18, 73): ("हे पार्थ!", "हे अच्युत!"),
+               # 2.13: the digital edition prints मोक्ष where the verse says न मुह्यति (corrected from the Sanskrit; 1917 page not checked)
+               (2, 13): ("मोक्ष नहीं होता", "मोह नहीं होता")}
+
+
+# the page layout puts the next verse's Sanskrit, or the next speaker, right after a translation: cut it off
+DROP = re.compile(r"[\s।॥,.;:!?()\[\]'\"‘’“”\-—–०-९0-9]")
+SA_LINES = [n for n in (DROP.sub("", x) for s_ in re.findall(r'"x":\s*("(?:[^"\\]|\\.)*")', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "gita.js"), encoding="utf-8").read())
+                        for x in json.loads(s_).split("\n")) if len(n) >= 14]
+
+
+def trim(t):
+    keep = [i for i, ch in enumerate(t) if not DROP.match(ch)]
+    plain = "".join(t[i] for i in keep)
+    hits = [keep[plain.find(l)] for l in SA_LINES if l in plain]
+    if hits:
+        t = t[: min(hits)]
+    return re.sub(r"\s*(श्रीभगवानुवाच|अर्जुन उवाच|स[ञं]जय उवाच)\s*$", "", t.strip()).strip()
 
 
 def render(c, v, e):
@@ -127,7 +153,7 @@ def render(c, v, e):
         return None
     if "see" in e:
         return f"(श्लोक {v}–{e['see']} का अर्थ एक साथ, श्लोक {e['see']} के नीचे)"
-    t = join(e["t"])
+    t = trim(join(e["t"]))
     if (c, v) in CORRECTIONS:
         a, b = CORRECTIONS[(c, v)]
         assert a in t, (c, v)

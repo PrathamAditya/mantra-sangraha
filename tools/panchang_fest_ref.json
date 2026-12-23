@@ -1,6 +1,23 @@
 {
- "source": "Drik Panchang (drikpanchang.com) festival pages, fetched 5 Dec 2026, for the place named (geoname id in the URL); dates as printed. Lists: Durga Puja calendar (Kolkata and New Delhi pages), Mahalaya Shraddha list, Diwali calendar (New Delhi), Dwadashi list (New Delhi). Regional month grids (Tamil 24 months, Malayalam 12) fetched 5 Dec 2026; after that Drik answered further requests with a challenge page, so the Bengali, Odia and Assamese month grids could not be fetched.",
+ "source": "Drik Panchang (drikpanchang.com) festival pages, fetched 5 Dec 2026, for the place named (geoname id in the URL); dates as printed. Lists: Durga Puja calendar (Kolkata and New Delhi pages), Mahalaya Shraddha list, Diwali calendar (New Delhi), Dwadashi list (New Delhi). Regional month grids (Tamil 24 months, Malayalam 12) fetched 5 Dec 2026; after that Drik answered further requests with a challenge page, so the Bengali, Odia and Assamese month grids could not be fetched. Shani Jayanti, Jyeshtha Gayatri Jayanti, Soorasamharam (skanda-shashti) and Bengal Kali Puja pages fetched 23 Dec 2026.",
  "festivals": {
+    "shani-jayanti": [
+      {"year": 2026, "place": "delhi", "drikPlace": "New Delhi", "date": "2026-05-16"},
+      {"year": 2027, "place": "delhi", "drikPlace": "New Delhi", "date": "2027-06-04"}
+    ],
+    "gayatri-jayanti": [
+      {"year": 2026, "place": "delhi", "drikPlace": "New Delhi", "date": "2026-06-25"},
+      {"year": 2027, "place": "delhi", "drikPlace": "New Delhi", "date": "2027-06-14"}
+    ],
+    "skanda-shashti": [
+      {"year": 2026, "place": "delhi", "drikPlace": "New Delhi", "date": "2026-11-15"},
+      {"year": 2027, "place": "delhi", "drikPlace": "New Delhi", "date": "2027-11-04"}
+    ],
+    "kali-puja": [
+      {"year": 2026, "place": "delhi", "drikPlace": "New Delhi", "date": "2026-11-08"},
+      {"year": 2027, "place": "delhi", "drikPlace": "New Delhi", "date": "2027-10-28"},
+      {"year": 2027, "place": "kolkata", "drikPlace": "Kolkata", "date": "2027-10-28"}
+    ],
   "raksha-bandhan": [
    {
     "year": 2026,
