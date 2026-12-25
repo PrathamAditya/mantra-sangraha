@@ -41,6 +41,13 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    still (the owner asked, 22 Dec 2026; three stacked SVG layers turned with the `rotate` property; off with reduced motion);
    nothing else moves. Full-width bands use `calc(50% - 50vw)`; html/body have `overflow-x: clip`. Text on every field
    passes WCAG AA, light and dark (`node tools/check/contrast-check.mjs`; keep it so when changing colours).
+   Since 24 Dec 2026 (the owner: "add hindu ancient mystic theme to the whole website") the **Pothi** layer lies over all of
+   it: each page is a leaf of a manuscript kept in a shrine. Paper with a grain (night paper with dim stars in dark mode),
+   gilt hairlines on tiles, a fine red line under every heading's ink line, the verse on a ruled folio with a flower between
+   verses, a flower mark where a page ends, deities in cusped niches, the footer on a row of lotus petals, the band hemmed
+   with gems, and a line diagram for each part of the site behind its title (lotus, dial of nakshatras, kundli chart, mala,
+   yantra). All of it is still, one colour through a CSS mask, and drawn by `tools/ornaments/pothi.mjs` (DESIGN.md, "The
+   Pothi layer"). It adds no motion and no copy.
 4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
    New pages go into a group so they appear in the menu, footer and home page automatically.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
@@ -59,6 +66,7 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
                          gita.js + veda.js (from Sanskrit Wikisource), gods.js (deity profiles), library.js
                          (Gita guide, books, festivals, bhajans), videos.js (YouTube picks)
     assets/style.css     all styles; tokens on :root, dark mode under prefers-color-scheme and [data-theme]
+    assets/orn/*.svg     ornaments of the Pothi layer, used as CSS masks; made by tools/ornaments/pothi.mjs (yantra.svg by yantra.mjs)
     assets/app.js        language/theme, menu panel, reader, japa, search, saved, home "today" cards (window.MS)
     assets/fonts/        self-hosted EB Garamond (Latin headings) + Noto Serif Devanagari (both SIL OFL)
     assets/kundli.js     astronomy + Jyotish engine (window.Kundli), runs in the browser and in build.mjs (vm)
@@ -342,3 +350,16 @@ Open, for the owner:
 - Computed festival dates differ from the printed rule in some years after 2029 (Govardhan, Guru Purnima, Bhai Dooj).
 - Not done: a menstruation page, Bajrang Baan, parayan plans (no citable split), eclipse rule about stored water.
 - Not tested: real phones, Safari or iOS, push delivery, calendar import into a real calendar app.
+
+## 24 Dec 2026: the Pothi layer (owner: "add hindu ancient mystic theme to the whole website, all the creative freedom")
+Deployed 25 Dec 2026 when the owner said "make this live" (version 57712c95; rollback 5deb9f9f). Not committed or pushed at
+that time, so GitHub was one round behind the live site; commit only when the owner says so.
+- What it is: rule 3 above and DESIGN.md, "The Pothi layer". Shirorekha, the colour of the hour, the finish and every
+  owner decision before it are unchanged.
+- Files: `tools/ornaments/pothi.mjs` (draws `assets/orn/*.svg`), `assets/style.css` (tokens `--gilt`, `--folio`,
+  `--paper-tex`, `--paper-stars`, `--stars-dim`; the band's `--emblem` and gem hem in the "band" section; the rest in the
+  last section, "pothi"), `build.mjs` (`data-sec` on `<body>`, copies `assets/orn/`, one-day cache in `_headers`, leaves
+  `--stars-dim` and the `[data-sec]` rules out of the home page's inline CSS), `assets/sw.js` (`assets/orn` is cache-first
+  within a version).
+- The home page's HTML is about 190 bytes larger (gzip) than on 23 Dec; it was already over 14 KB.
+- A new page section gets the yantra unless `sec` in `page()` names another diagram for its path.

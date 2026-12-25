@@ -274,6 +274,7 @@ const stripCritHeavy = (css) => minCSS(css)
   .replace(/--sky-stars:url\("[^"]*"\)/g, "--sky-stars:none")
   .replace(/--grain:url\("[^"]*"\)/g, "--grain:none")
   .replace(/--stars-foot:url\("[^"]*"\)/g, "--stars-foot:none")
+  .replace(/--stars-dim:url\("[^"]*"\)/g, "--stars-dim:none")
   .replace(/--paper-tex:url\("[^"]*"\)/g, "--paper-tex:none")
   .replace(/--crest:url\("[^"]*"\)/g, "--crest:none")
   .replace(/--eyes-[a-z-]+:[^;]+;/g, "")
@@ -285,8 +286,8 @@ const BASE_CRIT = stripCritHeavy([
   cssRules(CORE_SECTIONS["phones"] || "", /(?:^|,)\s*(?:\.tabbar\b(?! \[aria)|body\b|\.top \.menubtn|\[data-lang="hi"\] \.tabbar)/)
 ].join("\n"));
 const CRIT_HOME = stripCritHeavy(
-  // the home page has no breadcrumbs, page title band or hanging sub-titles: leaving those rules out keeps it within 14 KB
-  cssRules(BASE_CRIT, /^(?!\.sky \.(?:crumbs|page-head|read-head)|\.hangs\b|\.mandala\b|\.sky:focus-visible|(?:\.sky )?\.hang-t\b|\[data-lang="hi"\] \.sky h1|\.sky h1)/) + "\n" +
+  // the home page has no breadcrumbs, page title band, hanging sub-titles or section diagram: leaving those rules out keeps it small
+  cssRules(BASE_CRIT, /^(?!\.sky \.(?:crumbs|page-head|read-head)|\.hangs\b|\.mandala\b|\[data-sec=|\.sky:focus-visible|(?:\.sky )?\.hang-t\b|\[data-lang="hi"\] \.sky h1|\.sky h1)/) + "\n" +
   cssRules(CORE_SECTIONS["home"] || "", /(?:^|,)\s*(?:\.sky-home|\.hero|\.hang-|\.dayline|\.dl-|\[data-lang="hi"\] \.sky|\.sky \.(?:invocation|tday-)|\.home-wrap|\.leaf\b|\.leaf-|\.tday-|\.sky \.hang-|\[data-sky\] \.dayline|\[data-sky\]\[data-lang|\[data-lang="en"\] \.sky \.(?:hang|tday)-|\[data-lang="hi"\] \.hang-)/) +
   // the chakra art is drawn by script: kept out of sight until style.css arrives, or it draws unstyled and jumps
   "\n.chakra{display:none}"
@@ -351,6 +352,10 @@ function page({ path: p, title, desc, body, bodyClass = "", active = "", theme, 
   // button at run time; on other pages (sadhana's japa links fall back to a plain link) it is dead weight
   const needMala = !scripts.includes("/assets/mala.js") || p === "/" || p === "/japa/" || /data-mala-open|data-act="japa"/.test(body);
   const nav = NAV.map(([h, o]) => `<a href="${h}"${on === h ? ' aria-current="page"' : ""}>${Lo(o)}</a>`).join("");
+  // the diagram behind the title band (assets/orn/, drawn by tools/ornaments/pothi.mjs): the chart of twelve houses for the
+  // kundli, the mala for japa and sadhana, the dial of nakshatras and rashis for the panchang, calendar, muhurta and
+  // reminders, the open lotus for prayers; every other page keeps the yantra
+  const sec = p.startsWith("/kundli") ? "kundli" : /^\/(?:japa|sadhana)\//.test(p) ? "mala" : /^\/(?:panchang|calendar|muhurta|reminders)\//.test(p) ? "kaal" : on === "/prayers/" ? "kamala" : "";
   // Module CSS links: split out of style.css so each page loads only the styles it uses
   const modLinks = [];
   for (const [file, test] of MOD_CSS_RULES) {
@@ -405,7 +410,7 @@ ${asyncCSS(`/assets/style.css?${VERSION}`)}${modLinks.join("")}
 <script>${INIT}</script>
 <script type="speculationrules">${SPEC_RULES}</script>
 </head>
-<body class="${bodyClass}"${theme ? ` style="--god:${theme[0]};--god2:${theme[1]}"` : ""}>
+<body class="${bodyClass}"${sec ? ` data-sec="${sec}"` : ""}${theme ? ` style="--god:${theme[0]};--god2:${theme[1]}"` : ""}>
 <a class="skip" href="#main">${L("Skip to content", "मुख्य सामग्री पर जाएँ")}</a>
 <header class="top">
   <div class="top-in">${p === "/" ? "" : `
@@ -1280,13 +1285,14 @@ if (fs.existsSync(path.join(ASSETS, "gods"))) fs.cpSync(path.join(ASSETS, "gods"
 fs.writeFileSync(path.join(OUT, "assets", "chakra.svg"), chakraSVG());
 // the line yantra behind the title bands and the Shanti mantra (tools/ornaments/yantra.mjs)
 if (fs.existsSync(path.join(ASSETS, "yantra.svg"))) fs.copyFileSync(path.join(ASSETS, "yantra.svg"), path.join(OUT, "assets", "yantra.svg"));
+if (fs.existsSync(path.join(ASSETS, "orn"))) fs.cpSync(path.join(ASSETS, "orn"), path.join(OUT, "assets", "orn"), { recursive: true });
 // pictures of the people of the two epics (tools/people/images.py)
 if (fs.existsSync(path.join(ASSETS, "people"))) fs.cpSync(path.join(ASSETS, "people"), path.join(OUT, "assets", "people"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "support"))) fs.cpSync(path.join(ASSETS, "support"), path.join(OUT, "assets", "support"), { recursive: true });
 if (fs.existsSync(path.join(ASSETS, "share"))) fs.cpSync(path.join(ASSETS, "share"), path.join(OUT, "assets", "share"), { recursive: true, filter: (f) => !f.endsWith(".json") });
 // Cloudflare static-asset headers: fonts, deity pictures and icons are cached by the browser for 30 days, so a repeat visit
 // on a slow connection does not ask for them again (CSS and JS carry ?VERSION and stay revalidated)
-fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/assets/people/*", "/assets/share/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n");
+fs.writeFileSync(path.join(OUT, "_headers"), ["/assets/fonts/*", "/assets/gods/*", "/assets/people/*", "/assets/share/*", "/icons/*"].map((x) => `${x}\n  Cache-Control: public, max-age=2592000\n`).join("") + "/assets/support/*\n  Cache-Control: public, max-age=86400\n/assets/orn/*\n  Cache-Control: public, max-age=86400\n");
 if (fs.existsSync(AUDIO)) fs.cpSync(AUDIO, path.join(OUT, "audio"), { recursive: true });
 fs.copyFileSync(path.join(ASSETS, "gita-audio.js"), path.join(OUT, "assets", "gita-audio.js"));
 fs.copyFileSync(path.join(ASSETS, "vendor", "astronomy.min.js"), path.join(OUT, "assets", "vendor", "astronomy.min.js"));

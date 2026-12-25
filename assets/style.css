@@ -30,10 +30,10 @@
 
 /* ---------- tokens ---------- */
 :root {
-  --bg: #faf8f3; --bg2: #f1ede4; --card: #ffffff; --ink: #1c1713; --muted: #5e5549; --line: #dcd5c7; --line2: #ece6db;
+  --bg: #faf8f3; --bg2: #f1ede4; --card: #fffdf8; --ink: #1c1713; --muted: #5e5549; --line: #dcd5c7; --line2: #ece6db;
   --accent: #a9301a; --accent-ink: #fff8f0; --accent-soft: #f6e3da; --sa: #22285a; --gold: #7a5714; --glow: #e9a321;
   --god: #a9301a; --god2: #b98229;
-  --kumkum: #a9301a; --saffron: #b5560f; --leaf: #fffdf8; --rule: #b8462a; --night: #131a3a; --night-ink: #f3ebda; --night-muted: #bfbbd0; --night-gold: #e8b85a;
+  --kumkum: #a9301a; --saffron: #b5560f; --leaf: #fdf8ec; --gilt: #b08a3e; --folio: var(--rule); --rule: #b8462a; --night: #131a3a; --night-ink: #f3ebda; --night-muted: #bfbbd0; --night-gold: #e8b85a;
   --marigold: #e9a321;
   --shadow: none; --shadow-hi: 0 0 0 1px var(--line); --shadow-hover: none;
   --paper-tex: none; --crest: none;
@@ -95,21 +95,21 @@
   --danger: #f97066;
   --bg: #0e1022; --bg2: #151831; --card: #171b36; --ink: #f1eadb; --muted: #aba6b8; --line: #2a2f52; --line2: #1d2142;
   --accent: #f0b45a; --accent-ink: #1a1205; --accent-soft: #2b2632; --sa: #e9d7ae; --gold: #e3be6a; --glow: #e9a321;
-  --kumkum: #f09a6e; --saffron: #f0b45a; --leaf: #12152c; --rule: #c5603e; --night: #090b1a; --marigold: #f0b45a;
+  --kumkum: #f09a6e; --saffron: #f0b45a; --leaf: #12152c; --gilt: #c9a455; --paper-stars: var(--stars-dim); --folio: var(--gilt); --rule: #c5603e; --night: #090b1a; --marigold: #f0b45a;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --danger: #f97066;
   --bg: #0e1022; --bg2: #151831; --card: #171b36; --ink: #f1eadb; --muted: #aba6b8; --line: #2a2f52; --line2: #1d2142;
   --accent: #f0b45a; --accent-ink: #1a1205; --accent-soft: #2b2632; --sa: #e9d7ae; --gold: #e3be6a; --glow: #e9a321;
-  --kumkum: #f09a6e; --saffron: #f0b45a; --leaf: #12152c; --rule: #c5603e; --night: #090b1a; --marigold: #f0b45a;
+  --kumkum: #f09a6e; --saffron: #f0b45a; --leaf: #12152c; --gilt: #c9a455; --paper-stars: var(--stars-dim); --folio: var(--gilt); --rule: #c5603e; --night: #090b1a; --marigold: #f0b45a;
   color-scheme: dark; } }
 
 /* ---------- the colour of the hour: four flat fields, light and dark ----------
    --sky-a is the field (--sky-b and --sky-c repeat it: the band is flat, the contrast check reads all three);
    --sky-ink is the hanging title and its bar, --sky-muted secondary text, --sky-link links and the auspicious marks. */
 /* the mystic layer: still stars at night and dawn, gold leaf for the hanging word at dusk and night, a fine pigment grain */
-:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); --sky-stars: none; --stars-foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='400'%3E%3Cg fill='%23fff6dd'%3E%3Ccircle cx='354' cy='341' r='0.9' fill-opacity='0.52'/%3E%3Ccircle cx='251' cy='171' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='207' cy='328' r='0.9' fill-opacity='0.67'/%3E%3Ccircle cx='776' cy='106' r='0.7' fill-opacity='0.46'/%3E%3Ccircle cx='601' cy='166' r='0.7' fill-opacity='0.35'/%3E%3Ccircle cx='512' cy='183' r='1.3' fill-opacity='0.71'/%3E%3Ccircle cx='45' cy='368' r='0.6' fill-opacity='0.74'/%3E%3Ccircle cx='287' cy='90' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='285' cy='113' r='1.3' fill-opacity='0.48'/%3E%3Ccircle cx='644' cy='270' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='737' cy='323' r='0.9' fill-opacity='0.43'/%3E%3Ccircle cx='852' cy='20' r='0.8' fill-opacity='0.7'/%3E%3Ccircle cx='46' cy='351' r='1.1' fill-opacity='0.41'/%3E%3Ccircle cx='366' cy='162' r='1.1' fill-opacity='0.66'/%3E%3Ccircle cx='23' cy='332' r='0.7' fill-opacity='0.47'/%3E%3Ccircle cx='198' cy='16' r='1.3' fill-opacity='0.68'/%3E%3Ccircle cx='247' cy='76' r='1.3' fill-opacity='0.3'/%3E%3Ccircle cx='648' cy='63' r='0.9' fill-opacity='0.33'/%3E%3Ccircle cx='552' cy='339' r='1.1' fill-opacity='0.67'/%3E%3Ccircle cx='83' cy='354' r='0.7' fill-opacity='0.38'/%3E%3Ccircle cx='490' cy='135' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='777' cy='245' r='1.0' fill-opacity='0.62'/%3E%3Ccircle cx='187' cy='119' r='0.8' fill-opacity='0.65'/%3E%3Ccircle cx='556' cy='361' r='1.0' fill-opacity='0.52'/%3E%3Ccircle cx='778' cy='85' r='0.9' fill-opacity='0.69'/%3E%3Ccircle cx='720' cy='118' r='0.6' fill-opacity='0.48'/%3E%3Ccircle cx='743' cy='202' r='0.7' fill-opacity='0.5'/%3E%3Ccircle cx='205' cy='324' r='0.6' fill-opacity='0.46'/%3E%3Ccircle cx='586' cy='338' r='1.0' fill-opacity='0.66'/%3E%3Ccircle cx='355' cy='241' r='0.8' fill-opacity='0.59'/%3E%3Ccircle cx='213' cy='54' r='1.1' fill-opacity='0.7'/%3E%3Ccircle cx='821' cy='332' r='1.1' fill-opacity='0.34'/%3E%3Ccircle cx='252' cy='203' r='0.6' fill-opacity='0.75'/%3E%3Ccircle cx='553' cy='168' r='0.8' fill-opacity='0.72'/%3E%3Ccircle cx='880' cy='12' r='0.8' fill-opacity='0.52'/%3E%3Ccircle cx='42' cy='229' r='0.8' fill-opacity='0.54'/%3E%3Ccircle cx='790' cy='144' r='0.9' fill-opacity='0.72'/%3E%3Ccircle cx='227' cy='36' r='0.9' fill-opacity='0.66'/%3E%3Ccircle cx='181' cy='276' r='0.8' fill-opacity='0.61'/%3E%3Ccircle cx='147' cy='244' r='0.7' fill-opacity='0.76'/%3E%3C/g%3E%3C/svg%3E"); }
+:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); --sky-stars: none; --paper-tex: var(--grain); --paper-stars: none; --stars-dim: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='400'%3E%3Cg fill='%23fff6dd'%3E%3Ccircle cx='354' cy='341' r='0.9' fill-opacity='0.22'/%3E%3Ccircle cx='251' cy='171' r='0.9' fill-opacity='0.25'/%3E%3Ccircle cx='207' cy='328' r='0.9' fill-opacity='0.28'/%3E%3Ccircle cx='776' cy='106' r='0.7' fill-opacity='0.19'/%3E%3Ccircle cx='601' cy='166' r='0.7' fill-opacity='0.15'/%3E%3Ccircle cx='512' cy='183' r='1.3' fill-opacity='0.30'/%3E%3Ccircle cx='45' cy='368' r='0.6' fill-opacity='0.31'/%3E%3Ccircle cx='287' cy='90' r='0.6' fill-opacity='0.21'/%3E%3Ccircle cx='285' cy='113' r='1.3' fill-opacity='0.20'/%3E%3Ccircle cx='644' cy='270' r='0.9' fill-opacity='0.25'/%3E%3Ccircle cx='737' cy='323' r='0.9' fill-opacity='0.18'/%3E%3Ccircle cx='852' cy='20' r='0.8' fill-opacity='0.29'/%3E%3Ccircle cx='46' cy='351' r='1.1' fill-opacity='0.17'/%3E%3Ccircle cx='366' cy='162' r='1.1' fill-opacity='0.28'/%3E%3Ccircle cx='23' cy='332' r='0.7' fill-opacity='0.20'/%3E%3Ccircle cx='198' cy='16' r='1.3' fill-opacity='0.29'/%3E%3Ccircle cx='247' cy='76' r='1.3' fill-opacity='0.13'/%3E%3Ccircle cx='648' cy='63' r='0.9' fill-opacity='0.14'/%3E%3Ccircle cx='552' cy='339' r='1.1' fill-opacity='0.28'/%3E%3Ccircle cx='83' cy='354' r='0.7' fill-opacity='0.16'/%3E%3Ccircle cx='490' cy='135' r='0.7' fill-opacity='0.26'/%3E%3Ccircle cx='777' cy='245' r='1.0' fill-opacity='0.26'/%3E%3Ccircle cx='187' cy='119' r='0.8' fill-opacity='0.27'/%3E%3Ccircle cx='556' cy='361' r='1.0' fill-opacity='0.22'/%3E%3Ccircle cx='778' cy='85' r='0.9' fill-opacity='0.29'/%3E%3Ccircle cx='720' cy='118' r='0.6' fill-opacity='0.20'/%3E%3Ccircle cx='743' cy='202' r='0.7' fill-opacity='0.21'/%3E%3Ccircle cx='205' cy='324' r='0.6' fill-opacity='0.19'/%3E%3Ccircle cx='586' cy='338' r='1.0' fill-opacity='0.28'/%3E%3Ccircle cx='355' cy='241' r='0.8' fill-opacity='0.25'/%3E%3Ccircle cx='213' cy='54' r='1.1' fill-opacity='0.29'/%3E%3Ccircle cx='821' cy='332' r='1.1' fill-opacity='0.14'/%3E%3Ccircle cx='252' cy='203' r='0.6' fill-opacity='0.32'/%3E%3Ccircle cx='553' cy='168' r='0.8' fill-opacity='0.30'/%3E%3Ccircle cx='880' cy='12' r='0.8' fill-opacity='0.22'/%3E%3Ccircle cx='42' cy='229' r='0.8' fill-opacity='0.23'/%3E%3Ccircle cx='790' cy='144' r='0.9' fill-opacity='0.30'/%3E%3Ccircle cx='227' cy='36' r='0.9' fill-opacity='0.28'/%3E%3Ccircle cx='181' cy='276' r='0.8' fill-opacity='0.26'/%3E%3Ccircle cx='147' cy='244' r='0.7' fill-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E"); --stars-foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='400'%3E%3Cg fill='%23fff6dd'%3E%3Ccircle cx='354' cy='341' r='0.9' fill-opacity='0.52'/%3E%3Ccircle cx='251' cy='171' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='207' cy='328' r='0.9' fill-opacity='0.67'/%3E%3Ccircle cx='776' cy='106' r='0.7' fill-opacity='0.46'/%3E%3Ccircle cx='601' cy='166' r='0.7' fill-opacity='0.35'/%3E%3Ccircle cx='512' cy='183' r='1.3' fill-opacity='0.71'/%3E%3Ccircle cx='45' cy='368' r='0.6' fill-opacity='0.74'/%3E%3Ccircle cx='287' cy='90' r='0.6' fill-opacity='0.5'/%3E%3Ccircle cx='285' cy='113' r='1.3' fill-opacity='0.48'/%3E%3Ccircle cx='644' cy='270' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='737' cy='323' r='0.9' fill-opacity='0.43'/%3E%3Ccircle cx='852' cy='20' r='0.8' fill-opacity='0.7'/%3E%3Ccircle cx='46' cy='351' r='1.1' fill-opacity='0.41'/%3E%3Ccircle cx='366' cy='162' r='1.1' fill-opacity='0.66'/%3E%3Ccircle cx='23' cy='332' r='0.7' fill-opacity='0.47'/%3E%3Ccircle cx='198' cy='16' r='1.3' fill-opacity='0.68'/%3E%3Ccircle cx='247' cy='76' r='1.3' fill-opacity='0.3'/%3E%3Ccircle cx='648' cy='63' r='0.9' fill-opacity='0.33'/%3E%3Ccircle cx='552' cy='339' r='1.1' fill-opacity='0.67'/%3E%3Ccircle cx='83' cy='354' r='0.7' fill-opacity='0.38'/%3E%3Ccircle cx='490' cy='135' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='777' cy='245' r='1.0' fill-opacity='0.62'/%3E%3Ccircle cx='187' cy='119' r='0.8' fill-opacity='0.65'/%3E%3Ccircle cx='556' cy='361' r='1.0' fill-opacity='0.52'/%3E%3Ccircle cx='778' cy='85' r='0.9' fill-opacity='0.69'/%3E%3Ccircle cx='720' cy='118' r='0.6' fill-opacity='0.48'/%3E%3Ccircle cx='743' cy='202' r='0.7' fill-opacity='0.5'/%3E%3Ccircle cx='205' cy='324' r='0.6' fill-opacity='0.46'/%3E%3Ccircle cx='586' cy='338' r='1.0' fill-opacity='0.66'/%3E%3Ccircle cx='355' cy='241' r='0.8' fill-opacity='0.59'/%3E%3Ccircle cx='213' cy='54' r='1.1' fill-opacity='0.7'/%3E%3Ccircle cx='821' cy='332' r='1.1' fill-opacity='0.34'/%3E%3Ccircle cx='252' cy='203' r='0.6' fill-opacity='0.75'/%3E%3Ccircle cx='553' cy='168' r='0.8' fill-opacity='0.72'/%3E%3Ccircle cx='880' cy='12' r='0.8' fill-opacity='0.52'/%3E%3Ccircle cx='42' cy='229' r='0.8' fill-opacity='0.54'/%3E%3Ccircle cx='790' cy='144' r='0.9' fill-opacity='0.72'/%3E%3Ccircle cx='227' cy='36' r='0.9' fill-opacity='0.66'/%3E%3Ccircle cx='181' cy='276' r='0.8' fill-opacity='0.61'/%3E%3Ccircle cx='147' cy='244' r='0.7' fill-opacity='0.76'/%3E%3C/g%3E%3C/svg%3E"); }
 [data-sky="night"] { --sky-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='320'%3E%3Cg fill='%23fff6dd'%3E%3Ccircle cx='930' cy='290' r='1.3' fill-opacity='0.9'/%3E%3Ccircle cx='957' cy='235' r='1.0' fill-opacity='0.86'/%3E%3Ccircle cx='392' cy='98' r='1.3' fill-opacity='0.66'/%3E%3Ccircle cx='385' cy='52' r='0.9' fill-opacity='0.53'/%3E%3Ccircle cx='189' cy='279' r='1.3' fill-opacity='0.88'/%3E%3Ccircle cx='89' cy='308' r='0.9' fill-opacity='0.93'/%3E%3Ccircle cx='326' cy='11' r='1.3' fill-opacity='0.67'/%3E%3Ccircle cx='125' cy='22' r='0.7' fill-opacity='0.88'/%3E%3Ccircle cx='65' cy='241' r='0.8' fill-opacity='0.61'/%3E%3Ccircle cx='404' cy='269' r='0.7' fill-opacity='0.73'/%3E%3Ccircle cx='1027' cy='6' r='1.1' fill-opacity='0.4'/%3E%3Ccircle cx='573' cy='212' r='1.0' fill-opacity='0.95'/%3E%3Ccircle cx='174' cy='134' r='0.8' fill-opacity='0.8'/%3E%3Ccircle cx='1054' cy='151' r='0.6' fill-opacity='0.39'/%3E%3Ccircle cx='225' cy='209' r='0.6' fill-opacity='0.86'/%3E%3Ccircle cx='795' cy='38' r='0.6' fill-opacity='0.86'/%3E%3Ccircle cx='5' cy='113' r='0.7' fill-opacity='0.91'/%3E%3Ccircle cx='111' cy='244' r='0.9' fill-opacity='0.94'/%3E%3Ccircle cx='817' cy='218' r='0.6' fill-opacity='0.69'/%3E%3Ccircle cx='410' cy='142' r='0.8' fill-opacity='0.4'/%3E%3Ccircle cx='685' cy='11' r='0.9' fill-opacity='0.8'/%3E%3Ccircle cx='245' cy='72' r='0.7' fill-opacity='0.77'/%3E%3Ccircle cx='26' cy='34' r='0.9' fill-opacity='0.83'/%3E%3Ccircle cx='367' cy='290' r='0.7' fill-opacity='0.62'/%3E%3Ccircle cx='394' cy='71' r='0.9' fill-opacity='0.74'/%3E%3Ccircle cx='242' cy='206' r='0.9' fill-opacity='0.94'/%3E%3Ccircle cx='4' cy='142' r='1.3' fill-opacity='0.93'/%3E%3Ccircle cx='626' cy='14' r='0.7' fill-opacity='0.46'/%3E%3Ccircle cx='1185' cy='55' r='0.6' fill-opacity='0.94'/%3E%3Ccircle cx='440' cy='230' r='0.8' fill-opacity='0.36'/%3E%3Ccircle cx='677' cy='155' r='0.9' fill-opacity='0.39'/%3E%3Ccircle cx='188' cy='110' r='1.0' fill-opacity='0.73'/%3E%3Ccircle cx='35' cy='311' r='0.8' fill-opacity='0.57'/%3E%3Ccircle cx='932' cy='69' r='1.0' fill-opacity='0.64'/%3E%3Ccircle cx='1180' cy='73' r='1.3' fill-opacity='0.58'/%3E%3Ccircle cx='319' cy='163' r='0.7' fill-opacity='0.84'/%3E%3Ccircle cx='514' cy='101' r='0.7' fill-opacity='0.79'/%3E%3Ccircle cx='1138' cy='104' r='1.1' fill-opacity='0.92'/%3E%3Ccircle cx='992' cy='313' r='0.6' fill-opacity='0.6'/%3E%3Ccircle cx='216' cy='59' r='0.6' fill-opacity='0.66'/%3E%3Ccircle cx='526' cy='126' r='1.1' fill-opacity='0.77'/%3E%3Ccircle cx='530' cy='219' r='1.3' fill-opacity='0.89'/%3E%3Ccircle cx='1009' cy='154' r='1.0' fill-opacity='0.46'/%3E%3Ccircle cx='144' cy='68' r='0.7' fill-opacity='0.64'/%3E%3Ccircle cx='155' cy='147' r='0.7' fill-opacity='0.9'/%3E%3Ccircle cx='421' cy='12' r='0.6' fill-opacity='0.51'/%3E%3C/g%3E%3C/svg%3E"); --sky-hang: #e9c27a; }
 [data-sky="dawn"] { --sky-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='320'%3E%3Cg fill='%23fff6dd'%3E%3Ccircle cx='916' cy='131' r='0.6' fill-opacity='0.23'/%3E%3Ccircle cx='581' cy='192' r='1.0' fill-opacity='0.42'/%3E%3Ccircle cx='273' cy='51' r='0.8' fill-opacity='0.26'/%3E%3Ccircle cx='926' cy='173' r='1.1' fill-opacity='0.47'/%3E%3Ccircle cx='1072' cy='303' r='0.7' fill-opacity='0.42'/%3E%3Ccircle cx='40' cy='247' r='0.8' fill-opacity='0.46'/%3E%3Ccircle cx='72' cy='14' r='1.0' fill-opacity='0.44'/%3E%3Ccircle cx='991' cy='38' r='1.1' fill-opacity='0.32'/%3E%3Ccircle cx='283' cy='41' r='0.6' fill-opacity='0.37'/%3E%3Ccircle cx='757' cy='26' r='1.1' fill-opacity='0.48'/%3E%3Ccircle cx='269' cy='178' r='0.8' fill-opacity='0.24'/%3E%3Ccircle cx='973' cy='43' r='1.3' fill-opacity='0.52'/%3E%3Ccircle cx='65' cy='259' r='1.0' fill-opacity='0.22'/%3E%3Ccircle cx='787' cy='198' r='1.0' fill-opacity='0.21'/%3E%3Ccircle cx='151' cy='45' r='0.6' fill-opacity='0.44'/%3E%3Ccircle cx='530' cy='217' r='1.1' fill-opacity='0.33'/%3E%3Ccircle cx='1193' cy='238' r='0.9' fill-opacity='0.38'/%3E%3Ccircle cx='1112' cy='46' r='1.0' fill-opacity='0.48'/%3E%3Ccircle cx='65' cy='162' r='1.0' fill-opacity='0.24'/%3E%3Ccircle cx='49' cy='121' r='1.1' fill-opacity='0.25'/%3E%3Ccircle cx='999' cy='134' r='0.6' fill-opacity='0.34'/%3E%3Ccircle cx='297' cy='107' r='1.0' fill-opacity='0.27'/%3E%3C/g%3E%3C/svg%3E"); }
 [data-sky="dusk"] { --sky-hang: #ffd98f; --gild-b: #f2b45e; }
@@ -163,7 +163,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--head-h) + 
 :root[data-text] h3, :root[data-text] li .muted { overflow-wrap: anywhere; }
 :root[data-text] .vr-bar label { flex-wrap: wrap; max-width: 100%; } .wm-find { min-width: 0; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/var(--lh-body) var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--paper-stars) 50% 0 / 900px 400px repeat, var(--paper-tex) 0 0 / 180px 180px repeat, var(--bg); color: var(--ink); font: 1.0625rem/var(--lh-body) var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 [data-lang="hi"] body { line-height: var(--lh-verse); }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -252,7 +252,14 @@ body.menu-open { overflow: hidden; }
   background: var(--sky-stars) 50% 0 / 1200px 320px repeat, var(--grain) 0 0 / 180px 180px repeat, var(--sky-a); }
 /* a line yantra (assets/yantra.svg, drawn by tools/ornaments/yantra.mjs) in the band's own colour, faint and cropped by the edge */
 .sky-bg::after { content: ""; position: absolute; top: 50%; right: max(-140px, calc(50vw - 700px)); width: min(500px, 88vw); aspect-ratio: 1; transform: translateY(-50%);
-  background: var(--sky-hang, var(--sky-orn)); opacity: .13; -webkit-mask: url(/assets/yantra.svg) center / contain no-repeat; mask: url(/assets/yantra.svg) center / contain no-repeat; }
+  background: var(--sky-hang, var(--sky-orn)); opacity: .13; -webkit-mask: var(--emblem, url(/assets/yantra.svg)) center / contain no-repeat; mask: var(--emblem, url(/assets/yantra.svg)) center / contain no-repeat; }
+/* each part of the site has its own diagram (tools/ornaments/pothi.mjs): the open lotus for prayers, the dial of nakshatras
+   and rashis for the panchang, the chart of twelve houses for the kundli, the mala for japa and sadhana; the yantra elsewhere */
+[data-sec="kamala"] { --emblem: url(/assets/orn/kamala.svg); } [data-sec="kaal"] { --emblem: url(/assets/orn/kaal.svg); }
+[data-sec="kundli"] { --emblem: url(/assets/orn/kundli.svg); } [data-sec="mala"] { --emblem: url(/assets/orn/mala.svg); }
+/* above the scallops the band is hemmed with a row of gems between two fine rules (assets/orn/ratna.svg) */
+.sky-bg::before { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 10px; background: var(--sky-hang, var(--sky-orn)); opacity: .5;
+  -webkit-mask: url(/assets/orn/ratna.svg) 50% 0 / auto 10px repeat-x; mask: url(/assets/orn/ratna.svg) 50% 0 / auto 10px repeat-x; }
 /* the band ends in a row of small scallops, like the canopy over a shrine */
 .sky::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; bottom: -11px; height: 12px; pointer-events: none;
   background: radial-gradient(circle at 50% 0, var(--sky-a) 10.5px, transparent 11px) 50% 0 / 26px 12px repeat-x; }
@@ -1473,7 +1480,7 @@ a, button, input, select, summary, .chip, .card, .btn, .tbtn, .vmark, .givebtn, 
 /* Paath mode: recitation under the stars of the hour, a faint yantra behind the verse */
 dialog.paath { background: var(--sky-stars) 50% 0 / 1200px 320px repeat, var(--grain) 0 0 / 180px 180px repeat, var(--sky-a, var(--leaf)); }
 .pm-stage::before { content: ""; position: absolute; inset: 0; margin: auto; width: min(78vmin, 640px); height: min(78vmin, 640px); background: var(--sky-hang, var(--sky-orn)); opacity: .08; pointer-events: none;
-  -webkit-mask: url(/assets/yantra.svg) center / contain no-repeat; mask: url(/assets/yantra.svg) center / contain no-repeat; }
+  -webkit-mask: var(--emblem, url(/assets/yantra.svg)) center / contain no-repeat; mask: var(--emblem, url(/assets/yantra.svg)) center / contain no-repeat; }
 .pm-v { position: relative; }
 
 /* ---------- who is who: epic tiles, portraits in the list, the interactive maps, the timeline ---------- */
@@ -1547,13 +1554,13 @@ dialog.paath { background: var(--sky-stars) 50% 0 / 1200px 320px repeat, var(--g
    no script, and none of it with reduced motion or in print). */
 :root {
   --r: 14px; --r-sm: 10px; --r-lg: 22px; --sec-gap: clamp(56px, 7vw, 96px);
-  --tile-shadow: 0 0 0 .5px rgba(28, 23, 19, .06), 0 2px 6px rgba(28, 23, 19, .04), 0 18px 40px -20px rgba(28, 23, 19, .16);
-  --tile-shadow-hi: 0 0 0 .5px rgba(28, 23, 19, .08), 0 6px 16px rgba(28, 23, 19, .06), 0 30px 60px -24px rgba(28, 23, 19, .24);
+  --tile-shadow: 0 0 0 1px color-mix(in srgb, var(--gilt) 34%, transparent), 0 2px 6px rgba(28, 23, 19, .04), 0 18px 40px -20px rgba(28, 23, 19, .16);
+  --tile-shadow-hi: 0 0 0 1px color-mix(in srgb, var(--gilt) 62%, transparent), 0 6px 16px rgba(28, 23, 19, .06), 0 30px 60px -24px rgba(28, 23, 19, .24);
   --float-shadow: 0 0 0 .5px rgba(28, 23, 19, .08), 0 22px 50px -12px rgba(14, 16, 34, .34);
   --glass: color-mix(in srgb, var(--bg) 74%, transparent); --hair: color-mix(in srgb, var(--ink) 11%, transparent);
 }
-:root[data-theme="dark"] { --tile-shadow: 0 0 0 .5px rgba(255, 255, 255, .07), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 .5px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile-shadow: 0 0 0 .5px rgba(255, 255, 255, .07), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 .5px rgba(255, 255, 255, .12), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); } }
+:root[data-theme="dark"] { --tile-shadow: 0 0 0 1px color-mix(in srgb, var(--gilt) 26%, transparent), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 1px color-mix(in srgb, var(--gilt) 55%, transparent), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tile-shadow: 0 0 0 1px color-mix(in srgb, var(--gilt) 26%, transparent), 0 18px 40px -20px rgba(0, 0, 0, .7); --tile-shadow-hi: 0 0 0 1px color-mix(in srgb, var(--gilt) 55%, transparent), 0 30px 60px -24px rgba(0, 0, 0, .8); --float-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 22px 50px -12px rgba(0, 0, 0, .8); } }
 /* glass */
 .top { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid var(--hair); }
 @media (max-width: 760px) { .tabbar { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: .5px solid var(--hair); } }
@@ -1644,3 +1651,71 @@ dialog.menu { background: color-mix(in srgb, var(--bg) 88%, transparent); -webki
 .wp-pills .pill { display: inline-flex; align-items: center; min-height: 40px; padding: var(--sp-1) var(--sp-4); border-radius: 999px; background: var(--card); box-shadow: var(--tile-shadow); color: var(--ink); text-decoration: none; }
 .wp-pills .pill:hover { color: var(--accent); }
 .speaker a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+
+/* ---------- pothi: the manuscript layer (24 Dec 2026) ----------
+   The owner asked for an ancient, mystic feel on the whole site, not only in the title band. Shirorekha, the colour of the
+   hour, the yantra, the stars and the finish stay; what changes is the material between the band and the footer. Every page
+   is read as a leaf of a pothi kept in a shrine: paper with a grain (night paper with dim stars in dark mode), tiles edged in
+   gilt, headings under the scribe's double rule (a heavy line in ink, a fine one in red lead), the verse on a ruled folio
+   with a flower between verses, deities in cusped niches, a flower mark where a page ends, and the footer standing on a row
+   of lotus petals, as a shrine stands on its lotus base. The ornaments are drawn by tools/ornaments/pothi.mjs into
+   assets/orn/ and used as masks, so each takes the colour of its place. Nothing here moves. */
+/* the scribe's double rule under the heavy line of a heading */
+.sec-title, .sec-row, .csec, .leaf-h, .now, .wp-sec h2, .wp-note h2 { background: linear-gradient(var(--rule), var(--rule)) 0 3px / 100% 1px no-repeat; }
+.sec-row .sec-title, .csec .sec-title.c { background: none; }
+.menu-groups h2 { background: linear-gradient(var(--rule), var(--rule)) 0 2px / 100% 1px no-repeat; }
+.foot-groups h2 { background: linear-gradient(color-mix(in srgb, var(--night-gold) 45%, transparent), color-mix(in srgb, var(--night-gold) 45%, transparent)) 0 2px / 100% 1px no-repeat; }
+/* the header, the phone bar and the menu are edged in gilt; the header carries a second fine line under it */
+.top { border-bottom: 1px solid color-mix(in srgb, var(--gilt) 50%, transparent); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 3px); height: 1px; background: color-mix(in srgb, var(--gilt) 36%, transparent); pointer-events: none; }
+@media (max-width: 1139px) { html.app .top::after { display: none; } }
+@media (max-width: 760px) { .tabbar { border-top: 1px solid color-mix(in srgb, var(--gilt) 50%, transparent); } }
+dialog.menu { border-left: 1px solid color-mix(in srgb, var(--gilt) 50%, transparent); }
+/* the folio: the verse leaf and the verse of the day are ruled like a manuscript page, two fine lines on every side that
+   cross at the corners (red lead on paper, gold on the night paper) */
+.reader .verses { border-radius: 18px; padding-block: var(--sp-10); background: var(--paper-tex) 0 0 / 180px 180px repeat, var(--leaf); }
+.votd { padding-block: var(--sp-10) var(--sp-8); background: var(--paper-tex) 0 0 / 180px 180px repeat, var(--leaf); }
+.reader .verses::before, .votd::before { content: ""; position: absolute; inset: 10px; pointer-events: none; --rl: color-mix(in srgb, var(--folio) 58%, transparent);
+  background: linear-gradient(var(--rl), var(--rl)) 6px 0 / 1px 100% no-repeat, linear-gradient(var(--rl), var(--rl)) 10px 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rl), var(--rl)) calc(100% - 6px) 0 / 1px 100% no-repeat, linear-gradient(var(--rl), var(--rl)) calc(100% - 10px) 0 / 1px 100% no-repeat,
+    linear-gradient(var(--rl), var(--rl)) 0 6px / 100% 1px no-repeat, linear-gradient(var(--rl), var(--rl)) 0 10px / 100% 1px no-repeat,
+    linear-gradient(var(--rl), var(--rl)) 0 calc(100% - 6px) / 100% 1px no-repeat, linear-gradient(var(--rl), var(--rl)) 0 calc(100% - 10px) / 100% 1px no-repeat; }
+@media (max-width: 560px) {
+  .reader .verses { padding: var(--sp-6) var(--sp-6); }
+  .reader .verses::before { inset: 5px; background-position: 3px 0, 6px 0, calc(100% - 3px) 0, calc(100% - 6px) 0, 0 3px, 0 6px, 0 calc(100% - 3px), 0 calc(100% - 6px); }
+  .votd { padding: var(--sp-8) var(--sp-6); } .votd::before { inset: 6px; }
+}
+/* between two verses, the scribe's flower */
+.verse + .verse::before { top: -8px; width: 16px; height: 16px; margin-left: -8px; background: var(--folio); opacity: .85; -webkit-mask: url(/assets/orn/floret.svg) center / contain no-repeat; mask: url(/assets/orn/floret.svg) center / contain no-repeat; }
+/* where a reading ends, and where a page ends: the flower between two double dandas */
+.r-end { border-top: 0; }
+.r-end::before, main::after { content: ""; display: block; width: min(220px, 64vw); height: 22px; background: var(--folio); opacity: .8; -webkit-mask: url(/assets/orn/pushpika.svg) center / contain no-repeat; mask: url(/assets/orn/pushpika.svg) center / contain no-repeat; }
+main::after { margin: var(--sp-14) auto 0; }
+.foot { margin-top: var(--sp-10); }
+.home main::after, .reader main::after { display: none; }
+.reader .foot { margin-top: var(--sp-24); }
+/* the footer stands on a row of lotus petals */
+.foot { position: relative; overflow: visible; clip-path: inset(-17px 0 0); border-top: 0; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 16px; background: var(--night); pointer-events: none; -webkit-mask: url(/assets/orn/padma.svg) 50% 100% / 32px 16px repeat-x; mask: url(/assets/orn/padma.svg) 50% 100% / 32px 16px repeat-x; }
+/* deities sit in a cusped niche with a gilt edge */
+.gimg { border: 0; border-radius: 0; padding: 3px; background: var(--gilt); box-shadow: none; -webkit-mask: url(/assets/orn/torana.svg) center / 100% 100% no-repeat; mask: url(/assets/orn/torana.svg) center / 100% 100% no-repeat; }
+.gimg img, .gseal span, .god-art, .who-tile img { border-radius: 0; -webkit-mask: url(/assets/orn/torana.svg) center / 100% 100% no-repeat; mask: url(/assets/orn/torana.svg) center / 100% 100% no-repeat; }
+.gtile:hover .gimg { background: var(--accent); }
+.god-pic .gimg { padding: 4px; } .door-gods-row .gimg { padding: 2px; }
+/* on a deity's own page the picture stands before an open lotus in the deity's colour, as an image stands before its halo */
+.god-pic { position: relative; isolation: isolate; }
+.god-pic::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: 396px; max-width: none; aspect-ratio: 1; translate: -50% -3%; pointer-events: none;
+  background: color-mix(in srgb, var(--god) 55%, var(--gilt)); opacity: .2; -webkit-mask: url(/assets/orn/kamala.svg) center / contain no-repeat; mask: url(/assets/orn/kamala.svg) center / contain no-repeat; }
+@media (max-width: 760px) { .god-pic::before { width: 310px; translate: -50% -6%; } }
+@media print { .god-pic::before { display: none; } }
+/* the library band is a pierced stone screen: a lattice of circles, very faint */
+.library-band::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--gilt); opacity: .15; -webkit-mask: url(/assets/orn/jaali.svg) 50% 0 / 44px 44px repeat; mask: url(/assets/orn/jaali.svg) 50% 0 / 44px 44px repeat; }
+.library-band > * { position: relative; }
+/* the mark before a deity's name is the flower, in the deity's colour */
+.god-tag::before { width: 11px; height: 11px; border-radius: 0; -webkit-mask: url(/assets/orn/floret.svg) center / contain no-repeat; mask: url(/assets/orn/floret.svg) center / contain no-repeat; }
+/* list marks are rubricated */
+main li::marker { color: var(--kumkum); }
+.sky li::marker { color: inherit; }
+/* a filled button carries a fine inner line, like a seal */
+.btn.primary:not(:focus-visible), .givebtn:not(:focus-visible), .done-btn:not(:focus-visible), .tbtn.pm-open:not(:focus-visible) { outline: 1px solid color-mix(in srgb, var(--accent-ink) 40%, transparent); outline-offset: -4px; }
+@media print { main::after, .r-end::before, .votd::before { display: none !important; } }

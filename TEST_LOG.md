@@ -509,3 +509,51 @@ Earlier rounds (before 23 Dec) are recorded in PROGRESS_LOG.md, AGENTS.md and DE
 - Ran: status of 14 paths; corrected Gita 2.13 and 10.42 present; /api/hit refuses GET and cross-site POST; browser smoke 18 pages x en/hi; kundli 4 tabs en/hi; home screenshot with service worker in control
 - Result: PASS. Smoke 0 bad, kundli 0 overflow, no page errors.
 - Note: owner asked for "make it live": deployed only; not committed or pushed at that time. Not tested on a real phone.
+
+### 2026-12-24: pothi: build after the manuscript layer
+- Covers: build.mjs assets tools/ornaments (dd6ce19e6f), HEAD bbffc22 with the working tree changed (not committed)
+- Ran: `node tools/ornaments/pothi.mjs`; `node build.mjs`
+- Result: passed. 966 pages, 1070 index entries, version v4-20261224T1453. gzip -9: index.html 15,433 bytes (15,243 on 23 Dec), /read/hanuman-chalisa/ 29,291, /gods/ 15,892. `data-sec` on 336 pages (kamala 288, kaal 43, kundli 3, mala 2)
+- Note: the home page was already over 14 KB before this change
+
+### 2026-12-24: pothi: contrast and html-audit
+- Covers: assets/style.css (67ccdad9c4); public/ of the build above
+- Ran: `node tools/check/contrast-check.mjs`; `node tools/check/html-audit.mjs`
+- Result: contrast 97 gated pairs, 0 FAIL (tokens changed: --card #fffdf8, --leaf #fdf8ec); audit links 0, alt 0, duplicate ids 0, labels 0, headings 0, iframes 0
+- Note: --gilt and --folio are ornament colours, not text colours, and are not in the contrast list
+
+### 2026-12-24: pothi: page check of all pages, Hindi dark at 390
+- Covers: build.mjs assets tools/ornaments (as dd6ce19e6f, less one rule added afterwards: `.sky li::marker { color: inherit; }`)
+- Ran: `node tools/check/page-check.mjs --base http://127.0.0.1:8140 --width 390 --lang hi --theme dark --roman`
+- Result: 966 pages, 0 bad, 543 s
+- Note: no 320 px run and no largest-text run on this state; the layer adds no text and changes padding only on the verse leaf and the verse of the day
+
+### 2026-12-24: pothi: axe on ten pages
+- Covers: the same build (before the one rule above)
+- Ran: `node tools/check/axe-check.mjs` with --filter and --limit 1 on /, /read/hanuman-chalisa/, /gods/shiva/, /gods/, /chalisa/, /kundli/, /panchang/, /japa/, /who/rama/, /prayers/; each in en light 1280 and hi dark 390
+- Result: 0 violations in all 20 runs
+- Note: ten pages only; closed sections were not opened
+
+### 2026-12-24: pothi: screenshots looked at by eye, and print
+- Covers: build.mjs assets tools/ornaments (dd6ce19e6f)
+- Ran: own playwright-core screenshots (reduced motion, service worker off, ?sky= forced), 1366 and 390 px, light and dark, en and hi: /, /prayers/, /chalisa/, /read/hanuman-chalisa/, /read/om-jai-jagdish-hare/ (full page), /gita/, /gita/2/, /gods/, /gods/shiva/, /gods/durga/, /puja/, /panchang/, /calendar/, /muhurta/, /kundli/, /japa/, /sadhana/, /who/, /who/rama/, /who/mahabharata/, /tirtha/, /festivals/, /vrat/ekadashi/, /sanskar/, /support/, /about/, /search/?q=shiva, /beej/, /404.html, the menu open, Paath mode open. Print media probe on /, /read/hanuman-chalisa/, /gods/shiva/, /prayers/
+- Result: no page errors, nothing overlapping text. Print: every ornament (page end mark, folio rules, halo) is display none and the page ground has no image. Eleven pictures kept in ~/Downloads/mantra-pothi-preview/
+- Note: Chrome only. No real phone, Safari or Firefox (masks and `clip-path: inset()` with a negative value are standard, but not seen there). The kundli with a result, the mala dialog, account and reminders pages were not looked at
+
+### 2026-12-24: pothi: page check of all pages, English light at 1280
+- Covers: build.mjs assets tools/ornaments (dd6ce19e6f), the final state of this round
+- Ran: `node tools/check/page-check.mjs --base http://127.0.0.1:8140 --width 1280 --lang en --theme light`
+- Result: 966 pages, 0 bad, 465 s
+- Note: English at 390 and dark at 1280 were not run on this state
+
+### 2026-12-24: pothi: the same pages in Firefox
+- Covers: the same build (dd6ce19e6f)
+- Ran: `firefox --headless --screenshot` (Firefox 156.0.1, 1280 px) on /gods/?sky=dusk and /read/hanuman-chalisa/?sky=day, looked at by eye
+- Result: the cusped niches, the gem hem, the band diagram, the folio rules and the flowers draw as in Chrome
+- Note: two pages, light theme only. The WebKit and Firefox builds in the Playwright cache do not match tools/check's playwright-core, so no WebKit (Safari) run
+
+### 2026-12-25: pothi: rebuild for the day, deploy, live checks
+- Covers: https://mantra.amoebax.in, version 57712c95-e6ed-46b2-bcc8-7c11c754dd71 (service worker v4-20261225T0330), built from build.mjs assets tools/ornaments (dd6ce19e6f, unchanged since the 24 Dec checks). Rollback: 5deb9f9f-5e2a-4f0a-af94-c8d059118586
+- Ran: `node build.mjs`; local smoke of 6 pages; `npx wrangler deploy` (wrangler 4.169.1); then on the live site: status of 14 pages, the ten files of /assets/orn/, yantra.svg and sw.js; the ornament names in the live style.css; `data-sec` on /kundli/; screenshots of /, /read/hanuman-chalisa/, /gita/2/, /panchang/, /gods/, /kundli/, /japa/ at 1366 and 390, light and dark, en and hi; the workers.dev address
+- Result: PASS. 966 pages built; all 26 addresses 200; /assets/orn/ served as image/svg+xml with a one-day cache; no page errors; the live pages look like the local ones
+- Note: the owner said "make this live": deployed only, not committed or pushed. Screenshots ran with the service worker off. Not tested on a real phone or in Safari
