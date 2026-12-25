@@ -153,3 +153,7 @@ in production: it allows local mock endpoints and the test route `/api/push/cron
 Local test: `node tools/vapid-keys.mjs --dev-vars` (writes .dev.vars, add `PUSH_DEV=1`), apply the schema with `--local`,
 then `wrangler dev --local --port 8803 --compatibility-date 2026-10-19 --var SALT:x --var STATS_KEY:y`. Headless Chrome cannot
 register with FCM, so real delivery has to be checked in a normal browser after deploying.
+
+## Licence
+The code and the site's own writing are under the [MIT licence](LICENSE). Texts, pictures and fonts that came from elsewhere
+keep their own licences (many texts are CC BY-SA 4.0 transcriptions from Wikisource): see [CONTENT-LICENSES.md](CONTENT-LICENSES.md).
