@@ -101,7 +101,7 @@ ${li("Choghadiya, Bhadra with its mouth and tail, Panchak, Varjyam, the day yoga
     scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-day.js", "/assets/panchang-tools.js", "/assets/panchang-page.js"],
     body: `<div class="wrap pc" data-pc>
 ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
-<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("Tithi, nakshatra, sunrise, Rahu kaal and what is running now, for any day and place, with a month calendar of vrats and festivals.", "किसी भी दिन और स्थान की तिथि, नक्षत्र, सूर्योदय, राहुकाल और अभी क्या चल रहा है, साथ में व्रत-पर्वों का मासिक कैलेंडर।")}</p></header>
+<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("Tithi, nakshatra, sunrise, Rahu kaal and what is running now, for any day and place, with a month calendar of vrats and festivals. For the grahas and the lagna table, see <a href=\"/akash/\">the sky now</a>.", "किसी भी दिन और स्थान की तिथि, नक्षत्र, सूर्योदय, राहुकाल और अभी क्या चल रहा है, साथ में व्रत-पर्वों का मासिक कैलेंडर। ग्रह और लग्न सारणी <a href=\"/akash/\">आकाश</a> पृष्ठ पर हैं।")}</p></header>
 <div class="pc-bar noprint">
   <div class="seg pc-views" role="group" aria-label="View"><button type="button" data-pc-view="day" aria-pressed="true">${L("Day", "दिन")}</button><button type="button" data-pc-view="month" aria-pressed="false">${L("Month", "महीना")}</button></div>
   <div class="pc-nav">

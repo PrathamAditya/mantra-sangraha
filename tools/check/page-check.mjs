@@ -1,7 +1,7 @@
 // Load every built page and assert: HTTP 200, no JS errors, no horizontal scroll.
-// Usage: node page-check.mjs [--width 1280] [--lang en|hi] [--theme light|dark] [--filter substr] [--limit n] [--base url] [--roman]
+// Usage: node page-check.mjs [--width 1280] [--lang en|hi] [--theme light|dark] [--filter substr] [--limit n] [--base url] [--roman] [--jobs 6] [--pages file]
 import { chromium } from "playwright-core";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const arg = (name, def) => {
@@ -22,10 +22,11 @@ const CHECK_ROMAN = !!arg("roman", false);
 const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 
 // every .html file under public/, as a URL path ("/read/foo/" for an index.html)
+const LIST = arg("pages", "") ? new Set(readFileSync(arg("pages"), "utf8").split(/\s+/).filter(Boolean)) : null;   // only the addresses in this file
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".html") ? [join(dir, e.name)] : []);
 }
-const pages = walk(ROOT).map((f) => "/" + f.slice(ROOT.length + 1).replace(/index\.html$/, "")).filter((p) => p.includes(FILTER)).sort().slice(0, LIMIT || undefined);
+const pages = walk(ROOT).map((f) => "/" + f.slice(ROOT.length + 1).replace(/index\.html$/, "")).filter((p) => p.includes(FILTER) && (!LIST || LIST.has(p))).sort().slice(0, LIMIT || undefined);
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT }, reducedMotion: "reduce" });
@@ -34,11 +35,16 @@ await ctx.addInitScript(([lang, theme]) => {
   localStorage.setItem("theme", theme);
   localStorage.setItem("place", "delhi");
 }, [LANG, THEME]);
-const page = await ctx.newPage();
 
-let bad = 0;
+let bad = 0, next = 0;
 const t0 = Date.now();
-for (const p of pages) {
+// several tabs share the list (--jobs, default 6): run one full check at a time, two together overload a laptop
+const JOBS = Math.max(1, Number(arg("jobs", 6)));
+await Promise.all(Array.from({ length: Math.min(JOBS, pages.length) }, async () => {
+const page = await ctx.newPage();
+while (next < pages.length) {
+  const p = pages[next++];
+  if (next % 200 === 0) console.error(`${next} of ${pages.length}, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   const errors = [];
   const onErr = (e) => errors.push(String(e));
   const onConsole = (m) => { if (m.type() === "error") errors.push(m.text()); };
@@ -78,5 +84,7 @@ for (const p of pages) {
     console.log(JSON.stringify({ p, status, overflow, err: jsErr.slice(0, 3), roman }));
   }
 }
+await page.close();
+}));
 console.log(`\n${LANG}/${THEME}/${WIDTH}px: ${pages.length} pages, ${bad} bad, ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 await browser.close();

@@ -339,7 +339,7 @@ TEST_LOG.md (read it before running anything).
 - Account sync is a three-way merge ("sync:base", "sync:at"); the API answers 409 to a stale save.
 - Text fix on the live site's list: 28 verses of the Hindi Gita (src/gita-hi.js) held the next verse's Sanskrit, speaker
   lines or page numbers; fixed, and tools/extract_tilak_hindi.py corrected. 2.13 was corrected from the Sanskrit, not
-  checked against the 1917 print. No verse-by-verse meaning check of the Hindi Gita has ever been done.
+  checked against the 1917 print. (A check of all 700 against other printings followed on 25 Dec, below.)
 - Glossary for new Hindi copy: डिवाइस, तारीख़ (तिथि only for lunar), घण्टा, शहर, छापें, भेजें, मेनू, निरयण, लाहिड़ी.
 Open, for the owner:
 - Sankalp case endings and feminine form need a priest or Sanskritist; its samvatsara follows the southern cycle.
@@ -352,8 +352,8 @@ Open, for the owner:
 - Not tested: real phones, Safari or iOS, push delivery, calendar import into a real calendar app.
 
 ## 24 Dec 2026: the Pothi layer (owner: "add hindu ancient mystic theme to the whole website, all the creative freedom")
-Deployed 25 Dec 2026 when the owner said "make this live" (version 57712c95; rollback 5deb9f9f). Not committed or pushed at
-that time, so GitHub was one round behind the live site; commit only when the owner says so.
+Deployed 25 Dec 2026 when the owner said "make this live" (version 57712c95; rollback 5deb9f9f). Committed
+later that day on the branch `pothi-theme-sky-meditation`, together with the round below.
 - What it is: rule 3 above and DESIGN.md, "The Pothi layer". Shirorekha, the colour of the hour, the finish and every
   owner decision before it are unchanged.
 - Files: `tools/ornaments/pothi.mjs` (draws `assets/orn/*.svg`), `assets/style.css` (tokens `--gilt`, `--folio`,
@@ -363,3 +363,26 @@ that time, so GitHub was one round behind the live site; commit only when the ow
   within a version).
 - The home page's HTML is about 190 bytes larger (gzip) than on 23 Dec; it was already over 14 KB.
 - A new page section gets the yantra unless `sec` in `page()` names another diagram for its path.
+
+## 25 Dec 2026: the sky now, meditation, learning by heart, and the Hindi Gita checked (owner: "keep improving and integrate new things")
+Deployed 25 Dec 2026 when the owner said "make this live and open the PR" (version f8f80851; rollback 57712c95). On GitHub it
+is the branch `pothi-theme-sky-meditation`; until the owner merges that pull request, do not deploy from `main`: it would take
+the theme and these pages off the live site.
+- **/akash/** (pages/akash.mjs, assets/akash.js, css/akash.css): a wheel of the 12 rashis, 27 nakshatras and 9 grahas for any
+  moment at `Panchang.savedPlace()`, the half below the horizon shaded; motion and turning days, next rashi, rise and set; the
+  lagna table from sunrise to sunrise. Same engine as the kundli. Positions and times only, no results (rule 5).
+  `node tools/akash-test.cjs`: equal to the kundli engine, and the rising point is on the true horizon.
+- **/dhyana/** (pages/dhyana.mjs, assets/dhyana.js, css/dhyana.css): a timer with a bell made by Web Audio and a lamp that stands
+  still (Gita 6.19). Minutes stay in localStorage `dhyana`, not synced. Verses come from src/ at build time; English is Telang
+  (SBE 8, 1882) and Müller (SBE 15, 1884); the Hindi of the two Upanishad verses is this site's own and says so.
+- **Learn by heart** (assets/heart.js, css/heart.css, pages/heart.mjs): "By heart" in every reader's toolbar hides a verse step by
+  step; reviews after 1, 3, 7, 16 and 35 days; the list is /learn/by-heart/. localStorage `heart`, not synced. No streaks.
+  `node tools/heart-test.mjs` tries every verse so that no syllable is ever cut.
+- **Hindi Gita**: all 700 meanings compared with the OCR of nine other scans of Sapre's translation (695 found). 81 slips of the
+  digital edition corrected (3.36 "न रहने", 6.26 "अस्थिर", 11.22 "यक्ष", 13.14 "असक्त", 18.14 "अधिष्ठान" and so on) and lost nasals
+  put back in about 110 verses. The list, with the method, is tools/gita_hi_fixes.py: run it after extract_tilak_hindi.py. The
+  scans settle wording only; a person has still not proof-read the whole text.
+- A danda and verse number no longer fall alone on a line: `nl()` in build.mjs joins them with a no-break space and `copyText()`
+  turns it back into a plain one.
+- tools/check/page-check.mjs takes `--jobs` (tabs at once) and `--pages <file>`; run one full check at a time (about a minute).
+- Licence: MIT for code, CONTENT-LICENSES.md for the rest; merged on GitHub by the owner on 25 Dec 2026 (pull request 2).

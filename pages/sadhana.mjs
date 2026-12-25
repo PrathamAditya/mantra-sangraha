@@ -26,7 +26,7 @@ export default function (H) {
 ${crumbs([[null, { en: "My Sadhana", hi: "मेरी साधना" }]])}
 <header class="page-head"><h1>${L("My Sadhana", "मेरी साधना")}</h1>
 <p>${L("Your own niyam, the practice you keep each day, with your sankalps and a record of the days kept. It is stored in this browser and needs no connection.",
-  "आपका अपना नियम, यानी रोज़ की साधना, आपके संकल्प और नियम निभाए गए दिनों का लेखा। यह इसी ब्राउज़र में रहता है और इसके लिए इंटरनेट नहीं चाहिए।")}</p></header>
+  "आपका अपना नियम, यानी रोज़ की साधना, आपके संकल्प और नियम निभाए गए दिनों का लेखा। यह इसी ब्राउज़र में रहता है और इसके लिए इंटरनेट नहीं चाहिए।")} ${L('<a href="/dhyana/">Sit in meditation</a> or <a href="/japa/">count a mala</a>.', '<a href="/dhyana/">ध्यान में बैठें</a> या <a href="/japa/">माला जपें</a>।')}</p></header>
 <nav class="sd-jump" aria-label="${esc("On this page")}"><a href="#sd-today">${L("Today", "आज")}</a><a href="#sd-niyam">${L("Niyam", "नियम")}</a><a href="#sd-sankalp">${L("Sankalp", "संकल्प")}</a><a href="#sd-record">${L("Record", "लेखा")}</a><a href="#sd-data">${L("Your data", "आपका डेटा")}</a></nav>
 <noscript><p class="note">${L("This page keeps your practice in the browser and needs JavaScript.", "यह पृष्ठ आपकी साधना ब्राउज़र में रखता है, इसके लिए जावास्क्रिप्ट चाहिए।")}</p></noscript>
 

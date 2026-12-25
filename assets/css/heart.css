@@ -1,0 +1,14 @@
+/* learning by heart: the reader's dialog and /learn/by-heart/ (assets/heart.js) */
+/* a hidden part keeps its width, so the length of the word is the hint */
+.hr-h { color: transparent !important; -webkit-text-fill-color: transparent; background: linear-gradient(currentColor, currentColor) 0 88% / 100% 0 no-repeat; border-bottom: 2px dotted color-mix(in srgb, var(--sky-ink) 60%, transparent); user-select: none; }
+.hr-stage { cursor: default; }
+.hr-how { margin: 0 0 var(--sp-5); font: var(--fw-semi) var(--fs-lg)/var(--lh-snug) var(--head); color: var(--sky-link) !important; opacity: 1; }
+.hr-foot { justify-content: center; flex-wrap: wrap; }
+.hr-foot .btn { min-height: 48px; }
+.hr-list { list-style: none; margin: var(--sp-6) 0; padding: 0; display: grid; gap: var(--sp-4); }
+.hr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-4); align-items: center; padding: var(--sp-5); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--tile-shadow); }
+.hr-row b { font: var(--fw-semi) var(--fs-xl)/var(--lh-snug) var(--head); } .hr-row p { margin: var(--sp-1) 0 var(--sp-2); }
+.hr-row small { color: var(--muted); } .hr-act { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin: 0 !important; }
+.hr-bar { height: 6px; max-width: 320px; margin-bottom: var(--sp-1); border-radius: 999px; background: var(--bg2); overflow: hidden; } .hr-bar i { display: block; height: 100%; background: var(--accent); }
+.hr-steps { padding-left: 1.3em; max-width: 64ch; } .hr-steps li { margin: var(--sp-2) 0; }
+@media (max-width: 560px) { .hr-row { grid-template-columns: 1fr; } }

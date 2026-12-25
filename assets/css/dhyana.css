@@ -1,0 +1,28 @@
+/* /dhyana/: the meditation timer and the verses on sitting (assets/dhyana.js) */
+.dh-form { display: grid; gap: var(--sp-5); box-shadow: var(--tile-shadow); padding: var(--sp-6); }
+.dh-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dh-form legend { padding: 0; margin-bottom: var(--sp-2); font: var(--fw-semi) var(--fs-md)/var(--lh-snug) var(--head); color: var(--kumkum); }
+.dh-opts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dh-opt { position: relative; }
+.dh-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.dh-opt span { display: grid; place-items: center; min-width: 52px; min-height: 44px; padding: var(--sp-1) var(--sp-4); border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: var(--fw-semi); font-variant-numeric: tabular-nums; }
+.dh-opt > span > span { display: inline; border: 0; padding: 0; min-width: 0; min-height: 0; background: none; }
+.dh-opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.dh-opt input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dh-form p { margin: 0; } .dh-go { display: flex; flex-wrap: wrap; gap: var(--sp-2); } .dh-go .primary { min-width: 140px; min-height: 48px; }
+.dh-rec { margin: var(--sp-5) 0 0; color: var(--muted); } .dh-add { margin: var(--sp-3) 0 0; }
+.dh-v { margin: 0 0 var(--sp-6); padding-left: var(--sp-4); border-left: 3px solid var(--rule); }
+.dh-v .sa { font-size: var(--fs-2xl); text-align: left; } .dh-m { margin: var(--sp-2) 0; max-width: 64ch; }
+.dh-v figcaption { font-size: var(--fs-sm); } .dh-src { max-width: 72ch; }
+/* sitting: the field of the hour, darkened, and a lamp whose flame stands still, as the verse says */
+dialog.dh-dlg { color: var(--night-ink); background: var(--stars-foot) 50% 0 / 900px 400px repeat, var(--grain) 0 0 / 180px 180px repeat, #0b0f26; }
+.dh-in { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-5); padding: var(--sp-8) var(--sp-5); text-align: center; }
+.dh-lamp .diya { width: min(300px, 60vw); height: auto; }
+.dh-dlg .diya * { animation: none !important; }
+.dh-say { max-width: 40rem; } .dh-say .sa { color: var(--night-gold); font-size: var(--fs-2xl); } .dh-say .dh-m { margin-inline: auto; color: var(--night-muted); } .dh-say h2 { margin: 0 0 var(--sp-2); color: var(--night-gold); font-size: var(--fs-4xl); } .dh-ref { margin: 0; color: var(--night-muted); font-size: var(--fs-sm); }
+.dh-left { margin: 0; font: var(--fw-semi) var(--fs-5xl)/1 var(--head); font-variant-numeric: tabular-nums; }
+.dh-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2); margin: 0; }
+.dh-ctl .btn:not(.primary) { background: transparent; color: var(--night-ink); border-color: var(--night-line); min-height: 44px; }
+.dh-ctl, .dh-say { transition: opacity 1.5s ease; }
+.dh-dlg.quiet .dh-ctl, .dh-dlg.quiet .dh-say { opacity: .12; }
+.dh-dlg.quiet { cursor: none; }

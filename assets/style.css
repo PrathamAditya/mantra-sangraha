@@ -447,7 +447,7 @@ a.pill:hover { border-color: var(--ink); color: var(--accent); }
 .leaf-obs > b { font: var(--fw-semi) var(--fs-md)/var(--lh-snug) var(--head); color: var(--kumkum); }
 .leaf-obs a { font-weight: var(--fw-semi); }
 .leaf-obs .k { color: var(--muted); font-weight: var(--fw-normal); font-size: var(--fs-sm); }
-.leaf-more { margin: var(--sp-3) 0 0; font-size: var(--fs-md); font-weight: var(--fw-semi); }
+.leaf-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); margin: var(--sp-3) 0 0; font-size: var(--fs-md); font-weight: var(--fw-semi); }
 @media (max-width: 760px) {
   .leaf-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
   .leaf-c dd { min-height: 2.9em; } .leaf-c dd b { font-size: var(--fs-xl); }

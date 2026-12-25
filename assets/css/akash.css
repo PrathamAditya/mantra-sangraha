@@ -1,0 +1,60 @@
+/* /akash/: the sky wheel, the graha table and the lagna list (assets/akash.js) */
+.ak-top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: var(--sp-8); align-items: center; }
+.ak-wheel { position: relative; aspect-ratio: 1; min-width: 0; border-radius: var(--r-full); color: var(--night-gold);
+  background: var(--stars-foot) 50% 50% / 900px 400px repeat, var(--grain) 0 0 / 180px 180px repeat, var(--night); box-shadow: 0 0 0 1px color-mix(in srgb, var(--gilt) 60%, transparent), 0 0 0 7px var(--card), 0 0 0 8px color-mix(in srgb, var(--gilt) 45%, transparent), var(--tile-shadow); }
+.ak-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ak-lines { fill: none; stroke: var(--night-gold); stroke-width: 1; opacity: .5; }
+.ak-below { fill: #04060f; opacity: .5; }
+.ak-sign { font: var(--fw-semi) 21px var(--head); fill: var(--night-gold); }
+.ak-nak { font: var(--fw-semi) 11.5px var(--head); fill: var(--night-muted); }
+.ak-sign.l-hi { font-size: 24px; } .ak-nak.l-hi { font-size: 14px; }
+.ak-hz { stroke: var(--night-gold); stroke-width: 1.2; stroke-dasharray: 2 6; opacity: .8; }
+.ak-rise { fill: var(--night-gold); }
+.ak-moon-d { fill: #2a3160; } .ak-moon-l { fill: #fff3d6; }
+.ak-g { cursor: pointer; }
+.ak-g circle.ak-hit { fill: transparent !important; stroke: none !important; }
+.ak-g path { stroke: var(--night-gold); stroke-width: 1; opacity: .45; }
+.ak-g circle { fill: var(--night); stroke: var(--night-gold); stroke-width: 1.4; }
+.ak-g text { font: var(--fw-semi) 15px var(--head); fill: var(--night-ink); }
+.ak-g text.ak-rt { font-size: 12px; fill: var(--night-gold); }
+.ak-Su circle { fill: #b5560f; } .ak-Mo circle { fill: #fff3d6; } .ak-Mo text:not(.ak-rt) { fill: #1a1f45; }
+.ak-g:hover circle, .ak-g.on circle { stroke: #fff; stroke-width: 3; }
+.ak-g.on path { opacity: 1; stroke-width: 2; }
+.ak-side { display: grid; gap: var(--sp-4); }
+.ak-side p { margin: 0; }
+.ak-when b { font: var(--fw-semi) var(--fs-2xl)/var(--lh-snug) var(--head); }
+.ak-facts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.ak-facts div { padding-top: var(--sp-2); border-top: 1px solid var(--line); }
+.ak-facts dt { font: var(--fw-semi) var(--fs-sm)/var(--lh-snug) var(--head); color: var(--kumkum); }
+.ak-facts dd { margin: var(--sp-1) 0 0; font: var(--fw-semi) var(--fs-xl)/var(--lh-snug) var(--head); }
+.ak-facts small { display: block; font: var(--fs-sm)/var(--lh-normal) var(--sans); color: var(--muted); }
+.ak-lab { display: grid; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--muted); }
+.ak-lab input[type="date"] { font: inherit; font-size: var(--fs-base); color: var(--ink); min-height: 44px; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); max-width: 14rem; }
+.ak-lab input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--accent); }
+.ak-btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ak-t { border: 0; border-radius: var(--r-lg); box-shadow: var(--tile-shadow); }
+.ak-table { width: 100%; font-variant-numeric: tabular-nums; }
+.ak-table small { color: var(--muted); font-size: var(--fs-sm); white-space: nowrap; }
+.ak-table th[scope="row"] { font-weight: var(--fw-semi); text-align: left; }
+.ak-table tr.on > * { background: var(--accent-soft) !important; }
+.ak-pick { border: 0; background: none; padding: var(--sp-1) 0; min-height: 40px; font: var(--fw-semi) var(--fs-base)/1.2 var(--head); color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.ak-lag { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 0 var(--sp-6); }
+.ak-lag li { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--sp-3); align-items: baseline; padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.ak-lag b { font: var(--fw-semi) var(--fs-lg)/var(--lh-snug) var(--head); }
+.ak-lag span { white-space: nowrap; color: var(--muted); font-size: var(--fs-md); } .ak-lag small { grid-column: 2; text-align: right; color: var(--muted); font-size: var(--fs-xs); }
+.ak-lag li.on { box-shadow: inset 0 3px 0 var(--accent); } .ak-lag li.on b { color: var(--accent); }
+.ak-notes p { max-width: 72ch; }
+@media (max-width: 900px) { .ak-top { grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); } .ak-wheel { width: min(100%, 620px); margin-inline: auto; } }
+@media (max-width: 700px) {
+  /* each graha becomes a small card; the column names come from data-l */
+  .ak-t { overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+  .ak-table, .ak-table tbody { display: block; } .ak-table thead { display: none; }
+  .ak-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1) var(--sp-4); margin-bottom: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--card); box-shadow: var(--tile-shadow); }
+  .ak-table tr > * { display: block; position: static !important; padding: 0 !important; border: 0 !important; background: none !important; text-align: left; }
+  .ak-table th[scope="row"], .ak-table .ak-mv { grid-row: 1; align-self: center; } .ak-table .ak-mv { grid-column: 2; } .ak-table .ak-mv::before { display: none !important; } .ak-table .ak-mv small { display: inline; } .ak-table .ak-mv.none { display: none; } .ak-table td::before { content: attr(data-l); display: block; color: var(--kumkum); font: var(--fw-semi) var(--fs-xs)/1.4 var(--head); }
+  .ak-table tr.on { box-shadow: 0 0 0 2px var(--accent); }
+  .ak-table small { white-space: normal; display: block; }
+  .ak-nak { font-size: 12.5px; } .ak-nak.l-hi { font-size: 16px; } .ak-sign { font-size: 24px; } .ak-sign.l-hi { font-size: 28px; }
+  .ak-g text { font-size: 17px; }
+}
+@media (max-width: 420px) { .ak-lag { grid-template-columns: 1fr; } }

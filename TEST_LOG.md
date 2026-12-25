@@ -557,3 +557,27 @@ Earlier rounds (before 23 Dec) are recorded in PROGRESS_LOG.md, AGENTS.md and DE
 - Ran: `node build.mjs`; local smoke of 6 pages; `npx wrangler deploy` (wrangler 4.169.1); then on the live site: status of 14 pages, the ten files of /assets/orn/, yantra.svg and sw.js; the ornament names in the live style.css; `data-sec` on /kundli/; screenshots of /, /read/hanuman-chalisa/, /gita/2/, /panchang/, /gods/, /kundli/, /japa/ at 1366 and 390, light and dark, en and hi; the workers.dev address
 - Result: PASS. 966 pages built; all 26 addresses 200; /assets/orn/ served as image/svg+xml with a one-day cache; no page errors; the live pages look like the local ones
 - Note: the owner said "make this live": deployed only, not committed or pushed. Screenshots ran with the service worker off. Not tested on a real phone or in Safari
+
+### 2026-12-25: sky, meditation, by heart, Hindi Gita: unit tests and build
+- Covers: build.mjs assets pages src tools/ornaments (c6ebed6782), working tree on top of bbffc22, not committed
+- Ran: node build.mjs; node tools/akash-test.cjs; node tools/heart-test.mjs; script-test, search-key-test, sadhana-test, search-eval; html-audit; contrast-check
+- Result: 969 pages, 1073 index entries. akash 2183 passed (120 random moments equal to the kundli engine; the rising point within 0.02 degrees of the true horizon; lagna tables of 6 cities on 3 days); heart 37169 passed (1730 verses, no syllable cut); script 19, search-key 35, sadhana 16 passed; search hit@5 35/35, MRR 0.952; audit all 0; contrast 0 FAIL
+- Note: the lagna table was not compared with a published panchang
+
+### 2026-12-25: page checks, accessibility, narrow phones, behaviour
+- Covers: the same build (HI dark and EN light ran just before a one-line change that hides an empty cell on /akash/ on phones)
+- Ran: page-check --jobs: 390 hi dark --roman; 1280 en light; 390 en dark. axe on 12 page states (the new dialogs open too), en light 1280 and hi dark 390. Own probe at 320 px, normal and largest text, en and hi, 10 pages. Playwright flows for /akash/, the timer (clock moved forward) and learning by heart (reviews after missed days)
+- Result: 969 pages, 0 bad in each; axe 24 runs, 0 violations; 320 px 40 loads, 0 bad; every flow passed, no page errors
+- Note: two full page checks at once overload the laptop: run one at a time (about 75 s with --jobs 10). Chrome only; the bell was not listened to, no real phone, no Safari
+
+### 2026-12-25: Hindi Gita against nine other scans
+- Covers: src/gita-hi.js, tools/gita_hi_fixes.py
+- Ran: OCR text of nine archive.org scans of Sapre's translation aligned with all 700 verses; places where the scans agree against our text read by eye beside the Sanskrit; python3 tools/gita_hi_fixes.py (a second run changes nothing)
+- Result: 695 verses found; 81 corrections, nasals or spaces put right in about 110 verses
+- Note: 5 verses were not found in the scans; differences of spelling and wording between printings were left alone; not a proof-reading by a person
+
+### 2026-12-25: sky, meditation, by heart: deploy and live checks
+- Covers: https://mantra.amoebax.in, version f8f80851-66b2-41fe-87d9-2627274254dc (service worker v4-20261225T0650), built from build.mjs assets pages src tools/ornaments (c6ebed6782, the state of the three entries above). Rollback: 57712c95-e6ed-46b2-bcc8-7c11c754dd71
+- Ran: `node build.mjs`; a playwright-core smoke of 12 pages (status, page errors, failed requests, sideways scroll; 1366 light and 390 dark), first on the local build, then on the live site; status of 26 live addresses; sha1 of 5 live files against public/; live screenshots of /akash/ and /learn/by-heart/ looked at by eye
+- Result: PASS. 969 pages built; 12 of 12 locally and live; 25 addresses 200 and the made-up one 404; the 5 files are the same as the local build; workers.dev 200
+- Note: the full page checks were not run again, the code is unchanged since them. English only in the smoke; service worker blocked in it. Still not tested on a real phone or in Safari
