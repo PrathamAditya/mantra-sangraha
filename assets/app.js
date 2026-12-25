@@ -34,6 +34,7 @@
     clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2000);
   }
   async function copyText(text) {
+    text = String(text).replace(/\u00a0/g, " ");   // verses hold their dandas with no-break spaces
     try { await navigator.clipboard.writeText(text); return true; }
     catch (e) {
       const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";

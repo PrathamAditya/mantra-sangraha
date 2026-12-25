@@ -1,7 +1,8 @@
 # DESIGN - Mantra Sangraha
 
-The design is **Shirorekha** (22 Dec 2026). It replaces the "Devalaya" theme of 19 Dec. Rules 2 and 3 of AGENTS.md are
-the law; this file records the idea, the tokens and the components so later changes stay in tune.
+The design is **Shirorekha** (22 Dec 2026) with the **Pothi** layer over it (24 Dec 2026, its own section below). It
+replaces the "Devalaya" theme of 19 Dec. Rules 2 and 3 of AGENTS.md are the law; this file records the idea, the tokens
+and the components so later changes stay in tune.
 
 ## The idea
 In Devanagari every letter hangs from one line, the shirorekha. The site is built the same way:
@@ -13,7 +14,8 @@ In Devanagari every letter hangs from one line, the shirorekha. The site is buil
   page's `title.hi`) hangs above the English h1; in Hindi mode the h1 itself hangs.
 - The band behind every title is a flat field in the **colour of the hour** (`html[data-sky]`, set before first paint):
   dawn rose `#efd5c8`, day turmeric `#f3e0a6`, dusk sindoor `#a93b1c`, night lapis `#18204a` (darker fields in dark mode).
-  No gradients, no stars. Paath mode takes the same field.
+  The field itself is one colour; the mystic layer of the same day added still stars, a grain and a line diagram over it.
+  Paath mode takes the same field.
 - Home is the weekday in Devanagari, very large, hanging from the bar (a festival's name on a festival day), with the date,
   the lunar date with the Moon at its phase, and the samvat beside it. Under it, **the line of the day**: midnight to
   midnight at the visitor's place, daylight as the heavy part, Brahma muhurta, Abhijit and Pradosh marked above the line,
@@ -24,9 +26,10 @@ In Devanagari every letter hangs from one line, the shirorekha. The site is buil
 
 ## Colour
 Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefers-color-scheme: dark` (lapis night).
-- Light: `--bg #faf8f3`, `--bg2 #f1ede4`, `--card #ffffff`, `--leaf #fffdf8`, `--ink #1c1713` (kajal), `--muted #5e5549`,
+- Light: `--bg #faf8f3`, `--bg2 #f1ede4`, `--card #fffdf8`, `--leaf #fdf8ec`, `--ink #1c1713` (kajal), `--muted #5e5549`,
   `--line #dcd5c7`; `--accent` and `--kumkum` sindoor `#a9301a`; `--sa` verse in neel (indigo) `#22285a`; `--gold #7a5714`;
-  `--glow`/`--marigold #e9a321` (fills only); `--night #131a3a` (footer).
+  `--glow`/`--marigold #e9a321` (fills only); `--night #131a3a` (footer); `--gilt #b08a3e` (hairlines and ornament only,
+  never text; `#c9a455` in dark); `--folio` (the folio's rules and flowers: red lead `--rule` on paper, `--gilt` at night).
 - Dark: `--bg #0e1022`, `--card #171b36`, `--ink #f1eadb`, `--accent` marigold `#f0b45a`, `--sa` chandan `#e9d7ae`.
 - Verse is set in indigo with sindoor rubrics (verse labels, refrains, rules), as on old manuscripts.
 - Every text colour passes WCAG AA on every surface and on all four fields, light and dark:
@@ -50,8 +53,9 @@ Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefe
   older readers (22 Dec 2026) found hidden menus fail them; the header's Menu button hides there.
 - Card buttons (`.actions`, mantra cards): an even grid of bordered 42px buttons with an icon and a word; Japa is the
   filled main action; "Add to my sadhana" takes its own row.
-- Reader: the leaf (white, hairline border), verse labels in sindoor, a short sindoor rule between verses, bookmark and
-  note controls after the verse's roman line and meaning; Paath mode in the field of the hour.
+- Reader: the folio (leaf paper with a grain, ruled with two fine lines on every side that cross at the corners), verse
+  labels in sindoor, the scribe's flower between verses, bookmark and note controls after the verse's roman line and
+  meaning, the flower between double dandas where the reading ends; Paath mode in the field of the hour.
 - /who/: an overview map of everyone (seeded force layout at build time), a filterable list, and a page per person with a
   family diagram drawn at build time (`pages/who.mjs`); a three-column version on phones.
 - /support/: UPI amounts (51, 101, 251, 501, any), a QR made at build time (tools/support/make_qr.py, drawn in
@@ -59,6 +63,43 @@ Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefe
   tenth reading marked in a browser, one note under the reading offers ways to help (`supportNote()` in app.js; hidden for
   six months by "Not now", a year by "I have contributed" or a UPI tap; the count never leaves the browser).
 - Focus is always visible: `:focus-visible` gets a 2px accent outline.
+
+## The Pothi layer (24 Dec 2026)
+The owner asked for an ancient, mystic feel on the whole site, not only in the title band ("add hindu ancient mystic theme
+to the whole website"). Nothing of Shirorekha was taken away. What changed is the material between the band and the footer:
+every page is read as a leaf of a pothi (a manuscript) kept in a shrine. The band is the canopy, the page is the leaf, the
+footer is the lotus base.
+
+- **Paper.** The page has a fine grain (`--paper-tex`, the grain of the bands). In dark mode it is night paper with dim
+  still stars (`--paper-stars`, `--stars-dim`): gold and silver ink on blue-black paper, as on the old nila-patra leaves.
+- **Gilt.** Every tile's hairline edge is gold (`--tile-shadow` begins with a 1px ring of `--gilt`), as are the lines under
+  the header (two), over the phone bar and beside the menu. A filled button carries a fine inner line, like a seal.
+- **The scribe's double rule.** Under the heavy ink line of every section heading runs a fine line in red lead (`--rule`);
+  the menu's and the footer's group headings have it too.
+- **The folio.** The verse leaf (`.reader .verses`) and the verse of the day (`.votd`) are ruled like a manuscript page
+  (see Components, Reader). Between verses, and before a deity's name on a card, stands the eight-petalled flower.
+- **The end mark.** Where a reading ends (`.r-end`) and where a page ends (`main::after`; not on home or reader pages)
+  stands the flower between two double dandas and two tapering rules.
+- **The lotus base.** The footer stands on a row of lotus petals (`.foot::before`), the moulding at the foot of a shrine,
+  as the band above ends in the scallops of a canopy. The band is hemmed with a row of gems between two fine rules.
+- **Niches.** Deity pictures sit in a cusped arch with a gilt edge (`.gimg`, also the epic tiles). On a deity's own page the
+  picture stands before an open lotus in the deity's colour.
+- **A diagram for each part of the site** behind the title band and in Paath mode (`body[data-sec]`, set by `page()` in
+  build.mjs, read as `--emblem`): the open lotus for prayers, the dial of 27 nakshatras and 12 rashis for the panchang,
+  calendar, muhurta and reminders, the chart of twelve houses for the kundli, the mala of 108 beads for japa and sadhana;
+  the yantra everywhere else. Home keeps its kaal-chakra.
+- **The library band** on home carries a lattice of circles, very faint, like a pierced stone screen.
+- **Rubrics.** List marks are in sindoor.
+
+The ornaments are drawn by `node tools/ornaments/pothi.mjs` into `assets/orn/` (padma, floret, pushpika, torana, ratna,
+jaali, kundli, kaal, mala, kamala) and are used only as CSS masks, so each takes the colour of its place and works in both
+themes and all four fields. They are general forms, not copies of a named yantra, and none of them carries a claim (rule 5).
+To change one, edit the script and run it; do not edit the SVG files by hand. `assets/orn/` is cached for a day
+(`_headers`) and by the service worker within a version.
+
+Rules for later work: a new ornament must mean something in this picture (leaf, canopy, base, niche, diagram); it must be
+one colour through a mask, still, and absent in print; text never sits on gilt alone (`--gilt` is not a text colour); the
+rules of the folio stay in the padding, never under the verse.
 
 ## Motion
 Nothing moves by itself except: the field of the hour cross-fades when the phase changes, and the small diya above the
@@ -111,7 +152,9 @@ of this file for the full table); `--fw-black: 800` was added for the hanging ti
   version does not delete; audio (206 ranges) is never cached; only navigations fall back to the home page.
 - `public/_headers` (written by build.mjs): fonts, deity pictures and icons cached by the browser for 30 days.
 
-## Checks (all green on 22 Dec 2026)
+## Checks
+24 Dec 2026 (the Pothi layer): see TEST_LOG.md, entries of that date.
+22 Dec 2026, all green:
 `node tools/check/page-check.mjs` at 390 and 1280 (EN light) and 390 HI dark with `--roman`: 345 pages, 0 bad; after /who/ and
 the Upanishads (580 pages): EN light 390, EN dark 1280 and HI 390 `--roman` all 0 bad, axe on /who/ 0;
 `axe-check.mjs` EN 390 and HI dark 390: 0 violations; `html-audit.mjs`: clean; `contrast-check.mjs`: exit 0.

@@ -4,7 +4,7 @@ const V = "__VERSION__";   // build.mjs stamps the first __VERSION__ in this fil
 const CACHE = "mantra-" + V;
 // Pages the reader chose to keep offline live in their own cache, which a new version of the site does not delete.
 const KEEP = "mantra-keep";
-const STATIC = /^\/(?:assets\/fonts|assets\/gods|icons)\//;
+const STATIC = /^\/(?:assets\/fonts|assets\/gods|assets\/orn|icons)\//;
 // Stored on install: the home page, the offline page and the files both load, under the same addresses the pages ask for
 // (with the version), so the site is usable offline right after the first visit.
 // Everything else is cached by the fetch handler below as it is visited, so /japa/, /sadhana/ and any

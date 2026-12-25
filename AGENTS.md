@@ -41,6 +41,13 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    still (the owner asked, 22 Dec 2026; three stacked SVG layers turned with the `rotate` property; off with reduced motion);
    nothing else moves. Full-width bands use `calc(50% - 50vw)`; html/body have `overflow-x: clip`. Text on every field
    passes WCAG AA, light and dark (`node tools/check/contrast-check.mjs`; keep it so when changing colours).
+   Since 24 Dec 2026 (the owner: "add hindu ancient mystic theme to the whole website") the **Pothi** layer lies over all of
+   it: each page is a leaf of a manuscript kept in a shrine. Paper with a grain (night paper with dim stars in dark mode),
+   gilt hairlines on tiles, a fine red line under every heading's ink line, the verse on a ruled folio with a flower between
+   verses, a flower mark where a page ends, deities in cusped niches, the footer on a row of lotus petals, the band hemmed
+   with gems, and a line diagram for each part of the site behind its title (lotus, dial of nakshatras, kundli chart, mala,
+   yantra). All of it is still, one colour through a CSS mask, and drawn by `tools/ornaments/pothi.mjs` (DESIGN.md, "The
+   Pothi layer"). It adds no motion and no copy.
 4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
    New pages go into a group so they appear in the menu, footer and home page automatically.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
@@ -59,6 +66,7 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
                          gita.js + veda.js (from Sanskrit Wikisource), gods.js (deity profiles), library.js
                          (Gita guide, books, festivals, bhajans), videos.js (YouTube picks)
     assets/style.css     all styles; tokens on :root, dark mode under prefers-color-scheme and [data-theme]
+    assets/orn/*.svg     ornaments of the Pothi layer, used as CSS masks; made by tools/ornaments/pothi.mjs (yantra.svg by yantra.mjs)
     assets/app.js        language/theme, menu panel, reader, japa, search, saved, home "today" cards (window.MS)
     assets/fonts/        self-hosted EB Garamond (Latin headings) + Noto Serif Devanagari (both SIL OFL)
     assets/kundli.js     astronomy + Jyotish engine (window.Kundli), runs in the browser and in build.mjs (vm)
@@ -331,7 +339,7 @@ TEST_LOG.md (read it before running anything).
 - Account sync is a three-way merge ("sync:base", "sync:at"); the API answers 409 to a stale save.
 - Text fix on the live site's list: 28 verses of the Hindi Gita (src/gita-hi.js) held the next verse's Sanskrit, speaker
   lines or page numbers; fixed, and tools/extract_tilak_hindi.py corrected. 2.13 was corrected from the Sanskrit, not
-  checked against the 1917 print. No verse-by-verse meaning check of the Hindi Gita has ever been done.
+  checked against the 1917 print. (A check of all 700 against other printings followed on 25 Dec, below.)
 - Glossary for new Hindi copy: डिवाइस, तारीख़ (तिथि only for lunar), घण्टा, शहर, छापें, भेजें, मेनू, निरयण, लाहिड़ी.
 Open, for the owner:
 - Sankalp case endings and feminine form need a priest or Sanskritist; its samvatsara follows the southern cycle.
@@ -342,3 +350,39 @@ Open, for the owner:
 - Computed festival dates differ from the printed rule in some years after 2029 (Govardhan, Guru Purnima, Bhai Dooj).
 - Not done: a menstruation page, Bajrang Baan, parayan plans (no citable split), eclipse rule about stored water.
 - Not tested: real phones, Safari or iOS, push delivery, calendar import into a real calendar app.
+
+## 24 Dec 2026: the Pothi layer (owner: "add hindu ancient mystic theme to the whole website, all the creative freedom")
+Deployed 25 Dec 2026 when the owner said "make this live" (version 57712c95; rollback 5deb9f9f). Committed
+later that day on the branch `pothi-theme-sky-meditation`, together with the round below.
+- What it is: rule 3 above and DESIGN.md, "The Pothi layer". Shirorekha, the colour of the hour, the finish and every
+  owner decision before it are unchanged.
+- Files: `tools/ornaments/pothi.mjs` (draws `assets/orn/*.svg`), `assets/style.css` (tokens `--gilt`, `--folio`,
+  `--paper-tex`, `--paper-stars`, `--stars-dim`; the band's `--emblem` and gem hem in the "band" section; the rest in the
+  last section, "pothi"), `build.mjs` (`data-sec` on `<body>`, copies `assets/orn/`, one-day cache in `_headers`, leaves
+  `--stars-dim` and the `[data-sec]` rules out of the home page's inline CSS), `assets/sw.js` (`assets/orn` is cache-first
+  within a version).
+- The home page's HTML is about 190 bytes larger (gzip) than on 23 Dec; it was already over 14 KB.
+- A new page section gets the yantra unless `sec` in `page()` names another diagram for its path.
+
+## 25 Dec 2026: the sky now, meditation, learning by heart, and the Hindi Gita checked (owner: "keep improving and integrate new things")
+Deployed 25 Dec 2026 when the owner said "make this live and open the PR" (version f8f80851; rollback 57712c95). On GitHub it
+is the branch `pothi-theme-sky-meditation`; until the owner merges that pull request, do not deploy from `main`: it would take
+the theme and these pages off the live site.
+- **/akash/** (pages/akash.mjs, assets/akash.js, css/akash.css): a wheel of the 12 rashis, 27 nakshatras and 9 grahas for any
+  moment at `Panchang.savedPlace()`, the half below the horizon shaded; motion and turning days, next rashi, rise and set; the
+  lagna table from sunrise to sunrise. Same engine as the kundli. Positions and times only, no results (rule 5).
+  `node tools/akash-test.cjs`: equal to the kundli engine, and the rising point is on the true horizon.
+- **/dhyana/** (pages/dhyana.mjs, assets/dhyana.js, css/dhyana.css): a timer with a bell made by Web Audio and a lamp that stands
+  still (Gita 6.19). Minutes stay in localStorage `dhyana`, not synced. Verses come from src/ at build time; English is Telang
+  (SBE 8, 1882) and Müller (SBE 15, 1884); the Hindi of the two Upanishad verses is this site's own and says so.
+- **Learn by heart** (assets/heart.js, css/heart.css, pages/heart.mjs): "By heart" in every reader's toolbar hides a verse step by
+  step; reviews after 1, 3, 7, 16 and 35 days; the list is /learn/by-heart/. localStorage `heart`, not synced. No streaks.
+  `node tools/heart-test.mjs` tries every verse so that no syllable is ever cut.
+- **Hindi Gita**: all 700 meanings compared with the OCR of nine other scans of Sapre's translation (695 found). 81 slips of the
+  digital edition corrected (3.36 "न रहने", 6.26 "अस्थिर", 11.22 "यक्ष", 13.14 "असक्त", 18.14 "अधिष्ठान" and so on) and lost nasals
+  put back in about 110 verses. The list, with the method, is tools/gita_hi_fixes.py: run it after extract_tilak_hindi.py. The
+  scans settle wording only; a person has still not proof-read the whole text.
+- A danda and verse number no longer fall alone on a line: `nl()` in build.mjs joins them with a no-break space and `copyText()`
+  turns it back into a plain one.
+- tools/check/page-check.mjs takes `--jobs` (tabs at once) and `--pages <file>`; run one full check at a time (about a minute).
+- Licence: MIT for code, CONTENT-LICENSES.md for the rest; merged on GitHub by the owner on 25 Dec 2026 (pull request 2).
