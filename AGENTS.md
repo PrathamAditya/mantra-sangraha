@@ -46,7 +46,9 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
    or are marked as popular versions. Kundli rules cite BPHS chapter.verse in code and on /kundli/method/. Never fill
    gaps from memory; if a source is not available, say so on the page.
-6. **Hosting is Cloudflare only.** Do not publish anything to other hosts or as Claude artifacts. This GitHub repo is private.
+6. **Hosting is Cloudflare only.** Do not publish anything to other hosts or as Claude artifacts. The GitHub repo has
+   been public since December 2026 (seen on 25 Dec): never commit secrets, readers' contact details or private notes. Code is
+   MIT (`LICENSE`); texts, pictures and fonts keep their own licences (`CONTENT-LICENSES.md`), so keep that table true.
 7. **Privacy.** No cookies unless signed in, no third-party requests until the visitor presses play (YouTube nocookie),
    place search is proxied by our Worker, visitor counting is cookieless with daily-salted hashes. Keep it that way.
 8. Commit/push only when the owner asks. Never commit `.stats-key`, `.dev.vars` or other secrets.
