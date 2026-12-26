@@ -183,12 +183,14 @@
   let wasScrolled = false;
   const onScroll = () => { const sc = scrollY > 24; if (sc !== wasScrolled) { wasScrolled = sc; root.classList.toggle("scrolled", sc); } };
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
-  // Gita: show or hide the Hindi meaning under each verse (remembered)
-  if (store.get("ghi", "1") === "0") root.classList.add("noghi");
-  $$("[data-ghi]").forEach((c) => {
-    c.checked = !root.classList.contains("noghi");
-    c.addEventListener("change", () => { root.classList.toggle("noghi", !c.checked); store.set("ghi", c.checked ? "1" : "0"); });
-  });
+  // Gita: Tilak's Hindi under each verse. In Hindi it is there unless switched off ("ghi" = 0); in English the English meaning
+  // is there and the Hindi comes with it only when asked for ("ghi" = 1)
+  const ghi = () => {
+    const v = store.get("ghi", ""), on = lang() === "hi" ? v !== "0" : v === "1";
+    root.classList.toggle("noghi", !on); root.classList.toggle("ghi", on); $$("[data-ghi]").forEach((c) => { c.checked = on; });
+  };
+  ghi(); document.addEventListener("langchange", ghi);
+  $$("[data-ghi]").forEach((c) => c.addEventListener("change", () => { store.set("ghi", c.checked ? "1" : "0"); ghi(); }));
   $$("[data-roman]").forEach((c) => {
     c.checked = !root.classList.contains("noroman");
     c.addEventListener("change", () => {
@@ -611,7 +613,7 @@
           $("[data-pm-count]", dlg).focus();
           return;
         }
-        stage.innerHTML = `<div class="pm-v">${[...verses[i].children].filter((c) => !c.matches(".vmark, .vacts, .vnote")).map((c) => c.outerHTML.replace(/ id="[^"]*"/g, "")).join("")}</div>`;
+        stage.innerHTML = `<div class="pm-v">${[...verses[i].children].filter((c) => !c.matches(".vmark, .vacts, .vnote, .gv-with")).map((c) => c.outerHTML.replace(/ id="[^"]*"/g, "")).join("")}</div>`;
         stage.scrollTop = 0;
         $(".pm-n", dlg).innerHTML = Lh(`${i + 1} / ${n}`, `${devNum(i + 1)} / ${devNum(n)}`);
       };
@@ -814,7 +816,7 @@
   // A verse record is {k:"2.47", c:2, n:47, u:"/gita/2/#v47", sa, rom, m?} plus the shared meta
   // {id:"gita", part, sa, hi}. Its key covers the Sanskrit, the roman line, the verse key and the
   // English meaning of a famous verse; the citation is the row's label, the chapter name and the parva.
-  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((d) => { verseMeta = d.meta; d.v.forEach((v) => { v._k = SearchKey.keys(v.sa + " " + v.rom + " " + v.k + " " + (v.m || "")); }); return d.v; }));
+  const loadVerses = () => versesP || (versesP = fetch("/assets/gita-verses.json").then((r) => r.json()).then((d) => { verseMeta = d.meta; d.v.forEach((v) => { v._k = SearchKey.keys(v.sa + " " + v.rom + " " + v.k + " " + (v.m || "") + " " + (v.f || "")); }); return d.v; }));
   const sform = $("[data-search-form]");
   if (sform) {
     loadIndex(); // start fetching the small metadata index while the visitor reads or types
@@ -885,7 +887,7 @@
         const sa = v.sa.split(/[।॥]/)[0].trim();
         const cut = sa.length > 90 ? sa.slice(0, 90).replace(/\s+\S*$/, "") + " …" : sa;
         const part = verseMeta && verseMeta.part ? verseMeta.part : { en: "Mahabharata, Bhishma Parva", hi: "महाभारत, भीष्म पर्व" };
-        return `<a class="result vres" href="${v.u}"><span class="rk">${Lh(`Gita ${v.k}`, `गीता ${v.k}`)}</span><span class="rv"><b class="sa" lang="sa">${esc(cut)}</b><span class="rcite">${Lh(esc(m[0] + " · " + part.en), esc(m[1] + " · " + part.hi))}</span></span></a>`;
+        return `<a class="result vres" href="${v.u}"><span class="rk">${Lh(`Gita ${v.k}`, `गीता ${v.k}`)}</span><span class="rv"><b class="sa" lang="sa">${esc(cut)}</b>${v.m && lang() !== "hi" ? `<span class="rmean">${esc(v.m.length > 150 ? v.m.slice(0, 150).replace(/\s+\S*$/, "") + " …" : v.m)}</span>` : ""}<span class="rcite">${Lh(esc(m[0] + " · " + part.en), esc(m[1] + " · " + part.hi))}</span></span></a>`;
       };
       out.innerHTML = list.map((h) => h.v ? vrow(h.v) : `<a class="result" href="${h.r.u}"><span class="rk">${kindL(h.r.k)}</span><b>${Lh(esc(h.r.en), esc(h.r.hi))}</b></a>`).join("")
         + (extraVerses > 0 ? `<p class="empty">${Lh(`${extraVerses} more verses match. Add a word to narrow them down.`, `${devNum(extraVerses)} और श्लोक मिलते हैं। एक और शब्द जोड़कर सीमित करें।`)}</p>` : "")
@@ -913,14 +915,20 @@
       const find = (id) => byU["/read/" + id + "/"] || byU["/mantra/#" + id] || (id.startsWith("gita-") ? byU["/gita/" + id.slice(5) + "/"] : null);
       const item = (id, extra = "") => { const r = find(id); return r ? `<a class="result" href="${r.u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${extra}</a>` : ""; };
       // drawn again when a sync brings in another device's items (the page may draw before the answer arrives)
+      // a section stays out of the page while it has nothing in it; with nothing at all, a few places to begin stand in their stead
+      const sections = () => {
+        $$("[data-sv]:not([data-notes-sec])").forEach((sec) => { const l = $(".results", sec); if (l) sec.hidden = !l.childElementCount; });
+        const ps = $("[data-pothi-sec]"); if (ps) ps.hidden = !Object.keys(store.json("bookmarks", {})).length;
+        const none = $("[data-sv-none]"); if (none) none.hidden = $$("[data-sv]").some((sec) => !sec.hidden);
+        const all = $("[data-sv-all]"); if (all) all.classList.add("on");
+      };
       const paint = () => {
-        savedEl.innerHTML = [...favs].map((id) => item(id)).join("") || `<p class="empty">${Lh("Nothing saved yet. Use “Save” on any text or mantra.", "अभी कुछ नहीं सहेजा। किसी भी पाठ या मन्त्र पर “सहेजें” दबाएँ।")}</p>`;
+        savedEl.innerHTML = [...favs].map((id) => item(id)).join("");
         const ml = Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
         const me = $("[data-marklist]");
         if (me) {
           me.innerHTML = ml.map(([id, m]) => { const r = find(id); if (!r) return ""; const u = r.u.split("#")[0] + "#v" + (m.n + 1);
-            return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("")
-            || `<p class="empty">${Lh("No bookmarks yet. While reading, press “Bookmark here” under a verse.", "अभी कोई पुस्तक-चिह्न नहीं। पढ़ते समय किसी पद के नीचे “यहाँ चिह्न लगाएँ” दबाएँ।")}</p>`;
+            return `<a class="result" href="${u}"><span class="rk">${kindL(r.k)}</span><b>${Lh(esc(r.en), esc(r.hi))}</b><span class="rn">${Lh(`verse ${m.n + 1}`, `पद ${devNum(m.n + 1)}`)}</span></a>`; }).join("");
         }
         // private verse notes: {textId: {verseIndex: {t, x}}}; the section stays out of the page when there are none
         const notesSec = $("[data-notes-sec]"), notesEl = $("[data-notelist]");
@@ -940,7 +948,8 @@
           }
         }
         const pl = Object.entries(paath).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
-        $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("") || `<p class="empty">${Lh("No paath marked complete yet.", "अभी कोई पाठ पूर्ण चिह्नित नहीं।")}</p>`;
+        $("[data-paathlist]").innerHTML = pl.map(([id, n]) => item(id, `<span class="rn">${N(n)}×</span>`)).join("");
+        sections();
       };
       paint();
       document.addEventListener("synced", paint);
@@ -949,7 +958,8 @@
       if (offlineEl) {
         const paintOffline = () => {
           offlineEl.innerHTML = offlineList().map((x, i) => `<div class="keep-row"><a class="result" href="${esc(x.u)}"><span class="rk">${Lh("Offline", "ऑफ़लाइन")}</span><b>${Lh(esc(x.en), esc(x.hi))}</b></a><button type="button" class="btn ghost" data-odrop="${i}" aria-label="${T("Remove from offline", "ऑफ़लाइन से हटाएँ")}">${Lh("Remove", "हटाएँ")}</button></div>`).join("")
-            || `<p class="empty">${store.json("daily", null) ? Lh("The daily set is saved on this device. A single text is added with “Keep offline”.", "रोज़ का संग्रह इस डिवाइस पर रखा है। कोई एक पाठ “ऑफ़लाइन रखें” से जोड़ें।") : Lh("Nothing kept offline. In any text, press “Keep offline”.", "अभी कुछ ऑफ़लाइन नहीं रखा। किसी पाठ में “ऑफ़लाइन रखें” दबाएँ।")}</p>`;
+            || (store.json("daily", null) ? `<p class="small muted">${Lh("The daily set is saved on this device. A single text is added with “Keep offline”.", "रोज़ का संग्रह इस डिवाइस पर रखा है। कोई एक पाठ “ऑफ़लाइन रखें” से जोड़ें।")}</p>` : "");
+          sections();
         };
         paintOffline();
         offlineEl.addEventListener("click", async (e) => {
@@ -969,7 +979,8 @@
           const id = r.u.startsWith("/gita/") ? "gita-" + r.u.split("/")[2] : r.u.startsWith("/read/") ? r.u.split("/")[2] : "";
           const pos = id ? +store.get("pos:" + id, "-1") : -1;
           return `<a class="result" href="${r.u}"><span class="rk">${Lh("Read", "पाठ")}</span><b>${Lh(esc(r.en), esc(r.hi))}</b>${pos >= 0 ? `<span class="rn">${Lh(`verse ${pos + 1}`, `पद ${devNum(pos + 1)}`)}</span>` : ""}</a>`;
-        }).join("") || `<p class="empty">${Lh("Nothing read yet.", "अभी कुछ नहीं पढ़ा।")}</p>`;
+        }).join("");
+        sections();
       }
       /* My pothi: the bookmarked verses, fetched from their own pages and put on one leaf */
       const pothi = $("[data-pothi]"), mk = $("[data-pothi-make]"), pr = $("[data-pothi-print]");
@@ -983,7 +994,7 @@
           mk.disabled = true;
           pothi.innerHTML = `<p class="muted">${Lh("Gathering…", "जमा कर रहे हैं…")}</p>`;
           const byPage = new Map();
-          for (const [id, m] of ml) {
+          for (const [id, m] of Object.entries(store.json("bookmarks", {})).sort((a, b) => (b[1].t || 0) - (a[1].t || 0))) {
             const u = id.startsWith("gita-") ? "/gita/" + id.slice(5) + "/" : "/read/" + id + "/";
             if (!byPage.has(u)) byPage.set(u, []);
             byPage.get(u).push(m.n);
@@ -995,7 +1006,7 @@
               const h1 = doc.querySelector("h1"), tEn = h1?.querySelector(".l-en")?.textContent || h1?.textContent || u, tHi = h1?.querySelector(".l-hi")?.textContent || tEn;
               const vs = [...new Set(ns)].sort((a, b) => a - b).map((n) => {
                 const v = doc.querySelector("#v" + (n + 1)); if (!v) return "";
-                const vk = v.querySelector(".vk")?.outerHTML || "", vx = v.querySelector(".vx")?.outerHTML || "", mean = v.querySelector(".vhi")?.outerHTML || v.querySelector(".vmeaning")?.outerHTML || "";
+                const vk = v.querySelector(".vk")?.outerHTML || "", vx = v.querySelector(".vx")?.outerHTML || "", mHi = v.querySelector(".vhi")?.outerHTML, joined = v.querySelector(".gv-with a"), mEn = (joined ? doc.querySelector(joined.getAttribute("href")) : v)?.querySelector(".vmeaning")?.outerHTML, mean = (lang() === "hi" ? mHi || mEn : mEn || mHi) || "";
                 return vx ? `<div class="pothi-v">${vk}${vx}${mean}</div>` : "";
               }).filter(Boolean);
               if (vs.length) parts.push(`<h3 class="pothi-t">${Lh(esc(tEn), esc(tHi))}</h3>` + vs.join(""));

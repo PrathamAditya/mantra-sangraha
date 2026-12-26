@@ -190,16 +190,6 @@ export default function (H) {
 <div class="wrap">
   ${crumbs([[null, { en: "Tirtha", hi: "तीर्थ" }]])}
   <header class="page-head"><h1>${L("Tirtha: places of pilgrimage", "तीर्थ और तीर्थयात्रा")}</h1><p>${L("The great pilgrimage circuits, each with the verse or text that lists it, every place with its story and source, and what to recite.", "प्रमुख तीर्थयात्राएँ: हर एक के साथ वह श्लोक या ग्रन्थ जो उसकी सूची देता है, हर स्थान की कथा और स्रोत, और वहाँ क्या पढ़ें।")}</p></header>
-  <section class="tr-intro">
-    <h2 class="sec-title">${L("What a tirtha is", "तीर्थ क्या है")}</h2>
-    <p>${L("The Sanskrit word <i>tīrtha</i> first means a ford or crossing place, the steps down to a river, a bathing place. From there it came to mean a place of pilgrimage, most often on the bank of a sacred river: a place where one crosses over.", "संस्कृत शब्द ‘तीर्थ’ का पहला अर्थ है घाट या नदी पार करने का स्थान, नदी में उतरने की सीढ़ियाँ, स्नान का स्थान। इसी से इसका अर्थ तीर्थस्थान हुआ, प्रायः किसी पवित्र नदी के तट पर: वह स्थान जहाँ से पार उतरा जाता है।")}</p>
-    <p class="tr-cite">${L("Source", "स्रोत")}: ${ext("https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php", L("Monier-Williams, Sanskrit-English Dictionary (1899), s.v. tīrtha, p. 449", "मोनियर-विलियम्स, संस्कृत-अंग्रेज़ी कोश (१८९९), ‘तीर्थ’, पृ. ४४९"))}</p>
-    <p>${L("In the Tirtha-yatra section of the Mahabharata’s forest book, the sage Pulastya tells Bhishma what a pilgrimage is worth and to whom. The Kashi Khanda goes further and names the tirthas of the mind.", "महाभारत के वन पर्व के तीर्थयात्रा प्रसंग में पुलस्त्य ऋषि भीष्म को बताते हैं कि तीर्थयात्रा का क्या फल है और वह किसे मिलता है। काशी खण्ड इससे आगे बढ़कर मन के तीर्थ गिनाता है।")}</p>
-    <div class="tr-two">
-      <div class="tr-leaf">${verses(T("mbh-tirthaphala"))}</div>
-      <div class="tr-leaf">${verses(T("kashi-manasa"))}</div>
-    </div>
-  </section>
   ${csec("The circuits", "तीर्थयात्राएँ", "तीर्थमाला")}
   <div class="tr-sets">${SETS.map((s) => { const v = TX[s.verse]; const first = v ? v.v[s.cardVerse || 0] : null;
     return `<a class="tr-set" href="/tirtha/${s.id}/"><b>${Lo(s.t)}</b><small>${Lo(s.sub)}</small>${first ? `<span class="sa small" lang="sa">${nl(first.x.replace(/\s*॥\s*[०-९]+\s*॥\s*$/, " ॥"))}</span>` : ""}<span class="tr-count">${L(`${s.places.length} places`, `${devNum(s.places.length)} स्थान`)}</span></a>`; }).join("")}</div>
@@ -209,6 +199,16 @@ export default function (H) {
     <div class="tr-layout wide">
       ${dotmap(pts, { id: "tr-all", caption: MAPNOTE })}
       <div class="tr-regions">${regions}</div>
+    </div>
+  </section>
+  <section class="tr-intro">
+    <h2 class="sec-title">${L("What a tirtha is", "तीर्थ क्या है")}</h2>
+    <p>${L("The Sanskrit word <i>tīrtha</i> first means a ford or crossing place, the steps down to a river, a bathing place. From there it came to mean a place of pilgrimage, most often on the bank of a sacred river: a place where one crosses over.", "संस्कृत शब्द ‘तीर्थ’ का पहला अर्थ है घाट या नदी पार करने का स्थान, नदी में उतरने की सीढ़ियाँ, स्नान का स्थान। इसी से इसका अर्थ तीर्थस्थान हुआ, प्रायः किसी पवित्र नदी के तट पर: वह स्थान जहाँ से पार उतरा जाता है।")}</p>
+    <p class="tr-cite">${L("Source", "स्रोत")}: ${ext("https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/2020/web/webtc/indexcaller.php", L("Monier-Williams, Sanskrit-English Dictionary (1899), s.v. tīrtha, p. 449", "मोनियर-विलियम्स, संस्कृत-अंग्रेज़ी कोश (१८९९), ‘तीर्थ’, पृ. ४४९"))}</p>
+    <p>${L("In the Tirtha-yatra section of the Mahabharata’s forest book, the sage Pulastya tells Bhishma what a pilgrimage is worth and to whom. The Kashi Khanda goes further and names the tirthas of the mind.", "महाभारत के वन पर्व के तीर्थयात्रा प्रसंग में पुलस्त्य ऋषि भीष्म को बताते हैं कि तीर्थयात्रा का क्या फल है और वह किसे मिलता है। काशी खण्ड इससे आगे बढ़कर मन के तीर्थ गिनाता है।")}</p>
+    <div class="tr-two">
+      <div class="tr-leaf">${verses(T("mbh-tirthaphala"))}</div>
+      <div class="tr-leaf">${verses(T("kashi-manasa"))}</div>
     </div>
   </section>
   <section class="tr-bath"><h2 class="sec-title">${L("A verse for the bath at any tirtha", "किसी भी तीर्थ पर स्नान का श्लोक")}</h2>

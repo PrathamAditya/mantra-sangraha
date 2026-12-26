@@ -8,7 +8,11 @@
 .cl-tools { margin-left: auto; }
 .cl-place { margin: 0 0 var(--sp-4); padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--gold); background: var(--card); font-size: var(--fs-md); }
 .cl-place .btn { margin: var(--sp-1) var(--sp-2) 0 var(--sp-1); padding: var(--btn-sm-py) var(--btn-sm-px); font-size: var(--btn-sm-fs); }
-.cl-years { margin: 0 0 var(--sp-3); font-size: var(--fs-md); }
+.cl-years { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-15) var(--sp-3); margin: 0 0 var(--sp-3); font-size: var(--fs-md); }
+.cl-years .btn[hidden] { display: none; }
+.cl-opt > summary { cursor: pointer; font-size: var(--fs-md); padding: var(--sp-15) 0; }
+.cl-opt[open] { flex: 1 1 100%; order: 3; }
+.cl-opt .cl-modes { padding: var(--sp-1) 0; }
 .cl-svhead { margin-top: var(--sp-15); font-family: var(--serif); color: var(--sa); }
 :root[data-lang="hi"] .cl-svhead { font-family: var(--dev); }
 
@@ -164,8 +168,10 @@
 
 /* ---------- phones: the month as a list ---------- */
 @media (max-width: 640px) {
-  .cl-bar { padding: var(--sp-3); }
+  .cl-bar { padding: var(--sp-2) var(--sp-3); margin-top: 0; }
   .cl-tools { margin-left: 0; }
+  .cl-tools .btn { display: none; }
+  .cl-yhead h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .cl-grid, .cl-grid tbody, .cl-grid tr, .cl-grid td { display: block; width: 100%; height: auto; }
   .cl-grid { border: 0; background: transparent; }
   .cl-grid caption { display: block; }

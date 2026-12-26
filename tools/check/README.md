@@ -39,6 +39,9 @@ Set `CHROME=/path/to/chrome` if Chrome is not at `/usr/bin/google-chrome`.
   status, JavaScript errors, or horizontal overflow wider than 1 px.
 - `taps.mjs`: how far things are. 28 tasks people come for, on a phone, from Today: taps and screens of scrolling to
   each, and how many can be done within two taps by looking alone. Run it after changing navigation or the home page.
+- `probe.mjs narrow` and `probe.mjs cls`: 320 px phones with the largest text, and how much a page jumps while it loads.
+- `first-screen.mjs`: how far down a page the thing people open it for begins, on a phone in both languages, and how long the
+  page is. `--base <url>`, `--json <file>`. 30 of 34 on 26 Dec 2026; keep it there or better.
 - `axe-check.mjs`: runs axe-core (WCAG 2.1 A/AA + best practice) and
   groups the violations by rule.
 - `html-audit.mjs`: static checks over the built HTML: internal links that

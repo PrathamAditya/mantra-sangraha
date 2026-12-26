@@ -19,7 +19,8 @@
     const hi = lang() === "hi";
     if (location.pathname.startsWith("/gita/")) {
       const t = hi ? "पाठ: संस्कृत विकिस्रोत" : "Text: Sanskrit Wikisource";
-      return seen($(".vhi", li)) ? t + (hi ? "। हिन्दी अर्थ: तिलक, गीतारहस्य (अनुवाद माधवराव सप्रे)" : ". Hindi meaning: Tilak, Gita Rahasya (tr. Madhavrao Sapre)") : t;
+      const en = !hi && seen($(".vmeaning", li)) ? ". English: Swami Swarupananda, 1909" : "";
+      return en ? t + en : seen($(".vhi", li)) ? t + (hi ? "। हिन्दी अर्थ: तिलक, गीतारहस्य (अनुवाद माधवराव सप्रे)" : ". Hindi meaning: Tilak, Gita Rahasya (tr. Madhavrao Sapre)") : t;
     }
     const dt = $$(".r-credit dt").find((d) => d.textContent.includes("Text taken from"));
     const first = dt && $("li", dt.nextElementSibling);
@@ -37,7 +38,10 @@
     const label = vk ? inLang(vk) : "", blocks = [];
     const add = (el, kind) => { const t = text(el); if (t) blocks.push({ kind, text: t, el }); };
     add($(".speaker", li), "speaker"); add($(".vx", li), "verse"); add($(".rom", li), "rom");
-    $$(".vmeaning, .vhi", li).forEach((m) => add(m, "meaning")); add($(".vref", li), "speaker");
+    $$(".vmeaning:not(.gv-plain), .vhi", li).forEach((m) => {
+      const a = m.classList.contains("gv-with") && $("a", m);   // translated together with an earlier verse: the meaning stands there
+      add(a ? $(".vmeaning", $(a.getAttribute("href"))) : m, "meaning");
+    }); add($(".vref", li), "speaker");
     return { title, label, blocks, source: verseSource(li), name: (wrap ? wrap.dataset.text : gita ? "gita-" + gita[1] : "verse") + "-" + li.id };
   }
   function fromMantra(card) {
@@ -211,8 +215,9 @@
     let day = null;
     const add = (d) => {
       day = d;
-      const leaf = d && $(".pc-day .pc-leaf", pc);
-      if (leaf && !$(".sh-row", pc)) leaf.insertAdjacentHTML("afterend", `<p class="sh-row noprint"><button type="button" class="btn ghost" data-wa-day>${waLabel()}</button></p>`);
+      // after "now and next" when the day has it: what is running now is what people come for
+      const leaf = d && ($(".pc-day .pn-top", pc) || $(".pc-day .pc-leaf", pc));
+      if (leaf && !$(".sh-row", pc)) leaf.insertAdjacentHTML("afterend", `<p class="sh-row noprint"><button type="button" class="btn ghost" data-wa-day>${waLabel()}</button><button type="button" class="btn ghost pc-print2" data-pc-print>${Lh("Print", "छापें")}</button></p>`);
     };
     pc.addEventListener("pc:day", (e) => add(e.detail));
     pc.addEventListener("click", (e) => { if (day && e.target.closest("[data-wa-day]")) copied(panchangText(day)); });

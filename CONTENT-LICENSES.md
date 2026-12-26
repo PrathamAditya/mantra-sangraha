@@ -10,6 +10,7 @@ It does not cover material that came from elsewhere. That keeps its own licence:
 |---|---|---|
 | Sanskrit, Hindi and Marathi texts taken from Wikisource | most of `src/*.js` | The works are in the public domain; the Wikisource transcriptions are CC BY-SA 4.0. Reuse needs credit and the same licence. |
 | Hindi meaning of the Gita (Tilak, tr. Sapre) | `src/gita-hi.js` | Public domain |
+| English meaning of the Gita (Swami Swarupananda, 1909; wording of the printings of 1909 and 1926) | `src/gita-en.js` | Public domain |
 | Texts whose source was never recorded (31 popular chalisas, aartis, bhajans and stotras) | marked `lic: "unknown"` in `src/` | Not licensed by this project. The wording is traditional, but no free source is known. Check before reusing. |
 | Paintings and portraits | `assets/gods/`, `assets/people/` | Public domain or CC0, from Wikimedia Commons; artist and source are listed in `src/god-images.js` and `src/people-images.js` |
 | Fonts (Eczar, Tiro Devanagari, EB Garamond, Noto Serif) | `assets/fonts/` | SIL Open Font License 1.1, see `assets/fonts/LICENSES.txt` |

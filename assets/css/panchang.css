@@ -1,11 +1,11 @@
 /* /panchang/ (pages/panchang.mjs, assets/panchang-page.js). Classes are prefixed pc-; colours come from the shared tokens. */
 .pc-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sp-3) var(--sp-4); margin: var(--sp-15) 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--line)); border-radius: var(--r-sm); background: var(--leaf); }
-.pc-views { align-self: center; }
+.pc-views { align-self: flex-end; }
 .pc-views button { padding: var(--sp-15) var(--sp-4); font-size: var(--fs-md); }
 .pc-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .pc-step { white-space: nowrap; }
 .pc-datewrap { position: relative; display: inline-flex; }
-.pc-datebtn { min-width: 9.5em; font-variant-numeric: tabular-nums; }
+.pc-datebtn { min-width: 8em; font-variant-numeric: tabular-nums; }
 .pc-date { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--sp-15) var(--sp-3); min-width: 0; }
 .pc-native .pc-datebtn { display: none; }
 .pc-native .pc-date { position: static; opacity: 1; pointer-events: auto; }
@@ -14,7 +14,7 @@
 .pc-datewrap .dt-f select, .pc-datewrap .dt-f input { font-size: var(--fs-md); line-height: var(--lh-snug); padding: var(--sp-15) var(--sp-2); background: var(--card); }
 .pc-date:focus { border-color: var(--accent); outline: none; }
 .pc-place { position: relative; display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); margin-left: auto; min-width: 0; }
-.pc-place .kf { margin: 0; min-width: 200px; }
+.pc-place .kf { margin: 0; min-width: 170px; }
 .pc-place .kf select, .pc-place .kf input { background: var(--bg); }
 .pc-search { position: relative; }
 .pc-results { position: absolute; z-index: 6; top: 100%; left: 0; right: 0; min-width: 240px; margin-top: var(--sp-1); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); max-height: 300px; overflow-y: auto; box-shadow: var(--shadow-hi); }
@@ -134,16 +134,28 @@
 @media (max-width: 960px) { .pc-place { margin-left: 0; } }
 /* ---------- phones: the month as a list ---------- */
 @media (max-width: 640px) {
-  .pc-bar { padding: var(--sp-3); }
-  .pc-place { margin-left: 0; width: 100%; }
-  .pc-place .kf, .pc-search { flex: 1 1 100%; }
-  .pc-nav { width: 100%; }
-  .pc-nav .pc-datewrap { flex: 1 1 140px; }
-  .pc-datebtn { width: 100%; min-width: 0; }
+  /* two rows: the day, then the place and day or month; the print button sits under the day instead */
+  .pc-bar { padding: var(--sp-2); gap: var(--sp-2); margin-bottom: var(--sp-3); }
+  .pc-place { order: 2; margin-left: 0; flex: 1 1 150px; }
+  .pc-place .kf { flex: 1 1 100%; min-width: 0; }
+  .pc-place .kf > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pc-views { order: 3; }
+  .pc-bar .pc-printbtn { display: none; }
+  .pc-search { flex: 1 1 100%; margin-top: var(--sp-2); }
+  .pc-nav { width: 100%; gap: var(--sp-15); }
+  .pc-nav .btn { padding-inline: var(--sp-3); }
+  .pc-nav .pc-datewrap { flex: 1 1 auto; min-width: max-content; }
+  .pc-datebtn { width: 100%; min-width: 0; white-space: nowrap; }
+  .pc-leaf-date .pc-kicker { display: none; }
+  .pc-leaf-sun { gap: 0 var(--sp-4); border-top: 1px solid var(--line2); padding-top: var(--sp-2); }
+  .pc-leaf-sun div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-2); padding: var(--sp-05) 0; border: 0; background: none; }
+  .pc-leaf-sun b { font-size: var(--fs-md); }
   .pc-nav .pc-datewrap.pc-native { order: -1; flex: 1 1 100%; }
   .pc-cal caption { display: block; }
   .pc-step-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .pc-leaf { grid-template-columns: 1fr; padding: var(--sp-5) var(--sp-4) var(--sp-4) var(--sp-6); }
+  .pc-leaf { grid-template-columns: 1fr; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-6); }
+  .pc-leaf h2 { margin-bottom: var(--sp-05); }
+  .pc-hindu { margin-bottom: var(--sp-05); }
   .pc-leaf::before { left: 10px; }
   .pc-mhead { grid-template-columns: 1fr; }
   .pc-mtools { grid-column: 1; grid-row: auto; margin-top: var(--sp-2); }
@@ -158,6 +170,11 @@
   .pc-cev { flex-basis: 100%; padding-left: calc(1.6em + 2.6em + var(--sp-5)); font-size: var(--fs-sm); }
   .pc-moon { top: 12px; }
 }
+
+@media (min-width: 641px) { .pc-print2 { display: none; } }
+
+/* on a phone the place stands in the box just above, and the year in the table below: the leaf gives the day and its tithi */
+@media screen and (max-width: 640px) { .pc-where-day, .pc-sv { display: none; } }
 
 /* the plain-words gloss reads best at a book measure, not the full band width */
 .pc-gloss { max-width: var(--measure); }

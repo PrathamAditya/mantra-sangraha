@@ -69,7 +69,10 @@ const QUERIES = [
   ["ekadashi kab hai", "/vrat/ekadashi/"],
   ["पूजा कैसे करें", "/puja-vidhi/"],
   ["how to start japa", "/japa/"],
-  ["shadi muhurat", "/muhurta/"]
+  ["shadi muhurat", "/muhurta/"],
+  // a verse of the Gita looked for by its English (src/gita-en.js)
+  ["casts off worn-out clothes", "/gita/2/#v22"], ["weapons cut not fire burns not", "/gita/2/#v23"], ["never to the fruits thereof", "/gita/2/#v47"],
+  ["decline of dharma", "/gita/4/#v7"], ["leaf flower fruit water devotion", "/gita/9/#v26"]
 ];
 const ORIGINAL = 20;
 
@@ -90,7 +93,7 @@ if (BASELINE) {
   verses.forEach((v) => { v._t = norm(v.sa + " " + v.rom); v._ta = noA(v._t); });
 } else {
   rows.forEach((r) => { r._k = SK.keys(r.en + " " + r.hi); r._xk = SK.keys(r.x || ""); });
-  verses.forEach((v) => { v._k = SK.keys(v.sa + " " + v.rom + (v.k ? " " + v.k : "") + (v.m ? " " + v.m : "")); });
+  verses.forEach((v) => { v._k = SK.keys(v.sa + " " + v.rom + (v.k ? " " + v.k : "") + (v.m ? " " + v.m : "") + (v.f ? " " + v.f : "")); });
 }
 
 // a chapter.verse reference ("2.47") opens the verse search even though both tokens are short

@@ -101,16 +101,15 @@ ${li("Choghadiya, Bhadra with its mouth and tail, Panchak, Varjyam, the day yoga
     scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/panchang-day.js", "/assets/panchang-tools.js", "/assets/panchang-page.js"],
     body: `<div class="wrap pc" data-pc>
 ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
-<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("Tithi, nakshatra, sunrise, Rahu kaal and what is running now, for any day and place, with a month calendar of vrats and festivals. For the grahas and the lagna table, see <a href=\"/akash/\">the sky now</a>.", "किसी भी दिन और स्थान की तिथि, नक्षत्र, सूर्योदय, राहुकाल और अभी क्या चल रहा है, साथ में व्रत-पर्वों का मासिक कैलेंडर। ग्रह और लग्न सारणी <a href=\"/akash/\">आकाश</a> पृष्ठ पर हैं।")}</p></header>
+<header class="page-head"><h1>${L("Panchang", "पंचांग")}</h1><p>${L("Tithi, nakshatra, sunrise and Rahu kaal for any day and place.", "किसी भी दिन और स्थान की तिथि, नक्षत्र, सूर्योदय और राहुकाल।")}</p></header>
 <div class="pc-bar noprint">
-  <div class="seg pc-views" role="group" aria-label="View"><button type="button" data-pc-view="day" aria-pressed="true">${L("Day", "दिन")}</button><button type="button" data-pc-view="month" aria-pressed="false">${L("Month", "महीना")}</button></div>
   <div class="pc-nav">
     <button type="button" class="btn ghost pc-step" data-pc-step="-1"><span class="pc-step-t" data-pc-prev>${L("Previous day", "पिछला दिन")}</span></button>
     <span class="pc-datewrap"><button type="button" class="btn ghost pc-datebtn" data-pc-datebtn>${L("Choose a date", "तारीख़ चुनें")}</button><input type="date" class="pc-date" data-pc-date min="1900-01-01" max="2099-12-31" tabindex="-1" aria-hidden="true"></span>
     <button type="button" class="btn ghost pc-step" data-pc-step="1"><span class="pc-step-t" data-pc-next>${L("Next day", "अगला दिन")}</span></button>
     <button type="button" class="btn ghost" data-pc-today>${L("Today", "आज")}</button>
-    <button type="button" class="btn ghost pc-printbtn" data-pc-printbtn>${L("Print", "छापें")}</button>
   </div>
+  <div class="seg pc-views" role="group" aria-label="View"><button type="button" data-pc-view="day" aria-pressed="true">${L("Day", "दिन")}</button><button type="button" data-pc-view="month" aria-pressed="false">${L("Month", "महीना")}</button></div>
   <div class="pc-place" id="place">
     <label class="kf"><span>${L("Place", "स्थान")}</span><select data-pc-places aria-label="Place"></select></label>
     <div class="pc-search" data-pc-search hidden>
@@ -118,6 +117,7 @@ ${crumbs([[null, { en: "Panchang", hi: "पंचांग" }]])}
       <div class="pc-results" data-pc-results hidden></div>
     </div>
   </div>
+  <button type="button" class="btn ghost pc-printbtn" data-pc-printbtn>${L("Print", "छापें")}</button>
 </div>
 <style>@media (scripting: enabled) { .pc-out { min-height: 100vh; } }</style>
 <div class="pc-out" data-pc-out aria-live="polite"><p class="muted">${L("The panchang is worked out in your browser. It needs JavaScript; if nothing appears, reload the page.", "पंचांग आपके ब्राउज़र में निकाला जाता है। इसके लिए जावास्क्रिप्ट चाहिए; कुछ न दिखे तो पृष्ठ फिर से लोड करें।")}</p></div>
