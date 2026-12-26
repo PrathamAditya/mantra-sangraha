@@ -14,18 +14,17 @@ Live: https://mantra.amoebax.in (also https://mantra-sangraha.prathamadityasalho
 
 ## Design (December 2026: "sacred time")
 - **Header**: brand, seven sections ordered by the practitioner's day (`NAV` in build.mjs: Today, Prayers, Gita, Worship,
-  Panchang, Kundli, My Sadhana), search, language, **Menu** (a side panel with every page in six groups: Daily, Prayers,
-  Scriptures, Worship, Jyotish, Help; `GROUPS` in build.mjs, also used for the footer), Contribute. Below 1440px Saved,
+  Panchang, Kundli, My Sadhana), search, language, **Menu** (a side panel with every page in seven groups: Prayers, Panchang and festivals, Puja and family, Daily practice,
+  Scriptures, Jyotish, Help; `GROUPS` in build.mjs, also used for the footer and for the tabs on section pages), Contribute. Below 1440px Saved,
   Sign in and the theme switch live in the menu; below 1140px only the Menu shows the sections.
 - **Sky band**: the title band of every page shows the sky of the moment (dawn, day, dusk, night), worked out from real
   sunrise and sunset (`html[data-sky]`, INIT in build.mjs, `MS.sky` in app.js, `[data-sky]` tokens in style.css).
   Force a phase with `?sky=dusk` when checking the design.
-- **Home = Today (आज)**: weekday, lunar date and samvat in the masthead (sun on its arc, the real Moon at night, a diya on
-  the horizon); a panchang leaf (tithi and nakshatra with end times, sunrise, Rahu kaal, today's vrat or festival) from
-  `Panchang.day()` when the engine has it, else `Panchang.now()`/`sun()`; Now (part of the day and its shloka from
-  "Shlokas through the day"); the sadhana widget; the deity of the weekday with its prayers; the Gita verse of the day;
-  vrats and festivals ahead (`Panchang.events()` or festivals + nextVrata); a doorway to the library. Rendering is split
-  between app.js (Now, deity, verse, sun) and panchang-ui.js (leaf, lunar date, coming days, Moon).
+- **Home = Today (आज)**: weekday, lunar date, today's vrat, sunrise, sunset and Rahu kaal in the masthead; then what there is
+  to do: search with suggestions (assets/find.js), the day's paath with one Begin button (or the visitor's own niyam), eight
+  activities, the deities; then vrats and festivals ahead, the panchang leaf with the line of the day, Now (the shloka for
+  this part of the day) and the Gita verse of the day. Rendering is split between app.js (Now, verse, sun, the day's paath)
+  and panchang-ui.js (masthead times, town list, leaf, coming days, Moon).
 - **Reader**: verses on a pothi leaf in Tiro Devanagari, meaning beneath in Noto Serif; a quiet reading bar (Paath mode,
   A−/A+, auto-scroll, copy, share, save, roman). **Paath mode** shows one stanza at a time full screen, turned by tap,
   swipe, arrow keys or Space, with a progress line and wake lock; at the end it offers to add one to the paath count;

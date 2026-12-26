@@ -641,6 +641,10 @@
     let vr = null;
     const paint = () => {
       const s = read(), cx = ctxNow(vr), td = cx.td, items = live(s).filter((it) => current(it, td));
+      // on Today the visitor's own niyam takes the place of the day's paath; with none kept, the widget stays away
+      const quiet = el.hasAttribute("data-quiet");
+      if (quiet) document.documentElement.classList.toggle("has-niyam", items.length > 0);
+      if (!items.length && quiet) { el.hidden = true; el.innerHTML = ""; return; }
       if (!items.length) {
         el.innerHTML = `<div class="sd-w sd-w-empty"><h2 class="sd-w-h">${Lh("Your practice today", "आज की साधना")}</h2>
           <p>${Lh("Keep your daily niyam here: the prayers, japa and reading you do each day, ticked off as you go. It stays in this browser.", "अपना नित्य नियम यहाँ रखें: रोज़ के पाठ, जप और स्वाध्याय; जो हो जाए उस पर टिक लगाएँ। यह इसी ब्राउज़र में रहता है।")}

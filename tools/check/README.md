@@ -37,6 +37,8 @@ Set `CHROME=/path/to/chrome` if Chrome is not at `/usr/bin/google-chrome`.
 
 - `page-check.mjs`: loads every page and reports pages with a non-200
   status, JavaScript errors, or horizontal overflow wider than 1 px.
+- `taps.mjs`: how far things are. 28 tasks people come for, on a phone, from Today: taps and screens of scrolling to
+  each, and how many can be done within two taps by looking alone. Run it after changing navigation or the home page.
 - `axe-check.mjs`: runs axe-core (WCAG 2.1 A/AA + best practice) and
   groups the violations by rule.
 - `html-audit.mjs`: static checks over the built HTML: internal links that

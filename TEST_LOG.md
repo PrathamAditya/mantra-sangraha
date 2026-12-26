@@ -581,3 +581,22 @@ Earlier rounds (before 23 Dec) are recorded in PROGRESS_LOG.md, AGENTS.md and DE
 - Ran: `node build.mjs`; a playwright-core smoke of 12 pages (status, page errors, failed requests, sideways scroll; 1366 light and 390 dark), first on the local build, then on the live site; status of 26 live addresses; sha1 of 5 live files against public/; live screenshots of /akash/ and /learn/by-heart/ looked at by eye
 - Result: PASS. 969 pages built; 12 of 12 locally and live; 25 addresses 200 and the made-up one 404; the 5 files are the same as the local build; workers.dev 200
 - Note: the full page checks were not run again, the code is unchanged since them. English only in the smoke; service worker blocked in it. Still not tested on a real phone or in Safari
+
+### 2026-12-26: the short way to everything: routes before and after
+- Covers: build.mjs assets pages src tools/ornaments (2468cbe117), working tree on top of 660fbc2, not committed
+- Ran: `node tools/check/taps.mjs` (new: 28 tasks, 390 x 844, from Today) on the build of 25 Dec and on this one
+- Result: within two taps by looking alone 5 of 28 -> 23 of 28; taps 1.64 -> 1.39 and screens scrolled 0.61 -> 0.18 on average; places to go on the first screen 6 -> 14; Today 7.9 -> 6.5 screens with the footer
+- Note: the payoff of "See Rahu kaal today" now also accepts the times in the band, which are new. The tool counts links and scrolling, not how people really behave: watch the page counts after a deploy
+
+### 2026-12-26: the short way to everything: page checks, accessibility, behaviour
+- Covers: the same build (both page checks ran before one indent was changed in build.mjs; the output was compared and is the same)
+- Ran: node build.mjs; page-check 390 hi dark --roman and 1280 en light (--jobs 10, one after the other); html-audit; contrast-check; script-test, search-key-test, search-eval, sadhana-test, heart-test, akash-test, push-test; axe on 17 page states (menu, suggestions, More, Listen and the puja guide open) in 3 settings; own probes: 320 px in normal and largest text, en and hi, 18 pages; layout jumps with styles and scripts 250 ms late, old build beside new; Playwright flows for suggestions in both scripts, Begin to the end of the day's paath, the town list, a kept niyam, the puja guide by tap, key and Escape, Listen on and off; Today on seven weekdays, Maha Shivratri and Diwali 2027
+- Result: 969 pages, 0 bad in both; audit all 0; contrast 0 FAIL; unit tests all passed, search hit@5 35/35, MRR 0.952; axe 51 runs, 0 violations; 320 px 72 loads, 0 bad; every flow passed, no page errors. Jumps: Today 0.003 to 0.007, Hanuman Chalisa 0.35 -> 0.007 or less, Shiva 0.69 -> 0.005 or less
+- Found and fixed on the way: `dayRead` used before it was defined in the reader; search-synonyms.js could run before search-key.js; the town list knew only New Delhi; the deity picture drew 300 px tall before style.css
+- Note: /panchang/ still jumps when styles come late (0.19 to 0.50), as before this round. Chrome only; no real phone, Safari or Firefox. Listen was tested to the point where the YouTube frame opens, not by ear. Nobody outside the project has tried the new Today yet
+
+### 2026-12-26: deploy of the short way to everything (version 09eb3f6d) and live checks
+- Covers: build.mjs assets pages src tools/ornaments (2468cbe117), build v4-20261226T1029, https://mantra.amoebax.in
+- Ran: a playwright-core smoke of 14 pages (en and hi, 390 dark and 1366 light) with suggestions, Begin and the puja guide, on the local build and then live; 26 addresses by curl; 8 files compared with the build by hash; a returning visitor with the service worker on: the build of 25 Dec, then this one, three visits, then offline
+- Result: smoke 14 of 14 in both, no page errors; 25 addresses 200 and the unknown one 404; all 8 files the same. A returning visitor gets the new Today on the first visit, favourites and recent readings kept, and it opens offline
+- Note: in one early local run the second visit after the update never finished loading (30 s). Not explained, and not seen again in 9 local runs, two of them under the same conditions, nor in one live run (new visitor, not an update). assets/sw.js was not changed in this round. If a reader reports a page that hangs after an update, start there. Service worker blocked in the smoke; no real phone, Safari or Firefox

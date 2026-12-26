@@ -25,6 +25,9 @@
   const Lh = (en, hi) => `<span class="l-en">${en}</span><span class="l-hi" lang="hi">${hiDigits(hi)}</span>`;
   const pageData = (() => { try { return JSON.parse($("#page-data").textContent); } catch (e) { return null; } })();
   const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  // which texts were read today: the day's paath on Today and the next step under a reading use it ("dayread" = {d, ids})
+  const dayRead = () => { const x = store.json("dayread", {}); return x && x.d === today() && Array.isArray(x.ids) ? x.ids : []; };
+  const setDayRead = (id) => { const ids = dayRead(); if (!ids.includes(id)) store.put("dayread", { d: today(), ids: [...ids, id] }); };
 
   /* ---------- toast ---------- */
   let tt;
@@ -145,7 +148,7 @@
     if (!box || box.children.length) { menuLoaded = true; return Promise.resolve(); }
     if (!menuP) {
       menuP = fetch("/assets/menu.json").then((r) => r.json()).then((groups) => {
-        box.innerHTML = groups.map((g) => `<section><h2>${Lh(esc(g.t.en), esc(g.t.hi))}</h2><div class="menu-links">${g.items.map(([h, o, d]) => `<a href="${h}"><b>${Lh(esc(o.en), esc(o.hi))}</b>${d ? `<small>${Lh(esc(d.en), esc(d.hi))}</small>` : ""}</a>`).join("")}</div></section>`).join("");
+        box.innerHTML = groups.map((g) => `<section><h2>${Lh(esc(g.t.en), esc(g.t.hi))}</h2><div class="menu-links">${g.items.map(([h, o]) => `<a href="${h}"><b>${Lh(esc(o.en), esc(o.hi))}</b></a>`).join("")}</div></section>`).join("");
         $$("a", box).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
         menuLoaded = true;
       }).catch(() => { menuP = null; });
@@ -163,6 +166,19 @@
     menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest("[data-menu-close]")) menu.close(); else if (e.target.closest("a[href^='#']")) menu.close(); });
     $$("a", menu).forEach((a) => { if (a.pathname === location.pathname && !a.hash) a.setAttribute("aria-current", "page"); });
   } else $$("[data-menu]").forEach((b) => b.addEventListener("click", () => { location.href = "/prayers/"; }));
+  // a long introduction on a phone: the rest of it opens in place
+  $$("[data-lede]").forEach((b) => b.addEventListener("click", () => { b.closest("p").classList.add("open"); b.remove(); }));
+  // the tabs of a family: the current one is brought into view when the row is wider than the screen
+  { const on = $(".fam [aria-current]"); if (on) { const row = on.parentNode; if (on.offsetLeft + on.offsetWidth > row.clientWidth - 24) row.scrollLeft = on.offsetLeft - 48; } }
+  // suggestions under every search box but the one on /search/, which has its own results (assets/find.js, loaded on first use)
+  let findP = null;
+  const src = (f) => new Promise((ok, no) => { const x = document.createElement("script"); x.async = false; /* run in this order: the synonyms are folded with SearchKey */ x.src = `/assets/${f}?${($("script[src*='/assets/app.js']")?.src.split("?")[1] || "")}`; x.onload = ok; x.onerror = no; document.head.appendChild(x); });
+  document.addEventListener("focusin", (e) => {
+    const i = e.target; if (!i.matches || !i.matches('form.search input[name="q"]') || i.closest("[data-search-form]") || i.dataset.find) return;
+    i.dataset.find = "1";
+    findP = findP || Promise.all([window.SearchKey ? 0 : src("search-key.js"), window.SearchSynonyms ? 0 : src("search-synonyms.js"), src("find.js")]);
+    findP.then(() => window.Find.attach(i)).catch(() => { delete i.dataset.find; findP = null; });
+  });
   // scrolled header depth (passive, zero layout thrash)
   let wasScrolled = false;
   const onScroll = () => { const sc = scrollY > 24; if (sc !== wasScrolled) { wasScrolled = sc; root.classList.toggle("scrolled", sc); } };
@@ -270,6 +286,7 @@
     $$("[data-ftag]").forEach((b) => b.addEventListener("click", () => { state.tag = b.dataset.ftag; $$("[data-ftag]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); apply(); }));
     apply();
   }
+  $$("[data-filters-more]").forEach((b) => b.addEventListener("click", () => { b.closest(".filters").classList.add("open"); b.remove(); }));
   // deep link to a mantra card
   if (location.hash.length > 1) {
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -483,13 +500,34 @@
       }
       else if (act === "print") window.print();
       else if (act === "done") {
-        reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd();
+        reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); setDayRead(id);
         const goal = +(store.json("goals", {})[id] || 0);
         toast(goal && paath[id] === goal ? T("Goal reached", "संकल्प पूरा हुआ") : T("Marked as read", "पाठ दर्ज हुआ"));
         supportNote();
         if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
       }
     });
+    // on a phone the row holds only what is used most; the size and the scroll sit behind More and press the same buttons
+    $$("[data-rd-do]").forEach((b) => b.addEventListener("click", () => { $(`#rtools [data-r="${b.dataset.rdDo}"]`).click(); if (b.dataset.rdDo === "auto") { const m = $("[data-rd-more]"); if (m && m.getAttribute("aria-expanded") === "true") m.click(); } }));
+    // Listen: the recording opens above the text and plays, so the words can be followed
+    const listen = $('[data-r="listen"]'), rec1 = $("section.yt", rw) || $(".glisten", rw);
+    if (listen && rec1) listen.addEventListener("click", () => {
+      const was = rec1.hidden; $$("section.yt, .glisten", rw).forEach((x) => { x.hidden = !was; });
+      listen.setAttribute("aria-expanded", String(was));
+      if (was) { const p = $("[data-gaudio-open], [data-yt-play]", rec1); if (p) p.click(); rec1.scrollIntoView({ block: "nearest" }); }
+      else { const f = $("iframe", rec1), slot = $("[data-yt-slot]", rec1); if (f && slot) slot.innerHTML = slotHTML; }
+    });
+    const slotHTML = rec1 && $("[data-yt-slot]", rec1) ? $("[data-yt-slot]", rec1).innerHTML : "";
+    // what comes next (the card under the reading, written at build time): the rest of today's paath first, when this text is part of it
+    const nx = $("[data-nextup]", rw);
+    if (nx) {
+      const seq = (JSON.parse(nx.dataset.week || "[]")[new Date().getDay()] || []), t = (x) => Lh(esc(x[1]), esc(x[2]));
+      if (seq.some((x) => x[0] === id)) {
+        const go = seq.find((x) => x[0] !== id && !dayRead().includes(x[0]));
+        nx.innerHTML = go ? `<p>${Lh("Next in today’s paath", "आज के पाठ में आगे")}</p><a class="btn primary" href="/read/${go[0]}/" data-next-read>${t(go)}</a>` : `<p>${Lh("Today’s paath ends here.", "आज का पाठ यहाँ पूरा होता है।")}</p><a class="btn primary" href="/" data-next-read>${Lh("Back to Today", "आज पर लौटें")}</a>`;
+      }
+      nx.addEventListener("click", (e) => { if (e.target.closest("[data-next-read]")) setDayRead(id); });
+    }
     const paintTips = () => $$(".rt-ico[data-r]").forEach((b) => { const s = b.querySelector(".vh .l-" + lang()); if (s) b.title = s.textContent; });
     paintTips(); document.addEventListener("langchange", paintTips);
     // keep offline: the service worker caches this page and its files; a second press removes it
@@ -584,7 +622,7 @@
         if (e.target.closest("[data-pm-next]")) return go(1);
         const cnt = e.target.closest("[data-pm-count]");
         if (cnt) {
-          reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts(); supportNote();
+          reload(); paath[id] = (paath[id] || 0) + 1; store.put("paath", paath); paintEnd(); paintCounts(); setDayRead(id); supportNote();
           cnt.disabled = true; cnt.innerHTML = Lh("Added", "जोड़ दिया"); $("[data-pm-c]", dlg).innerHTML = Lh(`Read ${paath[id]} time${paath[id] > 1 ? "s" : ""}`, `${devNum(paath[id])} बार पढ़ा`);
           if (navigator.vibrate) navigator.vibrate([40, 40, 120]);
           return;
@@ -675,7 +713,7 @@
   /* ---------- home: Today (data loaded from /assets/home-data.json to keep / under 14 KB gz) ---------- */
   let homeData = null, homeDataP = null;
   function initHome(pd) {
-    if (!pd || !pd.week || !$("#dday")) return;
+    if (!pd || !pd.day || !$("#now")) return;
     const H12 = (ms) => { const d = new Date(ms), h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); return Lh(`${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`, `${devNum(String(h).padStart(2, "0"))}:${devNum(m)}`); };
     // the part of the day, from sunrise and sunset: Brahma muhurta, the two sandhyas, the three parts of daytime, night
     function dayPart(n, s) {
@@ -714,21 +752,9 @@
       el.style.left = (50 - 50 * Math.cos(Math.PI * t)).toFixed(2) + "%"; el.style.top = ((300 - 288 * Math.sin(Math.PI * t)) / 3).toFixed(2) + "%";
     }
     function renderHome() {
-      const d = new Date(), w = pd.week[d.getDay()];
-      const pic = w.img ? `<span class="gimg"><img src="/assets/gods/${w.god}-s.webp" srcset="/assets/gods/${w.god}-s.webp 240w, /assets/gods/${w.god}-m.webp 480w" sizes="116px" width="240" height="300" alt="" loading="lazy" decoding="async"></span>`
-        : `<span class="gimg gseal"><span lang="hi">${esc(w.glyph)}</span></span>`;
-      $("#dday").innerHTML = `<a class="dday-pic" href="/gods/${w.god}/" aria-hidden="true" tabindex="-1">${pic}</a><div>
-        <p class="eyebrow">${Lh("Today’s deity", "आज के देवता")}</p>
-        <h2>${Lh(`${esc(w.en)} is ${esc(w.gEn)}’s day`, `${esc(w.hi)}, ${esc(w.gHi)} का दिन`)}</h2>
-        <ul class="dlist">${w.items.map((x) => `<li><a href="${x.u}"><small>${Lh(x.kEn, x.kHi)}</small><b>${Lh(esc(x.en), esc(x.hi))}</b></a></li>`).join("")}</ul>
-        ${pd.mala && w.items.find((x) => x.m) ? `<button type="button" class="btn" data-mala-open='${JSON.stringify({ id: w.items.find((x) => x.m).id, target: 1 })}'>${Lh("Japa of the day’s mantra", "आज के मन्त्र का जप")}</button> ` : ""}
-        <a class="linkbtn" href="/gods/${w.god}/">${Lh(`About ${esc(w.gEn)}`, `${esc(w.gHi)} के बारे में`)}</a></div>`;
-      const start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pd.votd[doy % pd.votd.length];
+      const d = new Date(), start = new Date(d.getFullYear(), 0, 0), doy = Math.floor((d - start) / DAYMS), v = pd.votd[doy % pd.votd.length];
       $("#votd").innerHTML = `<p class="eyebrow">${Lh("Gita, verse of the day", "गीता, आज का श्लोक")} · <a href="/gita/${v.c}/#v${v.n}">${Lh(`${v.c}.${v.n}`, `${devNum(v.c)}.${devNum(v.n)}`)}</a></p>
         <p class="sa" lang="sa">${nl(v.sa)}</p><p class="rom">${nl(v.rom)}</p><p class="vmeaning">${Lh(esc(v.en), esc(v.hi))}</p>`;
-      const left = store.json("resume", [])[0];   // shown above the panchang (below); not repeated here
-      const rec = store.json("recent", []).filter((x) => !left || x.u !== left.u).slice(0, 4);
-      if (rec.length) { const r = $("#recent"); r.hidden = false; r.innerHTML = `<span>${left ? Lh("Read recently", "हाल में पढ़े") : Lh("Continue reading", "पढ़ना जारी रखें")}</span>` + rec.map((x) => `<a href="${x.u}">${Lh(esc(x.en), esc(x.hi))}</a>`).join(""); }
       renderNow(); placeSun();
     }
     renderHome();
@@ -736,9 +762,7 @@
     document.addEventListener("skychange", () => { renderNow(); placeSun(); });
     setInterval(() => { renderNow(); placeSun(); }, 5 * MIN);
   }
-  if (pageData && pageData.week) {
-    homeData = pageData; initHome(pageData);
-  } else if (document.body.classList.contains("home") && $("#dday")) {
+  if (document.body.classList.contains("home") && $("#now")) {
     const v = ($("script[src*='/assets/app.js']")?.src.split("?")[1] || "");
     homeDataP = fetch("/assets/home-data.json" + (v ? "?" + v : "")).then((r) => r.json()).then((d) => {
       homeData = d;
@@ -748,12 +772,27 @@
     }).catch(() => null);
   }
 
-  /* ---------- Today: the long reading left unfinished, at the top (the record is written by assets/reader.js) ---------- */
-  const resumeLine = $("#resume-line"), left = resumeLine && store.json("resume", [])[0];
-  if (left) {
-    resumeLine.hidden = false;
-    resumeLine.innerHTML = `<a class="rd-cont" href="${esc(left.u)}"><span>${Lh("Continue reading", "पढ़ना जारी रखें")}</span><b>${Lh(esc(left.en), esc(left.hi))}</b><small>${Lh(`${left.n} of ${left.of}`, `${devNum(left.of)} में से ${devNum(left.n)}`)}</small></a>`;
+  /* ---------- the day's paath on Today: what of it was read today, and the way to the next part ---------- */
+  function paintBegin() {
+    const c = $(".begin:not([hidden])"); if (!c) return;
+    const seq = c.dataset.seq.split(","), got = dayRead(), next = seq.find((id) => !got.includes(id)), go = $("[data-begin]", c);
+    seq.forEach((id) => { const li = $(`[data-seq-i="${id}"]`, c); if (li) li.classList.toggle("is-read", got.includes(id)); });
+    if (!next) { c.classList.add("is-done"); go.innerHTML = Lh("Read again", "फिर से पढ़ें"); go.href = "/read/" + seq[0] + "/"; }
+    else if (got.some((id) => seq.includes(id))) { go.innerHTML = Lh("Continue", "आगे पढ़ें"); go.href = "/read/" + next + "/"; }
   }
+  // on a festival its own texts take the weekday's place (called by panchang-ui.js, which knows the day): f = {id, en, hi, god, r}
+  function festPaath(f) {
+    const c = $(".begin:not([hidden])"); if (!c || !f || !f.r || c.dataset.fest === f.id) return;
+    const min = f.r.reduce((n, x) => n + x[3], 0), pic = $(`.hgods a[href="/gods/${f.god}/"] .gimg`), box = $(".begin-pic", c);
+    c.dataset.fest = f.id; c.dataset.seq = f.r.map((x) => x[0]).join(","); c.classList.remove("is-done");
+    $("h2", c).innerHTML = Lh(esc(f.en), esc(f.hi));
+    $("ul", c).innerHTML = f.r.map((x) => `<li data-seq-i="${esc(x[0])}"><a href="/read/${esc(x[0])}/">${Lh(esc(x[1]), esc(x[2]))}</a></li>`).join("");
+    if (pic) { box.innerHTML = pic.outerHTML; box.href = `/gods/${f.god}/`; }
+    const go = $("[data-begin]", c); go.href = `/read/${f.r[0][0]}/`; go.innerHTML = Lh(`Begin <small>${min} min</small>`, `आरम्भ करें <small>${devNum(min)} मिनट</small>`);
+    paintBegin();
+  }
+  paintBegin();
+  addEventListener("pageshow", (e) => { if (e.persisted) paintBegin(); });
 
   /* ---------- search page ---------- */
   const KIND = { mantra: ["Mantra", "मन्त्र"], chalisa: ["Chalisa", "चालीसा"], aarti: ["Aarti", "आरती"], stotra: ["Stotra", "स्तोत्र"], stuti: ["Stuti", "स्तुति"], paath: ["Paath", "पाठ"], veda: ["Veda", "वेद"], bhajan: ["Bhajan", "भजन"], gita: ["Gita", "गीता"], god: ["Deity", "देवता"], festival: ["Festival", "पर्व"], tool: ["Tool", "साधन"], page: ["Page", "पृष्ठ"], vrat: ["Vrat", "व्रत"], tirtha: ["Tirtha", "तीर्थ"], character: ["Character", "पात्र"] };
@@ -1217,7 +1256,7 @@
     if (n.matches(DT_SEL)) hiField(n); else if (n.getElementsByTagName("input").length) n.querySelectorAll(DT_SEL).forEach(hiField);
   }))).observe(document.body, { childList: true, subtree: true });
 
-  window.MS = { api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky, homeData, homeDataP };
+  window.MS = { festPaath, api, store, toast, copyText, share, Lh, T, esc, devNum, lang, acct, setUser, pull, push, onUser: (f) => acct.listeners.push(f), sky, homeData, homeDataP };
   /* ---------- reminders: renew this browser's notification schedule once a month (assets/reminders-sync.js; only if notifications are on) ---------- */
   if (!$("[data-rm]") && Date.now() > +store.get("rm:refresh", "Infinity")) { const s = document.createElement("script"); s.src = "/assets/reminders-sync.js?" + ($("script[src*='/assets/app.js']").src.split("?")[1] || ""); document.head.appendChild(s); }
 

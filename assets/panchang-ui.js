@@ -227,6 +227,25 @@
     if (ww > room && room > 0) row.style.setProperty("--hang-fs", `${Math.floor((parseFloat(getComputedStyle(w).fontSize) * room * 0.98) / ww)}px`);
     const sub = row.querySelector(".hero-sub"); if (sub && sub.offsetTop > w.offsetTop + 8) row.classList.add("stacked");
   }
+  /* The place is changed here, on Today: the list opens from its name. "Another town" goes to the full search on /panchang/.
+     The names come with the page's data (home-data.json), because the small New Delhi engine (delhi-days.js) knows only Delhi;
+     for a town it does not know, the page is loaded again and app.js picks the full engine. */
+  function placePick(places) {
+    const sel = $("[data-placepick]"); if (!sel || !places) return;
+    if (sel.dataset.l !== lang()) {
+      const hi = lang() === "hi", opt = (v, en, h) => `<option value="${esc(v)}">${esc(hi ? h : en)}</option>`,
+        group = (out) => `<optgroup label="${out ? (hi ? "अन्य देश" : "Other countries") : hi ? "भारत" : "India"}">${places.filter((p) => !!p[3] === out).sort((x, y) => (hi ? x[2].localeCompare(y[2], "hi") : x[1].localeCompare(y[1]))).map((p) => opt(p[0], p[1], p[2])).join("")}</optgroup>`;
+      sel.innerHTML = (typeof KEY !== "string" ? opt("custom", KEY.en || "", KEY.hi || KEY.en || "") : "") + group(false) + group(true) + opt("+", "Another town…", "कोई और नगर…");
+      if (!sel.dataset.l) sel.addEventListener("change", () => {
+        if (sel.value === "+") { location.href = "/panchang/#place"; return; }
+        if (sel.value === "custom") return;
+        store.set("place", sel.value);
+        if (P.PLACES[sel.value]) { KEY = sel.value; home(); } else location.reload();
+      });
+      sel.dataset.l = lang(); sel.hidden = false; const a = $("[data-place-link]"); if (a) a.hidden = true;
+    }
+    sel.value = typeof KEY === "string" ? KEY : "custom";
+  }
   let homeD = null, homeL = null;
   let homeDay = "", homeSr = null, homeSs = null, homeTimer = false;
   function home() {
@@ -275,9 +294,13 @@
     if (q("[data-gdate]")) q("[data-gdate]").innerHTML = Lh(`${l.d} ${MONL[l.m - 1]} ${l.y}`, `${N(l.d)} ${MON[l.m - 1][1]} ${N(l.y)}`);
     if (q("[data-lunar]")) q("[data-lunar]").innerHTML = d.masa ? `${adh}${Lh(esc(d.masa.en), esc(d.masa.hi))} ${pk(d.paksha || t0.p)}${Lh(esc(t0.en), esc(t0.hi))}` : `${pk(t0.p)}${Lh(esc(t0.en), esc(t0.hi))}`;
     if (q("[data-samvat]") && d.samvat) q("[data-samvat]").innerHTML = Lh(`Vikram Samvat ${d.samvat.vikram}`, `विक्रम संवत् ${N(d.samvat.vikram)}`);
+    // the masthead: what today is (or what comes next), and the three times people look for
+    if (q("[data-today-event]")) q("[data-today-event]").innerHTML = todays.length ? (todays.some((e) => e.kind === "festival") ? todays.filter((e) => e.kind === "festival") : todays).slice(0, 2).map((e) => link(e)).join(", ") : nxt ? `<span class="k">${Lh("Next:", "अगला:")}</span> ${link(nxt)} <span class="k">${keyOf(nxt) - today === DAY ? Lh("tomorrow", "कल") : dateL(D(nxt.y, nxt.m, nxt.d))}</span>` : "";
+    { const box = q("[data-sunline]"), dd = box ? $$("dd", box) : []; if (dd.length === 3) { dd[0].innerHTML = sr ? timeL(sr) : "–"; dd[1].innerHTML = ss ? timeL(ss) : "–"; dd[2].innerHTML = mu.rahu ? rangeL(mu.rahu[0], mu.rahu[1]) : "–"; } }
     // P.moonPhase: the precomputed New Delhi values (assets/delhi-days.js), which come without the astronomy library
     try { const A = window.Astronomy, e = P.moonPhase ? P.moonPhase(Date.now()) : A ? A.MoonPhase(new Date()) : null; if (q("[data-moon]") && e != null) q("[data-moon]").innerHTML = moonGlyph(e, place().lat < 0); } catch (e) { /* no glyph */ }
     const fest = todays.find((e) => e.kind === "festival"), hw = q("[data-hang-w]"), sk = q(".sky-home");
+    if (fest && MS.festPaath) MS.festPaath(names.fest[fest.id]);
     if (hw && fest) { const f = names.fest[fest.id] || {}; const hi = fest.hi || f.hi, en = fest.en || f.en; if (hi) { hw.innerHTML = Lh(esc(en || hi), esc(hi)); if (sk) sk.classList.add("is-fest"); } }
     homeD = d; homeL = l; dayline(d, l); fitHang();
     // "Share today's panchang": plain text in the reader's language, WhatsApp's *bold* for the heading, the link added by share()
@@ -304,6 +327,7 @@
     }
     if (!fitHang._on) { fitHang._on = true; addEventListener("resize", fitHang); document.addEventListener("langchange", fitHang); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHang); }
     $$("[data-place-name]").forEach((x) => { x.innerHTML = Lh(esc(pl.en), esc(pl.hi)); });
+    placePick(pd.places);
     // the days ahead
     const list = $("[data-coming]");
     if (list) {

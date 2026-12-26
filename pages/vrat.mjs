@@ -79,7 +79,7 @@ export default function (H) {
     desc: "When the next Ekadashi, Pradosh, Sankashti, Purnima and other Hindu vrats fall for your place, how each is kept, what to recite, and the katha with its source.",
     body: `
 <div class="wrap vr-wrap">${crumbs([[null, VRAT]])}
-<header class="page-head"><h1>${L("Vrat and upavas", "व्रत और उपवास")}</h1><p>${L("The fasts a practising Hindu keeps through the month, the week and the year: when each falls for your place, how it is kept, what to recite, and its katha. Every rule and story names the text it comes from, or is marked as popular practice.", "महीने, सप्ताह और वर्ष के वे व्रत जो हिन्दू परिवारों में रखे जाते हैं: आपके स्थान पर हर व्रत कब है, कैसे रखा जाता है, क्या पढ़ें, और उसकी कथा। हर नियम और कथा के साथ उसका ग्रन्थ दिया है, या उसे लोक-प्रचलित परम्परा बताया गया है।")}</p></header>
+<header class="page-head"><h1>${L("Vrat and upavas", "व्रत और उपवास")}</h1><p>${L("When each vrat falls for your place, how it is kept, what to recite, and its katha. These are the fasts of the month, the week and the year. Every rule and story names the text it comes from, or is marked as popular practice.", "आपके स्थान पर हर व्रत कब है, कैसे रखा जाता है, क्या पढ़ें, और उसकी कथा। इनमें महीने, सप्ताह और वर्ष के व्रत हैं। हर नियम और कथा के साथ उसका ग्रन्थ दिया है, या उसे लोक-प्रचलित परम्परा बताया गया है।")}</p></header>
 ${placeBar()}
 <section class="vr-nextsec" id="next" aria-labelledby="vr-next-h"><h2 class="sec-title" id="vr-next-h">${L("Next vrats", "आनेवाले व्रत")}</h2>
 <div data-vr-next><p class="small muted vr-wait">${L("Working out the dates for your place…", "आपके स्थान के लिए तिथियाँ निकाली जा रही हैं…")}</p></div>
@@ -121,9 +121,9 @@ ${v.names.map((e) => `<tr data-ek="${e.id}"${e.id ? ` id="ek-${e.id}"` : ""}><td
       body: `
 <div class="wrap narrow vr-wrap vr-page">${crumbs([["/vrat/", VRAT], [null, v.t]])}
 <header class="page-head"><h1>${Lo(v.t)}</h1><p>${Lo(v.short)}</p></header>
+${v.calc ? `<section class="vr-sec vr-noprint" id="dates"><h2 class="sec-title">${L("Next dates", "आगामी तिथियाँ")}</h2>${placeBar(false)}${dates(v, 6, true)}${altDates}</section>` : ""}
 <div class="vr-actions vr-noprint">${addBtn(v.id)}<button type="button" class="btn ghost" data-vr-print>${L("Print the steps", "विधि छापें")}</button></div>
 <div class="facts vr-facts">${fact({ en: "When", hi: "कब" }, Lo(v.when))}${(() => { const g = (W.FESTIVAL_GUIDE || {})[(v.fest || [])[0] || v.id]; return g ? fact({ en: "Puja at home", hi: "घर पर पूजा" }, `<a href="${g}">${L("Festival guide", "पर्व-विधि")}</a>`) : ""; })()}${fact({ en: "Deity", hi: "देवता" }, GODS[v.god] && v.god !== "universal" ? `<a href="/gods/${v.god}/">${Lo(GODS[v.god])}</a>` : "")}${fact({ en: "Food", hi: "भोजन" }, v.food ? Lo(v.food) : "")}${fact({ en: "Breaking the fast", hi: "पारण" }, v.parana ? Lo(v.parana) : "")}${fact({ en: "Festival calendar", hi: "पर्व कैलेंडर" }, festLinks(v) ? `<span class="pills static">${festLinks(v)}</span>` : "")}</div>
-${v.calc ? `<section class="vr-sec vr-noprint" id="dates"><h2 class="sec-title">${L("Next dates", "आगामी तिथियाँ")}</h2>${placeBar(false)}${dates(v, 6, true)}${altDates}</section>` : ""}
 <section class="vr-sec" id="about"><h2 class="sec-title">${L("What it is", "परिचय")}</h2>${(v.about || []).map((a) => P(a)).join("")}${v.who ? `<p class="vr-who"><b>${L("Who keeps it: ", "कौन रखे: ")}</b>${Lo(v.who)}</p>` : ""}</section>
 ${v.steps ? `<section class="vr-sec vr-print" id="steps"><h2 class="sec-title">${L("How to keep it", "व्रत-विधि")}</h2>${steps(v)}${saBlocks(v)}</section>` : ""}
 ${table(v)}
