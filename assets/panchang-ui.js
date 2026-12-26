@@ -81,9 +81,9 @@
         const k = e.y + "-" + e.m;
         if (k !== cur) { cur = k; box = document.createElement("section"); box.className = "fgroup"; box.innerHTML = `<h2>${Lh(`${MONL[e.m - 1]} ${e.y}`, `${MON[e.m - 1][1]} ${N(e.y)}`)}</h2>`; tl.appendChild(box); }
         const date = D(e.y, e.m, e.d), dd = daysFromNow(e.y, e.m, e.d);
-        const badge = document.createElement("div"); badge.className = "fdate";
+        const badge = document.createElement("span"); badge.className = "fdate";
         badge.innerHTML = `<b>${Lh(e.d, N(e.d))}</b><span>${Lh(MON[e.m - 1][0], MON[e.m - 1][1])}</span><small>${Lh(WD[date.wd][0], WD[date.wd][1])}</small>`;
-        a.prepend(badge);
+        $("summary", a).prepend(badge);
         const calc = document.createElement("p"); calc.className = "fcalc";
         let h = "";
         if (e.monthSpan) h = `${Lh("The month runs from ", "यह मास ")}${dateL(D(e.y, e.m, e.d))}${Lh(" to ", " से ")}${dateL(D(e.end.y, e.end.m, e.end.d))}${Lh(". Mondays fall within it.", " तक चलता है। सोमवार इसी में पड़ते हैं।")}`;
@@ -104,9 +104,13 @@
           if (e.alt) h += `<br>${Lh("Bhadra lasts past midnight, so some panchangs give Holika Dahan on ", "भद्रा मध्यरात्रि के बाद तक रहती है, इसलिए कुछ पंचांगों में होलिका दहन ")}${dateL(e.alt.dahan)}${Lh(" and Holi on ", " को और होली ")}${dateL(e.alt.holi)}${Lh(".", " को है।")}`;
         }
         calc.innerHTML = h;
-        const w = $(".when", a); w.hidden = true; w.after(calc);
+        $(".when", a).hidden = true; $(".fest-in", a).prepend(calc);
         const s = $(".soon", a);
-        if (s && dd >= 0 && dd <= 30) { s.hidden = false; s.innerHTML = dd === 0 ? Lh("today", "आज") : dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`); a.classList.add("is-soon"); }
+        if (s) {
+          // how far off it is, on every row; the coming thirty days stand out
+          s.hidden = false; s.innerHTML = dd < 0 ? Lh("now", "चल रहा है") : dd === 0 ? Lh("today", "आज") : dd === 1 ? Lh("tomorrow", "कल") : Lh(`in ${dd} days`, `${N(dd)} दिन में`);
+          a.classList.toggle("is-soon", dd <= 30);
+        }
         box.appendChild(a);
       }
       // anything with no date in the next 13 months goes last, undated
@@ -123,6 +127,9 @@
     }
     fill();
     monthly();
+    // arriving at one festival (/festivals/#diwali, linked from all over the site): app.js opens it, but the list has just been
+    // put in date order, so its place on the page is a new one
+    { const a = articles[location.hash.slice(1)]; if (a) { a.open = true; a.scrollIntoView({ block: "start", behavior: "instant" }); } }
     // monthly vratas
     function monthly() {
       $$("[data-vrata]").forEach((row) => {

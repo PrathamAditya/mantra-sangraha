@@ -20,6 +20,7 @@
   const WDI = [["S", "र"], ["M", "सो"], ["T", "मं"], ["W", "बु"], ["T", "गु"], ["F", "शु"], ["S", "श"]];   // as on the japa page
 
   let vr = null;                 // vrat days: { list, has(id) }
+  let began = null;              // this visit began with an empty niyam: the one-tap choices stay under the ticks
   let year = +_.today().slice(0, 4), dayView = _.addDays(_.today(), -1);
   const openItems = new Set();
 
@@ -59,8 +60,7 @@
     const td = c.td, box = $("[data-sd-today]"), items = _.live(s).filter((it) => _.current(it, td));
     $("[data-sd-date]").innerHTML = dateL(td, { long: true, year: true });
     if (!items.length) {
-      box.innerHTML = `<p class="sd-empty">${Lh("Your niyam is empty. Add the prayers, japa or reading you do each day; they will appear here to tick off.", "आपका नियम अभी ख़ाली है। रोज़ के पाठ, जप या स्वाध्याय जोड़ें; वे यहाँ टिक करने के लिए दिखेंगे।")}
-        <a href="#sd-niyam" class="linkbtn" data-sd-openadd>${Lh("Add to your niyam", "नियम में जोड़ें")}</a></p>`;
+      box.innerHTML = `<p class="sd-first">${Lh("Tap what you do each day. It will be listed here to tick off.", "रोज़ जो करते हैं, उसे चुनें। वह यहाँ टिक करने के लिए दिखेगा।")}</p>${quickHTML(s)}`;
       return;
     }
     const due = items.filter((it) => _.due(s, it, td, c)), rest = items.filter((it) => !due.includes(it) && it.kind !== "vrat" && it.kind !== "gita");
@@ -73,8 +73,25 @@
     }
     if (rest.length) h += `<p class="small muted sd-rest">${Lh("Not due today: ", "आज नहीं: ")}${rest.map((it) => `${titleL(it)} (${daysL(it)})`).join(", ")}</p>`;
     const vows = Object.values(s.vows).filter((v) => !v.del && v.st === "a" && s.items[v.item]);
+    // someone who began today goes on choosing in the same place
+    if (began) h += quickHTML(s);
     if (vows.length) h += `<div class="sd-tvows">${vows.map((v) => `<p><b>${Lh("Sankalp", "संकल्प")}</b> ${vowTitle(s, v)}: ${vowLine(s, v, c).text}</p>`).join("")}</div>`;
     box.innerHTML = h;
+  }
+
+  /* ---------- one-tap choices ----------
+     the practices most often kept, added with their usual measure (once a day, one mala); each can be changed under Niyam */
+  const QUICK = [["text", "hanuman-chalisa"], ["japa", "gayatri-mantra", "Gayatri mantra, one mala", "गायत्री मन्त्र, एक माला"], ["japa", "shiva-om-namah-shivaya", "Om Namah Shivaya, one mala", "ॐ नमः शिवाय, एक माला"],
+    ["text", "vishnu-sahasranama"], ["gita", "plan-18", "Gita, a chapter a day", "गीता, रोज़ एक अध्याय"], ["vrat", "ekadashi", "Ekadashi vrat", "एकादशी व्रत"]];
+  function quickSpec([kind, ref]) {
+    if (kind === "gita") return { kind, ref, u: "/gita/", sk: "gita", en: _.PLAN[ref][0], hi: _.PLAN[ref][1], wd: [], when: "" };
+    if (kind === "vrat") return { kind, ref, u: "/vrat/#" + ref, en: _.VRAT[ref][0] + " vrat", hi: _.VRAT[ref][1] + " व्रत", wd: [], when: "" };
+    const r = PICK.find((x) => x.ref === ref && (kind === "japa") === (x.k === "mantra"));
+    return r ? { kind, ref, u: r.u, sk: r.k, en: r.en, hi: r.hi, n: 1, wd: [], when: "" } : null;
+  }
+  function quickHTML(s) {
+    const left = QUICK.map((q, i) => ({ q, i, spec: quickSpec(q) })).filter((x) => x.spec && !_.live(s).some((it) => _.current(it) && it.kind === x.spec.kind && it.ref === x.spec.ref));
+    return `<div class="sd-quick">${left.map(({ q, i, spec }) => `<button type="button" class="btn ghost" data-sd-quickadd="${i}">${q[2] ? Lh(q[2], q[3]) : Lh(esc(spec.en), esc(spec.hi))}</button>`).join("")}<button type="button" class="btn ghost sd-else" data-sd-openadd>${Lh("Something else", "कुछ और")}</button></div>`;
   }
 
   /* ---------- vrat days ---------- */
@@ -119,7 +136,8 @@
       return `<li class="sd-item"><details data-sd-item="${it.id}"${openItems.has(it.id) ? " open" : ""}><summary><span class="sd-it-t"><b>${titleL(it)}</b><small>${info.filter(Boolean).join(" · ")}</small></span><span class="sd-it-e">${Lh("Change", "बदलें")}</span></summary>
         <div class="sd-edit">${name}${wd}<div class="sd-erow">${when}${cnt}</div>
         <div class="sd-ebtns"><button type="button" class="btn ghost" data-sd-move="${it.id}" data-sd-by="-1"${i === 0 ? " disabled" : ""}>${Lh("Move up", "ऊपर करें")}</button><button type="button" class="btn ghost" data-sd-move="${it.id}" data-sd-by="1"${i === list.length - 1 ? " disabled" : ""}>${Lh("Move down", "नीचे करें")}</button>${restart}<button type="button" class="btn ghost sd-danger" data-sd-remove="${it.id}">${Lh("Remove from niyam", "नियम से हटाएँ")}</button></div></div></details></li>`;
-    }).join("") || `<li class="sd-empty">${Lh("Nothing here yet.", "अभी यहाँ कुछ नहीं है।")}</li>`;
+    }).join("");
+    $("[data-sd-quick]").innerHTML = list.length && !began ? quickHTML(s) : "";
   }
 
   /* ---------- adding to the niyam ---------- */
@@ -335,7 +353,7 @@
         const l = lev(k), cls = `sd-c sd-c${l === "." ? "n" : l}${k === td ? " is-today" : ""}${k === dayView ? " is-sel" : ""}`;
         cells += k >= detailFrom ? `<button type="button" tabindex="-1" class="${cls}" data-sd-day="${k}" title="${lang() === "hi" ? devNum(k) : k}"></button>` : `<span class="${cls}"></span>`;
       }
-      h += `<div class="sd-month"><h4>${Lh(_.MONL[m - 1], _.MON[m - 1][1])}</h4><div class="sd-cal">${cells}</div></div>`;
+      h += `<div class="sd-month"><h3>${Lh(_.MONL[m - 1], _.MON[m - 1][1])}</h3><div class="sd-cal">${cells}</div></div>`;
     }
     $("[data-sd-yeargrid]").innerHTML = h;
     renderDay(s, c);
@@ -445,7 +463,14 @@
     if (d.sdYear) { year += +d.sdYear; renderRecord(read(), cx()); return; }
     if (d.sdDay) { dayView = d.sdDay; renderRecord(read(), cx()); const p = $("[data-sd-daypanel]"); p.scrollIntoView({ block: "nearest" }); const f = $("[data-sd-dnav]", p); if (f) f.focus({ preventScroll: true }); return; }
     if (d.sdDnav) { const nd = _.addDays(dayView, +d.sdDnav); if (nd <= _.today()) { dayView = nd; if (+nd.slice(0, 4) !== year) year = +nd.slice(0, 4); keepFocus(() => renderRecord(read(), cx())); } return; }
-    if (b.matches("[data-sd-openadd]")) { $("[data-sd-addbox]").open = true; }
+    if (d.sdQuickadd) {
+      const spec = quickSpec(QUICK[+d.sdQuickadd]);
+      edit((s) => _.addItem(s, spec));
+      if (spec.kind === "vrat") toast(T("Added. It appears here on the day it falls.", "जोड़ा गया। जिस दिन व्रत होगा, यहाँ दिखेगा।"));
+      const nx = $("[data-sd-today] [data-sd-quickadd]") || $("[data-sd-today] input"); if (nx) nx.focus({ preventScroll: true });
+      return;
+    }
+    if (b.matches("[data-sd-openadd]")) { const a = $("[data-sd-addbox]"); root.classList.remove("sd-new"); a.open = true; a.scrollIntoView({ block: "start" }); const f = $("[data-sd-q]"); if (f && f.offsetParent) f.focus({ preventScroll: true }); }
   });
   root.addEventListener("toggle", (e) => { const t = e.target; if (t.matches && t.matches("[data-sd-item]")) t.open ? openItems.add(t.dataset.sdItem) : openItems.delete(t.dataset.sdItem); }, true);
 
@@ -453,15 +478,20 @@
   function render(s) {
     s = s && s.items ? s : read();
     const c = cx();
+    // nothing kept yet: only the choices are shown; the sankalp, the record and the list of sections come with the first item
+    if (began === null) began = !_.live(s).length;
+    root.classList.toggle("sd-new", !Object.keys(s.items).length && !Object.keys(s.arc).length && !Object.keys(s.vows).length && !Object.keys(_.ls.json("goals", {}) || {}).length && !$("[data-sd-addbox]").open);
+    root.classList.add("sd-on");
     keepFocus(() => {
       renderToday(s, c); renderVrat(s); renderItems(s); renderVowForm(s); renderVows(s, c); renderGoals(); renderRecord(s, c);
     });
   }
   S.onChange(render);
   document.addEventListener("langchange", () => { optText(root); fixNums(); render(); showKind(); });
+  // a link from another page straight to the niyam, a sankalp or the record shows those parts even while they are empty
+  if (/^#sd-(niyam|sankalp|record)/.test(location.hash) && !_.live(read()).length) $("[data-sd-addbox]").open = true;
   render();
   optText(root); fixNums(); showKind();
-  if (!_.live(read()).length) $("[data-sd-addbox]").open = true;
   { const d = $("[data-sd-vdate]"); d.value = _.today(); d.min = _.addDays(_.today(), -30); }
   $("[data-sd-weekmark]").checked = _.ls.get("weekmark") !== "off";
   // the add-to-practice links on other pages arrive with #sd-niyam: open the item list there

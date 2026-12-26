@@ -111,13 +111,11 @@ export default function (H) {
   const body = `<div class="wrap narrow rm" data-rm>
 ${crumbs([[null, { en: "Reminders", hi: "व्रत-पर्व सूचना" }]])}
 <header class="page-head"><h1>${L("Reminders", "व्रत-पर्व सूचना")}</h1>
-<p>${L("Vrat and festival days for your place, in your own calendar app or as a notification from this site. Both are optional and need no account.",
-  "आपके स्थान के व्रत और पर्व के दिन, आपके अपने कैलेंडर ऐप में या इस साइट की सूचना के रूप में। दोनों वैकल्पिक हैं और इनके लिए खाते की ज़रूरत नहीं।")}</p></header>
+<p>${L("Vrat and festival days in your own calendar app, or as a notification. No account is needed.",
+  "व्रत और पर्व के दिन आपके अपने कैलेंडर ऐप में, या सूचना के रूप में। खाते की ज़रूरत नहीं।")}</p></header>
 
 <section class="rm-sec" id="place" aria-labelledby="rm-h-place">
 <h2 class="sec-title" id="rm-h-place">${L("1. Your place", "१. आपका स्थान")}</h2>
-<p class="small muted">${L("A tithi begins and ends at the same moment everywhere, but the day a vrat is kept depends on sunrise where you live.",
-  "तिथि हर जगह एक ही क्षण बदलती है, पर व्रत किस दिन रखा जाए, यह आपके यहाँ के सूर्योदय पर निर्भर है।")}</p>
 <div class="rm-place">
 <label class="kf"><span>${L("City", "शहर")}</span><select data-rm-place>${placeOpts}</select></label>
 <div class="rm-search" data-rm-search hidden>
@@ -127,21 +125,22 @@ ${crumbs([[null, { en: "Reminders", hi: "व्रत-पर्व सूचन�
 </div>
 <p class="rm-chosen" data-rm-chosen hidden></p>
 </div>
+<p class="small muted">${L("The day a vrat is kept depends on sunrise where you live.", "व्रत का दिन आपके यहाँ के सूर्योदय पर निर्भर है।")}</p>
 </section>
 
 <section class="rm-sec" id="calendar" aria-labelledby="rm-h-cal">
 <h2 class="sec-title" id="rm-h-cal">${L("2. Add to your calendar", "२. अपने कैलेंडर में जोड़ें")}</h2>
-<p>${L("Your calendar app subscribes to a link and checks it on its own, so new dates appear without you doing anything. Nothing about you is stored: each city has its own calendar files, the same for everyone.",
-  "आपका कैलेंडर ऐप एक लिंक की सदस्यता लेता है और उसे अपने-आप देखता रहता है, इसलिए नई तिथियाँ बिना कुछ किए आ जाती हैं। आपके बारे में कुछ भी नहीं रखा जाता: हर शहर की अपनी कैलेंडर फ़ाइलें हैं, सबके लिए एक जैसी।")}</p>
 <fieldset class="rm-groups"><legend>${L("Which days", "कौन-से दिन")}</legend>${calBoxes}</fieldset>
+<p class="rm-apps"><a class="btn primary" data-rm-google href="#" target="_blank" rel="noopener">${L("Add to Google Calendar", "गूगल कैलेंडर में जोड़ें")}</a>
+<a class="btn" data-rm-webcal href="#">${L("Apple Calendar (iPhone, Mac)", "एप्पल कैलेंडर (आईफ़ोन, मैक)")}</a></p>
+<p class="small muted">${L("New dates then appear on their own. Nothing about you is stored.", "फिर नई तिथियाँ अपने-आप आती रहती हैं। आपके बारे में कुछ नहीं रखा जाता।")}</p>
+<details class="rm-how"><summary>${L("The link, a file, or another language", "लिंक, फ़ाइल या दूसरी भाषा")}</summary>
 <fieldset class="rm-lang"><legend>${L("Language of the calendar", "कैलेंडर की भाषा")}</legend>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="en" data-rm-cal-lang> ${L("English", "अंग्रेज़ी")}</label>
 <label class="rm-check"><input type="radio" name="rm-cal-lang" value="hi" data-rm-cal-lang> ${L("Hindi", "हिन्दी")}</label></fieldset>
 <div class="rm-link"><label class="kf"><span>${L("Calendar link", "कैलेंडर लिंक")}</span><input type="text" readonly data-rm-url spellcheck="false"></label>
 <button type="button" class="btn" data-rm-copy>${L("Copy link", "लिंक कॉपी करें")}</button></div>
-<p class="rm-apps"><a class="btn primary" data-rm-google href="#" target="_blank" rel="noopener">${L("Add to Google Calendar", "गूगल कैलेंडर में जोड़ें")}</a>
-<a class="btn" data-rm-webcal href="#">${L("Apple Calendar (iPhone, Mac)", "एप्पल कैलेंडर (आईफ़ोन, मैक)")}</a>
-<a class="btn ghost" data-rm-download href="#" download>${L("Download file", "फ़ाइल डाउनलोड करें")}</a></p>
+<p class="rm-apps"><a class="btn ghost" data-rm-download href="#" download>${L("Download file", "फ़ाइल डाउनलोड करें")}</a></p></details>
 <details class="rm-how"><summary>${L("How to add it in other apps", "दूसरे ऐप में कैसे जोड़ें")}</summary><ul>
 <li>${L("Google Calendar: the button opens Google Calendar in your browser, which asks before adding. On a computer you can also choose Other calendars, then From URL, and paste the link.",
   "गूगल कैलेंडर: बटन ब्राउज़र में गूगल कैलेंडर खोलता है, जो जोड़ने से पहले पूछता है। कम्प्यूटर पर ‘अन्य कैलेंडर’ में ‘यूआरएल से’ चुनकर लिंक चिपका भी सकते हैं।")}</li>

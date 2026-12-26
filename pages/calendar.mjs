@@ -36,8 +36,9 @@ export default function (H) {
 
   /* ---------- shared pieces ---------- */
   const MODE_BTN = [["purnimanta", "Purnimanta", "पूर्णिमान्त"], ["amanta", "Amanta", "अमान्त"], ["tamil", "Tamil", "तमिल"], ["malayalam", "Malayalam", "मलयालम"], ["bengali", "Bengali", "बांग्ला"], ["odia", "Odia", "ओड़िया"]];
-  const modes = `<div class="cl-modes" role="group" aria-label="Reckoning"><span class="cl-ml">${L("Lunar months", "चान्द्र मास")}</span><span class="seg cl-seg">${MODE_BTN.slice(0, 2).map(([k, en, hi]) => `<button type="button" data-cl-mode="${k}" aria-pressed="${k === "purnimanta"}">${L(en, hi)}</button>`).join("")}</span>`
-    + `<span class="cl-ml">${L("Solar calendar", "सौर पंचांग")}</span><span class="seg cl-seg">${MODE_BTN.slice(2).map(([k, en, hi]) => `<button type="button" data-cl-mode="${k}" aria-pressed="false">${L(en, hi)}</button>`).join("")}</span></div>`;
+  // the reckoning sits behind one line that names the one in use
+  const modes = `<details class="cl-opt"><summary>${L("Months:", "मास:")} <b data-cl-cur>${L("Purnimanta", "पूर्णिमान्त")}</b></summary><div class="cl-modes" role="group" aria-label="Reckoning"><span class="cl-ml">${L("Lunar months", "चान्द्र मास")}</span><span class="seg cl-seg">${MODE_BTN.slice(0, 2).map(([k, en, hi]) => `<button type="button" data-cl-mode="${k}" aria-pressed="${k === "purnimanta"}">${L(en, hi)}</button>`).join("")}</span>`
+    + `<span class="cl-ml">${L("Solar calendar", "सौर पंचांग")}</span><span class="seg cl-seg">${MODE_BTN.slice(2).map(([k, en, hi]) => `<button type="button" data-cl-mode="${k}" aria-pressed="false">${L(en, hi)}</button>`).join("")}</span></div></details>`;
   const placeNote = `<p class="cl-place noprint" data-cl-place hidden></p>`;
   const whereL = `<span data-cl-where>${L("Dates and sunrise for New Delhi, in Indian Standard Time.", "तिथियाँ और सूर्योदय नई दिल्ली के, भारतीय मानक समय में।")}</span>`;
   const printBtn = (en, hi) => `<button type="button" class="btn ghost" data-cl-print>${L(en, hi)}</button>`;
@@ -129,7 +130,7 @@ ${method}
     const Ds = Array.from({ length: 12 }, (_, i) => MD(y, i + 1)), t = yearTitle(y);
     const sv = [Ds[0].sv[0], Ds[11].sv[1], Ds[0].sv[2], Ds[11].sv[3]];
     const svL = L(`Vikram Samvat ${sv[0]}–${sv[1]} · Shaka ${sv[2]}–${sv[3]}`, `विक्रम संवत् ${sv[0]}–${sv[1]} · शक ${sv[2]}–${sv[3]}`);
-    const yrs = `<p class="cl-years noprint">${YEARS.map((z) => (z === y ? `<b>${L(z, z)}</b>` : `<a href="${url.year(z)}">${L(z, z)}</a>`)).join(" · ")}</p>`;
+    const yrs = `<p class="cl-years noprint"><a class="btn primary" data-cl-now href="/calendar/" hidden></a><span>${YEARS.map((z) => (z === y ? `<b>${L(z, z)}</b>` : `<a href="${url.year(z)}">${L(z, z)}</a>`)).join(" · ")}</span></p>`;
     const isIndex = at === "/calendar/";
     const desc = isIndex
       ? `The Hindu calendar: every festival and vrat month by month, the year by Hindu month (purnimanta and amanta), and Tamil, Malayalam, Bengali and Odia dates. For New Delhi, or your own city. ${t.hi}: पूरे वर्ष के व्रत-त्योहार, हिन्दू मास, तिथियाँ और क्षेत्रीय पंचांग।`
@@ -139,10 +140,10 @@ ${method}
       path: at, title: isIndex ? { en: "Hindu Calendar", hi: "हिन्दू कैलेंडर" } : t, desc, active: "/panchang/", bodyClass: "cl-page cl-page-year", scripts,
       body: `<div class="wrap cl" data-cl="year" data-y="${y}" data-mode="purnimanta" data-view="glance">
 ${crumbs(isIndex ? [[null, { en: "Hindu calendar", hi: "हिन्दू कैलेंडर" }]] : [["/calendar/", { en: "Hindu calendar", hi: "हिन्दू कैलेंडर" }], [null, { en: String(y), hi: devNum(y) }]])}
-<header class="page-head"><h1>${L(esc(t.en), esc(t.hi))}</h1><p>${L(`The Hindu calendar for ${y} at a glance: every month with its tithis, Purnima and Amavasya, the festivals and vrats, and the year arranged by Hindu month.`, `${y} का हिन्दू कैलेंडर एक दृष्टि में: हर महीना अपनी तिथियों, पूर्णिमा और अमावस्या, व्रत-पर्व सहित, और हिन्दू मासों के क्रम में पूरा वर्ष।`)}</p></header>
+<header class="page-head"><h1>${L(esc(t.en), esc(t.hi))}</h1><p>${L("Every month with its tithis, Purnima and Amavasya, vrats and festivals.", "हर महीना अपनी तिथियों, पूर्णिमा, अमावस्या और व्रत-पर्व सहित।")}</p></header>
+${yrs}
 <div class="cl-bar noprint"><div class="seg cl-views" role="group" aria-label="View"><button type="button" data-cl-view="glance" aria-pressed="true">${L("Calendar", "कैलेंडर")}</button><button type="button" data-cl-view="lunar" aria-pressed="false">${L("By Hindu month", "हिन्दू मास के क्रम से")}</button></div>${modes}<div class="cl-tools">${printBtn("Print the year", "पूरा वर्ष छापें")}</div></div>
 ${placeNote}
-${yrs}
 <section class="cl-year cl-sheet">
 <div class="cl-yhead"><h2>${L(y, y)}</h2><p class="cl-sv">${svL}</p><p class="cl-where small muted">${whereL}</p></div>
 <div class="cl-glance">${months}</div>

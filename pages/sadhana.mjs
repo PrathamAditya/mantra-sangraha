@@ -25,16 +25,15 @@ export default function (H) {
   const body = `<div class="wrap narrow sd" data-sd-page>
 ${crumbs([[null, { en: "My Sadhana", hi: "मेरी साधना" }]])}
 <header class="page-head"><h1>${L("My Sadhana", "मेरी साधना")}</h1>
-<p>${L("Your own niyam, the practice you keep each day, with your sankalps and a record of the days kept. It is stored in this browser and needs no connection.",
-  "आपका अपना नियम, यानी रोज़ की साधना, आपके संकल्प और नियम निभाए गए दिनों का लेखा। यह इसी ब्राउज़र में रहता है और इसके लिए इंटरनेट नहीं चाहिए।")} ${L('<a href="/dhyana/">Sit in meditation</a> or <a href="/japa/">count a mala</a>.', '<a href="/dhyana/">ध्यान में बैठें</a> या <a href="/japa/">माला जपें</a>।')}</p></header>
+<p>${L("What you do each day, to tick off. It stays in this browser.", "रोज़ जो करते हैं, उसकी सूची, टिक करने के लिए। यह इसी ब्राउज़र में रहती है।")}</p></header>
 <nav class="sd-jump" aria-label="${esc("On this page")}"><a href="#sd-today">${L("Today", "आज")}</a><a href="#sd-niyam">${L("Niyam", "नियम")}</a><a href="#sd-sankalp">${L("Sankalp", "संकल्प")}</a><a href="#sd-record">${L("Record", "लेखा")}</a><a href="#sd-data">${L("Your data", "आपका डेटा")}</a></nav>
 <noscript><p class="note">${L("This page keeps your practice in the browser and needs JavaScript.", "यह पृष्ठ आपकी साधना ब्राउज़र में रखता है, इसके लिए जावास्क्रिप्ट चाहिए।")}</p></noscript>
 
 <section class="sd-sec" id="sd-today" aria-labelledby="sd-today-h">
   <h2 class="sec-title" id="sd-today-h">${L("Today", "आज")}</h2>
   <p class="sd-date" data-sd-date></p>
-  <div class="sd-vrat" data-sd-vrat aria-live="polite"></div>
   <div data-sd-today></div>
+  <div class="sd-vrat" data-sd-vrat aria-live="polite"></div>
 </section>
 
 <section class="sd-sec" id="sd-niyam" aria-labelledby="sd-niyam-h">
@@ -42,6 +41,7 @@ ${crumbs([[null, { en: "My Sadhana", hi: "मेरी साधना" }]])}
   <p class="muted sd-lead">${L("The list of what you do each day, or on chosen days. Change the days, the time of day and the count of any item; removing an item keeps its past days in the record.",
     "रोज़ या चुने हुए दिनों में आप जो करते हैं, उसकी सूची। किसी भी चीज़ के दिन, समय और संख्या बदल सकते हैं; हटाने पर भी उसके बीते दिन लेखे में बने रहते हैं।")}</p>
   <ol class="sd-items" data-sd-items></ol>
+  <div data-sd-quick></div>
   <details class="sd-box" data-sd-addbox>
     <summary>${L("Add to your niyam", "नियम में जोड़ें")}</summary>
     <form class="sd-form" data-sd-add novalidate>

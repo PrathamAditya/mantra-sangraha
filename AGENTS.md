@@ -52,7 +52,8 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    Every other place is in a family (`GROUPS` in build.mjs), which feeds the menu, the footer and the row of tabs at the top
    of each of these pages, so a new page put in a family is reachable at once. What a page is for comes first on it; long
    explanation is folded or comes after. Do not add to the first screen of Today without taking something off it. Measure
-   with `node tools/check/taps.mjs`: 28 real tasks, 23 within two taps by looking alone; keep it there or better.
+   with `node tools/check/taps.mjs`: 28 real tasks, 23 within two taps by looking alone; keep it there or better. On an inner page the answer comes
+   before settings and explanations: `node tools/check/first-screen.mjs`, 30 of 34 on the first screen.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
    or are marked as popular versions. Kundli rules cite BPHS chapter.verse in code and on /kundli/method/. Never fill
    gaps from memory; if a source is not available, say so on the page.
@@ -410,5 +411,31 @@ screen had 6 places to go, and search was five screens down. After: 23 of 28, 14
 - A new part of the first screen needs its class in `CRIT_HOME` / `CRIT_OTHER` / `CRIT_READ` (build.mjs), or it jumps when
   style.css arrives.
 
-Deployed 26 Dec 2026 when the owner said "make this live" (version 09eb3f6d; rollback f8f80851). On GitHub it is the branch
-`simple-ux`, in a pull request the owner merges: until then do not deploy from main, it would bring the old Today back.
+Deployed 26 Dec 2026 when the owner said "make this live" (version 09eb3f6d; rollback f8f80851) and merged by the owner the same
+day (pull request 4).
+
+## 26 Dec 2026, second round: the answer first (owner: "I merged the PR, keep improving the website")
+Why: the inner pages put settings and explanations before the thing people come for. Measured on a phone with
+`tools/check/first-screen.mjs` (17 answers in two languages): 15 of 34 began on the first screen, Who is who was 60 screens long,
+Festivals 37, Listen 19. After: 30 of 34; 8, 8 and 2.
+- **English meaning of the whole Gita** (`src/gita-en.js`, made by `tools/extract_gita_english.py`): Swami Swarupananda, 1909, public
+  domain. The transcription on sacred-texts.com is labelled 1909 but has the wording of a later, revised printing (the one of 1967
+  reads the same). The words of the first edition (1909) and the fourth (1926), both in the public domain, were put back in 134
+  verses from their scans (`EARLY` in the tool; plain slips are in `FIXES`). Do not take the transcription without `EARLY`. 29 verses are translated together with an
+  earlier one: the text stands under the first with its numbers, the others link to it. English mode shows the English, Hindi
+  mode the Hindi; "Hindi meaning" in the toolbar adds Tilak's Hindi in English mode (localStorage `ghi`: "1" on, "0" off, unset =
+  by language). The 18 well-known verses keep the site's own line under it, "In plain words". Search and the share picture use it.
+- **One line, then the rest**: a festival, a deity on Listen and a group on Who is who are `<details>`. A link to `/festivals/#id`
+  opens that festival (openHash in app.js; panchang-ui.js scrolls again after it has put the list in date order).
+- **My Sadhana** with nothing in it shows six one-tap choices (`QUICK` in sadhana-page.js) and nothing else; they stay under the
+  ticks for that visit, later they are under Niyam. **Saved** shows only the sections that have something.
+- **Panchang**: controls in two rows on phones, what is running now directly under the day. **Calendar**: a button to the present
+  month; the reckoning is behind one line. **Muhurta, Tirtha, Reminders**: results, circuits and buttons before the explanations.
+- **No jumping while a page loads**: `firstCSS()` in build.mjs puts inline every rule that the beginning of a tool page uses. A part
+  drawn by script on the first screen needs its classes in `FIRST_DRAWN`, and its space kept free in CSS. Over the limit of 0.1
+  on a slow phone: 30 of 56 loads before, see TEST_LOG.md for after.
+- Two faults that were live: "Gather my verses" on /saved/ always failed (`ml` was out of scope), and `minCSS()` turned `.a :focus`
+  into `.a:focus`, so the focus outline in the title band had the accent colour instead of the ink meant for it.
+
+Deployed 26 Dec 2026 when the owner said "make this live and raise the PR" (version 1acdc9b5; rollback 09eb3f6d). On GitHub it is
+the branch `inner-pages`, in a pull request the owner merges: until then do not deploy from main, it would bring the old pages back.

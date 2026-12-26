@@ -13,7 +13,7 @@ export default function (H) {
     scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/muhurta-more.js", "/assets/muhurta.js"],
     body: `<div class="wrap mh" data-mh>
 ${crumbs([["/puja/", { en: "Worship", hi: "पूजा" }], [null, { en: "Muhurta", hi: "मुहूर्त" }]])}
-<header class="page-head"><h1>${L("Muhurta finder", "मुहूर्त खोज")}</h1><p>${L("Good days for a marriage, a new house, a samskara, a shop or a journey, at your place. It applies the rules of the Muhurta Chintamani that can be computed, and says which were not checked.", "विवाह, गृह-प्रवेश, संस्कार, दुकान या यात्रा के शुभ दिन, आपके स्थान के लिए। इसमें मुहूर्तचिन्तामणि के वे नियम लगते हैं जो गणना से जाँचे जा सकते हैं; जो नहीं जाँचे गए, वे भी बताए गए हैं।")}</p></header>
+<header class="page-head"><h1>${L("Muhurta finder", "मुहूर्त खोज")}</h1><p>${L("Good days for a marriage, a new house, a samskara, a shop or a journey, by the rules of the Muhurta Chintamani.", "विवाह, गृह-प्रवेश, संस्कार, दुकान या यात्रा के शुभ दिन, मुहूर्तचिन्तामणि के नियमों से।")}</p></header>
 
 <form class="mh-form" data-mh-form>
   <div class="mh-row">
@@ -40,10 +40,8 @@ ${crumbs([["/puja/", { en: "Worship", hi: "पूजा" }], [null, { en: "Muhur
     <label class="kf mh-place"><span>${L("Place", "स्थान")}</span><select data-mh-places></select></label>
     <button class="btn primary mh-go" type="submit">${L("Find days", "दिन खोजें")}</button>
   </div>
-  <p class="mh-limit small muted">${L("Up to 120 days are checked at a time, in your browser.", "एक बार में अधिकतम १२० दिन जाँचे जाते हैं, आपके ब्राउज़र में।")}</p>
 </form>
-
-<p class="note mh-note">${L("Not checked: the lagna (ascendant), your personal kundli (birth stars, the couple’s matching) and family custom. This is not a substitute for the family purohit: the final date is set with him, your family’s tradition and the birth charts.", "जो नहीं जाँचा गया: लग्न, आपकी व्यक्तिगत कुण्डली (जन्म-नक्षत्र, कन्या-वर का मिलान) और कुल-परम्परा। यह कुल-पुरोहित का विकल्प नहीं है: अन्तिम तिथि उनके साथ, आपकी कुल-परम्परा और जन्म-कुण्डलियों से तय होती है।")}</p>
+<p class="mh-note small">${L("Not checked: the lagna, your own kundli (or the couple’s matching) and family custom. Settle the final date with your family purohit.", "नहीं जाँचा गया: लग्न, आपकी कुण्डली (या वर-कन्या का मिलान) और कुल-परम्परा। अन्तिम तिथि कुल-पुरोहित से तय करें।")}</p>
 
 <div class="mh-out" data-mh-out aria-live="polite">
   <p class="muted">${L("The days are worked out in your browser. The page needs JavaScript; if nothing appears, reload it.", "दिन आपके ब्राउज़र में निकाले जाते हैं। इसके लिए जावास्क्रिप्ट चाहिए; कुछ न दिखे तो पृष्ठ फिर से लोड करें।")}</p>

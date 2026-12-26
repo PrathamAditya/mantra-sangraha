@@ -13,6 +13,7 @@
   .kx-fold[open] > summary { border-radius: var(--r-lg) var(--r-lg) 0 0; }
   .ut-when, .yr-mine { box-shadow: inset 0 4px 0 var(--god, var(--accent)), var(--tile-shadow); }
   .pc-leaf-sun div { border: 0; background: var(--bg2); }
+  @media (max-width: 640px) { .pc-leaf-sun div { background: none; } }
   .jv-urgent a { border: 0; border-radius: var(--r-lg); padding-inline: var(--sp-5); box-shadow: inset 4px 0 0 var(--kumkum), var(--tile-shadow); }
   .jv-urgent a:hover { color: var(--accent); }
 

@@ -220,8 +220,11 @@
   function applyMode() {
     root.dataset.mode = mode;
     $$("[data-cl-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.clMode === mode)));
+    const cur = $("[data-cl-cur]"), on = $(`[data-cl-mode="${mode}"]`); if (cur && on) cur.innerHTML = on.innerHTML;
     regroup();
   }
+  // the year page opens on January: one button to the month we are in
+  { const b = $("[data-cl-now]"), t = new Date(), m = t.getMonth(), l = b && t.getFullYear() === Y && $$(".cl-monthlinks a")[m]; if (l) { b.href = l.getAttribute("href"); b.innerHTML = l.innerHTML; b.hidden = false; } }
   $$("[data-cl-mode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.clMode; set("calendarMode", mode); applyMode(); }));
   let view = location.hash === "#hindu-months" ? "lunar" : location.hash === "#months" ? "glance" : get("calendarView", "glance");
   function applyView() {

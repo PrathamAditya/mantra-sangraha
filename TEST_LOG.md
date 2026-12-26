@@ -600,3 +600,42 @@ Earlier rounds (before 23 Dec) are recorded in PROGRESS_LOG.md, AGENTS.md and DE
 - Ran: a playwright-core smoke of 14 pages (en and hi, 390 dark and 1366 light) with suggestions, Begin and the puja guide, on the local build and then live; 26 addresses by curl; 8 files compared with the build by hash; a returning visitor with the service worker on: the build of 25 Dec, then this one, three visits, then offline
 - Result: smoke 14 of 14 in both, no page errors; 25 addresses 200 and the unknown one 404; all 8 files the same. A returning visitor gets the new Today on the first visit, favourites and recent readings kept, and it opens offline
 - Note: in one early local run the second visit after the update never finished loading (30 s). Not explained, and not seen again in 9 local runs, two of them under the same conditions, nor in one live run (new visitor, not an update). assets/sw.js was not changed in this round. If a reader reports a page that hangs after an update, start there. Service worker blocked in the smoke; no real phone, Safari or Firefox
+
+### 2026-12-26: live version, checks after the "short way" round
+- Covers: build 2468cbe117
+- Ran: `firefox-check.mjs` on 8 pages; a stress test of the update path (47 updates of the service worker, 282 page loads)
+- Result: Firefox 8 of 8. 0 hung and 0 slow loads. One 30 s hang seen earlier with a returning visitor was not reproduced; most
+  likely the Python test server, not the site.
+
+### 2026-12-26: English meaning of the Gita
+- Covers: src/gita-en.js, tools/extract_gita_english.py
+- Ran: every word of the English against the text of four scans (1909 first edition, 1926 fourth, two copies of the 1967 printing);
+  the punctuation against the first two; an alignment check of names in the Sanskrit against the English of the same verse; a
+  mechanical check for odd characters, unclosed brackets, stray digits and very long verses
+- Result: 700 verses (671 texts, 29 joined to an earlier verse). The transcription turned out to follow a later printing: of 163 places
+  where 1909 and 1926 agree against it, 160 read as in 1967. Corrected in 134 verses. Now 17,936 of 18,003 words stand in one of the
+  two old printings at that place; the others were read by eye and are misread letters in the scans, spelling (Dvandva, kettle-drums)
+  or Sâttvika for "Satvic". 298 names stand in the right verse, none is shifted.
+- Note: 440 verses carry no name to test. Nobody has read all 700 against the printed book.
+
+### 2026-12-26: the answer first (branch inner-pages)
+- Covers: build.mjs pages src assets (01711a02c5)
+- Ran: `first-screen.mjs`, `taps.mjs`, `probe.mjs narrow` and `cls`, axe on 57 states of the changed pages, `page-check.mjs` in hi/dark/390
+  --roman and en/light/1280, `html-audit.mjs`, `contrast-check.mjs`, all unit tests, `search-eval.mjs` (5 new searches), `firefox-check.mjs`,
+  a script pressing through every changed page in both languages (28 steps), other scripts with a missing file
+- Result: answers on the first screen 15 of 34 (live) to 30 of 34. Length in screens: Festivals 37.5 to 8.4, Listen 18.7 to 2.3, Who 60
+  to 8. Taps unchanged, 23 of 28. Jumps over 0.1 while loading: 30 of 56 loads (live) to 0 of 56. Pages 969, 0 bad in both. axe 0
+  after two older faults were fixed (day cells of the month view named without their tithi; a skipped heading level in the
+  record). Search 40 of 40. Everything else passed.
+- Found and fixed: "Gather my verses" on /saved/ failed on the live site in both languages; `minCSS()` joined `.a :focus`.
+- Note: still below the first screen: the first good day on /muhurta/ and the first button on /reminders/. After the full page check
+  only panchang-page.js, sadhana-page.js, sadhana.css, share.js and one line each in app.js changed; the pages that use them were
+  checked again. Not tested on a real phone.
+
+### 2026-12-26: live after the "answer first" deploy
+- Covers: https://mantra.amoebax.in, Worker version 1acdc9b5, build v4-20261226T1128
+- Ran: status of 11 addresses; `page-check.mjs --pages` on 15 pages (hi/dark/390); `first-screen.mjs`; the script pressing through every
+  changed page; "Gather my verses" in both languages
+- Result: all 200; 15 pages, 0 bad; 30 of 34; 29 steps passed; "Gather my verses" works, no errors. The first run of the pressing script
+  stopped on its 6 s limit at /festivals/ while two other checks used the connection; alone it passed, the page answers in 1 to 1.5 s.
+- Note: not tested on a real phone.

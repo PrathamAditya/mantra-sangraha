@@ -133,8 +133,8 @@
     const head = `<div class="pc-leaf">
   <div class="pc-leaf-date"><p class="pc-kicker">${isToday ? Lh("Today", "आज") : Lh("Panchang for", "पंचांग")}</p>
     <h2>${dateL(S.y, S.m, S.d, D.wd)}</h2>
-    <p class="pc-hindu">${masaL(D.masa)} ${pakshaL(D.paksha)} ${Lh(esc(t0.en), esc(t0.hi))}${Lh(", Vikram Samvat ", ", विक्रम संवत् ")}${Lh(D.samvat.vikram, D.samvat.vikram)}</p>
-    <p class="pc-where">${placeName()} <span class="muted">· ${coordsL()} · ${tzL()}</span></p>
+    <p class="pc-hindu">${masaL(D.masa)} ${pakshaL(D.paksha)} ${Lh(esc(t0.en), esc(t0.hi))}<span class="pc-sv">${Lh(", Vikram Samvat ", ", विक्रम संवत् ")}${Lh(D.samvat.vikram, D.samvat.vikram)}</span></p>
+    <p class="pc-where pc-where-day">${placeName()} <span class="muted pc-coords">· ${coordsL()} · ${tzL()}</span></p>
     ${D.sunrise && D.sunset ? "" : `<p class="pc-polar small">${Lh("The Sun does not both rise and set here on this day, so the day is counted from midnight and the muhurtas, which divide daylight and night, are not given.", "इस दिन यहाँ सूर्य का उदय और अस्त दोनों नहीं होते, इसलिए दिन मध्यरात्रि से गिना गया है, और दिन-रात को बाँटनेवाले मुहूर्त नहीं दिए गए हैं।")}</p>`}</div>
   <div class="pc-leaf-sun">
     <div><span>${Lh("Sunrise", "सूर्योदय")}</span><b>${timeL(D.sunrise, ref)}</b></div>
@@ -219,8 +219,8 @@ ${D.sunrise && D.sunset ? strip(D) : ""}
       const isToday = t.y === S.y && t.m === S.m && t.d === x.d;
       // the cell already says Purnima / Amavasya when that is the tithi at sunrise
       const evs = x.events.filter((e) => !(atSr && ((e.id === "purnima" && !e.fast) || (e.id === "amavasya" && !e.darsha))));
-      cells += `<td class="pc-cell${isToday ? " pc-today" : ""}${tt.p === "K" ? " pc-k" : ""}${x.wd === 0 ? " pc-sun" : ""}"><a href="?d=${ymd(S.y, S.m, x.d)}" data-pc-go="${ymd(S.y, S.m, x.d)}" aria-label="${esc(`${x.d} ${MON[S.m - 1][0]}`)}">
-<span class="pc-dn">${Lh(x.d, x.d)}</span><span class="pc-wdn">${Lh(WDS[x.wd][0], WDS[x.wd][1])}</span>${isP ? `<span class="pc-moon full" title="Purnima"></span>` : isA ? `<span class="pc-moon new" title="Amavasya"></span>` : ""}
+      cells += `<td class="pc-cell${isToday ? " pc-today" : ""}${tt.p === "K" ? " pc-k" : ""}${x.wd === 0 ? " pc-sun" : ""}"><a href="?d=${ymd(S.y, S.m, x.d)}" data-pc-go="${ymd(S.y, S.m, x.d)}">
+<span class="pc-dn">${Lh(x.d, x.d)}</span><span class="vh"> ${Lh(MON[S.m - 1][0], MON[S.m - 1][1])}, </span><span class="pc-wdn">${Lh(WDS[x.wd][0], WDS[x.wd][1])}</span>${isP ? `<span class="pc-moon full" title="Purnima"></span>` : isA ? `<span class="pc-moon new" title="Amavasya"></span>` : ""}
 <span class="pc-tt">${tl}</span>${x.skip ? `<span class="pc-skip">+ ${nm(x.skip)}</span>` : ""}
 ${newMasa && mm ? `<span class="pc-mtag">${masaL(mm)}</span>` : ""}
 ${evs.length ? `<span class="pc-cev">${evs.slice(0, 3).map((e) => `<span class="pc-ev-${kindCls(e)}">${Lh(esc(e.en), esc(e.hi))}</span>`).join("")}${evs.length > 3 ? `<span class="pc-more">${Lh(`+${evs.length - 3} more`, `+${evs.length - 3} और`)}</span>` : ""}</span>` : ""}
