@@ -27,9 +27,8 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    (`html[data-sky]`: dawn rose, day turmeric, dusk sindoor, night lapis; set by the inline INIT script before first paint
    from the sunrise/sunset cached in localStorage `sun`, else the clock; `?sky=dawn|day|dusk|night` forces one). Home is
    **Today (आज)**: the weekday hanging in Devanagari (a festival's name on its day), the date, the lunar date with the Moon
-   at its phase, the samvat, and the line of the day (Brahma muhurta, sunrise, Abhijit, Rahu kaal, sunset, Pradosh, now);
-   then today's panchang (tithi, nakshatra, yoga, karana), Now, the sadhana widget, the deity of the weekday, the Gita
-   verse of the day, vrats and festivals ahead, and the library. Paper is shankh white, dark mode lapis night (designed,
+   at its phase, today's vrat, sunrise, sunset and Rahu kaal; then what there is to do (rule 4), and under it the vrats and
+   festivals ahead, today's panchang with the line of the day, Now, and the Gita verse of the day. Paper is shankh white, dark mode lapis night (designed,
    not inverted); sindoor accent, verse in indigo (neel) with sindoor rubrics. Type: Tiro Devanagari Hindi for Sanskrit
    and verse (`--display`), Eczar for headings and Hindi prose (`--head`, `--dev`), the system sans for English body text.
    Since the owner's second request of 22 Dec ("a touch like it's been coded by an Apple website designer") surfaces are
@@ -48,8 +47,12 @@ YouTube recitations, kundli, kundli matching, and optional accounts that sync sa
    with gems, and a line diagram for each part of the site behind its title (lotus, dial of nakshatras, kundli chart, mala,
    yantra). All of it is still, one colour through a CSS mask, and drawn by `tools/ornaments/pothi.mjs` (DESIGN.md, "The
    Pothi layer"). It adds no motion and no copy.
-4. **Simple to navigate.** Seven items in the header, everything else in the Menu panel, grouped (`GROUPS` in build.mjs).
-   New pages go into a group so they appear in the menu, footer and home page automatically.
+4. **Effortless** (owner, 26 Dec 2026: "every activity should be a couple of clicks away"). Seven items in the header; the
+   first screen of Today asks one thing, what would you like to do: search, the day's paath, eight activities, the deities.
+   Every other place is in a family (`GROUPS` in build.mjs), which feeds the menu, the footer and the row of tabs at the top
+   of each of these pages, so a new page put in a family is reachable at once. What a page is for comes first on it; long
+   explanation is folded or comes after. Do not add to the first screen of Today without taking something off it. Measure
+   with `node tools/check/taps.mjs`: 28 real tasks, 23 within two taps by looking alone; keep it there or better.
 5. **Every religious or astrological claim needs a source.** Texts come from public-domain editions (Sanskrit Wikisource)
    or are marked as popular versions. Kundli rules cite BPHS chapter.verse in code and on /kundli/method/. Never fill
    gaps from memory; if a source is not available, say so on the page.
@@ -366,8 +369,7 @@ later that day on the branch `pothi-theme-sky-meditation`, together with the rou
 
 ## 25 Dec 2026: the sky now, meditation, learning by heart, and the Hindi Gita checked (owner: "keep improving and integrate new things")
 Deployed 25 Dec 2026 when the owner said "make this live and open the PR" (version f8f80851; rollback 57712c95). On GitHub it
-is the branch `pothi-theme-sky-meditation`; until the owner merges that pull request, do not deploy from `main`: it would take
-the theme and these pages off the live site.
+is the branch `pothi-theme-sky-meditation`, merged by the owner the same day (pull request 3).
 - **/akash/** (pages/akash.mjs, assets/akash.js, css/akash.css): a wheel of the 12 rashis, 27 nakshatras and 9 grahas for any
   moment at `Panchang.savedPlace()`, the half below the horizon shaded; motion and turning days, next rashi, rise and set; the
   lagna table from sunrise to sunrise. Same engine as the kundli. Positions and times only, no results (rule 5).
@@ -386,3 +388,27 @@ the theme and these pages off the live site.
   turns it back into a plain one.
 - tools/check/page-check.mjs takes `--jobs` (tabs at once) and `--pages <file>`; run one full check at a time (about a minute).
 - Licence: MIT for code, CONTENT-LICENSES.md for the rest; merged on GitHub by the owner on 25 Dec 2026 (pull request 2).
+
+## 26 Dec 2026: the short way to everything (owner: "think from user experience ... every activity should be a couple of clicks away")
+Why: the visitor counts since 1 Dec show people landing on Today and going nowhere (540 views; the next page has 52). Measured
+on a phone, routes were already short, but hard to see: 5 of 28 tasks could be done within two taps by looking alone, the first
+screen had 6 places to go, and search was five screens down. After: 23 of 28, 14 places, search on the first screen.
+- **Today**: see rule 4. The day's paath is a card per weekday (`dayPaath()` in build.mjs: the first text in `WEEK` of twelve
+  minutes or less, then the aarti; on a festival with a reading list, its own texts, `festPaath()` in app.js), shown before
+  first paint by the inline script; `localStorage dayread` ({d, ids}) ticks what was read. With a niyam kept, the sadhana widget takes its place (`html.has-niyam`). "Again" lists the last three readings. The town is
+  a list on the page (names in home-data.json, because delhi-days.js knows only Delhi; another town reloads into the full engine).
+- **Tabs** (`famTabs()`): the pages of a family, in the band in place of the breadcrumbs. Text, deity and other inner pages keep
+  their breadcrumbs.
+- **Suggestions** (assets/find.js, loaded by app.js on first focus) under every search box except the one on /search/. Same keys
+  and synonyms as /search/; order: the deity, then what is recited most (`KNOWN` in build.mjs, written as `p` in search.json).
+- **Reader**: the text comes right after the toolbar, one row at every width with the rare tools behind More. Listen opens the
+  recording above the text; "About this text" follows it; at the end one next step (`nextUp()`: the rest of the day's paath, else the deity's aarti; in the Gita the next chapter).
+- **Puja**: "Begin the puja" (assets/guide.js) shows one step at a time from the list on the page and ticks it.
+- **Lists**: best known first (`knownFirst()`), no filters under nine entries, short cards on phones. Deity pages start with
+  prayers, vrat pages with the dates, the Gita with its chapters. Introductions on phones show one sentence, then More (`shortLede()`).
+- Nothing was removed from the site: folded, reordered, or moved below.
+- A new part of the first screen needs its class in `CRIT_HOME` / `CRIT_OTHER` / `CRIT_READ` (build.mjs), or it jumps when
+  style.css arrives.
+
+Deployed 26 Dec 2026 when the owner said "make this live" (version 09eb3f6d; rollback f8f80851). On GitHub it is the branch
+`simple-ux`, in a pull request the owner merges: until then do not deploy from main, it would bring the old Today back.

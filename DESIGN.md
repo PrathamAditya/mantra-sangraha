@@ -16,13 +16,14 @@ In Devanagari every letter hangs from one line, the shirorekha. The site is buil
   dawn rose `#efd5c8`, day turmeric `#f3e0a6`, dusk sindoor `#a93b1c`, night lapis `#18204a` (darker fields in dark mode).
   The field itself is one colour; the mystic layer of the same day added still stars, a grain and a line diagram over it.
   Paath mode takes the same field.
-- Home is the weekday in Devanagari, very large, hanging from the bar (a festival's name on a festival day), with the date,
-  the lunar date with the Moon at its phase, and the samvat beside it. Under it, **the line of the day**: midnight to
+- Home is the weekday, large, hanging from the bar (a festival's name on a festival day), with the date, the lunar date with
+  the Moon at its phase and today's vrat beside it, and one row with sunrise, sunset and Rahu kaal. The band is a masthead:
+  on a phone it takes a third of the screen, and the rest is what there is to do. In the panchang below lies
+  **the line of the day**: midnight to
   midnight at the visitor's place, daylight as the heavy part, Brahma muhurta, Abhijit and Pradosh marked above the line,
   Rahu kaal hatched below it, a ring for now, and a legend with every time (`dayline()` in assets/panchang-ui.js, times
   from `Panchang.day()`).
-- Section titles hang from a 3px ink rule; cards hang from a 4px bar in the deity's colour; the library's four doors hang
-  their Devanagari names (पाठ ग्रन्थ देवता पूजा) from their own bars.
+- Section titles hang from a 3px ink rule; cards hang from a 4px bar in the deity's colour.
 
 ## Colour
 Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefers-color-scheme: dark` (lapis night).
@@ -51,6 +52,11 @@ Tokens on `:root` (light: shankh white paper) and `[data-theme="dark"]` / `prefe
   header's top edge; one filled button, Support.
 - Phones (<= 760px): a labelled bar of five places at the bottom (Today, Prayers, Japa, Panchang, Menu). Research on
   older readers (22 Dec 2026) found hidden menus fail them; the header's Menu button hides there.
+- Tabs of a family (`.fam`): words in the band, the current one underlined in the colour of the hanging title; 44px high, one
+  row that scrolls sideways on a phone.
+- Activities (`.do`): eight tiles with one line icon and one word. Rows (`.prow`): a title and one small line, on a hairline,
+  58px high; for lists of prayers where a card would be too much.
+- One filled button on a screen: Begin on Today, Paath mode in the reader, Begin the puja on /puja-vidhi/.
 - Card buttons (`.actions`, mantra cards): an even grid of bordered 42px buttons with an icon and a word; Japa is the
   filled main action; "Add to my sadhana" takes its own row.
 - Reader: the folio (leaf paper with a grain, ruled with two fine lines on every side that cross at the corners), verse
@@ -88,7 +94,7 @@ footer is the lotus base.
   build.mjs, read as `--emblem`): the open lotus for prayers, the dial of 27 nakshatras and 12 rashis for the panchang,
   calendar, muhurta and reminders, the chart of twelve houses for the kundli, the mala of 108 beads for japa and sadhana;
   the yantra everywhere else. Home keeps its kaal-chakra.
-- **The library band** on home carries a lattice of circles, very faint, like a pierced stone screen.
+- **The day's paath** on Today carries a lattice of circles, very faint, like a pierced stone screen.
 - **Rubrics.** List marks are in sindoor.
 
 The ornaments are drawn by `node tools/ornaments/pothi.mjs` into `assets/orn/` (padma, floret, pushpika, torana, ratna,
@@ -136,7 +142,8 @@ Today) has its space reserved in style.css, so nothing jumps.
 ## Length on a phone
 Long explanation is folded, not removed: /panchang/ keeps "What tithi, nakshatra, yoga and karana mean" and the method as
 closed sections (a link to #method opens it), and /muhurta/ keeps each day's passing rules under "Why this day passes"
-(opened for print). Today lists today's vrat and "keep in mind" above the four limbs, and five coming dates on a phone.
+(opened for print). Today lists today's vrat and "keep in mind" above the four limbs, and four coming dates on a phone. An
+introduction in the band shows its first sentence on a phone, then More.
 
 ## Rhythm and scale
 The spacing (`--sp-*`), type (`--fs-*`), line-height, weight, radius and button tokens of 19 Dec are kept (see git history

@@ -13,7 +13,7 @@ export default function (H) {
     scripts: ["/assets/vendor/astronomy.min.js", "/assets/kundli.js", "/assets/panchang.js", "/assets/muhurta-more.js", "/assets/muhurta.js"],
     body: `<div class="wrap mh" data-mh>
 ${crumbs([["/puja/", { en: "Worship", hi: "पूजा" }], [null, { en: "Muhurta", hi: "मुहूर्त" }]])}
-<header class="page-head"><h1>${L("Muhurta finder", "मुहूर्त खोज")}</h1><p>${L("Auspicious days for a marriage, a new house, the childhood samskaras, a shop, buying and selling, or a journey, for your place and a range of dates. It applies the rules of the Muhurta Chintamani that can be computed, and says which were not checked.", "विवाह, गृह-प्रवेश, बालक के संस्कार, दुकान, ख़रीद-बिक्री या यात्रा के शुभ दिन, आपके स्थान और चुनी हुई अवधि के लिए। इसमें मुहूर्तचिन्तामणि के वे नियम लगते हैं जो गणना से जाँचे जा सकते हैं; जो नहीं जाँचे गए, वे भी बताए गए हैं।")}</p></header>
+<header class="page-head"><h1>${L("Muhurta finder", "मुहूर्त खोज")}</h1><p>${L("Good days for a marriage, a new house, a samskara, a shop or a journey, at your place. It applies the rules of the Muhurta Chintamani that can be computed, and says which were not checked.", "विवाह, गृह-प्रवेश, संस्कार, दुकान या यात्रा के शुभ दिन, आपके स्थान के लिए। इसमें मुहूर्तचिन्तामणि के वे नियम लगते हैं जो गणना से जाँचे जा सकते हैं; जो नहीं जाँचे गए, वे भी बताए गए हैं।")}</p></header>
 
 <form class="mh-form" data-mh-form>
   <div class="mh-row">
